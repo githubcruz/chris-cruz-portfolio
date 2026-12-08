@@ -12,7 +12,7 @@ export default function Hero() {
           Making complex systems feel simple, intuitive, and human.
         </p>
         <p className="text-white/50 mt-5 text-sm md:text-base max-w-[620px] leading-relaxed hero-entrance-desc">
-          I&rsquo;m a Senior Visual &amp; Product Designer with 6+ years of experience at Meta. I partner with cross-functional teams to turn product strategy into thoughtful digital experiences—from early exploration to polished, production-ready design.
+          Multidisciplinary designer with 6+ years of experience at Meta, simplifying complex problems through product design, scalable systems, and creative technology.
         </p>
         <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-x-8 gap-y-1">
           <a href="#work-section" className="inline-flex min-h-11 items-center gap-3 text-[#0072FC] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-xs hover:text-[#005ACC] transition-colors hero-entrance-cta focus-visible:underline underline-offset-8">
