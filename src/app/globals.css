@@ -38,13 +38,13 @@ html::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
 html::-webkit-scrollbar-track { background: transparent; }
 
 ::selection {
-  background: var(--orange);
-  color: #000;
+  background: #DBEAFE;
+  color: #111111;
 }
 
 ::-moz-selection {
-  background: var(--orange);
-  color: #000;
+  background: #DBEAFE;
+  color: #111111;
 }
 
 /* ── Ghost serif — Playfair italic outline, zero fill ──────────── */
