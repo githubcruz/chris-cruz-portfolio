@@ -242,12 +242,13 @@ html::-webkit-scrollbar-track { background: transparent; }
     padding-top: 80px !important;
   }
 }
-/* Only on homepage with custom Cursor mounted. Other pages retain normal pointers. */
-@media (pointer: fine) {
+/* Glass cursor on mouse-equipped devices; retain native editing cursors. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portfolio-cursor, .portfolio-cursor * { cursor: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-cursor, .portfolio-cursor * { cursor: auto !important; }
+  .portfolio-cursor input, .portfolio-cursor textarea,
+  .portfolio-cursor [contenteditable]:not([contenteditable="false"]),
+  .portfolio-cursor [contenteditable]:not([contenteditable="false"]) * { cursor: text !important; }
+  .portfolio-cursor select { cursor: auto !important; }
 }
 
 /* Homepage-only light colorway. Other portfolio routes retain the dark theme. */
