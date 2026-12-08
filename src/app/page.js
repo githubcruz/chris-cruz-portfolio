@@ -11,7 +11,7 @@ import Footer from "../components/Footer";
 
 export default function Home() {
   return (
-    <main className="portfolio-cursor portfolio-light min-h-screen bg-[#FAFCFE] text-[#111111] overflow-x-hidden" style={{ backgroundColor: "#FAFCFE" }}>
+    <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111111] overflow-x-hidden">
       <Cursor light />
       <Navbar />
       <Hero />
