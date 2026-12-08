@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair);
 }
 
@@ -24,7 +24,7 @@ html, body {
   padding: 0;
   background: #080808;
   color: #fff;
-  font-family: var(--font-inter), "Inter", sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
@@ -533,13 +533,6 @@ html::-webkit-scrollbar-track { background: transparent; }
   .portfolio-page-enter .portfolio-enter-portrait { animation: none !important; }
 }
 
-/* The older homepage-only mobile override was slightly larger than the shared scale. */
-@media (max-width: 640px) {
- .portfolio-light .hero-entrance-title.portfolio-page-title {
-  font-size: clamp(2.5rem, 10.5vw, 3.15rem);
- }
-}
-
 /* Homepage / mobile QA: preserve comfortable tap targets and avoid page-width overflows. */
 @media (max-width: 639px) {
   .portfolio-light .work-item .project-preview { border-radius: 16px; }
@@ -558,4 +551,42 @@ html::-webkit-scrollbar-track { background: transparent; }
   .portfolio-light .work-item-entered {
     animation: portfolio-rise .5s cubic-bezier(.2,.7,.2,1) both;
   }
+}
+
+/* Homepage type trial; leave the shared page-heading scale unchanged. */
+.portfolio-light .hero-entrance-title.portfolio-page-title.hero-geist-title {
+  font-size: clamp(2rem, 9.75vw, 2.375rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -.055em;
+}
+
+@media (min-width: 640px) {
+  .portfolio-light .hero-entrance-title.portfolio-page-title.hero-geist-title {
+    font-size: clamp(2.375rem, 5.4vw, 4.25rem);
+    line-height: 1.04;
+  }
+}
+
+
+
+/* Shared design language across the public-facing portfolio pages. */
+.portfolio-light .portfolio-page-title { letter-spacing: -.057em; }
+.portfolio-light .portfolio-section-heading { letter-spacing: -.05em; }
+.portfolio-light .portfolio-display-accent {
+  color: #0072fc;
+  font-family: var(--font-geist-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+.portfolio-light :where(a, button, input, textarea):focus-visible {
+  outline: 2px solid #005fcc;
+  outline-offset: 4px;
+}
+/* Use the darker brand blue for small text without changing the display accent. */
+.portfolio-light :is(a,button,p,span):where(.portfolio-eyebrow, .resume-link, .portfolio-dark-blue) { color:#005fcc; }
+@media print {
+  .resume-page nav, .resume-page footer, .resume-page .resume-print-control { display:none !important; }
+  .resume-page .resume-content { padding:0 !important; max-width:none; }
+  .resume-page article { break-inside:avoid-page; }
 }

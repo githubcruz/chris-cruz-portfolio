@@ -1,24 +1,21 @@
 export default function Hero() {
   return (
-    <section className="relative min-h-[74svh] px-6 sm:px-7 md:px-20 pt-32 sm:pt-36 md:pt-44 pb-14 sm:pb-20 md:pb-24 flex flex-col justify-center">
+    <section className="relative min-h-[63svh] px-6 sm:px-7 md:px-20 pt-32 sm:pt-36 md:pt-44 pb-14 sm:pb-20 md:pb-24 flex flex-col justify-center">
       <div className="relative z-10 mx-auto w-full max-w-[1180px]">
-        <p className="portfolio-eyebrow text-[#0072FC] mb-5 sm:mb-6 hero-entrance-label">
+        <p className="portfolio-eyebrow text-[#005FCC] mb-5 sm:mb-6 hero-entrance-label">
           Chris Cruz · Senior Visual & Product Designer
         </p>
-        <h1 className="portfolio-page-title text-white font-bold mb-5 sm:mb-7 hero-entrance-title">
-          Designing at the intersection of technology and <span className="text-[#0072FC]">human experience.</span>
+        <h1 className="portfolio-page-title text-white mb-5 sm:mb-7 hero-entrance-title hero-geist-title">
+          Designing at the intersection of technology and <span className="portfolio-display-accent">human experience.</span>
         </h1>
-        <p className="text-white/80 text-lg md:text-[1.45rem] max-w-[690px] leading-snug hero-entrance-lead">
-          Making complex systems feel simple, intuitive, and human.
-        </p>
-        <p className="text-white/50 mt-5 text-sm md:text-base max-w-[620px] leading-relaxed hero-entrance-desc">
+        <p className="text-[#465568] text-base md:text-xl max-w-[650px] leading-[1.6] hero-entrance-desc">
           Multidisciplinary designer with 6+ years of experience at Meta, simplifying complex problems through product design, scalable systems, and creative technology.
         </p>
         <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-x-8 gap-y-1">
-          <a href="#work-section" className="inline-flex min-h-11 items-center gap-3 text-[#0072FC] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-xs hover:text-[#005ACC] transition-colors hero-entrance-cta focus-visible:underline underline-offset-8">
+          <a href="#work-section" className="inline-flex min-h-11 items-center gap-3 text-[#005FCC] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-xs hover:text-[#005ACC] transition-colors hero-entrance-cta focus-visible:underline underline-offset-8">
             Explore selected work <span aria-hidden="true" className="hero-cta-arrow">↓</span>
           </a>
-          <a href="/resume" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-[#0072FC] hover:underline focus-visible:underline underline-offset-8">View resume ↗</a>
+          <a href="/resume" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-[#005FCC] hover:underline focus-visible:underline underline-offset-8">View résumé <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
         </div>
       </div>
       <div aria-hidden="true" className="absolute right-[-10%] top-[20%] w-[min(55vw,600px)] h-[min(55vw,600px)] rounded-full blur-[100px] bg-[#0072FC]/10 pointer-events-none" />

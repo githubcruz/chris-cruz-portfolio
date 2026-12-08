@@ -1,0 +1,67 @@
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./BlueprintCaseStudy.module.css";
+
+const media = "/portfolio-media";
+const chapters = [
+ { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"01 / Visual system", title:"One visual language across courses",
+   body:"During the Facebook Blueprint to Meta Blueprint rebrand, I translated Meta’s guidelines into reusable layouts and Figma components. I designed those patterns to accommodate longer translations and kept source files editable so teams could adapt designs without rebuilding them. I worked with instructional designers on lesson structure and with brand and legal through review.",
+   file:"blueprint-design-component-modules.webp", alt:"Reusable Meta Blueprint course modules and visual components", caption:"Reusable course components gave the team a starting point for new lessons." },
+ { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"02 / Web implementation", title:"From Figma to published lessons",
+   body:"For How to create and plan for engaging Instagram posts, I brought the Figma design into the CMS using HTML and CSS. In a separate lesson about testing Instagram ads, I used cards, step-by-step modules, and expandable sections to organize the material for mobile.",
+   file:"blueprint-cms-figma-to-cms.webp", alt:"Meta Blueprint Instagram lesson design paired with its CMS implementation", caption:"One course shown from design to implementation.", extra:"blueprint-cms-full-course.webp", extraLabel:"View the full CMS lesson screenshots" },
+ { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"03 / Interactive learning", title:"Making AI advertising easier to follow",
+   body:"For Advertising solutions and AI, I designed layouts and visuals for three lessons in Evolve. Diagrams broke down campaign structure and ad delivery. Interactive tabs let learners explore related ideas, and knowledge checks gave them a chance to apply what they learned.",
+   file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three lessons from the Evolve course.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"See the campaign structure diagram" },
+];
+
+function Figure({file,alt,caption,lead=false}) {
+ return <figure className={styles.figure}>
+  <div className={styles.image}>
+   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px" priority={lead}/>
+  </div>
+  <figcaption>{caption}</figcaption>
+ </figure>;
+}
+
+export default function BlueprintCaseStudy() {
+ return <article className={styles.case}>
+  <Link href="/projects" className={styles.link}>← All case studies</Link>
+  <header className={styles.header}>
+   <p className={styles.kicker}>Meta / Published work</p>
+   <h1 className="portfolio-page-title font-semibold">Meta <span className="portfolio-display-accent">Blueprint.</span></h1>
+   <p className={styles.deck}>A reusable design system for global advertiser education</p>
+   <p className={styles.body}>I helped redesign 16 Meta Blueprint courses by building reusable Figma components and carrying those patterns into published web and learning experiences. The goal was to make complex advertising concepts easier to learn without starting each lesson from scratch.</p>
+  </header>
+  <dl className={styles.facts}>
+   <div><dt>My role</dt><dd>Creative Designer</dd></div>
+   <div><dt>What I did</dt><dd>Visual design, Figma components, HTML/CSS, Evolve, motion</dd></div>
+   <div><dt>Scope</dt><dd>16 course redesigns; content localized into 20+ languages</dd></div>
+  </dl>
+  <Figure lead file="blueprint-cms-course-spotlight.webp" alt="Published course screens showing the Instagram lesson introduction, instructional visuals, modules, and course recap" caption="Selected screens from a published Meta Blueprint CMS course."/>
+  <nav className={styles.jumps} aria-label="On this page">
+   <strong>On this page</strong>
+   {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
+   <a href="#outcome" className={styles.link}>What changed</a>
+  </nav>
+  {chapters.map(c=><section className={styles.chapter} key={c.id} aria-labelledby={c.id}>
+   {c.aliases.map(id=><span key={id} id={id} aria-hidden="true" className={styles.anchor}/>)}
+   <div className={styles.chapterIntro}>
+    <div><p className={styles.kicker}>{c.n}</p><h2 id={c.id} className="portfolio-section-heading font-semibold">{c.title}</h2></div>
+    <p className={styles.body}>{c.body}</p>
+   </div>
+   <Figure file={c.file} alt={c.alt} caption={c.caption}/>
+   {c.extra && <a className={styles.link} href={`${media}/${c.extra}`}>{c.extraLabel}</a>}
+  </section>)}
+  <section aria-labelledby="outcome" className={styles.outcome}>
+   <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
+   <p className={styles.kicker}>04 / Outcome</p>
+   <h2 id="outcome" className="portfolio-section-heading font-semibold">What changed</h2>
+   <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics. I contributed to 16 redesigned courses and supported instructional content localized into 20+ languages.</p>
+  </section>
+  <div className={styles.next}>
+    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>See more Blueprint design work</a>
+    <Link className={styles.link} href="/creative/raices-real-estate">Next case study: Raíces Real Estate →</Link>
+  </div>
+ </article>;
+}

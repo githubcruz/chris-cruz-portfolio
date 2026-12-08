@@ -5,9 +5,9 @@ import { TbBrandAdobeAfterEffect, TbBrandAdobePremier, TbBrandAdobePhotoshop, Tb
 export const SECTION = { label: "About Me" };
 export const HEADING = { line1: "Designing", line2: "what", line3: "matters." };
 export const BIO = [
-  "Over the past six years, I’ve worked at Meta across visual design, digital learning, interaction design, and scalable design systems. My work includes product experiences, reusable Figma components, motion graphics, branded content, and production-ready creative assets.",
-  "I enjoy working at the intersection of product thinking and visual craft — making complex ideas intuitive through clear systems, storytelling, and collaboration.",
-  "Outside work, I enjoy running, exploring new places with my family, and continuously learning new skills."
+  "I’m a Bay Area designer with 6+ years of experience at Meta, where I made complex advertising tools easier to learn. On Blueprint, I brought reusable Figma components into published web lessons, worked with teams on multilingual content, and used motion where it could explain an idea better than a static screen.",
+  "I bring that same approach to brand and product work: clarify what people need to understand, then build a visual system that still works when the context changes.",
+  "Outside work, I’m usually running or exploring somewhere new with my family."
 ];
 export const RESUME_URL = "/resume";
 export const TECH = [

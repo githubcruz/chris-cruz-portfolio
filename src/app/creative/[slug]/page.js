@@ -71,7 +71,7 @@ export default async function CreativeProjectPage({params}){
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
       <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-32 md:px-12 lg:px-20 lg:pt-40">
-        <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.14em] text-[#0072FC] hover:underline underline-offset-4">← Creative Work</Link>
+        <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.14em] text-[#0072FC] hover:underline underline-offset-4">← Brand work</Link>
         <header className="mt-10 grid gap-8 border-b border-[#DEE5EA] pb-12 md:pb-16 lg:grid-cols-[minmax(0,1.55fr)_minmax(220px,.45fr)]">
           <div>
             <p className="portfolio-eyebrow mb-5 text-[#0072FC]">{project.category.toUpperCase()}</p>
@@ -96,7 +96,7 @@ export default async function CreativeProjectPage({params}){
           </div>
           <div className="lg:self-center">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Project overview</p>
-            <h2 id="lead-artwork-heading" className="text-[clamp(1.8rem,2.8vw,3rem)] font-bold leading-[1.13] tracking-[-.045em]">The design, in detail.</h2>
+            <h2 id="lead-artwork-heading" className="text-[clamp(1.8rem,2.8vw,3rem)] font-bold leading-[1.13] tracking-[-.045em]">{slug==="raices-real-estate" ? "One identity, from website to print." : "The design, in detail."}</h2>
             <p className="mt-5 text-sm leading-[1.85] text-[#566673]">{project.details[0]}</p>
             <p className="mt-4 text-sm leading-[1.85] text-[#566673]">{project.details[1]}</p>
           </div>
