@@ -8,6 +8,7 @@ const EMAIL = "chrissscruz@gmail.com";
 
 export default function Contact({ standalone = false }) {
  const [copyState, setCopyState] = useState("");
+ const Heading=standalone?"h1":"h2";
  async function copyEmail() {
   try {
    await navigator.clipboard.writeText(EMAIL);
@@ -28,11 +29,11 @@ export default function Contact({ standalone = false }) {
    <div className={`mx-auto w-full max-w-[1180px] ${standalone ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.75fr)] lg:gap-16" : ""}`}>
     <div className="relative z-10">
      <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FC]">Get in touch</p>
-     <h2 id="contact-heading" className="portfolio-page-title portfolio-enter-item max-w-[790px] font-bold text-[#111]" style={{"--enter-delay":"90ms"}}>
-      Let's make something <span className="text-[#0072FC]">meaningful.</span>
-     </h2>
+     <Heading id="contact-heading" className="portfolio-page-title portfolio-enter-item max-w-[790px] font-bold text-[#111]" style={{"--enter-delay":"90ms"}}>
+      Let’s <span className="portfolio-display-accent">connect.</span>
+     </Heading>
      <p className="portfolio-enter-item mt-6 max-w-[560px] text-base leading-[1.75] text-[#5E6875] md:text-[17px]" style={{"--enter-delay":"170ms"}}>
-      Exploring a visual or product design opportunity, a collaboration, or an ambitious idea? I'd love to connect.
+      For a senior visual, brand, or product design role, email is the fastest way to reach me.
      </p>
      <div className="portfolio-enter-item mt-8 flex flex-wrap gap-3" style={{"--enter-delay":"250ms"}}>
       <a href={`mailto:${EMAIL}?subject=Portfolio%20Inquiry`} className="portfolio-wipe-button contact-primary inline-flex min-h-11 items-center justify-center rounded-full bg-[#0072FC] px-6 py-3 text-sm font-semibold text-white">
@@ -52,7 +53,7 @@ export default function Contact({ standalone = false }) {
        {copyState === "Copied!" ? <LuCheck size={14} aria-hidden="true"/> : <LuCopy size={14} aria-hidden="true"/>}
        {copyState === "Copied!" ? "Copied!" : "Copy"}
       </button>
-      <span role="status" aria-live="polite" className="text-xs text-[#6F8190]">{copyState === "Copied!" ? "" : copyState}</span>
+      <span role="status" aria-live="polite" className={copyState === "Copied!" ? "sr-only" : "text-xs text-[#52677B]"}>{copyState === "Copied!" ? "Email address copied." : copyState}</span>
      </div>
      {standalone && <p className="portfolio-enter-item mt-6 text-xs font-medium uppercase tracking-[.13em] leading-[1.7] text-[#86919C]" style={{"--enter-delay":"400ms"}}>Visual design · Product thinking · Creative systems</p>}
     </div>

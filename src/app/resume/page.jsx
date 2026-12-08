@@ -2,6 +2,7 @@ import Link from "next/link";
 import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ResumePrint from "@/components/ResumePrint";
 
 const experience = [
  {
@@ -10,10 +11,10 @@ const experience = [
   dates: "March 2020 – Present",
   location: "Menlo Park, California",
   bullets: [
-   "Led visual design for a 16-course Meta Blueprint learning revamp, building reusable Figma components and responsive patterns.",
+   "Contributed to 16 redesigned Meta Blueprint courses, building reusable Figma components and responsive patterns.",
    "Created and implemented web and mobile learning layouts, instructional UI assets, and CMS components using Figma and HTML/CSS.",
-   "Developed and maintained shared visual assets and design patterns that reduced repeated brand revisions and, according to project experience, saved several production days per course.",
-   "Produced motion graphics, instructional video, icons, and digital content to communicate complex product and marketing topics.",
+   "Developed shared design patterns and visual assets to support consistent, repeatable course production.",
+   "Produced instructional motion and visual assets explaining product and marketing topics, supporting content localized into 20+ languages.",
    "Partnered with instructional designers, creative, brand, legal, and other stakeholders from concept through production."
   ],
  },
@@ -45,7 +46,7 @@ export default function ResumePage() {
   <main className="portfolio-cursor portfolio-light resume-page min-h-screen bg-white text-[#17232f]">
    <Cursor light/>
    <Navbar/>
-   <div className="mx-auto max-w-[900px] px-6 pb-24 pt-32 sm:px-7 md:px-12 md:pt-40">
+   <div className="resume-content mx-auto max-w-[900px] px-6 pb-24 pt-32 sm:px-7 md:px-12 md:pt-40">
     <Link href="/" className="resume-link text-xs font-bold uppercase tracking-[.16em] text-[#0072FC]">← Portfolio</Link>
     <header className="mt-12 border-b border-[#E1E7EC] pb-8">
      <h1 className="portfolio-page-title font-bold tracking-[-.07em]">Chris Cruz<span className="text-[#0072FC]">.</span></h1>
@@ -53,6 +54,7 @@ export default function ResumePage() {
      <p className="mt-3 text-sm leading-[1.8] text-[#617182]">
       Bay Area, California · <a className="resume-link text-[#0072FC]" href="mailto:chrissscruz@gmail.com">chrissscruz@gmail.com</a> · <a className="resume-link text-[#0072FC]" href="https://www.linkedin.com/in/cruzchris/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <Link href="/" className="resume-link text-[#0072FC]">Portfolio</Link>
      </p>
+     <ResumePrint/>
     </header>
 
     <section className="mt-10">

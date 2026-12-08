@@ -62,7 +62,7 @@ export default function CreativePage() {
       <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-36 md:px-12 lg:px-20 lg:pt-44">
         <header className="border-b border-[#DFE5EB] pb-12 md:pb-16">
           <p className="portfolio-eyebrow mb-5 text-[#0072FC]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
-          <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]">Selected visual <span className="text-[#0072FC]">work.</span></h1>
+          <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]">Brand <span className="portfolio-display-accent">work.</span></h1>
           <div className="mt-7 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <p className="max-w-[720px] text-base leading-[1.85] text-[#576775] md:text-lg">A broader look at my creative work—brand identities, lettering, campaigns, graphics and product explorations. Each project opens to original designs, explorations, and clearly labeled concept applications.</p>
             <Link href="/projects" className="shrink-0 text-xs font-semibold uppercase tracking-[.12em] text-[#0072FC] hover:underline underline-offset-4">Product case studies ↗</Link>

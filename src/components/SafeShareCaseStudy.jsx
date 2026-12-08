@@ -40,10 +40,10 @@ export default function SafeShareCaseStudy(){
  return <article className="mx-auto max-w-[1320px] px-7 md:px-20 pt-32 md:pt-40 pb-28 text-[#111]">
   <Link href="/projects" className="text-[#0072FC] uppercase tracking-[.2em] text-xs font-bold hover:underline underline-offset-4">← All projects</Link>
   <header className="mt-14 max-w-6xl">
-   <Eyebrow>SafeShare / Meta concept / UI design + motion</Eyebrow>
-   <h1 className="portfolio-page-title mt-5 font-bold">Screenshot<br/><span className="text-[#0072FC]">Protection.</span></h1>
-   <p className="portfolio-page-lead mt-7 max-w-4xl font-medium">Helping parents share family moments with greater confidence.</p>
-   <p className="mt-6 max-w-3xl text-[#636363] text-lg leading-relaxed">SafeShare explores clearer image-protection controls within familiar mobile sharing flows. I designed the UI concepts and a video presentation to communicate the idea. The broader question is how digital products can better safeguard children’s images as content becomes easier to copy, share, and alter with AI.</p>
+   <Eyebrow>Safeshare / Product concept · Not shipped</Eyebrow>
+   <h1 className="portfolio-page-title mt-5 font-bold">Safeshare: <span className="portfolio-display-accent">screenshot protection.</span></h1>
+   <p className="portfolio-page-lead mt-7 max-w-4xl font-medium">Putting privacy controls where parents decide what to share.</p>
+   <p className="mt-6 max-w-3xl text-[#636363] text-lg leading-relaxed">I designed the mobile flows and made the concept video so leadership could evaluate how screenshot protection might work. I compared a separate settings entry with a toggle on the posting screen, where people were already deciding what to share. This was a proposal, not a launched feature.</p>
   </header>
 
   <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5 border-y border-[#DDD] py-7">

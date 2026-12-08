@@ -1,20 +1,22 @@
 import Navbar from "@/components/Navbar";
 import Cursor from "@/components/Cursor";
-import Work from "@/components/Work";
+import FeaturedPortfolio from "@/components/FeaturedPortfolio";
+import Footer from "@/components/Footer";
 import Link from "next/link";
 
 export const metadata = {
  title: "Selected Work",
- description: "Explore Meta Blueprint, Screenshot Protection, and BART fare-gate concept case studies by Chris Cruz.",
+ description: "Explore published work and design concepts from Meta Blueprint, Raíces, Safeshare, and BART.",
  alternates: { canonical: "/projects" },
- openGraph: { title: "Selected Work | Chris Cruz", url: "/projects", description: "Three selected visual and product design case studies, including published Meta Blueprint work.", images: [{ url: "/portfolio-media/meta-blueprint-featured.webp", alt: "Selected Meta Blueprint work by Chris Cruz" }] },
+ openGraph: { title: "Selected Work | Chris Cruz", url: "/projects", description: "Selected visual, brand, and product design case studies, including published Meta Blueprint work.", images: [{ url: "/portfolio-media/meta-blueprint-featured.webp", alt: "Selected Meta Blueprint work by Chris Cruz" }] },
  twitter: { card: "summary_large_image", images: ["/portfolio-media/meta-blueprint-featured.webp"] },
 };
 
 export default function ProjectsPage() {
  return <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
   <Cursor light/><Navbar/>
-  <div className="pt-24"><Work/></div>
+  <div className="pt-24"><FeaturedPortfolio indexPage/></div>
   <div className="px-7 pb-24 md:px-20"><Link href="/" className="text-sm font-semibold text-[#0072FC]">← Back to homepage</Link></div>
+ <Footer/>
  </main>;
 }

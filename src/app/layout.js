@@ -1,8 +1,10 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-geist-sans", display: "swap" });
+const geistSerif = localFont({ src: "../components/hero-fonts/GeistSerif-Regular.woff2", weight: "400", variable: "--font-geist-display", display: "swap", preload: false });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
 const title = "Chris Cruz — Senior Visual & Product Designer";
 const description = "Selected work by Chris Cruz, a Bay Area senior visual and product designer focused on web experiences, design systems, UI, and motion.";
@@ -36,5 +38,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
- return <html lang="en" className={`${inter.variable} ${playfair.variable}`}><body>{children}<Analytics/></body></html>;
+ return <html lang="en" className={`${geist.variable} ${geistSerif.variable} ${playfair.variable}`}><body>{children}<Analytics/></body></html>;
 }
