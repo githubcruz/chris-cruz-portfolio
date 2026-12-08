@@ -47,6 +47,7 @@ function HeroVisual() {
 export default function Hero() {
   return (
     <section className="relative min-h-[63svh] px-6 sm:px-7 md:px-20 pt-32 sm:pt-36 md:pt-40 pb-14 sm:pb-20 md:pb-20 flex flex-col justify-center">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 52% 58% at 76% 42%, rgba(0,114,252,0.075) 0%, rgba(0,114,252,0.04) 34%, rgba(0,114,252,0.012) 70%, transparent 100%)" }} />
       <div className="relative z-10 mx-auto w-full max-w-[1180px] grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.9fr)] gap-10 lg:gap-12 xl:gap-16 items-center">
         <div className="min-w-0">
           <p className="portfolio-eyebrow text-[#005FCC] mb-5 sm:mb-6 hero-entrance-label">
