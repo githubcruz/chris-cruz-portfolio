@@ -570,14 +570,18 @@ html::-webkit-scrollbar-track { background: transparent; }
 
 
 
-/* Shared design language across the public-facing portfolio pages. */
+/* Space Grotesk for headings; Geist Sans remains the reading and navigation face. */
+.portfolio-light :where(h1, h2, h3) {
+  font-family: var(--font-space-heading), var(--font-geist-sans), system-ui, sans-serif;
+}
+.portfolio-light .hero-entrance-title.portfolio-page-title.hero-geist-title { letter-spacing: -.045em; }
 .portfolio-light .portfolio-page-title { letter-spacing: -.057em; }
 .portfolio-light .portfolio-section-heading { letter-spacing: -.05em; }
 .portfolio-light .portfolio-display-accent {
   color: #0072fc;
-  font-family: var(--font-geist-display), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -.025em;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
 }
 .portfolio-light :where(a, button, input, textarea):focus-visible {
   outline: 2px solid #005fcc;
