@@ -67,7 +67,6 @@ export default function Hero() {
         </div>
         <HeroVisual />
       </div>
-      <div aria-hidden="true" className="absolute right-[-10%] top-[20%] w-[min(55vw,600px)] h-[min(55vw,600px)] rounded-full blur-[100px] bg-[#0072FC]/10 pointer-events-none" />
     </section>
   );
 }
