@@ -15,6 +15,7 @@ const tools = [
 function HeroVisual() {
   return (
     <div className="hero-entrance-desc relative mx-auto w-full max-w-[440px] lg:ml-auto" aria-label="Create, Design, Solve — Chris Cruz and creative tools">
+      <div aria-hidden="true" className="pointer-events-none absolute -inset-x-8 -inset-y-10 sm:-inset-x-14 sm:-inset-y-12" style={{ background: "radial-gradient(ellipse at center, rgba(0,114,252,0.035) 0%, rgba(0,114,252,0.018) 38%, rgba(250,252,254,0.65) 58%, transparent 78%)" }} />
       <div className="relative isolate rounded-[28px] border border-[#E5EAF0] bg-white/65 px-5 py-6 sm:px-7 sm:py-8 shadow-[0_16px_55px_rgba(28,45,70,.045)]">
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3" aria-label="Creative tools">
           {tools.map(({ name, Icon, color, bg }, index) => (
@@ -47,7 +48,6 @@ function HeroVisual() {
 export default function Hero() {
   return (
     <section className="relative min-h-[63svh] px-6 sm:px-7 md:px-20 pt-32 sm:pt-36 md:pt-40 pb-14 sm:pb-20 md:pb-20 flex flex-col justify-center">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 52% 58% at 76% 42%, rgba(0,114,252,0.075) 0%, rgba(0,114,252,0.04) 34%, rgba(0,114,252,0.012) 70%, transparent 100%)" }} />
       <div className="relative z-10 mx-auto w-full max-w-[1180px] grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.9fr)] gap-10 lg:gap-12 xl:gap-16 items-center">
         <div className="min-w-0">
           <p className="portfolio-eyebrow text-[#005FCC] mb-5 sm:mb-6 hero-entrance-label">
