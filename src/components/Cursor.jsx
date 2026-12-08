@@ -1,8 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+const INTERACTIVE = "a[href], button:not(:disabled), [role='button']:not([aria-disabled='true']), [role='link']:not([aria-disabled='true']), summary, label[for]";
+const EDITABLE = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
+
 export default function Cursor() {
   const cursorRef = useRef(null);
+  const glassRef = useRef(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -19,11 +23,22 @@ export default function Cursor() {
   }, []);
 
   useEffect(() => {
-    if (!enabled || !cursorRef.current) return;
+    if (!enabled || !cursorRef.current || !glassRef.current) return;
     const element = cursorRef.current;
+    const glass = glassRef.current;
     let mx = 0, my = 0, x = 0, y = 0;
     let visible = false, raf = null, last = 0;
+    let hovering = false, pressed = false;
 
+    const paint = () => {
+      const size = (hovering ? 1.25 : 1) * (pressed ? 0.84 : 1);
+      const filter = hovering ? "blur(1.5px) brightness(0.93)" : "blur(4px) brightness(0.82)";
+      glass.style.transform = `scale(${size})`;
+      glass.style.backdropFilter = filter;
+      glass.style.WebkitBackdropFilter = filter;
+      glass.style.backgroundColor = hovering ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.2)";
+      glass.style.borderColor = hovering ? "rgba(0,114,252,0.35)" : "rgba(255,255,255,0.6)";
+    };
     const render = () => {
       element.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
     };
@@ -45,17 +60,28 @@ export default function Cursor() {
     };
     const hide = () => {
       visible = false;
+      hovering = false;
+      pressed = false;
       element.style.opacity = "0";
+      paint();
       if (raf !== null) cancelAnimationFrame(raf);
       raf = null;
     };
+    const updateHover = (target) => {
+      const next = Boolean(target?.closest?.(INTERACTIVE));
+      if (next !== hovering) {
+        hovering = next;
+        paint();
+      }
+    };
     const move = (event) => {
-      if (event.pointerType === "touch" || event.target?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) {
+      if (event.pointerType === "touch" || event.target?.closest?.(EDITABLE)) {
         hide();
         return;
       }
       mx = event.clientX;
       my = event.clientY;
+      updateHover(event.target);
       if (!visible) {
         x = mx;
         y = my;
@@ -68,14 +94,40 @@ export default function Cursor() {
         raf = requestAnimationFrame(frame);
       }
     };
+    const down = (event) => {
+      if (!visible || event.pointerType === "touch" || event.button !== 0 || !event.target?.closest?.(INTERACTIVE)) return;
+      hovering = true;
+      pressed = true;
+      paint();
+    };
+    const up = () => {
+      if (!pressed) return;
+      pressed = false;
+      updateHover(document.elementFromPoint(mx, my));
+      paint();
+    };
+    const scroll = () => {
+      if (!visible) return;
+      const target = document.elementFromPoint(mx, my);
+      if (target?.closest?.(EDITABLE)) hide();
+      else updateHover(target);
+    };
     const leave = (event) => { if (!event.relatedTarget) hide(); };
 
     document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerdown", down, { passive: true });
+    window.addEventListener("pointerup", up, { passive: true });
+    window.addEventListener("pointercancel", hide);
+    window.addEventListener("scroll", scroll, { passive: true, capture: true });
     document.addEventListener("mouseout", leave);
     window.addEventListener("blur", hide);
     return () => {
       hide();
       document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", hide);
+      window.removeEventListener("scroll", scroll, true);
       document.removeEventListener("mouseout", leave);
       window.removeEventListener("blur", hide);
     };
@@ -92,17 +144,27 @@ export default function Cursor() {
         left: 0,
         width: 32,
         height: 32,
-        border: "1px solid rgba(255,255,255,0.6)",
-        borderRadius: "50%",
-        background: "rgba(255,255,255,0.2)",
-        backdropFilter: "blur(4px) brightness(0.82)",
-        WebkitBackdropFilter: "blur(4px) brightness(0.82)",
         pointerEvents: "none",
         zIndex: 99999,
         opacity: 0,
         willChange: "transform",
         transition: "opacity 200ms linear",
       }}
-    />
+    >
+      <div
+        ref={glassRef}
+        style={{
+          width: "100%",
+          height: "100%",
+          border: "1px solid rgba(255,255,255,0.6)",
+          borderRadius: "50%",
+          background: "rgba(255,255,255,0.2)",
+          backdropFilter: "blur(4px) brightness(0.82)",
+          WebkitBackdropFilter: "blur(4px) brightness(0.82)",
+          transform: "scale(1)",
+          transition: "transform 220ms cubic-bezier(0.22,1,0.36,1), backdrop-filter 180ms ease, -webkit-backdrop-filter 180ms ease, background-color 180ms ease, border-color 180ms ease",
+        }}
+      />
+    </div>
   );
 }
