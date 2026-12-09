@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./FeaturedPortfolio.module.css";
+import HeadlineStroke from "./HeadlineStroke";
 
 const projects = [
   {
@@ -43,7 +44,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
         <header className={styles.header}>
           <div>
             <p className={styles.label}>Portfolio / 01–03</p>
-            <Heading id="selected-work-heading" className={styles.heading}>Selected work.</Heading>
+            <Heading id="selected-work-heading" className={styles.heading}>{indexPage ? <>Turning complex problems into <HeadlineStroke text="meaningful experiences."/></> : <>Selected <HeadlineStroke text="work."/></>}</Heading>
           </div>
           {!indexPage && <Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link>}
         </header>
