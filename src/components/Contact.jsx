@@ -89,7 +89,6 @@ export default function Contact({ standalone = false }) {
         strapColor="#111111"
        />
       </div>
-      <figcaption className="text-center text-sm font-medium text-[#858585]">Chris Cruz — Senior Visual &amp; Product Designer <span className="block mt-2 text-xs">Drag to swing · Click or tap to flip</span></figcaption>
      </figure>
     )}
    </div>
