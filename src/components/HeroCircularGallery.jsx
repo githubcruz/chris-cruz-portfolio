@@ -5,7 +5,7 @@ import CircularGallery from "./CircularGallery";
 import styles from "./HeroCircularGallery.module.css";
 
 // Temporary portfolio artwork. Replace with eight portrait exports.
-const items = [
+const temporaryItems = [
   {
     "image": "/portfolio-media/meta-blueprint-featured.webp",
     "text": "Meta Blueprint"
@@ -40,7 +40,8 @@ const items = [
   }
 ];
 
-export default function HeroCircularGallery() {
+export default function HeroCircularGallery({ uploadedItems = [] }) {
+  const items = uploadedItems.length ? uploadedItems : temporaryItems;
   const rootRef = useRef(null);
   const [supported, setSupported] = useState(false);
 
