@@ -4,7 +4,7 @@
  white-space: nowrap;
  vertical-align: baseline;
 }
-.fill { display: inline-block; color: inherit; }
+.fill { display: inline-block; color: #0072FF; -webkit-text-fill-color: #0072FF; }
 .baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .outline {
  position: absolute;

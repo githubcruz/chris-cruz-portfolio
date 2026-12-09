@@ -6,9 +6,9 @@ import Link from "next/link";
 
 export const metadata = {
  title: "Selected Work",
- description: "Explore published work and design concepts from Meta Blueprint, Raíces, Safeshare, and BART.",
+ description: "Explore published work and design concepts from Meta Blueprint, Safeshare, and BART.",
  alternates: { canonical: "/projects" },
- openGraph: { title: "Selected Work | Chris Cruz", url: "/projects", description: "Selected visual, brand, and product design case studies, including published Meta Blueprint work.", images: [{ url: "/portfolio-media/meta-blueprint-featured.webp", alt: "Selected Meta Blueprint work by Chris Cruz" }] },
+ openGraph: { title: "Selected Work | Chris Cruz", url: "/projects", description: "Selected visual design, product design, and research case studies, including published Meta Blueprint work.", images: [{ url: "/portfolio-media/meta-blueprint-featured.webp", alt: "Selected Meta Blueprint work by Chris Cruz" }] },
  twitter: { card: "summary_large_image", images: ["/portfolio-media/meta-blueprint-featured.webp"] },
 };
 

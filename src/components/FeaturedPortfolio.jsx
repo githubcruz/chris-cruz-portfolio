@@ -13,14 +13,6 @@ const projects = [
     alt: "Desktop and mobile layouts from published Meta Blueprint courses",
   },
   {
-    name: "Raíces Real Estate",
-    type: "Brand identity · Web",
-    description: "I built an identity around homeownership and generational wealth, then carried it into a website, brand guidelines, and print.",
-    href: "/creative/raices-real-estate",
-    image: "/creative-media/portfolio/raices-website-homepage-preview.jpg",
-    alt: "Raíces Real Estate website with its navy and gold brand identity",
-  },
-  {
     name: "Safeshare",
     type: "Interaction design · Product concept",
     status: "Not shipped",
@@ -43,14 +35,14 @@ const bart = {
 };
 
 export default function FeaturedPortfolio({indexPage=false}) {
-  const entries=indexPage ? [...projects,bart] : projects;
+  const entries=[...projects,bart];
   const Heading=indexPage ? "h1" : "h2";
   return (
     <section id="work-section" className={styles.section} aria-labelledby="selected-work-heading">
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
-            <p className={styles.label}>Portfolio / {indexPage ? "01–04" : "01–03"}</p>
+            <p className={styles.label}>Portfolio / 01–03</p>
             <Heading id="selected-work-heading" className={styles.heading}>Selected work.</Heading>
           </div>
           {!indexPage && <Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link>}
@@ -74,7 +66,6 @@ export default function FeaturedPortfolio({indexPage=false}) {
           ))}
         </div>
         <div className={styles.more}>
-          {!indexPage && <Link className={styles.textLink} href="/projects/bart-fare-gates">BART rider research & prototyping <Arrow/></Link>}
           <Link className={styles.textLink} href="/creative">Explore more brand work <Arrow/></Link>
         </div>
       </div>
