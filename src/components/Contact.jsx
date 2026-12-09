@@ -4,8 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
-const Lanyard = dynamic(() => import("./Lanyard"), { ssr: false });
 import { LuMail, LuLinkedin, LuFileText, LuCopy, LuCheck } from "react-icons/lu";
+
+const Lanyard = dynamic(() => import("./Lanyard"), { ssr: false });
 
 const EMAIL = "chrissscruz@gmail.com";
 
@@ -64,17 +65,28 @@ export default function Contact({ standalone = false }) {
      <figure className="portfolio-enter-portrait relative mx-auto w-full max-w-[540px]">
       <div className="group relative h-[420px] w-full bg-white sm:h-[500px] lg:h-[600px]" aria-label="Interactive Chris Cruz designer badge">
        <div className="absolute inset-0 flex items-center justify-center group-has-[canvas]:hidden">
-        <Image src="/photo/chris-contact-illustration.png" alt="Illustration of Chris Cruz" width={320} height={320} className="h-auto max-w-[75%] rounded-2xl object-contain"/>
+        <Image src="/card-front.webp" alt="Illustration of Chris Cruz" width={320} height={427} className="h-auto max-w-[75%] rounded-2xl object-contain"/>
        </div>
        <Lanyard
-        frontImage="/photo/chris-contact-illustration.png"
-        backImage="/card-back.svg"
-        strapImage="/band.svg"
-        imageFit="contain"
+        frontImage="/card-front.webp"
+        backImage="/card-back.png"
+        imageFit="cover"
+        orientation="portrait"
+        finish="glossy"
+        metal="silver"
+        cardColor="#ffffff"
+        anchor="center"
+        strapLength={0.5}
+        strapWidth={0.65}
+        gravity={1}
+        damping={0.5}
+        elasticity={0.5}
+        interactive={true}
+        intro={true}
         cornerRadius={0.5}
         size={0.55}
         breeze={0.55}
-        strapColor="#0072FC"
+        strapColor="#111111"
        />
       </div>
       <figcaption className="text-center text-sm font-medium text-[#858585]">Chris Cruz — Senior Visual &amp; Product Designer <span className="block mt-2 text-xs">Drag to swing · Click or tap to flip</span></figcaption>
