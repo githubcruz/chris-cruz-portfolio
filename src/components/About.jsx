@@ -34,7 +34,7 @@ export default function About({ standalone = false }) {
       {!standalone && <Link href="/about" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">More about me ↗</Link>}
      </div>
     </div>
-    <div className="about-portrait portfolio-enter-portrait relative isolate w-full max-w-[320px] md:max-w-[370px] mx-auto lg:ml-auto">
+    <div className="about-portrait portfolio-enter-portrait relative isolate w-full max-w-[540px] mx-auto lg:ml-auto">
      <AboutPortrait priority={standalone}/>
     </div>
    </div>
