@@ -36,7 +36,6 @@ export default function About({ standalone = false }) {
     </div>
     <div className="about-portrait portfolio-enter-portrait relative isolate w-full max-w-[320px] md:max-w-[370px] mx-auto lg:ml-auto">
      <AboutPortrait priority={standalone}/>
-     <p className="mt-5 text-[#111] text-base font-bold">Chris Cruz <span className="text-[#858585] font-normal text-sm">— Senior Visual & Product Designer</span></p>
     </div>
    </div>
    {standalone && <div className="border-t border-[#E4E4E4] mt-16 pt-10 grid grid-cols-1 md:grid-cols-3 gap-10">

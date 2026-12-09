@@ -3,7 +3,7 @@
 import Image from "next/image";
 import styles from "./AboutPortrait.module.css";
 
-const portrait = "/photo/chris-about-wave.webp";
+const portrait = "/card-front.webp";
 const maxTilt = 8;
 const clamp = (n) => Math.max(-1, Math.min(1, n));
 
@@ -33,9 +33,9 @@ export default function AboutPortrait({priority=false}) {
   <div className={styles.stage} data-tilt="still" onPointerEnter={tilt} onPointerMove={tilt}
    onPointerLeave={reset} onPointerCancel={reset}>
    <div className={styles.tilt}>
-    <div className={styles.circle}>
-     <Image src={portrait} alt="Illustrated portrait of Chris Cruz" fill
-      sizes="(max-width:768px) 85vw, 370px" className={styles.image}
+    <div className={styles.artwork}>
+     <Image src={portrait} alt="Illustrated portrait of Chris Cruz — Senior Visual & Product Designer" fill
+      sizes="(max-width:767px) 320px, 370px" className={styles.image}
       priority={priority} draggable={false}/>
     </div>
    </div>
