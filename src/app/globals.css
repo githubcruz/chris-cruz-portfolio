@@ -594,3 +594,65 @@ html::-webkit-scrollbar-track { background: transparent; }
   .resume-page .resume-content { padding:0 !important; max-width:none; }
   .resume-page article { break-inside:avoid-page; }
 }
+
+
+/* Brand wordmark: a left-to-right blue sweep paired with a staggered vertical roll.
+   The fixed letter windows keep the nav width and baseline stable. */
+.portfolio-home-link {
+  --wordmark-ink: #fff;
+  --wordmark-roll: 0%;
+  --wordmark-sweep: 100%;
+}
+.portfolio-light .portfolio-home-link { --wordmark-ink: #111; }
+.portfolio-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  color: var(--wordmark-ink);
+  line-height: 1.2;
+}
+.portfolio-wordmark-word { display: inline-flex; align-items: baseline; }
+.portfolio-wordmark-word + .portfolio-wordmark-word { margin-inline-start: .25em; }
+.portfolio-wordmark-letter {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.portfolio-wordmark-stack {
+  display: block;
+  transform: translateY(var(--wordmark-roll));
+  transition: transform 420ms cubic-bezier(.22,.75,.25,1);
+  transition-delay: calc(var(--letter-index) * 22ms);
+}
+.portfolio-wordmark-face, .portfolio-wordmark-reveal {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2;
+}
+.portfolio-wordmark-face { color: var(--wordmark-ink); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .portfolio-wordmark-face {
+    background-image: linear-gradient(90deg, #0072FF 50%, var(--wordmark-ink) 50%);
+    background-size: 200% 100%;
+    background-position: var(--wordmark-sweep) 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: background-position 300ms cubic-bezier(.22,.75,.25,1);
+    transition-delay: calc(var(--letter-index) * 22ms);
+  }
+}
+.portfolio-wordmark-reveal, .portfolio-wordmark-dot { color: #0072FF; }
+.portfolio-home-link:focus-visible { --wordmark-roll: -50%; --wordmark-sweep: 0%; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-home-link:hover { --wordmark-roll: -50%; --wordmark-sweep: 0%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-home-link { --wordmark-roll: 0% !important; }
+  .portfolio-wordmark-stack, .portfolio-wordmark-face { transition: none; }
+  .portfolio-home-link:focus-visible .portfolio-wordmark-face { color: #0072FF; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .portfolio-home-link:hover .portfolio-wordmark-face { color: #0072FF; }
+}
