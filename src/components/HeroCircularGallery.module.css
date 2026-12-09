@@ -1,0 +1,33 @@
+.gallery {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 560px;
+  height: 360px;
+  margin-inline: auto;
+}
+.fallback {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 12px;
+}
+.fallback img {
+  flex: 0 0 58%;
+  width: 58%;
+  max-height: 88%;
+  aspect-ratio: .78;
+  object-fit: cover;
+  background: #f4f7fa;
+  border-radius: 12px;
+  scroll-snap-align: center;
+}
+@media (min-width: 640px) {
+  .gallery { height: 480px; }
+}
+@media (min-width: 1024px) {
+  .gallery { height: 600px; margin-right: 0; }
+}

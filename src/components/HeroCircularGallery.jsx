@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import CircularGallery from "./CircularGallery";
+import styles from "./HeroCircularGallery.module.css";
+
+// Temporary portfolio artwork. Replace with eight portrait exports.
+const items = [
+  {
+    "image": "/portfolio-media/meta-blueprint-featured.webp",
+    "text": "Meta Blueprint"
+  },
+  {
+    "image": "/creative-media/portfolio/065_pekaboo-nail-polish-packaging.webp",
+    "text": "Pekaboo"
+  },
+  {
+    "image": "/portfolio-media/safeshare-hero-final.webp",
+    "text": "Safeshare"
+  },
+  {
+    "image": "/creative-media/portfolio/raices-shield.webp",
+    "text": "Raíces Real Estate"
+  },
+  {
+    "image": "/portfolio-media/bart-final-recreated.webp",
+    "text": "BART"
+  },
+  {
+    "image": "/creative-media/portfolio/068_museum-exhibition-poster.webp",
+    "text": "Mexican Museum"
+  },
+  {
+    "image": "/creative-media/portfolio/013_elite-poster.webp",
+    "text": "Elite Barbershop"
+  },
+  {
+    "image": "/photo/chris-illustrated-cutout.png",
+    "text": "Personal illustration"
+  }
+];
+
+export default function HeroCircularGallery() {
+  const rootRef = useRef(null);
+  const [supported, setSupported] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let gl;
+    try {
+      gl = document.createElement("canvas").getContext("webgl2");
+    } catch {}
+    const available = Boolean(gl);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    const sync = () => setSupported(available && !media.matches);
+    sync();
+    media.addEventListener?.("change", sync);
+    return () => media.removeEventListener?.("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !supported) return;
+    // Do not trap vertical page scrolling when a pointer is over the gallery.
+    const onWheel = event => {
+      if (Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
+        event.stopPropagation();
+      }
+    };
+    root.addEventListener("wheel", onWheel, { capture: true, passive: true });
+    return () => root.removeEventListener("wheel", onWheel, true);
+  }, [supported]);
+
+  return (
+    <div ref={rootRef} className={`hero-entrance-desc ${styles.gallery}`}>
+      {supported ? (
+        <CircularGallery
+          items={items}
+          bend={3}
+          textColor="#111111"
+          borderRadius={0.05}
+          scrollEase={0.05}
+          showTitles={false}
+          grayscale={false}
+          itemSize={0.82}
+          font="bold 30px sans-serif"
+          onItemClick={(item, index) => console.log(item.text, index)}
+        />
+      ) : (
+        <div className={styles.fallback} aria-label="Selected portfolio artwork">
+          {items.map(item => (
+            <img key={item.image} src={item.image} alt={item.text} loading="lazy" />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
