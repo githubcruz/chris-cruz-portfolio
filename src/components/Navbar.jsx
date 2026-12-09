@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-const LINKS = [{label:"Work",href:"/projects"},{label:"Brand",href:"/creative"},{label:"About",href:"/about"},{label:"Résumé",href:"/resume"},{label:"Contact",href:"/contact"}];
+const LINKS = [{label:"Work",href:"/projects"},{label:"Brand",href:"/creative"},{label:"About",href:"/about"},{label:"Contact",href:"/contact"}];
 export default function Navbar(){
  const [open,setOpen]=useState(false); const pathname=usePathname();
  const isActive=(href)=>pathname===href || (href!=="/" && pathname.startsWith(`${href}/`));
