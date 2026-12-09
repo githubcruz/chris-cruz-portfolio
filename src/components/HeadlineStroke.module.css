@@ -1,0 +1,22 @@
+.word {
+ position: relative;
+ display: inline-block;
+ white-space: nowrap;
+ vertical-align: baseline;
+}
+.fill { display: inline-block; color: inherit; }
+.baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.outline {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ overflow: visible;
+ pointer-events: none;
+ visibility: hidden;
+}
+:global([data-drawing="true"]) .outline { visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+ .outline { visibility: hidden !important; }
+ .fill { clip-path: none !important; }
+}

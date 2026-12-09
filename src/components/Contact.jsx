@@ -1,4 +1,5 @@
 "use client";
+import HeadlineStroke from "@/components/HeadlineStroke";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -34,7 +35,7 @@ export default function Contact({ standalone = false }) {
     <div className="relative z-10">
      <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FF]">Get in touch</p>
      <Heading id="contact-heading" className="portfolio-page-title portfolio-enter-item max-w-[790px] font-bold text-[#111]" style={{"--enter-delay":"90ms"}}>
-      Let’s <span className="portfolio-display-accent">connect.</span>
+      Let’s <HeadlineStroke text="connect."/>
      </Heading>
      <p className="portfolio-enter-item mt-6 max-w-[560px] text-base leading-[1.75] text-[#5E6875] md:text-[17px]" style={{"--enter-delay":"170ms"}}>
       For a senior visual, brand, or product design role, email is the fastest way to reach me.

@@ -1,3 +1,4 @@
+import HeadlineStroke from "@/components/HeadlineStroke";
 import Image from "next/image";
 import { SiFigma, SiFramer, SiGithub, SiSketch } from "react-icons/si";
 import { TbBrandAdobeAfterEffect, TbBrandAdobePhotoshop, TbBrandAdobeIllustrator } from "react-icons/tb";
@@ -54,7 +55,7 @@ export default function Hero() {
             Senior Product &amp; Visual Designer
           </p>
           <h1 className="portfolio-page-title text-white mb-5 sm:mb-7 hero-entrance-title hero-geist-title" style={{ textAlign: "left", textWrap: "pretty" }}>
-            Designing at the intersection of technology and <span className="portfolio-display-accent">human experience.</span>
+            Designing at the intersection of technology and <HeadlineStroke text="human experience."/>
           </h1>
           <p className="text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
             Multidisciplinary designer with 6+ years of experience at Meta, simplifying complex problems through product design, scalable systems, and creative technology.
