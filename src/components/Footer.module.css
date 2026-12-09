@@ -1,5 +1,4 @@
 .footer {
-  min-height: 600px;
   isolation: isolate;
   overflow: hidden;
   background: #fff;
@@ -17,7 +16,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .97) 23%, rgb(255 255 255 / .72) 40%, transparent 65%);
+  background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .97) 28%, rgb(255 255 255 / .78) 55%, transparent 100%);
   pointer-events: none;
 }
 .content { position: relative; z-index: 1; }
@@ -25,9 +24,8 @@
 .link:hover, .link:focus-visible { color: #005fcc; text-decoration: underline; text-underline-offset: 6px; }
 .copyright { color: #526174; }
 @media (max-width: 767px) {
-  .footer { min-height: 460px; }
   .background::after {
-    background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .95) 45%, transparent 80%);
+    background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .95) 48%, rgb(255 255 255 / .45) 78%, transparent 100%);
   }
 }
 @media (prefers-reduced-motion: reduce) {

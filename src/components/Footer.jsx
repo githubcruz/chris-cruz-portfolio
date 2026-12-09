@@ -39,7 +39,7 @@ export default function Footer() {
             ))}
           </nav>
         </div>
-        <p className={`text-xs mt-12 sm:mt-16 ${styles.copyright}`}>© {new Date().getFullYear()} Chris Cruz. All rights reserved.</p>
+        <p className={`text-xs mt-16 ${styles.copyright}`}>© {new Date().getFullYear()} Chris Cruz. All rights reserved.</p>
       </div>
     </footer>
   );
