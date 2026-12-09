@@ -654,3 +654,26 @@ html::-webkit-scrollbar-track { background: transparent; }
   .portfolio-wordmark-face { transition: none; }
   .portfolio-home-link .portfolio-wordmark-dot { animation: none !important; }
 }
+
+
+/* Swap the two brand marks without moving the navigation wordmark. */
+.portfolio-nav-mark {
+  transition: transform 350ms cubic-bezier(.22,.61,.36,1);
+}
+.portfolio-nav-mark-default, .portfolio-nav-mark-hover {
+  transition: opacity 350ms cubic-bezier(.22,.61,.36,1);
+}
+.portfolio-nav-mark-default { opacity: 1; }
+.portfolio-nav-mark-hover { opacity: 0; }
+.portfolio-home-link:focus-visible .portfolio-nav-mark { transform: scale(1.08); }
+.portfolio-home-link:focus-visible .portfolio-nav-mark-default { opacity: 0; }
+.portfolio-home-link:focus-visible .portfolio-nav-mark-hover { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-home-link:hover .portfolio-nav-mark { transform: scale(1.08); }
+  .portfolio-home-link:hover .portfolio-nav-mark-default { opacity: 0; }
+  .portfolio-home-link:hover .portfolio-nav-mark-hover { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-nav-mark, .portfolio-nav-mark-default, .portfolio-nav-mark-hover { transition: none; }
+  .portfolio-home-link .portfolio-nav-mark { transform: none; }
+}
