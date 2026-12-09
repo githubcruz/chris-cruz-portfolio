@@ -2,81 +2,72 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { supabase } from '@/lib/supabase';
 
-// Email integration is optional; do not initialize Resend during the build.
-
 const DAILY_LIMIT = 3;
+const RECIPIENT = 'chrissscruz@gmail.com';
 
 function getIP(request) {
-  return (
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    request.headers.get('x-real-ip') ||
-    '0.0.0.0'
-  );
+  return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip') || '0.0.0.0';
 }
 
 export async function POST(request) {
-  if (!process.env.RESEND_API_KEY || !process.env.ADMIN_EMAIL) {
+  // Keep email and storage credentials server-side. Fail closed if rate limiting
+  // is unavailable; the client offers a direct email fallback.
+  if (!process.env.RESEND_API_KEY || !supabase) {
     return NextResponse.json({ error: 'Contact form not configured' }, { status: 503 });
   }
-  const resend = new Resend(process.env.RESEND_API_KEY);
-  const { name, email, message } = await request.json();
 
-  if (!name || !email || !message) {
+  let body;
+  try { body = await request.json(); }
+  catch { return NextResponse.json({ error: 'Invalid request' }, { status: 400 }); }
+
+  const { name, email, message } = body || {};
+  if (typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string') {
     return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
   }
-
-  // ── Rate limit: max 3 per IP per day ──────────────────────────
-  const ip = getIP(request);
-  const dayStart = new Date();
-  dayStart.setHours(0, 0, 0, 0);
-
-  const { count } = await supabase
-    .from('inquiries')
-    .select('*', { count: 'exact', head: true })
-    .eq('ip', ip)
-    .gte('created_at', dayStart.toISOString());
-
-  if (count >= DAILY_LIMIT) {
-    return NextResponse.json(
-      { error: `Too many messages. You can send up to ${DAILY_LIMIT} messages per day.` },
-      { status: 429 }
-    );
+  const cleanName = name.trim();
+  const cleanEmail = email.trim();
+  const cleanMessage = message.trim();
+  if (!cleanName || cleanName.length > 120 || /[\r\n]/.test(cleanName) ||
+      !cleanEmail || cleanEmail.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(cleanEmail) ||
+      !cleanMessage || cleanMessage.length > 4000) {
+    return NextResponse.json({ error: 'Invalid contact details' }, { status: 400 });
   }
 
   try {
-    // Save to Supabase (include ip for rate limiting)
-    const { error: dbError } = await supabase.from('inquiries').insert([{ name, email, message, ip }]);
+    const ip = getIP(request);
+    const dayStart = new Date();
+    dayStart.setHours(0, 0, 0, 0);
+    const { count, error: countError } = await supabase.from('inquiries')
+      .select('*', { count: 'exact', head: true }).eq('ip', ip).gte('created_at', dayStart.toISOString());
+    if (countError || count === null) {
+      return NextResponse.json({ error: 'Contact form temporarily unavailable' }, { status: 503 });
+    }
+    if (count >= DAILY_LIMIT) {
+      return NextResponse.json({ error: 'Daily message limit reached' }, { status: 429 });
+    }
+    const { error: dbError } = await supabase.from('inquiries').insert([
+      { name: cleanName, email: cleanEmail, message: cleanMessage, ip }
+    ]);
     if (dbError) {
-      console.error('Supabase insert error:', dbError);
+      return NextResponse.json({ error: 'Contact form temporarily unavailable' }, { status: 503 });
     }
 
-    // Send email
-    const { data, error: emailError } = await resend.emails.send({
-      from: 'Portfolio Contact <support@sarang-space.site>',
-      to: process.env.ADMIN_EMAIL,
-      replyTo: email,
-      subject: `New message from ${name}`,
-      html: `
-        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#0d0d0d;color:#fff;padding:32px;border-radius:12px">
-          <h2 style="color:#ff6b1a;margin:0 0 24px">New Contact Form Submission</h2>
-          <table style="width:100%;border-collapse:collapse">
-            <tr><td style="padding:8px 0;color:#999;width:80px">From</td><td style="padding:8px 0;color:#fff">${name}</td></tr>
-            <tr><td style="padding:8px 0;color:#999">Email</td><td style="padding:8px 0;color:#ff6b1a"><a href="mailto:${email}" style="color:#ff6b1a">${email}</a></td></tr>
-          </table>
-          <hr style="border:1px solid #222;margin:20px 0"/>
-          <p style="color:#ccc;line-height:1.7;white-space:pre-wrap">${message}</p>
-        </div>
-      `,
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error: emailError } = await resend.emails.send({
+      from: process.env.CONTACT_FROM_EMAIL || 'Portfolio Contact <support@sarang-space.site>',
+      to: RECIPIENT,
+      replyTo: cleanEmail,
+      subject: 'Portfolio message from ' + cleanName,
+      text: 'From: ' + cleanName + '\nEmail: ' + cleanEmail + '\n\n' + cleanMessage,
     });
-
     if (emailError) {
-      console.error('Resend error:', emailError);
-      return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
+      console.error('Contact email delivery failed:', emailError.name);
+      return NextResponse.json({ error: 'Failed to send email' }, { status: 502 });
     }
-
     return NextResponse.json({ success: true });
   } catch (err) {
-    console.error('Resend error:', err);
+    console.error('Contact request failed:', err?.name);
     return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
   }
 }

@@ -2,12 +2,9 @@
 import HeadlineStroke from "@/components/HeadlineStroke";
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import dynamic from "next/dynamic";
+import ContactForm from "./ContactForm";
 
 import { LuMail, LuLinkedin, LuFileText, LuCopy, LuCheck } from "react-icons/lu";
-
-const Lanyard = dynamic(() => import("./Lanyard"), { ssr: false });
 
 const EMAIL = "chrissscruz@gmail.com";
 
@@ -31,7 +28,7 @@ export default function Contact({ standalone = false }) {
     ? "portfolio-page-enter min-h-[85svh] pt-36 pb-24 md:pt-40 md:pb-28"
     : "min-h-[48vh] py-16 md:py-20"}`}
   >
-   <div className={`mx-auto w-full max-w-[1180px] ${standalone ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.75fr)] lg:gap-16" : ""}`}>
+   <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
     <div className="relative z-10">
      <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FF]">Get in touch</p>
      <Heading id="contact-heading" className="portfolio-page-title portfolio-enter-item max-w-[790px] font-bold text-[#111]" style={{"--enter-delay":"90ms"}}>
@@ -62,36 +59,7 @@ export default function Contact({ standalone = false }) {
      </div>
      {standalone && <p className="portfolio-enter-item mt-6 text-xs font-medium uppercase tracking-[.13em] leading-[1.7] text-[#86919C]" style={{"--enter-delay":"400ms"}}>Visual design · Product thinking · Creative systems</p>}
     </div>
-    {standalone && (
-     <figure className="portfolio-enter-portrait relative mx-auto w-full max-w-[540px]">
-      <div className="group relative h-[420px] w-full bg-white sm:h-[500px] lg:h-[600px]" aria-label="Interactive Chris Cruz designer badge">
-       <div className="absolute inset-0 flex items-center justify-center group-has-[canvas]:hidden">
-        <Image src="/card-front.webp" alt="Illustration of Chris Cruz" width={320} height={427} className="h-auto max-w-[75%] rounded-2xl object-contain"/>
-       </div>
-       <Lanyard
-        frontImage="/card-front.webp"
-        backImage="/card-back.png"
-        imageFit="cover"
-        orientation="portrait"
-        finish="glossy"
-        metal="silver"
-        cardColor="#ffffff"
-        anchor="center"
-        strapLength={0.5}
-        strapWidth={0.65}
-        gravity={1}
-        damping={0.5}
-        elasticity={0.5}
-        interactive={true}
-        intro={true}
-        cornerRadius={0.5}
-        size={0.55}
-        breeze={0.55}
-        strapColor="#111111"
-       />
-      </div>
-     </figure>
-    )}
+    <ContactForm email={EMAIL}/>
    </div>
   </section>
  );
