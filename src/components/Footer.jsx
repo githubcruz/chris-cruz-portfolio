@@ -18,10 +18,10 @@ export default function Footer() {
           shape="rise"
           characters=" 01"
           cellSize={18}
-          density={0.36}
+          density={0.48}
           glyphOpacity={0.3}
           gradientOpacity={0.87}
-          glow={0.15}
+          glow={0.23}
           flicker={0.3}
           intro={false}
           dpr={1}
