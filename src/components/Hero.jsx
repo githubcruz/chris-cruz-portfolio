@@ -1,5 +1,5 @@
 import HeadlineStroke from "@/components/HeadlineStroke";
-import HeroCarousel from "./HeroCarousel";
+import HeroAccordion from "./HeroAccordion";
 
 export default function Hero() {
   return (
@@ -22,7 +22,7 @@ export default function Hero() {
             <a href="/resume" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-[#005FCC] hover:underline focus-visible:underline underline-offset-8">View résumé <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
           </div>
         </div>
-        <HeroCarousel />
+        <HeroAccordion />
       </div>
     </section>
   );
