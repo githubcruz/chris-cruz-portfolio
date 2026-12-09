@@ -24,11 +24,11 @@ function FeaturedProject({project}) {
   return (
     <article className="grid gap-9 border-b border-[#DFE5EA] py-14 lg:grid-cols-[minmax(240px,.52fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
       <div className="lg:pt-5">
-        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.15em] text-[#0072FC]">{project.category}</p>
+        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.15em] text-[#0072FF]">{project.category}</p>
         <h2 className="max-w-[520px] text-[clamp(2.45rem,4.7vw,4.8rem)] font-bold leading-[1.05] tracking-[-.055em]">{project.title}</h2>
         <p className="mt-6 max-w-[450px] text-base leading-[1.8] text-[#576775]">{project.intro}</p>
         <p className="mt-6 text-[11px] font-medium uppercase leading-6 tracking-[.12em] text-[#8995A0]">{project.tags.join("  /  ")}</p>
-        <Link href={`/creative/${project.slug}`} className="mt-8 inline-flex border-b border-[#111] pb-2 text-sm font-semibold transition-colors hover:border-[#0072FC] hover:text-[#0072FC]">Explore project ↗</Link>
+        <Link href={`/creative/${project.slug}`} className="mt-8 inline-flex border-b border-[#111] pb-2 text-sm font-semibold transition-colors hover:border-[#0072FF] hover:text-[#0072FF]">Explore project ↗</Link>
       </div>
       <Link href={`/creative/${project.slug}`} aria-label={`Explore all ${project.title} visual work`} className="block transition-transform duration-300 hover:-translate-y-1">
         <ArtworkPreview project={project}/>
@@ -43,10 +43,10 @@ function ProjectCard({project}) {
         <ArtworkPreview project={project}/>
         <div className="mt-5 flex items-start justify-between gap-3">
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[.13em] text-[#0072FC]">{project.category}</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[.13em] text-[#0072FF]">{project.category}</p>
             <h3 className="text-[clamp(1.4rem,2vw,1.9rem)] font-semibold leading-[1.16] tracking-[-.04em] transition-colors group-hover:text-[#4B5563]">{project.title}</h3>
           </div>
-          <span className="pt-2 text-[#0072FC]" aria-hidden="true">↗</span>
+          <span className="pt-2 text-[#0072FF]" aria-hidden="true">↗</span>
         </div>
         <p className="mt-3 text-sm leading-[1.8] text-[#596875]">{project.intro}</p>
         <p className="mt-3 text-xs font-medium text-[#8B98A2]">{(creativeMedia[project.slug]??[]).length} artwork images & concept applications</p>
@@ -61,11 +61,11 @@ export default function CreativePage() {
       <Cursor light/><Navbar/>
       <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-36 md:px-12 lg:px-20 lg:pt-44">
         <header className="border-b border-[#DFE5EB] pb-12 md:pb-16">
-          <p className="portfolio-eyebrow mb-5 text-[#0072FC]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
+          <p className="portfolio-eyebrow mb-5 text-[#0072FF]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
           <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]">Brand <span className="portfolio-display-accent">work.</span></h1>
           <div className="mt-7 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <p className="max-w-[720px] text-base leading-[1.85] text-[#576775] md:text-lg">A broader look at my creative work—brand identities, lettering, campaigns, graphics and product explorations. Each project opens to original designs, explorations, and clearly labeled concept applications.</p>
-            <Link href="/projects" className="shrink-0 text-xs font-semibold uppercase tracking-[.12em] text-[#0072FC] hover:underline underline-offset-4">Product case studies ↗</Link>
+            <Link href="/projects" className="shrink-0 text-xs font-semibold uppercase tracking-[.12em] text-[#0072FF] hover:underline underline-offset-4">Product case studies ↗</Link>
           </div>
         </header>
         <section aria-label="Featured creative work">
@@ -82,7 +82,7 @@ export default function CreativePage() {
         </section>
         <div className="mt-24 border-t border-[#DFE5EA] pt-10">
           <p className="max-w-[840px] text-sm leading-[1.9] text-[#65717D]">Original project artwork is shown at its available source resolution. Concepts and unproduced applications are explicitly labeled on the individual project pages. Client assignments are distinguished from academic and independent explorations.</p>
-          <Link href="/contact" className="group relative mt-8 inline-flex overflow-hidden rounded-full bg-[#0072FC] px-7 py-3 text-sm font-semibold !text-white hover:!text-white focus-visible:!text-white"><span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-[#111111] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"/><span className="relative z-10 !text-white">Get in touch ↗</span></Link>
+          <Link href="/contact" className="group relative mt-8 inline-flex overflow-hidden rounded-full bg-[#0072FF] px-7 py-3 text-sm font-semibold !text-white hover:!text-white focus-visible:!text-white"><span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-[#111111] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"/><span className="relative z-10 !text-white">Get in touch ↗</span></Link>
         </div>
       </div>
       <Footer/>

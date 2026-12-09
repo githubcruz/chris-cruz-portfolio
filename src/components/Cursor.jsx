@@ -37,7 +37,7 @@ export default function Cursor() {
       glass.style.backdropFilter = filter;
       glass.style.WebkitBackdropFilter = filter;
       glass.style.backgroundColor = hovering ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.2)";
-      glass.style.borderColor = hovering ? "rgba(0,114,252,0.35)" : "rgba(255,255,255,0.6)";
+      glass.style.borderColor = hovering ? "rgba(0,114,255,0.35)" : "rgba(255,255,255,0.6)";
     };
     const render = () => {
       element.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;

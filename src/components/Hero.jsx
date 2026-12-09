@@ -15,7 +15,7 @@ const tools = [
 function HeroVisual() {
   return (
     <div className="hero-entrance-desc relative mx-auto w-full max-w-[440px] lg:ml-auto" aria-label="Create, Design, Solve — Chris Cruz and creative tools">
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-x-8 -inset-y-10 sm:-inset-x-14 sm:-inset-y-12" style={{ background: "radial-gradient(ellipse at center, rgba(0,114,252,0.035) 0%, rgba(0,114,252,0.018) 38%, rgba(250,252,254,0.65) 58%, transparent 78%)" }} />
+      <div aria-hidden="true" className="pointer-events-none absolute -inset-x-8 -inset-y-10 sm:-inset-x-14 sm:-inset-y-12" style={{ background: "radial-gradient(ellipse at center, rgba(0,114,255,0.035) 0%, rgba(0,114,255,0.018) 38%, rgba(250,252,254,0.65) 58%, transparent 78%)" }} />
       <div className="relative isolate rounded-[28px] border border-[#E5EAF0] bg-white/65 px-5 py-6 sm:px-7 sm:py-8 shadow-[0_16px_55px_rgba(28,45,70,.045)]">
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3" aria-label="Creative tools">
           {tools.map(({ name, Icon, color, bg }, index) => (
@@ -30,7 +30,7 @@ function HeroVisual() {
           <div aria-hidden="true" className="relative z-10 font-[family-name:var(--font-space-heading)] text-[clamp(2rem,7.5vw,3.1rem)] font-bold uppercase leading-[.96] tracking-[-.065em] text-[#111111]">
             <span className="block">Create.</span>
             <span className="block">Design.</span>
-            <span className="block text-[#0072FC]">Solve.</span>
+            <span className="block text-[#0072FF]">Solve.</span>
           </div>
           <div className="relative aspect-square overflow-hidden rounded-full bg-[#F1F5F9]">
             <Image src="/photo/chris-illustrated-cutout.png" alt="Illustrated portrait of Chris Cruz" fill sizes="(max-width: 639px) 35vw, 190px" className="object-contain grayscale" priority />
@@ -38,7 +38,7 @@ function HeroVisual() {
         </div>
         <div className="mt-7 sm:mt-8 flex items-center justify-between border-t border-[#E5EAF0] pt-4">
           <span className="text-[10px] sm:text-xs font-medium tracking-[.12em] uppercase text-[#526174]">Design × Technology</span>
-          <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[#0072FC]" />
+          <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-[#0072FF]" />
         </div>
       </div>
     </div>

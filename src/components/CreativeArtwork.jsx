@@ -16,7 +16,7 @@ export default function CreativeArtwork({
   const frame = [
     "relative isolate flex w-full items-center justify-center overflow-hidden",
     elitePresentation
-      ? "rounded-[12px] border border-[#E2E8F0] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#B8D5FC] hover:shadow-[0_8px_26px_rgba(0,114,252,.055)]"
+      ? "rounded-[12px] border border-[#E2E8F0] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#B8D5FC] hover:shadow-[0_8px_26px_rgba(0,114,255,.055)]"
       : darkBackground
         ? "rounded-[10px] border border-[#E7EAEE] bg-[#021839]"
         : whiteBackground
@@ -52,7 +52,7 @@ export default function CreativeArtwork({
         href={media.src}
         target="_blank"
         rel="noopener noreferrer"
-        className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072FC]"}
+        className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072FF]"}
         aria-label={`Open full-size original: ${media.alt}`}
         title="Open full-size image"
       >

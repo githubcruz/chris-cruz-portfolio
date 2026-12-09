@@ -6,7 +6,7 @@
 }
 
 :root {
-  --orange: #0072FC;
+  --orange: #0072FF;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -63,7 +63,7 @@ html::-webkit-scrollbar-track { background: transparent; }
   font-style: italic;
   font-weight: 400;
   color: transparent;
-  -webkit-text-stroke: 1.2px #0072FC;
+  -webkit-text-stroke: 1.2px #0072FF;
   letter-spacing: -0.01em;
 }
 
@@ -86,23 +86,23 @@ html::-webkit-scrollbar-track { background: transparent; }
 /* ── Custom slim scrollbar for dropdowns & panels ─────────────── */
 .custom-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 114, 252, 0.4) transparent;
+  scrollbar-color: rgba(0, 114, 255, 0.4) transparent;
 }
 .custom-scroll::-webkit-scrollbar { width: 4px; }
 .custom-scroll::-webkit-scrollbar-track { background: transparent; }
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: rgba(0, 114, 252, 0.35);
+  background: rgba(0, 114, 255, 0.35);
   border-radius: 99px;
 }
 .custom-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 114, 252, 0.65);
+  background: rgba(0, 114, 255, 0.65);
 }
 
 /* Admin panel scrollbar */
-.admin-cursor { scrollbar-width: thin; scrollbar-color: rgba(0, 114, 252,0.3) transparent; }
+.admin-cursor { scrollbar-width: thin; scrollbar-color: rgba(0, 114, 255,0.3) transparent; }
 .admin-cursor::-webkit-scrollbar { width: 4px; }
 .admin-cursor::-webkit-scrollbar-track { background: transparent; }
-.admin-cursor::-webkit-scrollbar-thumb { background: rgba(0, 114, 252,0.3); border-radius: 99px; }
+.admin-cursor::-webkit-scrollbar-thumb { background: rgba(0, 114, 255,0.3); border-radius: 99px; }
 
 /* ── Bottom blur fade — masks bottom edge of page ─────────────── */
 .bottom-blur {
@@ -280,16 +280,16 @@ html::-webkit-scrollbar-track { background: transparent; }
 }
 .portfolio-light nav[aria-label="Main navigation"] > div[class*="bg-black"] { background: white !important; }
 .portfolio-light .about-skill.rounded-full:hover { background: #111 !important; color: #fff !important; border-color: #111 !important; }
-.portfolio-light a:hover { color: #0072FC; }
+.portfolio-light a:hover { color: #0072FF; }
 .portfolio-light .about-p a:hover { color: #fff; }
 
 /* Light-mode editorial emphasis: italic bio words previously inherited near-white. */
 .portfolio-light .about-p .font-serif.italic { color: #1c1c1c !important; font-weight: 600; }
-.portfolio-light .about-p .font-serif.italic:hover { color: #0072FC !important; }
+.portfolio-light .about-p .font-serif.italic:hover { color: #0072FF !important; }
 .portfolio-light .about-p { color: #606060; }
 .portfolio-light .about-h .ghost { -webkit-text-stroke: 1.5px rgba(17,17,17,.55); }
 .portfolio-light .about-skill.rounded-full:hover { color: #fff !important; }
-.portfolio-light a:focus-visible { outline: 2px solid #0072FC; outline-offset: 5px; border-radius: 4px; }
+.portfolio-light a:focus-visible { outline: 2px solid #0072FF; outline-offset: 5px; border-radius: 4px; }
 /* Restrained entrance motion and refined links; respects accessibility preferences. */
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-light .hero-entrance-label { animation: portfolio-rise .7s both; }
@@ -300,7 +300,7 @@ html::-webkit-scrollbar-track { background: transparent; }
   .portfolio-light .hero-cta-arrow { display: inline-block; transition: transform .25s ease; }
   .portfolio-light .hero-entrance-cta:hover .hero-cta-arrow { transform: translateY(6px); }
   .portfolio-light .work-item .project-preview { transition: transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease, border-color .22s ease; }
-  .portfolio-light .work-item:hover .project-preview, .portfolio-light .work-item:focus-within .project-preview { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(21,44,80,.08); border-color: rgba(0,114,252,.25); }
+  .portfolio-light .work-item:hover .project-preview, .portfolio-light .work-item:focus-within .project-preview { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(21,44,80,.08); border-color: rgba(0,114,255,.25); }
   .portfolio-light nav[aria-label="Main navigation"] a { transition: color .15s ease, opacity .15s ease; }
 }
 @keyframes portfolio-rise {
@@ -318,7 +318,7 @@ html::-webkit-scrollbar-track { background: transparent; }
 /* Experience rows are not skill pills: keep backgrounds clear and use restrained text emphasis. */
 .portfolio-light .about-skill:not(.rounded-full):hover { background: transparent !important; }
 .portfolio-light .about-skill:not(.rounded-full) p:first-child { transition: color 180ms ease; }
-.portfolio-light .about-skill:not(.rounded-full):hover p:first-child { color: #0072FC !important; }
+.portfolio-light .about-skill:not(.rounded-full):hover p:first-child { color: #0072FF !important; }
 
 /* Ensure icon strokes remain legible when Adobe tool chips turn black on hover. */
 .portfolio-light .about-skill.rounded-full:hover svg { color: #fff !important; stroke: currentColor !important; fill: none !important; opacity: 1 !important; }
@@ -327,7 +327,7 @@ html::-webkit-scrollbar-track { background: transparent; }
 /* Recruiter-ready responsive refinements, light pages */
 .portfolio-light .contact-primary { color: #fff !important; }
 .portfolio-light .contact-primary:hover { color: #fff !important; background: #005acc !important; }
-.portfolio-light a:focus-visible, .portfolio-light button:focus-visible { outline: 2px solid #0072FC; outline-offset: 4px; }
+.portfolio-light a:focus-visible, .portfolio-light button:focus-visible { outline: 2px solid #0072FF; outline-offset: 4px; }
 @media (max-width: 640px) {
   .portfolio-light .hero-entrance-title { font-size: clamp(2.85rem, 11vw, 4.8rem); overflow-wrap: normal; }
   .portfolio-light .hero-entrance-label { font-size: 10px; letter-spacing: .16em; }
@@ -337,7 +337,7 @@ html::-webkit-scrollbar-track { background: transparent; }
 /* Resume interactions: understated, accessible, and printable. */
 .resume-page .resume-link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: color 180ms ease, text-decoration-color 180ms ease; }
 .resume-page .resume-link:hover { color: #005ACC !important; text-decoration-color: currentColor; }
-.resume-page .resume-link:focus-visible { outline: 2px solid #0072FC; outline-offset: 4px; text-decoration-color: currentColor; }
+.resume-page .resume-link:focus-visible { outline: 2px solid #0072FF; outline-offset: 4px; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
   .resume-page > header { animation: resume-enter 650ms both; }
   .resume-page > section { animation: resume-enter 650ms both; }
@@ -378,7 +378,7 @@ html::-webkit-scrollbar-track { background: transparent; }
   width: 100%;
   height: 2px;
   border-radius: 2px;
-  background-color: #0072FC;
+  background-color: #0072FF;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 180ms cubic-bezier(.2,.7,.2,1);
@@ -414,7 +414,7 @@ html::-webkit-scrollbar-track { background: transparent; }
 .about-illustration-frame:hover,
 .about-illustration-frame:focus-within {
   background: #fff;
-  box-shadow: 0 12px 30px rgba(0,114,252,.08);
+  box-shadow: 0 12px 30px rgba(0,114,255,.08);
 }
 .about-illustration-frame:hover .about-illustration-wave,
 .about-illustration-frame:focus-within .about-illustration-wave {
@@ -463,11 +463,11 @@ html::-webkit-scrollbar-track { background: transparent; }
   border-color: #111 !important;
 }
 .portfolio-light .portfolio-wipe-button.contact-primary:hover {
-  background-color: #0072FC !important;
+  background-color: #0072FF !important;
 }
 .portfolio-light .portfolio-wipe-button:focus-visible {
   border-radius: 999px !important;
-  outline: 2px solid #0072FC;
+  outline: 2px solid #0072FF;
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -539,7 +539,7 @@ html::-webkit-scrollbar-track { background: transparent; }
   .portfolio-light .hero-entrance-title { overflow-wrap: normal; }
 }
 .portfolio-light nav[aria-label="Main navigation"] [aria-current="page"] {
-  color: #0072FC !important;
+  color: #0072FF !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-light .work-item .project-preview,
@@ -578,7 +578,7 @@ html::-webkit-scrollbar-track { background: transparent; }
 .portfolio-light .portfolio-page-title { letter-spacing: -.057em; }
 .portfolio-light .portfolio-section-heading { letter-spacing: -.05em; }
 .portfolio-light .portfolio-display-accent {
-  color: #0072fc;
+  color: #0072FF;
   font-family: inherit;
   font-weight: inherit;
   letter-spacing: inherit;

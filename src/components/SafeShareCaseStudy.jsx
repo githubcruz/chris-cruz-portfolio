@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 function Eyebrow({children}) {
-  return <p className="text-[#0072FC] text-xs font-bold uppercase tracking-[.24em]">{children}</p>;
+  return <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.24em]">{children}</p>;
 }
 function SectionHeading({index,label,title,description}) {
   return <div className="max-w-3xl">
@@ -20,25 +20,25 @@ function Asset({src,alt,title,caption,aspect="aspect-[8/5]",maxWidth="w-full max
     <div className={"relative flex items-center justify-center overflow-hidden rounded-[20px] border border-[#E6EAF0] bg-[#FAFBFD] " + aspect}>
       {available ? <Image src={src} alt={alt} fill sizes="(max-width: 768px) 94vw, (max-width: 1200px) 84vw, 1100px" className="object-contain" unoptimized onError={()=>setAvailable(false)}/> :
         <div className="px-7 max-w-sm text-center">
-          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D6E5FD] bg-[#EBF3FF] text-[#0072FC] text-2xl">↗</div>
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D6E5FD] bg-[#EBF3FF] text-[#0072FF] text-2xl">↗</div>
           <p className="text-[#172B4A] font-semibold text-lg">{title}</p>
           <p className="mt-3 text-[#6A778A] text-sm leading-relaxed">Approved design image ready to be added to this section.</p>
         </div>}
     </div>
     {caption && <figcaption className="mt-3 text-[#7A7A7A] text-xs leading-relaxed">{caption}</figcaption>}
-    {available && <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex mt-2 text-[#0072FC] text-xs font-semibold hover:underline underline-offset-4">View image full size ↗</a>}
+    {available && <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex mt-2 text-[#0072FF] text-xs font-semibold hover:underline underline-offset-4">View image full size ↗</a>}
   </figure>;
 }
 function MiniCard({num,title,body}) {
- return <div className="rounded-[18px] border border-[#DFE5ED] p-6 bg-white transition-colors hover:border-[#0072FC]/50">
-   <span className="text-[#0072FC] text-xs tracking-widest font-bold">{num}</span>
+ return <div className="rounded-[18px] border border-[#DFE5ED] p-6 bg-white transition-colors hover:border-[#0072FF]/50">
+   <span className="text-[#0072FF] text-xs tracking-widest font-bold">{num}</span>
    <h3 className="mt-6 text-[#151515] font-bold text-xl">{title}</h3>
    <p className="mt-3 text-[#636363] text-sm leading-relaxed">{body}</p>
  </div>;
 }
 export default function SafeShareCaseStudy(){
  return <article className="mx-auto max-w-[1320px] px-7 md:px-20 pt-32 md:pt-40 pb-28 text-[#111]">
-  <Link href="/projects" className="text-[#0072FC] uppercase tracking-[.2em] text-xs font-bold hover:underline underline-offset-4">← All projects</Link>
+  <Link href="/projects" className="text-[#0072FF] uppercase tracking-[.2em] text-xs font-bold hover:underline underline-offset-4">← All projects</Link>
   <header className="mt-14 max-w-6xl">
    <Eyebrow>Safeshare / Product concept · Not shipped</Eyebrow>
    <h1 className="portfolio-page-title mt-5 font-bold">Safeshare: <span className="portfolio-display-accent">screenshot protection.</span></h1>
@@ -47,7 +47,7 @@ export default function SafeShareCaseStudy(){
   </header>
 
   <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5 border-y border-[#DDD] py-7">
-   {[["MY ROLE","UI design · Concept video"],["PROJECT","SafeShare / Screenshot Protection"],["VISIBILITY","Executive-level discussion · Project-reported"],["STATUS","Exploratory concept · Not launched"]].map(([k,v])=><div key={k}><p className="text-[#0072FC] text-[10px] font-bold tracking-[.16em]">{k}</p><p className="mt-2 text-sm leading-relaxed text-[#343434]">{v}</p></div>)}
+   {[["MY ROLE","UI design · Concept video"],["PROJECT","SafeShare / Screenshot Protection"],["VISIBILITY","Executive-level discussion · Project-reported"],["STATUS","Exploratory concept · Not launched"]].map(([k,v])=><div key={k}><p className="text-[#0072FF] text-[10px] font-bold tracking-[.16em]">{k}</p><p className="mt-2 text-sm leading-relaxed text-[#343434]">{v}</p></div>)}
   </div>
 
   <section className="mt-14 md:mt-20">
@@ -56,8 +56,8 @@ export default function SafeShareCaseStudy(){
 
   <section className="mt-20 md:mt-24">
    <SectionHeading index="01" label="The challenge" title="Sharing a photo shouldn't mean losing control." description="Parents want to share family milestones without losing control of where their children's images go or how they are used."/>
-   <div className="mt-8 border-l-[3px] border-[#0072FC] pl-5 md:pl-7 max-w-[930px]">
-    <p className="text-[#0072FC] text-xs font-bold uppercase tracking-[.17em]">Why child safety matters beyond one app</p>
+   <div className="mt-8 border-l-[3px] border-[#0072FF] pl-5 md:pl-7 max-w-[930px]">
+    <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.17em]">Why child safety matters beyond one app</p>
     <h3 className="mt-3 text-[clamp(1.35rem,2.6vw,1.85rem)] leading-snug tracking-tight font-bold text-[#172B37]">A child's photo can travel far beyond its intended audience.</h3>
     <p className="mt-3 text-[#536273] leading-relaxed">Once an image is shared, it can be saved, reposted, or altered with AI tools—sometimes without the family's knowledge or consent. That makes protecting children's imagery a challenge far bigger than any single social platform.</p>
     <p className="mt-3 text-[#536273] leading-relaxed">Although these concepts use familiar social-posting interfaces, the larger design opportunity is cross-platform: clearer consent, safer sharing choices, and more transparent responses to misuse. No single setting can guarantee that an image will never be copied or manipulated.</p>
@@ -65,7 +65,7 @@ export default function SafeShareCaseStudy(){
    <div className="mt-9">
     <Asset src="/safeshare/problem-final.webp" title="SafeShare: problem and proposed feedback" alt="Two family-photo states comparing ordinary sharing with an illustrative privacy warning and attempted screenshot notification." caption="Conceptual warning and notification copy. Capture prevention and attempted-screenshot alerts are illustrative; implementation and platform capabilities would require validation." aspect="aspect-[2048/853]"/>
    </div>
-   <p className="mt-5 text-[#0072FC] text-xl font-semibold italic">“Moments shared. Privacy protected.”</p>
+   <p className="mt-5 text-[#0072FF] text-xl font-semibold italic">“Moments shared. Privacy protected.”</p>
    <p className="text-[#888] text-xs mt-2">Concept tagline — not a user-research quotation or proven outcome.</p>
   </section>
 
@@ -90,12 +90,12 @@ export default function SafeShareCaseStudy(){
    </div>
    <div className="mt-8 grid md:grid-cols-[.9fr_1.1fr] gap-6 items-start">
     <div className="rounded-[18px] border border-[#DDE6F4] p-6">
-     <p className="text-[#0072FC] text-[10px] font-bold uppercase tracking-[.2em]">Direction selected</p>
+     <p className="text-[#0072FF] text-[10px] font-bold uppercase tracking-[.2em]">Direction selected</p>
      <h3 className="mt-3 font-bold text-2xl tracking-tight">Inline toggle + Learn more</h3>
      <p className="mt-3 text-[#666] leading-relaxed">Keeping the control on the posting screen avoids an additional navigation step. An optional explanation offers more context when it's needed.</p>
     </div>
     <div className="rounded-[18px] bg-[#F3F7FD] p-6">
-     <p className="text-[#0072FC] text-[10px] font-bold uppercase tracking-[.2em]">Trade-off</p>
+     <p className="text-[#0072FF] text-[10px] font-bold uppercase tracking-[.2em]">Trade-off</p>
      <p className="mt-3 text-[#45556B] leading-relaxed">The inline approach gives users less room to learn about an unfamiliar privacy feature than a dedicated settings screen. It's a design choice to investigate further, rather than a validated performance advantage.</p>
     </div>
    </div>
@@ -105,7 +105,7 @@ export default function SafeShareCaseStudy(){
    <SectionHeading index="05" label="Design decision" title="A faster path to an informed choice." description="I favored the inline toggle because it keeps a privacy decision within the familiar posting flow. A short “Learn more” entry provides context without forcing every person through a new screen."/>
    <div className="mt-8 grid md:grid-cols-2 gap-5">
     <div className="rounded-[18px] border border-[#C7DDFC] bg-[#F3F8FF] p-6">
-     <p className="text-[#0072FC] text-xs uppercase font-bold tracking-widest">Selected direction</p>
+     <p className="text-[#0072FF] text-xs uppercase font-bold tracking-widest">Selected direction</p>
      <p className="mt-3 text-[#172B4A] text-lg font-semibold">Inline toggle + optional explanation</p>
      <p className="mt-2 text-[#58667A] text-sm leading-relaxed">A design hypothesis that prioritizes discoverability and continuity.</p>
     </div>
@@ -151,8 +151,8 @@ export default function SafeShareCaseStudy(){
   </section>
 
   <div className="mt-24 pt-8 border-t border-[#DDD] flex flex-wrap items-center justify-between gap-6">
-    <Link href="/projects" className="text-[#0072FC] font-semibold hover:underline">← All projects</Link>
-    <Link href="/projects/meta-blueprint" className="text-[#0072FC] font-semibold hover:underline">Next: Meta Blueprint ↗</Link>
+    <Link href="/projects" className="text-[#0072FF] font-semibold hover:underline">← All projects</Link>
+    <Link href="/projects/meta-blueprint" className="text-[#0072FF] font-semibold hover:underline">Next: Meta Blueprint ↗</Link>
   </div>
  </article>;
 }

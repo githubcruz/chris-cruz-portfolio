@@ -43,7 +43,7 @@ function MediaFigure({media,first=false,elite=false}){
       />
       <figcaption className={elite ? "mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E7EDF2] py-4 md:mx-5" : "mt-4 flex flex-wrap items-start justify-between gap-3"}>
         <h3 className={elite ? "flex max-w-[420px] items-center gap-2.5 text-[14px] font-semibold leading-snug tracking-[-.015em]" : "max-w-[420px] text-[15px] font-semibold leading-snug tracking-[-.015em]"}>
-          {elite && <span aria-hidden="true" className="h-[17px] w-[3px] shrink-0 rounded-full bg-[#0072FC]"/>}
+          {elite && <span aria-hidden="true" className="h-[17px] w-[3px] shrink-0 rounded-full bg-[#0072FF]"/>}
           {media.alt}
         </h3>
         <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[.08em] text-[#64748B]">{media.type==="Conceptual application"?"Concept mockup":media.type==="Independent redesign"?"Independent redesign":"Original artwork"}</span>
@@ -71,10 +71,10 @@ export default async function CreativeProjectPage({params}){
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
       <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-32 md:px-12 lg:px-20 lg:pt-40">
-        <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.14em] text-[#0072FC] hover:underline underline-offset-4">← Brand work</Link>
+        <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.14em] text-[#0072FF] hover:underline underline-offset-4">← Brand work</Link>
         <header className="mt-10 grid gap-8 border-b border-[#DEE5EA] pb-12 md:pb-16 lg:grid-cols-[minmax(0,1.55fr)_minmax(220px,.45fr)]">
           <div>
-            <p className="portfolio-eyebrow mb-5 text-[#0072FC]">{project.category.toUpperCase()}</p>
+            <p className="portfolio-eyebrow mb-5 text-[#0072FF]">{project.category.toUpperCase()}</p>
             <h1 className="portfolio-page-title max-w-[930px] font-bold tracking-[-.06em]">{project.title}</h1>
             <p className="mt-7 max-w-[690px] text-[clamp(1rem,2vw,1.25rem)] leading-[1.85] text-[#566674]">{project.intro}</p>
           </div>
@@ -85,7 +85,7 @@ export default async function CreativeProjectPage({params}){
             <p className="mt-2 text-sm">{project.status}</p>
             <p className="mt-6 text-[11px] font-semibold uppercase tracking-[.14em] text-[#82909C]">Artwork</p>
             <p className="mt-2 text-sm">{artworks.length} visuals and variations</p>
-            {project.external&&<a href={project.external.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm font-semibold text-[#0072FC] hover:underline underline-offset-4">{project.external.title} ↗</a>}
+            {project.external&&<a href={project.external.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">{project.external.title} ↗</a>}
           </aside>
         </header>
 
@@ -95,7 +95,7 @@ export default async function CreativeProjectPage({params}){
             <p className="mt-4 text-xs text-[#84919C]">{featured.alt} · Click to view the full-resolution file</p>
           </div>
           <div className="lg:self-center">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Project overview</p>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Project overview</p>
             <h2 id="lead-artwork-heading" className="text-[clamp(1.8rem,2.8vw,3rem)] font-bold leading-[1.13] tracking-[-.045em]">{slug==="raices-real-estate" ? "One identity, from website to print." : "The design, in detail."}</h2>
             <p className="mt-5 text-sm leading-[1.85] text-[#566673]">{project.details[0]}</p>
             <p className="mt-4 text-sm leading-[1.85] text-[#566673]">{project.details[1]}</p>
@@ -104,12 +104,12 @@ export default async function CreativeProjectPage({params}){
 
         {project.concept && (
           <section aria-labelledby="creative-concept-heading" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Behind the identity</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Behind the identity</p>
             <h2 id="creative-concept-heading" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">The Concept</h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
                 <h3 className="mb-4 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[.12em] text-[#566674]">
-                  <span aria-hidden="true" className="h-[16px] w-[3px] rounded-full bg-[#0072FC]"/>{["optik","steamboat","foodpoint","litter-free-foundation","green-and-clean","drone-emblem"].includes(slug)?"The design goal":"The client vision"}
+                  <span aria-hidden="true" className="h-[16px] w-[3px] rounded-full bg-[#0072FF]"/>{["optik","steamboat","foodpoint","litter-free-foundation","green-and-clean","drone-emblem"].includes(slug)?"The design goal":"The client vision"}
                 </h3>
                 <p className="text-[15px] leading-[1.85] text-[#566673]">{project.concept.brief}</p>
               </div>
@@ -123,7 +123,7 @@ export default async function CreativeProjectPage({params}){
 
         {slug==="optik" && (
           <section aria-labelledby="optik-design-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Identity direction</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Identity direction</p>
             <h2 id="optik-design-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Brand &amp; interface system</h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
@@ -155,7 +155,7 @@ export default async function CreativeProjectPage({params}){
 
         {slug==="optik" && (
           <section aria-labelledby="optik-visual-story" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Expanded brand identity</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Expanded brand identity</p>
             <h2 id="optik-visual-story" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A visual system built for clarity.</h2>
             <div className="grid gap-6 md:grid-cols-3">
               {[
@@ -164,7 +164,7 @@ export default async function CreativeProjectPage({params}){
                 {number:"03",title:"Modern and tech-forward",detail:"Blue focal points and a consistent icon language connect the logo to accessible digital product concepts."}
               ].map(item=>(
                 <div key={item.number} className="rounded-[12px] border border-[#E2E8F0] bg-white p-7">
-                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FC]">{item.number}</p>
+                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FF]">{item.number}</p>
                   <h3 className="mt-4 text-lg font-bold tracking-[-.025em]">{item.title}</h3>
                   <p className="mt-3 text-sm leading-[1.8] text-[#566673]">{item.detail}</p>
                 </div>
@@ -176,7 +176,7 @@ export default async function CreativeProjectPage({params}){
 
         {slug==="steamboat" && (
           <section aria-labelledby="steamboat-identity" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Proposed identity system</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed identity system</p>
             <h2 id="steamboat-identity" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A bowl of fun.</h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
@@ -211,7 +211,7 @@ export default async function CreativeProjectPage({params}){
                 {number:"03",title:"Friendly, recognizable identity",description:"The bold original wordmark, playful tagline and restrained red underline create character while preserving simple reproduction."},
               ].map(item=>(
                 <div key={item.number} className="rounded-[12px] border border-[#E2E8F0] bg-white p-7">
-                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FC]">{item.number}</p>
+                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FF]">{item.number}</p>
                   <h3 className="mt-4 text-base font-bold tracking-[-.025em]">{item.title}</h3>
                   <p className="mt-3 text-sm leading-[1.8] text-[#566673]">{item.description}</p>
                 </div>
@@ -222,7 +222,7 @@ export default async function CreativeProjectPage({params}){
 
         {slug==="foodpoint" && (
           <section aria-labelledby="foodpoint-identity" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Proposed brand identity</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed brand identity</p>
             <h2 id="foodpoint-identity" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Food meets location.</h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
@@ -257,7 +257,7 @@ export default async function CreativeProjectPage({params}){
                 {number:"03",title:"Energetic and friendly",description:"Warm red, dark contrast and rounded lowercase typography make finding food feel approachable."},
               ].map(item=>(
                 <div key={item.number} className="rounded-[12px] border border-[#E2E8F0] bg-white p-7">
-                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FC]">{item.number}</p>
+                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FF]">{item.number}</p>
                   <h3 className="mt-4 text-base font-bold tracking-[-.025em]">{item.title}</h3>
                   <p className="mt-3 text-sm leading-[1.8] text-[#566673]">{item.description}</p>
                 </div>
@@ -270,7 +270,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="litter-free-foundation" && (
           <>
             <section aria-labelledby="litter-free-brand-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Brand guidelines · proposed extension</p>
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Brand guidelines · proposed extension</p>
               <h2 id="litter-free-brand-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Keep the original. Build a system around it.</h2>
               <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
                 <div>
@@ -305,7 +305,7 @@ export default async function CreativeProjectPage({params}){
                   {title:"Consistency",description:"Use the original illustration intact, with generous clear space and no extra surrounding symbols or competing graphics."},
                 ].map((item,i)=>(
                   <div key={item.title} className="rounded-[12px] border border-[#E2E8F0] bg-white p-7">
-                    <p className="text-xs font-bold tracking-[.14em] text-[#0072FC]">{String(i+1).padStart(2,"0")}</p>
+                    <p className="text-xs font-bold tracking-[.14em] text-[#0072FF]">{String(i+1).padStart(2,"0")}</p>
                     <h3 className="mt-4 text-base font-bold tracking-[-.025em]">{item.title}</h3>
                     <p className="mt-3 text-sm leading-[1.8] text-[#566673]">{item.description}</p>
                   </div>
@@ -313,7 +313,7 @@ export default async function CreativeProjectPage({params}){
               </div>
             </section>
             <section aria-labelledby="litter-free-applications" className="border-b border-[#E0E5E9] py-12 md:py-16">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Brand applications · conceptual studies</p>
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Brand applications · conceptual studies</p>
               <h2 id="litter-free-applications" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A cleaner community, one action at a time.</h2>
               <div className="grid gap-6 md:grid-cols-3">
                 {[
@@ -325,11 +325,11 @@ export default async function CreativeProjectPage({params}){
                   if(!media)return null;
                   return (
                     <figure key={item.index} className="group overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white shadow-[0_3px_14px_rgba(12,32,50,.025)] transition-[border-color,box-shadow] duration-300 hover:border-[#B8D5FC] hover:shadow-[0_9px_28px_rgba(12,32,50,.065)]">
-                      <a href={media.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0072FC]" aria-label={`View full-size image: ${item.title}`}>
+                      <a href={media.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0072FF]" aria-label={`View full-size image: ${item.title}`}>
                         <img src={media.src} alt={media.alt} className="block h-auto w-full object-contain" loading="lazy"/>
                       </a>
                       <figcaption className="mx-4 border-t border-[#E7EDF2] py-4 md:mx-5">
-                        <p className="flex items-center gap-2.5 text-[14px] font-semibold"><span aria-hidden="true" className="h-[17px] w-[3px] shrink-0 rounded-full bg-[#0072FC]"/>{item.title}</p>
+                        <p className="flex items-center gap-2.5 text-[14px] font-semibold"><span aria-hidden="true" className="h-[17px] w-[3px] shrink-0 rounded-full bg-[#0072FF]"/>{item.title}</p>
                         <p className="mt-2 text-xs leading-[1.6] text-[#8895A0]">{item.note}</p>
                       </figcaption>
                     </figure>
@@ -343,7 +343,7 @@ export default async function CreativeProjectPage({params}){
 
         {slug==="green-and-clean" && (
           <section aria-labelledby="green-clean-design-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Brand identity / proposed guidelines</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Brand identity / proposed guidelines</p>
             <h2 id="green-clean-design-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A cleaner space, a greener planet.</h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
@@ -378,7 +378,7 @@ export default async function CreativeProjectPage({params}){
                 {number:"03",title:"Friendly & reassuring",description:"The rounded frame and bright sparkles give the identity a welcoming, fresh feeling while keeping the original symbol intact."},
               ].map(item=>(
                 <div key={item.number} className="rounded-[12px] border border-[#E2E8F0] bg-white p-7">
-                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FC]">{item.number}</p>
+                  <p className="text-xs font-bold tracking-[.14em] text-[#0072FF]">{item.number}</p>
                   <h3 className="mt-4 text-base font-bold tracking-[-.025em]">{item.title}</h3>
                   <p className="mt-3 text-sm leading-[1.8] text-[#566673]">{item.description}</p>
                 </div>
@@ -391,7 +391,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="drone-emblem" && (
           <>
             <section aria-labelledby="drone-identity-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Proposed identity system</p>
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed identity system</p>
               <h2 id="drone-identity-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Cinematic views from above.</h2>
               <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
                 <div>
@@ -426,7 +426,7 @@ export default async function CreativeProjectPage({params}){
                   {number:"03",title:"Versatile illustration",description:"The circular emblem and light wordmark create a recognizable identity across digital and physical touchpoints."},
                 ].map(item=>(
                   <div key={item.number} className="rounded-[12px] border border-[#E2E8F0] bg-white p-7">
-                    <p className="text-xs font-bold tracking-[.14em] text-[#0072FC]">{item.number}</p>
+                    <p className="text-xs font-bold tracking-[.14em] text-[#0072FF]">{item.number}</p>
                     <h3 className="mt-4 text-base font-bold tracking-[-.025em]">{item.title==="Horizon &amp; exploration"?"Horizon & exploration":item.title}</h3>
                     <p className="mt-3 text-sm leading-[1.8] text-[#566673]">{item.description}</p>
                   </div>
@@ -439,7 +439,7 @@ export default async function CreativeProjectPage({params}){
 
         {slug==="raices-real-estate" && (
           <section aria-labelledby="raices-brand-kit" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Identity system</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Identity system</p>
             <h2 id="raices-brand-kit" className="mb-7 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Branding kit</h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:grid-cols-2 md:p-9">
               <div>
@@ -476,7 +476,7 @@ export default async function CreativeProjectPage({params}){
 
         {slug==="raices-real-estate" && project.external && (
           <section aria-labelledby="raices-website-heading" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Digital brand experience</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Digital brand experience</p>
             <h2 id="raices-website-heading" className="text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">From identity to website.</h2>
             <p className="mt-5 max-w-[760px] text-sm leading-[1.9] text-[#566674]">I designed and developed the Raíces brand website, translating its navy-and-gold identity into listings, agent storytelling, community content, and ways for clients to connect.</p>
             <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -506,7 +506,7 @@ export default async function CreativeProjectPage({params}){
                 </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] px-5 py-4">
                   <span className="text-sm font-semibold">Full website · Scroll to explore</span>
-                  <a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#0072FC] hover:underline underline-offset-4">View screenshot ↗</a>
+                  <a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#0072FF] hover:underline underline-offset-4">View screenshot ↗</a>
                 </figcaption>
               </figure>
             </div>
@@ -515,14 +515,14 @@ export default async function CreativeProjectPage({params}){
                 <p className="text-sm font-semibold">See the website in action</p>
                 <p className="mt-1 text-xs leading-[1.7] text-[#78848F]">Screenshots are from the actual live website; source captures are limited in resolution.</p>
               </div>
-              <a href={project.external.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-[#021839] pb-2 text-sm font-semibold text-[#021839] transition-colors hover:border-[#0072FC] hover:text-[#0072FC]">Visit live website ↗</a>
+              <a href={project.external.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-[#021839] pb-2 text-sm font-semibold text-[#021839] transition-colors hover:border-[#0072FF] hover:text-[#0072FF]">Visit live website ↗</a>
             </div>
           </section>
         )}
 
         {slug==="pekaboo" && (
           <section aria-labelledby="pekaboo-typeface" className="border-b border-[#E0E5E9] py-12 md:py-16">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Identity system</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Identity system</p>
             <h2 id="pekaboo-typeface" className="mb-7 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Branding kit</h2>
             <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:p-10">
               <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Official color palette</h3>
@@ -552,7 +552,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="the-mexican-museum" && (
           <>
             <section aria-labelledby="museum-brand-kit" className="border-b border-[#E0E5E9] py-12 md:py-16">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Proposed identity system</p>
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed identity system</p>
               <h2 id="museum-brand-kit" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Branding kit</h2>
               <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:p-9">
                 <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Color palette</h3>
@@ -593,7 +593,7 @@ export default async function CreativeProjectPage({params}){
             </section>
 
             <section aria-labelledby="museum-elements" className="border-b border-[#E0E5E9] py-12 md:py-16">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">Visual language</p>
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Visual language</p>
               <h2 id="museum-elements" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Key design elements</h2>
               <div className="grid gap-5 md:grid-cols-3">
                 {[
@@ -610,7 +610,7 @@ export default async function CreativeProjectPage({params}){
                       </div>
                     </div>
                     <div className="border-t border-[#E7EDF2] p-6">
-                      <p className="text-[11px] font-bold tracking-[.12em] text-[#0072FC]">{item.no}</p>
+                      <p className="text-[11px] font-bold tracking-[.12em] text-[#0072FF]">{item.no}</p>
                       <h3 className="mt-2 text-base font-bold">{item.name}</h3>
                       <p className="mt-3 text-sm leading-[1.8] text-[#566673]">{item.description}</p>
                     </div>
@@ -626,7 +626,7 @@ export default async function CreativeProjectPage({params}){
           <section key={section.heading} className="border-b border-[#E0E5E9] py-12 md:py-16" aria-labelledby={`creative-section-${sectionIndex}`}>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FC]">{String(sectionIndex+1).padStart(2,"0")} / {project.title}</p>
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">{String(sectionIndex+1).padStart(2,"0")} / {project.title}</p>
                 <h2 id={`creative-section-${sectionIndex}`} className="text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">{section.heading}</h2>
               </div>
               <p className="text-xs font-medium text-[#7E8A96]">{section.items.length} {section.items.length===1?"image":"images"}</p>
@@ -653,8 +653,8 @@ export default async function CreativeProjectPage({params}){
           <p className="mt-3 max-w-[900px] text-sm leading-[1.85] text-[#78848F]">Original artwork is shown at the best available source resolution. Applications without confirmed production are labeled conceptual mockups. You can open any image directly for a full-size view.</p>
         </div>
         <nav aria-label="Creative project navigation" className="mt-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-          <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.12em] text-[#0072FC] hover:underline underline-offset-4">← All creative projects</Link>
-          <Link href={`/creative/${next.slug}`} className="text-left text-sm font-semibold hover:text-[#0072FC] sm:text-right">Next project ↗<span className="mt-1 block text-xl font-bold tracking-[-.035em]">{next.title}</span></Link>
+          <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.12em] text-[#0072FF] hover:underline underline-offset-4">← All creative projects</Link>
+          <Link href={`/creative/${next.slug}`} className="text-left text-sm font-semibold hover:text-[#0072FF] sm:text-right">Next project ↗<span className="mt-1 block text-xl font-bold tracking-[-.035em]">{next.title}</span></Link>
         </nav>
       </div>
       <Footer/>

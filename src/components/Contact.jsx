@@ -32,7 +32,7 @@ export default function Contact({ standalone = false }) {
   >
    <div className={`mx-auto w-full max-w-[1180px] ${standalone ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.75fr)] lg:gap-16" : ""}`}>
     <div className="relative z-10">
-     <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FC]">Get in touch</p>
+     <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FF]">Get in touch</p>
      <Heading id="contact-heading" className="portfolio-page-title portfolio-enter-item max-w-[790px] font-bold text-[#111]" style={{"--enter-delay":"90ms"}}>
       Let’s <span className="portfolio-display-accent">connect.</span>
      </Heading>
@@ -40,20 +40,20 @@ export default function Contact({ standalone = false }) {
       For a senior visual, brand, or product design role, email is the fastest way to reach me.
      </p>
      <div className="portfolio-enter-item mt-8 flex flex-wrap gap-3" style={{"--enter-delay":"250ms"}}>
-      <a href={`mailto:${EMAIL}?subject=Portfolio%20Inquiry`} className="portfolio-wipe-button contact-primary inline-flex min-h-11 items-center justify-center rounded-full bg-[#0072FC] px-6 py-3 text-sm font-semibold text-white">
+      <a href={`mailto:${EMAIL}?subject=Portfolio%20Inquiry`} className="portfolio-wipe-button contact-primary inline-flex min-h-11 items-center justify-center rounded-full bg-[#0072FF] px-6 py-3 text-sm font-semibold text-white">
        <span className="portfolio-wipe-content"><LuMail size={17} aria-hidden="true"/> Email me <span aria-hidden="true">↗</span></span>
       </a>
-      <a href="https://www.linkedin.com/in/cruzchris/" target="_blank" rel="noopener noreferrer" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FC] px-6 py-3 text-sm font-semibold text-[#0072FC]">
+      <a href="https://www.linkedin.com/in/cruzchris/" target="_blank" rel="noopener noreferrer" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FF] px-6 py-3 text-sm font-semibold text-[#0072FF]">
        <span className="portfolio-wipe-content"><LuLinkedin size={17} aria-hidden="true"/> LinkedIn <span aria-hidden="true">↗</span></span>
       </a>
-      <Link href="/resume" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FC] px-6 py-3 text-sm font-semibold text-[#0072FC]">
+      <Link href="/resume" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FF] px-6 py-3 text-sm font-semibold text-[#0072FF]">
        <span className="portfolio-wipe-content"><LuFileText size={17} aria-hidden="true"/> Resume <span aria-hidden="true">↗</span></span>
       </Link>
      </div>
      <div className="portfolio-enter-item mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[#E8EDF3] pt-5" style={{"--enter-delay":"330ms"}}>
       <span className="text-xs font-semibold uppercase tracking-[.12em] text-[#7D8995]">Prefer email?</span>
-      <a href={`mailto:${EMAIL}`} className="select-text break-all text-sm font-semibold text-[#24384C] underline decoration-[#B9C9D9] underline-offset-4 hover:text-[#0072FC]">{EMAIL}</a>
-      <button type="button" onClick={copyEmail} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D8E3ED] bg-white px-4 py-2.5 text-xs font-semibold text-[#0072FC] transition-colors hover:border-[#0072FC] hover:bg-[#F3F8FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FC]" aria-label="Copy email address">
+      <a href={`mailto:${EMAIL}`} className="select-text break-all text-sm font-semibold text-[#24384C] underline decoration-[#B9C9D9] underline-offset-4 hover:text-[#0072FF]">{EMAIL}</a>
+      <button type="button" onClick={copyEmail} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D8E3ED] bg-white px-4 py-2.5 text-xs font-semibold text-[#0072FF] transition-colors hover:border-[#0072FF] hover:bg-[#F3F8FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF]" aria-label="Copy email address">
        {copyState === "Copied!" ? <LuCheck size={14} aria-hidden="true"/> : <LuCopy size={14} aria-hidden="true"/>}
        {copyState === "Copied!" ? "Copied!" : "Copy"}
       </button>

@@ -42,12 +42,12 @@ const revisions=[
  {id:"04",title:"Material & motion",decision:"Tempered glass gained strong support; sliding doors had a smaller preference margin."}
 ];
 
-function Eyebrow({children}){return <p className="text-[#0072FC] text-xs font-bold uppercase tracking-[.22em]">{children}</p>}
+function Eyebrow({children}){return <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.22em]">{children}</p>}
 function SectionHeading({number,title,children}){return <div className="max-w-4xl"><Eyebrow>{number}</Eyebrow><h2 className="portfolio-section-heading mt-4 font-bold text-[#111]">{title}</h2>{children && <p className="mt-5 text-base md:text-lg leading-[1.75] text-[#60707D]">{children}</p>}</div>}
 
 export default function BartCaseStudy(){
  return <article className="mx-auto max-w-[1340px] px-7 md:px-20 pb-24 pt-32 md:pt-40">
-  <Link href="/projects" className="inline-flex text-xs font-semibold uppercase tracking-[.2em] text-[#0072FC] hover:underline underline-offset-4">← All projects</Link>
+  <Link href="/projects" className="inline-flex text-xs font-semibold uppercase tracking-[.2em] text-[#0072FF] hover:underline underline-offset-4">← All projects</Link>
   <header className="mt-12 max-w-5xl">
    <Eyebrow>03 / HUMAN-CENTERED PRODUCT DESIGN · 2019 TEAM PROJECT</Eyebrow>
    <h1 className="portfolio-page-title mt-5 font-bold text-[#111]">BART <span className="portfolio-display-accent">fare gates.</span></h1>
@@ -56,7 +56,7 @@ export default function BartCaseStudy(){
   </header>
 
   <div className="mt-12 grid grid-cols-2 gap-5 border-y border-[#E1E5EA] py-7 text-sm lg:grid-cols-4">
-    {[["Project type","Academic concept · Fall 2019"],["My role","Collaborative end-to-end design"],["Methods","Research · Prototyping · A/B tests"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FC]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
+    {[["Project type","Academic concept · Fall 2019"],["My role","Collaborative end-to-end design"],["Methods","Research · Prototyping · A/B tests"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FF]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
   </div>
   <figure className="mt-12">
    <div className="overflow-hidden rounded-[28px] border border-[#DFE6EE] bg-[#F3F5F7]">
@@ -73,7 +73,7 @@ export default function BartCaseStudy(){
         <Eyebrow>Project at a glance</Eyebrow>
         <h2 id="bart-at-a-glance" className="mt-3 text-[clamp(1.6rem,3vw,2.5rem)] font-bold leading-tight tracking-[-.045em] text-[#152A3D]">From rider concerns to a testable gate concept.</h2>
       </div>
-      <a href="#bart-results" className="text-sm font-semibold text-[#0072FC] hover:underline underline-offset-4">Explore the testing ↗</a>
+      <a href="#bart-results" className="text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">Explore the testing ↗</a>
     </div>
     <div className="grid gap-4 md:grid-cols-3">
       {[
@@ -81,14 +81,14 @@ export default function BartCaseStudy(){
         {number:"02",label:"Approach",heading:"Research → prototype → test",body:"A three-person team synthesized rider concerns, sketched alternatives, built physical mockups, and compared key design choices."},
         {number:"03",label:"Outcome",heading:"Bargate proof of concept",body:"The team combined preferred gate features into an academic design proposal. Real-world effectiveness was not validated."}
       ].map(item=><div key={item.number} className="rounded-[18px] border border-[#E0E8F0] bg-white p-6 md:p-7">
-        <div className="flex items-center gap-3"><span className="text-xs font-bold text-[#0072FC]">{item.number}</span><span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#82909E]">{item.label}</span></div>
+        <div className="flex items-center gap-3"><span className="text-xs font-bold text-[#0072FF]">{item.number}</span><span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#82909E]">{item.label}</span></div>
         <h3 className="mt-4 text-lg font-bold tracking-tight text-[#233647]">{item.heading}</h3>
         <p className="mt-3 text-sm leading-[1.8] text-[#617381]">{item.body}</p>
       </div>)}
     </div>
     <div className="mt-6 grid gap-6 overflow-hidden rounded-[18px] border border-[#D9E5F1] bg-[#F6FAFF] p-6 md:grid-cols-[1fr_1.1fr] md:items-center md:p-8">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#0072FC]">Decision evidence</p>
+        <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#0072FF]">Decision evidence</p>
         <p className="mt-3 text-2xl font-bold leading-tight tracking-[-.04em] text-[#1D3348]">The evidence shaped the details.</p>
         <p className="mt-3 text-sm leading-[1.8] text-[#637685]">The strongest reported preferences favored a top-mounted Clipper reader and tempered-glass barrier. Other choices, especially opening motion, were less decisive.</p>
         <p className="mt-3 text-xs leading-relaxed text-[#7A8A98]">Preferences from a 2019 student concept exercise; not measured station performance.</p>
@@ -102,7 +102,7 @@ export default function BartCaseStudy(){
     </div>
   </section>
 
-  <nav aria-label="Case study sections" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-b border-[#E5EAF0] pb-6 text-sm font-semibold text-[#0072FC]">
+  <nav aria-label="Case study sections" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-b border-[#E5EAF0] pb-6 text-sm font-semibold text-[#0072FF]">
    <a className="hover:underline underline-offset-4" href="#bart-challenge">Challenge ↗</a>
    <a className="hover:underline underline-offset-4" href="#bart-research">Research ↗</a>
    <a className="hover:underline underline-offset-4" href="#bart-prototyping">Prototyping ↗</a>
@@ -117,14 +117,14 @@ export default function BartCaseStudy(){
    <div className="space-y-6 text-base md:text-lg leading-[1.8] text-[#53606D]">
     <p>Our research started with the wider experience of riding BART, then narrowed to fare evasion and the point where riders enter a station.</p>
     <p>The design challenge brought competing needs into focus: <strong className="text-[#1F2A35]">entrance security, rider confidence, clarity, and busy-station flow.</strong> A barrier is only useful if paying passengers can understand and use it.</p>
-    <blockquote className="border-l-[3px] border-[#0072FC] pl-6 text-xl md:text-2xl font-semibold leading-snug tracking-tight text-[#1B2B3A]">How might we prevent fare evasion by improving entrance-gate security without making the experience harder to navigate?</blockquote>
+    <blockquote className="border-l-[3px] border-[#0072FF] pl-6 text-xl md:text-2xl font-semibold leading-snug tracking-tight text-[#1B2B3A]">How might we prevent fare evasion by improving entrance-gate security without making the experience harder to navigate?</blockquote>
    </div>
   </section>
 
   <section id="bart-research" className="scroll-mt-32 mt-24 md:mt-28">
    <SectionHeading number="02 / Discovery & synthesis" title="Understand behavior before designing a solution.">The team used survey research and affinity mapping to organize rider concerns and narrow a broad transit experience challenge into a testable design direction.</SectionHeading>
    <div className="mt-9 grid gap-4 md:grid-cols-3">
-    {researchThemes.map((x,i)=><div key={x.heading} className="rounded-[20px] border border-[#E0E7EE] bg-[#F7FAFD] p-6 md:p-7"><p className="text-xs font-bold text-[#0072FC]">{String(i+1).padStart(2,"0")}</p><h3 className="mt-5 text-xl font-bold tracking-tight text-[#1F2D39]">{x.heading}</h3><p className="mt-3 text-sm leading-[1.75] text-[#61717E]">{x.body}</p></div>)}
+    {researchThemes.map((x,i)=><div key={x.heading} className="rounded-[20px] border border-[#E0E7EE] bg-[#F7FAFD] p-6 md:p-7"><p className="text-xs font-bold text-[#0072FF]">{String(i+1).padStart(2,"0")}</p><h3 className="mt-5 text-xl font-bold tracking-tight text-[#1F2D39]">{x.heading}</h3><p className="mt-3 text-sm leading-[1.75] text-[#61717E]">{x.body}</p></div>)}
    </div>
    <div className="mt-10 space-y-9">
     {[
@@ -154,7 +154,7 @@ export default function BartCaseStudy(){
        <p className="mt-2 text-sm leading-[1.75] text-[#627585]">{item.desc}</p>
        <p className="mt-2 text-xs leading-relaxed text-[#8593A0]">Redrawn for clarity from the 2019 project materials. This is not an original screenshot or new rider research.</p>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center gap-4 text-sm font-semibold text-[#0072FC]">
+      <div className="flex shrink-0 flex-wrap items-center gap-4 text-sm font-semibold text-[#0072FF]">
        <a href={item.src} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Open full size ↗</a>
        <a href={item.original} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Original source ↗</a>
       </div>
@@ -168,7 +168,7 @@ export default function BartCaseStudy(){
    <SectionHeading number="03 / Ideation" title="Explore alternatives before committing.">Sketches and dot voting helped the team compare approaches and make the direction more explicit before investing in higher-fidelity prototypes.</SectionHeading>
    <div className="mt-10 grid gap-5 md:grid-cols-[1.2fr_.8fr]">
     <div className="rounded-[24px] border border-[#DDE5ED] bg-[#F5F8FC] p-7 md:p-10">
-     <div className="flex items-end justify-between gap-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#0072FC]">Explore</p><span className="text-xs font-medium text-[#8A99A7]">Multiple directions</span></div>
+     <div className="flex items-end justify-between gap-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#0072FF]">Explore</p><span className="text-xs font-medium text-[#8A99A7]">Multiple directions</span></div>
      <figure className="mt-6 overflow-hidden rounded-[18px] border border-[#D8E4F0] bg-white">
       <Image src="/portfolio-media/bart-ideation.webp" alt="Original team ideation sketches showing multiple hand-drawn fare-gate concepts and colorful voting dots" width={400} height={225} sizes="(max-width:767px) 90vw, 520px" className="h-auto w-full object-cover" unoptimized/>
       <figcaption className="px-4 py-3 text-xs leading-relaxed text-[#647587]">Original ideation photograph and concept voting from the project presentation.</figcaption>
@@ -194,7 +194,7 @@ export default function BartCaseStudy(){
         <Image src={item.src} alt={item.title+" — original 2019 team project documentation"} width={1400} height={788} sizes={item.wide?"(max-width:767px) 92vw, 1100px":"(max-width:767px) 92vw, 560px"} className="h-auto w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.01]" unoptimized/>
       </a>
       <figcaption className="border-t border-[#E4EBF1] p-6 md:p-7">
-        <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0072FC]">Stage {item.number} · Original project artifact</p>
+        <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0072FF]">Stage {item.number} · Original project artifact</p>
         <h3 className="mt-3 text-xl font-bold tracking-[-.03em] text-[#1F3345]">{item.title}</h3>
         <p className="mt-3 text-base font-semibold leading-[1.5] text-[#334D60]">{item.question}</p>
         <p className="mt-2 text-sm leading-[1.75] text-[#647887]">{item.detail}</p>
@@ -202,7 +202,7 @@ export default function BartCaseStudy(){
     </figure>)}
    </div>
    <div className="mt-6 rounded-[20px] border border-[#D8E5F2] bg-[#F6FAFF] p-6 md:p-8">
-     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0072FC]">How the team moved forward</p>
+     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0072FF]">How the team moved forward</p>
      <p className="mt-3 max-w-4xl text-base leading-[1.8] text-[#4D6375]">Storyboards tested the intended experience; cardboard prototypes explored scale and physical configuration. The next step was to isolate choices—gate count, reader placement, material and opening motion—in focused preference comparisons.</p>
    </div>
   </section>
@@ -219,12 +219,12 @@ export default function BartCaseStudy(){
          <figcaption className="border-t border-[#E3EAF0] p-6 md:p-7">
            <div className="flex flex-wrap items-start justify-between gap-4">
              <div>
-               <p className="text-xs font-bold uppercase tracking-[.14em] text-[#0072FC]">Design decision {String(i+1).padStart(2,"0")}</p>
+               <p className="text-xs font-bold uppercase tracking-[.14em] text-[#0072FF]">Design decision {String(i+1).padStart(2,"0")}</p>
                <h3 className="mt-2 text-xl font-bold tracking-[-.025em] text-[#1F3548]">{item.title}</h3>
              </div>
              <p className="text-3xl font-bold tabular-nums tracking-[-.045em] text-[#153954]">{result.value}</p>
            </div>
-           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#DFEAF6]" aria-hidden="true"><div className="h-full rounded-full bg-[#0072FC]" style={{width:result.value}}/></div>
+           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#DFEAF6]" aria-hidden="true"><div className="h-full rounded-full bg-[#0072FF]" style={{width:result.value}}/></div>
            <p className="mt-4 text-sm font-semibold text-[#344D61]">Preferred direction: {result.decision}</p>
            <p className="mt-2 text-sm leading-[1.75] text-[#657787]">{result.note}. {result.n}.</p>
            <p className="mt-3 text-xs leading-[1.65] text-[#8493A0]">Concept preference study · Recreated artwork based on archived comparison slides</p>
@@ -232,7 +232,7 @@ export default function BartCaseStudy(){
        </figure>;
      })}
    </div>
-   <div className="mt-7 rounded-[20px] border-l-4 border-[#0072FC] bg-[#F3F8FD] p-6 md:p-8">
+   <div className="mt-7 rounded-[20px] border-l-4 border-[#0072FF] bg-[#F3F8FD] p-6 md:p-8">
      <h3 className="text-lg font-bold text-[#1D384D]">What these results do—and don't—tell us</h3>
      <p className="mt-3 text-sm leading-[1.8] text-[#536A7B]">These are participants' preferences among proposed design options, not validated reductions in fare evasion, rider errors, or congestion. A 53.8% preference for sliding doors is directional rather than decisive. The archived summary does not establish sample sizes for the material and opening-motion tests.</p>
    </div>
@@ -241,7 +241,7 @@ export default function BartCaseStudy(){
   <section className="mt-24 md:mt-28">
    <SectionHeading number="06 / Iteration" title="Every test changed the next decision.">Rather than polishing a single early idea, the project progressed through specific questions.</SectionHeading>
    <div className="mt-10 overflow-hidden rounded-[24px] border border-[#E1E6EB]">
-    {revisions.map((x,i)=><div key={x.id} className={`grid gap-4 px-6 py-7 md:grid-cols-[65px_230px_1fr] md:items-center md:gap-8 md:px-9 ${i!==revisions.length-1?"border-b border-[#E2E8EE]":""}`}><span className="text-xs font-bold tracking-widest text-[#0072FC]">V{x.id}</span><h3 className="text-lg font-semibold text-[#1D2E3D]">{x.title}</h3><p className="text-sm leading-[1.7] text-[#687988]">{x.decision}</p></div>)}
+    {revisions.map((x,i)=><div key={x.id} className={`grid gap-4 px-6 py-7 md:grid-cols-[65px_230px_1fr] md:items-center md:gap-8 md:px-9 ${i!==revisions.length-1?"border-b border-[#E2E8EE]":""}`}><span className="text-xs font-bold tracking-widest text-[#0072FF]">V{x.id}</span><h3 className="text-lg font-semibold text-[#1D2E3D]">{x.title}</h3><p className="text-sm leading-[1.7] text-[#687988]">{x.decision}</p></div>)}
    </div>
   </section>
 
@@ -253,7 +253,7 @@ export default function BartCaseStudy(){
       </a>
       <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4EAF0] p-5 md:px-7">
         <p className="max-w-3xl text-xs leading-[1.7] text-[#708391]">Visual recreation of the team's 2019 Bargate proposal, not a manufactured or deployed BART entrance.</p>
-        <a href="/portfolio-media/bart-final-recreated.webp" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#0072FC] hover:underline underline-offset-4">View full-size design ↗</a>
+        <a href="/portfolio-media/bart-final-recreated.webp" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#0072FF] hover:underline underline-offset-4">View full-size design ↗</a>
       </figcaption>
     </figure>
     <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -263,7 +263,7 @@ export default function BartCaseStudy(){
         {n:"03",title:"Clear feedback",detail:"A proposed fare-and-balance display on the gate gives visual confirmation."},
         {n:"04",title:"Monitored passage",detail:"A proposed anti-tailgating sensor and reversible direction expand the concept."},
       ].map(item=><div key={item.n} className="rounded-[18px] border border-[#DDE7F0] bg-white p-6">
-        <span className="text-xs font-bold tracking-[.15em] text-[#0072FC]">{item.n}</span>
+        <span className="text-xs font-bold tracking-[.15em] text-[#0072FF]">{item.n}</span>
         <h3 className="mt-3 text-base font-bold tracking-[-.02em] text-[#253C50]">{item.title}</h3>
         <p className="mt-2 text-sm leading-[1.75] text-[#637787]">{item.detail}</p>
       </div>)}
@@ -273,7 +273,7 @@ export default function BartCaseStudy(){
         <Image src="/portfolio-media/bart-final-gate.webp" alt="Original archived 2019 Bargate illustration" width={760} height={428} className="h-auto w-full object-contain" unoptimized/>
       </a>
       <div>
-        <p className="text-xs font-bold uppercase tracking-[.13em] text-[#0072FC]">Original project source</p>
+        <p className="text-xs font-bold uppercase tracking-[.13em] text-[#0072FF]">Original project source</p>
         <p className="mt-2 text-sm leading-[1.8] text-[#586D7E]">The original 2019 concept rendering is retained here alongside the larger visual reconstruction so the presentation remains grounded in the team's archival work.</p>
       </div>
     </div>
@@ -284,16 +284,16 @@ export default function BartCaseStudy(){
    <SectionHeading number="08 / Concept interaction" title="Make the secure path easy to understand.">The proof-of-concept presentation expanded the gate beyond its physical form into the rider's interaction: where to tap, what feedback appears, how the gate opens, and how the passage is monitored.</SectionHeading>
    <div className="mt-10 grid gap-4 md:grid-cols-2">
     {conceptFeatures.map(feature=><article key={feature.index} className="rounded-[22px] border border-[#DCE5F0] bg-white p-7 md:p-8">
-     <div className="flex items-center justify-between gap-4"><span className="text-sm font-bold text-[#0072FC]">{feature.index}</span><span className="text-[10px] font-semibold uppercase tracking-wide text-[#758899]">{feature.evidence}</span></div>
+     <div className="flex items-center justify-between gap-4"><span className="text-sm font-bold text-[#0072FF]">{feature.index}</span><span className="text-[10px] font-semibold uppercase tracking-wide text-[#758899]">{feature.evidence}</span></div>
      <h3 className="mt-6 text-2xl font-bold tracking-tight text-[#223747]">{feature.heading}</h3>
      <p className="mt-4 text-sm leading-[1.8] text-[#627484]">{feature.text}</p>
     </article>)}
    </div>
    <div className="mt-7 rounded-[22px] border border-[#DFE8F2] bg-[#F5F9FF] p-6 md:p-8">
-    <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0072FC]">Proposed rider flow · concept, not a verified live interaction</p>
+    <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0072FF]">Proposed rider flow · concept, not a verified live interaction</p>
     <div className="mt-6 grid gap-3 sm:grid-cols-4">
      {[["1","Tap","Use the top-mounted Clipper reader"],["2","Confirm","Fare and balance appear on the glass"],["3","Enter","Sliding barrier opens for passage"],["4","Protect","Fare information disappears as the gate opens"]].map(([i,title,detail])=><div key={i} className="relative rounded-xl border border-[#D4E3F5] bg-white px-5 py-5">
-      <span className="text-xs font-bold text-[#0072FC]">{i.padStart(2,"0")}</span>
+      <span className="text-xs font-bold text-[#0072FF]">{i.padStart(2,"0")}</span>
       <p className="mt-3 text-lg font-bold text-[#273C50]">{title}</p>
       <p className="mt-2 text-xs leading-[1.65] text-[#6D8091]">{detail}</p>
      </div>)}
@@ -305,32 +305,32 @@ export default function BartCaseStudy(){
    <SectionHeading number="09 / What happened afterward" title="A concept with parallels in BART's next-generation gates.">Our team proposed taller transparent barriers, clear payment interaction, and monitored passage in 2019. Years later, BART deployed a new generation of fare gates addressing some of those same challenges.</SectionHeading>
    <div className="mt-8 grid gap-4 md:grid-cols-2">
     <div className="rounded-[20px] border border-[#DCE5EF] p-6 md:p-8">
-     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0072FC]">Our 2019 academic concept</p>
+     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0072FF]">Our 2019 academic concept</p>
      <h3 className="mt-3 text-xl font-bold text-[#243C4D]">Bargate proposal</h3>
      <p className="mt-3 text-sm leading-[1.8] text-[#607385]">Taller tempered-glass sliding barriers, a top-mounted Clipper reader, fare feedback, and proposed anti-tailgating detection.</p>
     </div>
     <div className="rounded-[20px] border border-[#DCE5EF] p-6 md:p-8">
-     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0072FC]">BART's publicly documented rollout</p>
+     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0072FF]">BART's publicly documented rollout</p>
      <h3 className="mt-3 text-xl font-bold text-[#243C4D]">Next-generation fare gates · 2025</h3>
      <p className="mt-3 text-sm leading-[1.8] text-[#607385]">Taller transparent swing barriers, mechanical locks, sensor-assisted passage, and modern Clipper-compatible payment. BART reports systemwide installation completed in August 2025.</p>
     </div>
    </div>
    <p className="mt-6 max-w-5xl text-sm leading-[1.85] text-[#627484]">The similarities matter to our team's design story, but the installed system is not the same design: BART uses swing doors and polycarbonate-based barriers, rather than our proposed sliding tempered-glass doors. The team believes elements of its idea were reflected in later gates; public records reviewed here do not establish that BART received, licensed, or directly derived its implementation from our 2019 project. No BART performance metrics are attributed to our concept.</p>
-   <a href="https://www.bart.gov/about/projects/fare-gate" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex text-sm font-semibold text-[#0072FC] underline-offset-4 hover:underline">Source: BART's Next Generation Fare Gates project ↗</a>
+   <a href="https://www.bart.gov/about/projects/fare-gate" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex text-sm font-semibold text-[#0072FF] underline-offset-4 hover:underline">Source: BART's Next Generation Fare Gates project ↗</a>
   </section>
 
   <section id="bart-reflection" className="scroll-mt-32 mt-24 md:mt-28">
    <SectionHeading number="10 / Reflection" title="Design is a series of decisions made with evidence.">Working through every phase collaboratively reinforced how research becomes useful when each round informs a more precise design decision.</SectionHeading>
    <div className="mt-10 grid gap-5 md:grid-cols-3">
-    {[["What worked","Research, sketches, and increasingly concrete prototypes prevented an early concept from becoming the automatic answer."],["What I would improve","Define behavioral success measures earlier and test accessibility, error states, and rider throughput in addition to preference."],["What comes next","Evaluate a functioning prototype in a real station, observe entry and exit, and measure actual behavior before claiming impact."]].map(([a,b])=><div key={a} className="border-t-2 border-[#0072FC] pt-5"><h3 className="text-lg font-bold text-[#223849]">{a}</h3><p className="mt-3 text-sm leading-[1.8] text-[#667887]">{b}</p></div>)}
+    {[["What worked","Research, sketches, and increasingly concrete prototypes prevented an early concept from becoming the automatic answer."],["What I would improve","Define behavioral success measures earlier and test accessibility, error states, and rider throughput in addition to preference."],["What comes next","Evaluate a functioning prototype in a real station, observe entry and exit, and measure actual behavior before claiming impact."]].map(([a,b])=><div key={a} className="border-t-2 border-[#0072FF] pt-5"><h3 className="text-lg font-bold text-[#223849]">{a}</h3><p className="mt-3 text-sm leading-[1.8] text-[#667887]">{b}</p></div>)}
    </div>
    <p className="mt-11 max-w-4xl text-lg md:text-xl font-semibold leading-[1.55] tracking-tight text-[#243B4B]">What I carry into product design today is the process: identify the real constraint, make alternatives visible, test assumptions, and use feedback to reduce uncertainty before implementation.</p>
    <p className="mt-7 text-xs leading-relaxed text-[#82909A]">Team Pathfinders: Chris Cruz, Yuki Zhang, and Swathi Ayyagari · WNM 700: Human Centered Design, Fall 2019. Research, ideation, physical prototyping, testing, and the design direction were collaborative. An academic proof of concept, not a BART-commissioned or deployed system.</p>
   </section>
 
   <div className="mt-20 flex flex-col gap-6 border-t border-[#DCE3EA] pt-10 sm:flex-row sm:items-center sm:justify-between">
-   <Link href="/projects" className="text-sm font-semibold text-[#0072FC] hover:underline">← All projects</Link>
-   <Link href="/projects/meta-blueprint" className="group text-left sm:text-right"><span className="block text-xs uppercase tracking-[.18em] text-[#8695A2]">Next project</span><span className="mt-2 block text-2xl font-bold text-[#172A3A] transition-colors group-hover:text-[#0072FC]">Meta Blueprint ↗</span></Link>
+   <Link href="/projects" className="text-sm font-semibold text-[#0072FF] hover:underline">← All projects</Link>
+   <Link href="/projects/meta-blueprint" className="group text-left sm:text-right"><span className="block text-xs uppercase tracking-[.18em] text-[#8695A2]">Next project</span><span className="mt-2 block text-2xl font-bold text-[#172A3A] transition-colors group-hover:text-[#0072FF]">Meta Blueprint ↗</span></Link>
   </div>
  </article>
 }
