@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LuHouse, LuLayers, LuPalette, LuUserRound, LuFileText, LuMail, LuPanelLeftClose, LuPanelLeftOpen, LuCalendarDays, LuClock3 } from "react-icons/lu";
+import { LuHouse, LuLayers, LuPalette, LuUserRound, LuMail, LuPanelLeftClose, LuPanelLeftOpen, LuCalendarDays, LuClock3 } from "react-icons/lu";
 import ReadingProgress from "./ReadingProgress";
 
 const LINKS = [
@@ -12,7 +12,6 @@ const LINKS = [
  { label: "Product design", short: "Work", href: "/projects", icon: LuLayers },
  { label: "Creative work", short: "Creative", href: "/creative", icon: LuPalette },
  { label: "About me", short: "About", href: "/about", icon: LuUserRound },
- { label: "Résumé", short: "Résumé", href: "/resume", icon: LuFileText },
  { label: "Get in touch", short: "Contact", href: "/contact", icon: LuMail },
 ];
 
