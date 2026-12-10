@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import ReadingProgress from "./ReadingProgress";
 const LINKS = [{label:"Work",href:"/projects"},{label:"Brand",href:"/creative"},{label:"About",href:"/about"},{label:"Contact",href:"/contact"}];
 export default function Navbar(){
  const [open,setOpen]=useState(false); const pathname=usePathname();
@@ -21,5 +22,6 @@ export default function Navbar(){
   <button type="button" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-controls="portfolio-mobile-nav" aria-label={open?"Close navigation menu":"Open navigation menu"} className="md:hidden min-h-11 min-w-11 rounded-lg pl-3 text-right text-white uppercase text-xs tracking-widest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF]">{open?"Close":"Menu"}</button>
   </div>
   {open&&<div id="portfolio-mobile-nav" className="absolute top-full inset-x-0 border-b border-[#DDE6EF] bg-white px-6 sm:px-7 py-6 shadow-[0_18px_30px_rgba(20,40,60,.08)] flex flex-col gap-2 md:hidden">{LINKS.map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)} aria-current={isActive(l.href)?"page":undefined} className="flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold text-[#17212B] transition-colors hover:bg-[#F2F7FF] hover:!text-[#0072FF] aria-[current=page]:!text-[#0072FF]">{l.label}</Link>)}</div>}
+  {!open && /^\/(?:projects|creative)\/[^/]+\/?$/.test(pathname || "") && <ReadingProgress key={pathname}/>}
  </nav>;
 }

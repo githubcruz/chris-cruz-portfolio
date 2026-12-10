@@ -1,0 +1,17 @@
+.track {
+ position:absolute;
+ top:100%;
+ left:0;
+ right:0;
+ height:2px;
+ pointer-events:none;
+}
+.fill {
+ display:block;
+ height:100%;
+ width:100%;
+ background:#0072ff;
+ transform-origin:left center;
+ transform:scaleX(var(--reading-progress,0));
+}
+@media print { .track { display:none; } }
