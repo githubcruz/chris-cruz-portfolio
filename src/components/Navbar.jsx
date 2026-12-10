@@ -82,8 +82,8 @@ export default function Navbar() {
     ))}
    </div>
    <div className="mt-auto hidden shrink-0 lg:block">
-    <div className="portfolio-sidebar-status"><span className="portfolio-sidebar-status-dot" aria-hidden="true"/><span className="portfolio-sidebar-status-label">Available for work</span></div>
     <SidebarClock/>
+    <div className="portfolio-sidebar-status" title="Always designing" aria-label="Always designing"><span className="portfolio-sidebar-status-dot" aria-hidden="true"/><span className="portfolio-sidebar-status-label">Always designing</span></div>
    </div>
    {/^\/(?:projects|creative)\/[^/]+\/?$/.test(pathname) && <ReadingProgress key={pathname}/>}
   </nav>
