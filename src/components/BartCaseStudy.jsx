@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
+import MetricCountUp from "./MetricCountUp";
 
 const decisionResults = [
   {name:"Gate configuration",value:"63.6%",decision:"Single gate",n:"22 participants",note:"Preferred the single-gate concept"},
@@ -96,7 +97,7 @@ export default function BartCaseStudy(){
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {[{value:"96.2%",label:"Top-mounted reader"},{value:"92.3%",label:"Tempered glass"}].map(item=><div key={item.label} className="rounded-xl border border-[#DDE8F4] bg-white p-5">
-          <p className="text-3xl font-bold tabular-nums tracking-[-.045em] text-[#18364F]">{item.value}</p>
+          <p className="text-3xl font-bold tabular-nums tracking-[-.045em] text-[#18364F]"><MetricCountUp value={item.value}/></p>
           <p className="mt-2 text-xs leading-relaxed text-[#667988]">{item.label} · participant preference</p>
         </div>)}
       </div>
@@ -223,7 +224,7 @@ export default function BartCaseStudy(){
                <p className="text-xs font-bold uppercase tracking-[.14em] text-[#0072FF]">Design decision {String(i+1).padStart(2,"0")}</p>
                <h3 className="mt-2 text-xl font-bold tracking-[-.025em] text-[#1F3548]">{item.title}</h3>
              </div>
-             <p className="text-3xl font-bold tabular-nums tracking-[-.045em] text-[#153954]">{result.value}</p>
+             <p className="text-3xl font-bold tabular-nums tracking-[-.045em] text-[#153954]"><MetricCountUp value={result.value}/></p>
            </div>
            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#DFEAF6]" aria-hidden="true"><div className="h-full rounded-full bg-[#0072FF]" style={{width:result.value}}/></div>
            <p className="mt-4 text-sm font-semibold text-[#344D61]">Preferred direction: {result.decision}</p>

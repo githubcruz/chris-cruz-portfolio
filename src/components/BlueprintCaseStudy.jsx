@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./BlueprintCaseStudy.module.css";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
+import MetricCountUp from "./MetricCountUp";
 
 const media = "/portfolio-media";
 const chapters = [
@@ -60,7 +61,11 @@ export default function BlueprintCaseStudy() {
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
    <p className={styles.kicker}>04 / Outcome</p>
    <h2 id="outcome" className="portfolio-section-heading font-semibold">What changed</h2>
-   <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics. I contributed to 16 redesigned courses and supported instructional content localized into 20+ languages.</p>
+   <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
+   <dl className={styles.metrics}>
+    <div><dt>Course redesigns contributed to</dt><dd><MetricCountUp value="16"/></dd></div>
+    <div><dt>Languages supported by localized instructional content</dt><dd><MetricCountUp value="20+"/></dd></div>
+   </dl>
   </section>
   <div className={styles.next}>
     <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>See more Blueprint design work</a>
