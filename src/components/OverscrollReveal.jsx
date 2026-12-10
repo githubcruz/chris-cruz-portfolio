@@ -76,12 +76,9 @@ export default function OverscrollReveal() {
  },[path]);
 
  const artwork = () => <>
-  <svg className="portfolio-edge-waves" viewBox="0 0 1440 96" preserveAspectRatio="xMidYMid slice" focusable="false">
-   {[0,1,2,3,4,5].map(i=><path key={i} d={`M-160 ${19+i*9} C160 ${-32+i*9}, 380 ${73+i*9}, 720 ${30+i*9} S1260 ${-8+i*9}, 1600 ${35+i*9}`} fill="none" stroke="#0072ff" strokeWidth=".9" opacity={.14+i*.055}/>)}
-  </svg>
   <div className="portfolio-edge-digits">
    {Array.from({length:6},(_,row)=><div key={row} className="portfolio-edge-digit-row" style={{"--digit-delay":`${-row*.19}s`}}>
-    {Array.from({length:5},(_,group)=><span key={group} style={{"--group-delay":`${-((row*7+group*3)%11)*.13}s`}}>{Array.from({length:48},(_,i)=>String((i*7+row*3+group*9+Math.floor(i/3))%10)).join(" ")}</span>)}
+    {Array.from({length:5},(_,group)=><span key={group} style={{"--group-delay":`${-((row*7+group*3)%11)*.13}s`}}>{Array.from({length:48},(_,i)=>String((Math.imul(1103515245, i + row*53 + group*317 + 1) >>> 16) & 1)).join(" ")}</span>)}
    </div>)}
   </div>
   <span className="portfolio-edge-mark"/>
