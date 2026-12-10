@@ -81,7 +81,6 @@ export default function OverscrollReveal() {
     {Array.from({length:5},(_,group)=><span key={group} style={{"--group-delay":`${-((row*7+group*3)%11)*.13}s`}}>{Array.from({length:48},(_,i)=>String((Math.imul(1103515245, i + row*53 + group*317 + 1) >>> 16) & 1)).join(" ")}</span>)}
    </div>)}
   </div>
-  <span className="portfolio-edge-mark"/>
  </>;
  return <>
   <div ref={topRef} className="portfolio-edge-reveal portfolio-edge-top" aria-hidden="true">{artwork()}</div>

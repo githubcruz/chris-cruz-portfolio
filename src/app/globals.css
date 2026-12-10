@@ -898,11 +898,6 @@ html::-webkit-scrollbar-track { background: transparent; }
  /* The content gutter stays fixed when the sidebar collapses. */
  .portfolio-edge-top { top:0; background:linear-gradient(to bottom,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
  .portfolio-edge-bottom { bottom:0; background:linear-gradient(to top,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
- .portfolio-edge-mark {
-  position:relative; width:30px; height:30px; flex-shrink:0;
-  background:url('/brand-mark-preview.svg') center/contain no-repeat;
-  opacity:.18;
- }
 }
 @media print { .portfolio-edge-reveal { display:none!important; } }
 
@@ -928,7 +923,6 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-edge-reveal[data-active] .portfolio-edge-digit-row span { animation:portfolio-edge-digit-shimmer 1.7s ease-in-out infinite alternate; animation-delay:var(--group-delay); }
  @keyframes portfolio-edge-digit-drift { from { transform:translateX(-90px); } to { transform:translateX(0); } }
  @keyframes portfolio-edge-digit-shimmer { 0%,100% {opacity:.52} 30%,65% {opacity:1} 48% {opacity:.72} }
- .portfolio-edge-mark { z-index:1; }
 }
 
 /* Let the binary field dissolve into the white page at either edge. */
