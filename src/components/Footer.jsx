@@ -1,10 +1,10 @@
 import Link from "next/link";
-import GradientASCII from "./GradientASCII";
+import FooterMotion from "./FooterMotion";
 import styles from "./Footer.module.css";
 
 const links = [
   { label: "Work", href: "/projects" },
-  { label: "Creative", href: "/creative" },
+  { label: "Brand", href: "/creative" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" }
 ];
@@ -13,19 +13,7 @@ export default function Footer() {
   return (
     <footer className={`relative px-6 sm:px-7 md:px-20 py-14 ${styles.footer}`}>
       <div className={styles.background} aria-hidden="true">
-        <GradientASCII
-          colors={["#ffffff", "#0072ff"]}
-          shape="rise"
-          characters=" 01"
-          cellSize={18}
-          density={0.48}
-          glyphOpacity={0.3}
-          gradientOpacity={0.87}
-          glow={0.23}
-          flicker={0.3}
-          intro={false}
-          dpr={1}
-        />
+        <FooterMotion/>
       </div>
       <div className={`mx-auto w-full max-w-[1180px] ${styles.content}`}>
         <div className="flex flex-col md:flex-row md:justify-between gap-8">

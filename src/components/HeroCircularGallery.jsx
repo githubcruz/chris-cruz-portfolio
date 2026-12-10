@@ -88,7 +88,6 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
           grayscale={false}
           itemSize={0.82}
           font="bold 30px sans-serif"
-          onItemClick={(item, index) => console.log(item.text, index)}
         />
       ) : (
         <div className={styles.fallback} aria-label="Selected portfolio artwork">

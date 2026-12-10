@@ -63,6 +63,7 @@ export default function Cursor() {
       hovering = false;
       pressed = false;
       element.style.opacity = "0";
+      document.documentElement.removeAttribute("data-portfolio-cursor-active");
       paint();
       if (raf !== null) cancelAnimationFrame(raf);
       raf = null;
@@ -88,6 +89,7 @@ export default function Cursor() {
         render();
         visible = true;
         element.style.opacity = "1";
+        document.documentElement.setAttribute("data-portfolio-cursor-active", "");
       }
       if (raf === null) {
         last = performance.now();
@@ -113,6 +115,7 @@ export default function Cursor() {
       else updateHover(target);
     };
     const leave = (event) => { if (!event.relatedTarget) hide(); };
+    const visibility = () => { if (document.hidden) hide(); };
 
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerdown", down, { passive: true });
@@ -121,6 +124,7 @@ export default function Cursor() {
     window.addEventListener("scroll", scroll, { passive: true, capture: true });
     document.addEventListener("mouseout", leave);
     window.addEventListener("blur", hide);
+    document.addEventListener("visibilitychange", visibility);
     return () => {
       hide();
       document.removeEventListener("pointermove", move);
@@ -130,6 +134,7 @@ export default function Cursor() {
       window.removeEventListener("scroll", scroll, true);
       document.removeEventListener("mouseout", leave);
       window.removeEventListener("blur", hide);
+      document.removeEventListener("visibilitychange", visibility);
     };
   }, [enabled]);
 
