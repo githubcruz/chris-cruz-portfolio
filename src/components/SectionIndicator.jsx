@@ -32,10 +32,18 @@ export default function SectionIndicator() {
  const [active, setActive] = useState(0);
  const [enabled, setEnabled] = useState(false);
  const sections = useRef([]);
+ const [idle, setIdle] = useState(false);
  useEffect(() => {
   const main = document.querySelector("main.portfolio-light:has(> nav.portfolio-sidebar)");
   const media = window.matchMedia("(min-width: 1024px) and (pointer: fine) and (forced-colors: none)");
   let frame = 0;
+  let idleTimer = 0;
+  const onScroll = () => {
+   setIdle(false);
+   window.clearTimeout(idleTimer);
+   idleTimer = window.setTimeout(() => setIdle(true), 1400);
+   schedule();
+  };
   let observer;
   let mutation;
   let current = -1;
@@ -80,14 +88,16 @@ export default function SectionIndicator() {
    mutation.observe(main,{childList:true,subtree:true});
   }
   media.addEventListener("change",refresh);
-  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
   window.addEventListener("resize",schedule);
   return () => {
    root.removeAttribute("data-section-rail");
    if (frame) cancelAnimationFrame(frame);
    observer?.disconnect(); mutation?.disconnect();
    media.removeEventListener("change",refresh);
-   window.removeEventListener("scroll",schedule);
+   window.clearTimeout(idleTimer);
+   window.removeEventListener("scroll",onScroll);
    window.removeEventListener("resize",schedule);
   };
  },[path]);
@@ -103,11 +113,11 @@ export default function SectionIndicator() {
   }
  }
  if (!enabled || items.length < 2) return null;
- return <nav aria-label="On this page" className={styles.rail}>
+ return <nav aria-label="On this page" className={styles.rail} data-idle={idle}>
   {items.map((label,index)=><button key={index + ":" + label} type="button" className={styles.step} aria-label={"Jump to " + label} aria-current={active===index?"location":undefined} onClick={()=>jump(index)}>
    <span aria-hidden="true" className={styles.dot}/>
    <span aria-hidden="true" className={styles.tooltip}>{label}</span>
   </button>)}
-  <span aria-hidden="true" className={styles.count}>{String(active+1).padStart(2,"0")} / {String(items.length).padStart(2,"0")}</span>
+  <span aria-hidden="true" className={styles.count}><span className={styles.currentCount}>{String(active+1).padStart(2,"0")}</span><span className={styles.totalCount}> / {String(items.length).padStart(2,"0")}</span></span>
  </nav>;
 }
