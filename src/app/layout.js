@@ -2,6 +2,7 @@ import { Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import PortfolioPageTransition from "@/components/PortfolioPageTransition";
 
 const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-geist-sans", display: "swap" });
 const spaceGrotesk = localFont({ src: "../components/hero-fonts/SpaceGrotesk-Variable.woff2", weight: "300 700", variable: "--font-space-heading", display: "swap" });
@@ -38,5 +39,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
- return <html lang="en" className={`${geist.variable} ${spaceGrotesk.variable} ${playfair.variable}`}><body>{children}<Analytics/></body></html>;
+ return <html lang="en" className={`${geist.variable} ${spaceGrotesk.variable} ${playfair.variable}`}><body>{children}<PortfolioPageTransition/><Analytics/></body></html>;
 }
