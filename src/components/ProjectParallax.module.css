@@ -1,0 +1,15 @@
+.layer {
+ position:absolute;
+ inset:0;
+}
+@media (min-width:960px) and (prefers-reduced-motion:no-preference) {
+ .layer[data-parallax-active="true"] {
+  transform:translate3d(0,var(--parallax-y,0px),0) scale(1.06);
+ }
+ .layer[data-parallax-active="true"][data-contain="true"] {
+  transform:translate3d(0,var(--parallax-y,0px),0);
+ }
+}
+@media print {
+ .layer { transform:none !important; }
+}

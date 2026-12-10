@@ -4,6 +4,7 @@ import styles from "./FeaturedPortfolio.module.css";
 import MotionHeadline from "@/components/MotionHeadline";
 import PortfolioMagnet from "./PortfolioMagnet";
 import ProjectReveal from "./ProjectReveal";
+import ProjectParallax from "./ProjectParallax";
 
 const projects = [
   {
@@ -54,10 +55,10 @@ export default function FeaturedPortfolio({indexPage=false}) {
           {entries.map((project, index) => (
             <ProjectReveal key={project.href} className={index === 0 ? styles.featured : styles.card} delay={index === 2 ? 90 : 0}>
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
-                <div className={styles.media}>
+                <ProjectParallax className={styles.media} enabled={!indexPage} contain={index === 0}>
                   <Image fill src={project.image} alt={project.alt}
                     sizes={!indexPage || index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
-                </div>
+                </ProjectParallax>
                 <div className={styles.copy}>
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
                   <h3 className={styles.title}>{project.name}</h3>
