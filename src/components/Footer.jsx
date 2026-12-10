@@ -27,10 +27,7 @@ export default function Footer() {
             ))}
           </nav>
         </div>
-        <div className={`mt-16 flex flex-col gap-2 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between ${styles.copyright}`}>
-          <p>© {new Date().getFullYear()} Chris Cruz. All rights reserved.</p>
-          <p>Designed &amp; developed by <span className="font-semibold">Chris Cruz.</span></p>
-        </div>
+        <p className={`mt-16 text-xs leading-relaxed text-left ${styles.copyright}`}>© {new Date().getFullYear()} Chris Cruz. All rights reserved. Designed &amp; developed by <span className="font-semibold">Chris Cruz.</span></p>
       </div>
     </footer>
   );

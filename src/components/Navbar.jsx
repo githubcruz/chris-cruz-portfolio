@@ -34,12 +34,12 @@ function SidebarClock() {
  const date = now ? pacificDate.format(now) : "Pacific Time";
  const time = now ? pacificTime.format(now) : "—";
  return (
-  <div className="mt-1 border-t border-[#e9e9ed] px-3 pt-3 pb-1 text-[11px] leading-5 text-[#526174] group-data-[collapsed=true]/side:px-0" title={date + " · " + time + " PT"}>
-   <div className="flex items-center gap-2 group-data-[collapsed=true]/side:justify-center">
+  <div className="portfolio-sidebar-clock" title={date + " · " + time + " PT"}>
+   <div className="portfolio-sidebar-meta-row">
     <LuCalendarDays className="size-[15px] shrink-0" aria-hidden="true"/>
     <span className="whitespace-nowrap group-data-[collapsed=true]/side:hidden">{date}</span>
    </div>
-   <div className="mt-1 flex items-center gap-2 group-data-[collapsed=true]/side:flex-col group-data-[collapsed=true]/side:gap-0">
+   <div className="portfolio-sidebar-meta-row portfolio-sidebar-time-row">
     <LuClock3 className="size-[15px] shrink-0" aria-hidden="true"/>
     <time dateTime={now?.toISOString()} className="whitespace-nowrap tabular-nums group-data-[collapsed=true]/side:text-[9px]">{time}<span className="ml-1 group-data-[collapsed=true]/side:block group-data-[collapsed=true]/side:ml-0 group-data-[collapsed=true]/side:text-center">PT</span></time>
    </div>
@@ -81,9 +81,9 @@ export default function Navbar() {
      </Link>
     ))}
    </div>
-   <div className="mt-auto hidden shrink-0 lg:block">
+   <div className="portfolio-sidebar-meta">
     <SidebarClock/>
-    <div className="portfolio-sidebar-status" title="Always designing" aria-label="Always designing"><span className="portfolio-sidebar-status-dot" aria-hidden="true"/><span className="portfolio-sidebar-status-label">Always designing</span></div>
+    <div className="portfolio-sidebar-status" title="Always designing" aria-label="Always designing"><span className="portfolio-sidebar-status-icon" aria-hidden="true"><span className="portfolio-sidebar-status-dot"/></span><span className="portfolio-sidebar-status-label">Always designing</span></div>
    </div>
    {/^\/(?:projects|creative)\/[^/]+\/?$/.test(pathname) && <ReadingProgress key={pathname}/>}
   </nav>

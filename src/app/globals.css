@@ -32,10 +32,10 @@ html, body {
    Keep the original dark canvas on admin/access pages and preserve native bounce.
    Browsers may show only the solid color during native overscroll. */
 html:has(main.portfolio-light), body:has(main.portfolio-light) {
-  background-color: #F4F6F8;
+  background-color: #F5FAFF;
 }
 html:has(main.portfolio-light) {
-  background-image: radial-gradient(ellipse at 50% 0%, #FAFCFE 0%, transparent 68%);
+  background-image: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, transparent 68%);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -894,16 +894,41 @@ html::-webkit-scrollbar-track { background: transparent; }
   transition:height .28s cubic-bezier(.2,.75,.25,1),left .32s cubic-bezier(.22,1,.36,1);
  }
  html:has(main.portfolio-light > nav.portfolio-sidebar[data-collapsed="true"]) .portfolio-edge-reveal { left:72px; }
- .portfolio-edge-top { top:0; background:linear-gradient(to bottom,#eef2f6 0%,rgba(250,252,254,.98) 65%,rgba(255,255,255,0) 100%); }
- .portfolio-edge-bottom { bottom:0; background:linear-gradient(to top,#eef2f6 0%,rgba(250,252,254,.98) 65%,rgba(255,255,255,0) 100%); }
+ .portfolio-edge-top { top:0; background:linear-gradient(to bottom,rgba(207,230,255,.8) 0%,rgba(245,250,255,.94) 55%,rgba(255,255,255,0) 100%); }
+ .portfolio-edge-bottom { bottom:0; background:linear-gradient(to top,rgba(207,230,255,.8) 0%,rgba(245,250,255,.94) 55%,rgba(255,255,255,0) 100%); }
  .portfolio-edge-waves { position:absolute; inset:0; width:100%; height:100%; opacity:.65; }
- .portfolio-edge-top .portfolio-edge-waves { animation:portfolio-edge-drift 5s ease-in-out infinite alternate; }
- .portfolio-edge-bottom .portfolio-edge-waves { animation:portfolio-edge-drift 5s ease-in-out infinite alternate-reverse; }
+ .portfolio-edge-top[data-active] .portfolio-edge-waves { animation:portfolio-edge-drift 3s ease-in-out infinite alternate; }
+ .portfolio-edge-bottom[data-active] .portfolio-edge-waves { animation:portfolio-edge-drift 3s ease-in-out infinite alternate-reverse; }
  .portfolio-edge-mark {
   position:relative; width:30px; height:30px; flex-shrink:0;
   background:url('/brand-mark-preview.svg') center/contain no-repeat;
-  filter:grayscale(1); opacity:.3;
+  opacity:.35;
  }
  @keyframes portfolio-edge-drift { from { transform:translateX(-10px) scale(1.06); } to { transform:translateX(10px) scale(1.06); } }
 }
 @media print { .portfolio-edge-reveal { display:none!important; } }
+
+/* Consistent three-row rhythm for the desktop date, time and status. */
+.portfolio-sidebar-meta { display:none; }
+@media (min-width:1024px) {
+ .portfolio-sidebar-meta { display:grid; gap:8px; margin-top:auto; flex-shrink:0; padding:12px 12px 0; border-top:1px solid #e9e9ed; color:#526174; font-size:11px; line-height:16px; }
+ .portfolio-sidebar-clock { display:grid; gap:8px; }
+ .portfolio-sidebar-meta-row, .portfolio-sidebar .portfolio-sidebar-status { display:flex; align-items:center; gap:8px; min-height:16px; padding:0; margin:0; color:inherit; font-size:inherit; line-height:inherit; }
+ .portfolio-sidebar-status-icon { display:grid; place-items:center; width:15px; height:15px; flex-shrink:0; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-meta { padding-inline:0; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-meta-row { justify-content:center; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-time-row { flex-direction:column; gap:2px; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-status { padding:0; }
+}
+/* Low-contrast moving blue digit field, visible only during edge reveal. */
+@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ .portfolio-edge-digits { position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:3px; color:#0072ff; opacity:.3; font:9px/10px ui-monospace,SFMono-Regular,monospace; white-space:nowrap; mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+ .portfolio-edge-digit-row { display:flex; gap:18px; width:max-content; }
+ .portfolio-edge-digit-row:nth-child(even) { margin-left:-36px; }
+ .portfolio-edge-reveal[data-active] .portfolio-edge-digit-row { animation:portfolio-edge-digit-drift 3.6s linear infinite alternate; animation-delay:var(--digit-delay); }
+ .portfolio-edge-reveal[data-active] .portfolio-edge-digit-row:nth-child(even) { animation-direction:alternate-reverse; }
+ .portfolio-edge-reveal[data-active] .portfolio-edge-digit-row span { animation:portfolio-edge-digit-shimmer 1.7s ease-in-out infinite alternate; animation-delay:var(--group-delay); }
+ @keyframes portfolio-edge-digit-drift { from { transform:translateX(-90px); } to { transform:translateX(0); } }
+ @keyframes portfolio-edge-digit-shimmer { 0%,100% {opacity:.38} 30%,65% {opacity:1} 48% {opacity:.58} }
+ .portfolio-edge-mark { z-index:1; }
+}
