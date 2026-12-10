@@ -954,3 +954,25 @@ html::-webkit-scrollbar-track { background: transparent; }
 @media (prefers-reduced-motion:reduce) {
  nav.portfolio-sidebar { transition:none!important; }
 }
+
+/* Hairline separation on the expanded white desktop navigation.
+   An inset pseudo-element avoids changing the stable content gutter. */
+@media (min-width:1024px) {
+ nav.portfolio-sidebar::after {
+  content:"";
+  position:absolute;
+  inset:0 0 0 auto;
+  width:1px;
+  background:#E8EAED;
+  opacity:1;
+  pointer-events:none;
+  transition:opacity .32s cubic-bezier(.22,1,.36,1);
+ }
+ nav.portfolio-sidebar[data-collapsed="true"]::after { opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+ nav.portfolio-sidebar::after { transition:none; }
+}
+@media (forced-colors:active) {
+ nav.portfolio-sidebar::after { background:CanvasText; }
+}
