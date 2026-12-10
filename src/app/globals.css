@@ -800,14 +800,14 @@ html::-webkit-scrollbar-track { background: transparent; }
  main:has(> .portfolio-sidebar) {
   --portfolio-nav-width: 220px;
   padding-inline-start: var(--portfolio-nav-width);
-  transition: padding-inline-start .32s cubic-bezier(.22,1,.36,1);
+  /* Reserve a stable gutter so scroll-triggered expansion never reflows artwork. */
  }
- main:has(> .portfolio-sidebar[data-collapsed="true"]) { --portfolio-nav-width: 72px; }
+ main:has(> .portfolio-sidebar[data-collapsed="true"]) { --portfolio-nav-width: 220px; }
  nav.portfolio-sidebar, .portfolio-light nav.portfolio-sidebar[aria-label="Main navigation"] {
-  inset: 0 auto 0 0; width: var(--portfolio-nav-width,220px);
+  inset: 0 auto 0 0; width: 220px;
   display: flex; flex-direction: column; align-items: stretch;
   padding: 22px 12px 18px;
-  background: #fafafa; border: 0; border-right: 1px solid #e9e9ed;
+  background: #fff; border: 0;
   backdrop-filter: none; -webkit-backdrop-filter: none;
   transition: width .32s cubic-bezier(.22,1,.36,1);
  }
@@ -823,8 +823,10 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-dock-label { display: none; }
  .portfolio-sidebar-status { display: flex; align-items: center; gap: 9px; padding: 12px; margin-top: auto; color: #65707d; font-size: 11px; white-space: nowrap; }
  .portfolio-sidebar-status-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #25a86b; flex-shrink: 0; box-shadow: 0 0 0 3px #e4f4eb; }
- .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-brand { flex-direction: column; padding: 0; }
- .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-links { margin-top: 30px; }
+ .portfolio-light nav.portfolio-sidebar[aria-label="Main navigation"][data-collapsed="true"], nav.portfolio-sidebar[data-collapsed="true"] { width:72px; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-brand { justify-content:center; padding:0; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-toggle { position:absolute; top:68px; left:18px; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-links { margin-top:62px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-item { justify-content: center; padding: 0; }
  .portfolio-sidebar[data-collapsed="true"] :is(.portfolio-sidebar-label,.portfolio-sidebar-status-label) { display: none; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-status { justify-content: center; padding: 12px 0; }
@@ -894,7 +896,7 @@ html::-webkit-scrollbar-track { background: transparent; }
   overflow:hidden; pointer-events:none; user-select:none;
   transition:height .28s cubic-bezier(.2,.75,.25,1),left .32s cubic-bezier(.22,1,.36,1);
  }
- html:has(main.portfolio-light > nav.portfolio-sidebar[data-collapsed="true"]) .portfolio-edge-reveal { left:72px; }
+ /* The content gutter stays fixed when the sidebar collapses. */
  .portfolio-edge-top { top:0; background:linear-gradient(to bottom,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
  .portfolio-edge-bottom { bottom:0; background:linear-gradient(to top,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
  .portfolio-edge-mark {
@@ -934,4 +936,23 @@ html::-webkit-scrollbar-track { background: transparent; }
 @media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
  .portfolio-edge-top .portfolio-edge-digits { mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,#000 0%,#000 28%,transparent 100%); mask-composite:intersect; }
  .portfolio-edge-bottom .portfolio-edge-digits { mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(to top,#000 0%,#000 28%,transparent 100%); mask-composite:intersect; }
+}
+
+/* Adaptive navigation: stable desktop content, a scroll-aware mobile dock. */
+@media (min-width:1024px) {
+ .portfolio-sidebar { overflow:visible; }
+ .portfolio-sidebar-label { overflow:hidden; text-overflow:clip; }
+ .portfolio-sidebar-meta { border-top:0; }
+}
+@media (max-width:1023px) {
+ nav.portfolio-sidebar, .portfolio-light nav.portfolio-sidebar[aria-label="Main navigation"] {
+  transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .24s ease;
+ }
+ nav.portfolio-sidebar[data-dock-hidden="true"]:not(:focus-within), .portfolio-light nav.portfolio-sidebar[data-dock-hidden="true"]:not(:focus-within) {
+  transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom,0px)));
+  opacity:0; pointer-events:none;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ nav.portfolio-sidebar { transition:none!important; }
 }

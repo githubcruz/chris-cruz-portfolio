@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LuHouse, LuLayers, LuPalette, LuUserRound, LuMail, LuPanelLeftClose, LuPanelLeftOpen, LuCalendarDays, LuClock3 } from "react-icons/lu";
 import ReadingProgress from "./ReadingProgress";
@@ -48,18 +48,73 @@ function SidebarClock() {
 
 export default function Navbar() {
  const pathname = usePathname() || "/";
- const [collapsed, setCollapsed] = useState(false);
+ const navRef = useRef(null);
+ const [scrollCollapsed, setScrollCollapsed] = useState(false);
+ const [hovered, setHovered] = useState(false);
+ const [keyboardFocus, setKeyboardFocus] = useState(false);
+ const [dockHidden, setDockHidden] = useState(false);
+ const collapsed = scrollCollapsed && !hovered && !keyboardFocus;
  useEffect(() => {
-  try { setCollapsed(sessionStorage.getItem("portfolio-nav-collapsed") === "true"); } catch {}
- }, []);
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let last = Math.max(0, window.scrollY);
+  let travel = 0;
+  let direction = 0;
+  let raf = 0;
+  const reset = () => {
+   last = Math.max(0, window.scrollY);
+   travel = 0; direction = 0;
+   setScrollCollapsed(false); setDockHidden(false); setHovered(false);
+  };
+  const update = () => {
+   raf = 0;
+   const root = document.scrollingElement || document.documentElement;
+   const max = Math.max(0,root.scrollHeight - root.clientHeight);
+   const y = Math.max(0, Math.min(max, window.scrollY));
+   const delta = y - last;
+   last = y;
+   if (reduce.matches) return;
+   const editing = document.activeElement?.matches("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
+   if (y <= 48 || (!desktop.matches && (y >= max - 24 || editing))) {
+    travel = 0; direction = 0;
+    setScrollCollapsed(false); setDockHidden(false);
+    return;
+   }
+   if (!delta) return;
+   const sign = Math.sign(delta);
+   if (sign !== direction) { travel = 0; direction = sign; }
+   travel += Math.abs(delta);
+   if (travel < (sign > 0 ? 56 : 30)) return;
+   travel = 0;
+   if (desktop.matches) { setScrollCollapsed(sign > 0); setDockHidden(false); }
+   else { setDockHidden(sign > 0); setScrollCollapsed(false); }
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+  reset();
+  window.addEventListener("scroll",schedule,{passive:true});
+  desktop.addEventListener("change",reset);
+  reduce.addEventListener("change",reset);
+  return () => {
+   if (raf) cancelAnimationFrame(raf);
+   window.removeEventListener("scroll",schedule);
+   desktop.removeEventListener("change",reset);
+   reduce.removeEventListener("change",reset);
+  };
+ },[pathname]);
  function toggleSidebar() {
-  const next = !collapsed;
-  setCollapsed(next);
-  try { sessionStorage.setItem("portfolio-nav-collapsed", String(next)); } catch {}
+  setScrollCollapsed(!collapsed);
+  setHovered(false);
+  setKeyboardFocus(false);
+ }
+ function handlePointerEnter(event) {
+  if (event.pointerType === "mouse" && window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)").matches) setHovered(true);
  }
  const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href + "/")) || (href === "/projects" && pathname.startsWith("/project/"));
  return (
-  <nav aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed}>
+  <nav ref={navRef} aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed} data-dock-hidden={dockHidden}
+   onPointerEnter={handlePointerEnter} onPointerLeave={()=>setHovered(false)}
+   onFocusCapture={event=>{ if (event.target.matches(":focus-visible") && !event.target.closest(".portfolio-sidebar-toggle")) setKeyboardFocus(true); }}
+   onBlurCapture={event=>{ if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
    <div className="portfolio-sidebar-brand">
     <Link href="/" className="portfolio-home-link portfolio-sidebar-logo" aria-label="Chris Cruz — home">
      <span className="portfolio-nav-mark relative block h-9 w-9 shrink-0" aria-hidden="true">
