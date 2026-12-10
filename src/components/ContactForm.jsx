@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { LuMail, LuSend, LuCheck } from "react-icons/lu";
+import styles from "./ContactForm.module.css";
 
 const FORM_ENDPOINT = "https://formspree.io/f/moewjkla";
 const EMPTY = { name: "", email: "", message: "" };
@@ -78,8 +79,13 @@ export default function ContactForm({ email }) {
    </div>
    <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
     <span className="text-xs text-[#596575]">All fields are required.</span>
-    <button type="submit" disabled={sending} className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#005FCC] px-6 py-3 text-sm font-bold text-[#fff] transition-colors hover:bg-[#004DAA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF] disabled:opacity-60">
-     {sending ? "Sending…" : "Send message"}<LuSend size={16} aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-0.5"/>
+    <button type="submit" disabled={sending || status === "sent"} className={styles.sendButton} data-state={status} aria-busy={sending}>
+     <span>{sending ? "Sending…" : status === "sent" ? "Message sent" : "Send message"}</span>
+     <span className={styles.iconSlot} aria-hidden="true">
+      {status === "sent" ? <LuCheck size={17} className={styles.check}/> : (
+       <LuSend size={17} className={sending ? styles.launch : styles.plane}/>
+      )}
+     </span>
     </button>
    </div>
    {status === "sent" && <p role="status" className="mt-4 flex items-center gap-2 text-sm font-medium text-[#167044]"><LuCheck size={17} aria-hidden="true"/>Message sent. Thank you for reaching out!</p>}
