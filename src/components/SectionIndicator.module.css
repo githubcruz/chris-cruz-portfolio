@@ -17,7 +17,3 @@
 .count { font-size:9px; font-variant-numeric:tabular-nums; letter-spacing:-.025em; margin-top:7px; white-space:nowrap; }
 @media (prefers-reduced-motion:reduce) { .dot,.tooltip { transition:none; } }
 @media (max-width:1023px), (pointer:coarse), (forced-colors:active), print { .rail { display:none!important; } }
-@media (min-width:1024px) and (pointer:fine) and (forced-colors:none) {
- :global(html[data-section-rail="true"]) { scrollbar-width:none; }
- :global(html[data-section-rail="true"]::-webkit-scrollbar) { display:none; }
-}
