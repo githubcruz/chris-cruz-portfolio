@@ -1,7 +1,7 @@
 .track {
- position:absolute;
- top:100%;
- left:0;
+ position:fixed;
+ top:0;
+ left:var(--portfolio-nav-width,0px);
  right:0;
  height:2px;
  pointer-events:none;
@@ -15,3 +15,8 @@
  transform:scaleX(var(--reading-progress,0));
 }
 @media print { .track { display:none; } }
+
+/* The dock's glass transform creates a containing block on mobile. */
+@media (max-width: 1023px) {
+ .track { position:absolute; top:-5px; left:18px; right:18px; border-radius:999px; overflow:hidden; }
+}
