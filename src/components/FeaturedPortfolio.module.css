@@ -30,3 +30,24 @@
  .projectLink:hover img { transform:scale(1.025); }
 }
 .arrow { display:inline-block; margin-left:.18rem; vertical-align:-.1em; }
+
+
+/* Homepage editorial project list. Keep the dedicated Work index unchanged. */
+.editorial {
+ grid-template-columns:minmax(0,1fr);
+ gap:clamp(2.5rem,5vw,4.5rem);
+}
+.editorial .projectLink { gap:1.25rem; }
+.editorial .copy { min-width:0; }
+@media (min-width:960px) {
+ .editorial .projectLink {
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(1.5rem,4vw,3.5rem);
+ }
+ .editorial .card:nth-child(even) .projectLink {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);
+ }
+ .editorial .card:nth-child(even) .media { grid-column:2; grid-row:1; }
+ .editorial .card:nth-child(even) .copy { grid-column:1; grid-row:1; }
+}

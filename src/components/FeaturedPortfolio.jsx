@@ -50,13 +50,13 @@ export default function FeaturedPortfolio({indexPage=false}) {
           </div>
           {!indexPage && <PortfolioMagnet><Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link></PortfolioMagnet>}
         </header>
-        <div className={styles.grid}>
+        <div className={`${styles.grid}${indexPage ? "" : " "+styles.editorial}`}>
           {entries.map((project, index) => (
             <ProjectReveal key={project.href} className={index === 0 ? styles.featured : styles.card} delay={index === 2 ? 90 : 0}>
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
                 <div className={styles.media}>
                   <Image fill src={project.image} alt={project.alt}
-                    sizes={index === 0 ? "(min-width: 1280px) 760px, (min-width: 960px) 60vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
+                    sizes={!indexPage || index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
                 </div>
                 <div className={styles.copy}>
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
