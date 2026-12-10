@@ -16,13 +16,18 @@ export default function ContactForm({ email }) {
  const [error, setError] = useState("");
  const set = (key) => (event) => {
   setValues(current => ({ ...current, [key]: event.target.value }));
-  if (status === "sent") setStatus("idle");
+  if (status === "sent" || status === "error") { setStatus("idle"); setError(""); }
  };
  const directEmail = "mailto:" + email + "?subject=" + encodeURIComponent("Portfolio inquiry" + (values.name.trim() ? " from " + values.name.trim() : "")) + "&body=" + encodeURIComponent(values.message + "\n\nFrom: " + values.name + "\nEmail: " + values.email);
 
  async function submit(event) {
   event.preventDefault();
   if (busy.current) return;
+  if (!values.name.trim() || !values.email.trim() || !values.message.trim()) {
+   setError("Please complete all fields before sending.");
+   setStatus("error");
+   return;
+  }
   busy.current = true;
   setStatus("sending");
   setError("");
@@ -79,12 +84,10 @@ export default function ContactForm({ email }) {
    </div>
    <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
     <span className="text-xs text-[#596575]">All fields are required.</span>
-    <button type="submit" disabled={sending || status === "sent"} className={styles.sendButton} data-state={status} aria-busy={sending}>
+    <button type="submit" disabled={sending} className={`group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#005FCC] px-6 py-3 text-sm font-bold text-[#fff] transition-colors hover:bg-[#004DAA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF] ${styles.sendButton}`} data-state={status} aria-busy={sending}>
      <span>{sending ? "Sending…" : status === "sent" ? "Message sent" : "Send message"}</span>
      <span className={styles.iconSlot} aria-hidden="true">
-      {status === "sent" ? <LuCheck size={17} className={styles.check}/> : (
-       <LuSend size={17} className={sending ? styles.launch : styles.plane}/>
-      )}
+      {sending ? <span className={styles.spinner}/> : status === "sent" ? <LuCheck size={16} className={styles.check}/> : <LuSend size={16} className={styles.plane}/>}
      </span>
     </button>
    </div>
