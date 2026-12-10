@@ -1,0 +1,27 @@
+/* Suppress the old whole-heading entrance while keeping its typography. */
+:global(.portfolio-light) .heading:global(.hero-entrance-title) {
+ animation: none;
+}
+.word {
+ display:inline-block;
+ white-space:nowrap;
+ vertical-align:baseline;
+}
+.accent {
+ color:#0072ff;
+ -webkit-text-fill-color:#0072ff;
+}
+@media (prefers-reduced-motion:no-preference) {
+ .word {
+  animation:motion-blur-reveal 900ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay:var(--word-delay,0ms);
+ }
+}
+@keyframes motion-blur-reveal {
+ from { opacity:0; filter:blur(8px); transform:translateY(16px); }
+ 60% { opacity:1; }
+ to { opacity:1; filter:blur(0); transform:translateY(0); }
+}
+@media print {
+ .word { animation:none !important; filter:none !important; opacity:1 !important; transform:none !important; }
+}

@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import HeadlineStroke from "@/components/HeadlineStroke";
+import HeroMotionHeadline from "./HeroMotionHeadline";
+import motionStyles from "./HeroMotionHeadline.module.css";
 import HeroCircularGallery from "./HeroCircularGallery";
 import PortfolioMagnet from "./PortfolioMagnet";
 
@@ -29,8 +30,8 @@ export default function Hero() {
           <p className="portfolio-eyebrow text-[#005FCC] mb-5 sm:mb-6 hero-entrance-label">
             Senior Product &amp; Visual Designer
           </p>
-          <h1 className="portfolio-page-title text-white mb-5 sm:mb-7 hero-entrance-title hero-geist-title" style={{ textAlign: "left", textWrap: "pretty" }}>
-            Designing at the intersection of technology and <HeadlineStroke text="human experience."/>
+          <h1 className={`portfolio-page-title text-white mb-5 sm:mb-7 hero-entrance-title hero-geist-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
+            <HeroMotionHeadline text="Designing at the intersection of technology and" accent="human experience."/>
           </h1>
           <p className="text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
             Multidisciplinary designer with 6+ years of experience at Meta, simplifying complex problems through product design, scalable systems, and creative technology.
