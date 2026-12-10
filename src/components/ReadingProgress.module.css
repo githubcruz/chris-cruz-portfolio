@@ -15,3 +15,8 @@
  transform:scaleX(var(--reading-progress,0));
 }
 @media print { .track { display:none; } }
+
+/* The dock's glass transform creates a containing block on mobile. */
+@media (max-width: 1023px) {
+ .track { position:absolute; top:-5px; left:18px; right:18px; border-radius:999px; overflow:hidden; }
+}
