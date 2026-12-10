@@ -28,6 +28,18 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Match the browser's elastic overscroll canvas to the light portfolio.
+   Keep the original dark canvas on admin/access pages and preserve native bounce.
+   Browsers may show only the solid color during native overscroll. */
+html:has(main.portfolio-light), body:has(main.portfolio-light) {
+  background-color: #F4F6F8;
+}
+html:has(main.portfolio-light) {
+  background-image: radial-gradient(ellipse at 50% 0%, #FAFCFE 0%, transparent 68%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 /* A quiet scrollbar still shows readers where they are on long case studies. */
 html {
   scrollbar-width: thin;
