@@ -61,6 +61,7 @@
  }
  @media (prefers-reduced-motion:no-preference) {
   .word .maskedAccent,
+  .splitWord .maskedAccent,
   .reveal[data-motion-enter="true"] .maskedAccent { animation:hero-mask-flow 3.8s ease-in-out 1.5s 1 both; }
  }
  .maskedAccent::selection { color:#0054c7; -webkit-text-fill-color:#0054c7; background:#dbeafe; }
@@ -71,4 +72,33 @@
 }
 @media (forced-colors:active), print {
  .maskedAccent { background:none; color:inherit; -webkit-text-fill-color:currentColor; animation:none !important; }
+}
+
+/* Homepage-only Split Text trial. Matching negative margins preserve
+   the original word metrics, with room for glyph descenders. */
+.splitClip {
+ display:inline-block;
+ vertical-align:baseline;
+ white-space:nowrap;
+}
+.splitWord { display:inline-block; }
+@media (prefers-reduced-motion:no-preference) {
+ .splitClip {
+  overflow:clip;
+  overflow-clip-margin:.12em;
+  padding-block:.08em;
+  margin-block:-.08em;
+ }
+ .splitWord {
+  animation:split-word-rise 650ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay:var(--word-delay,0ms);
+ }
+}
+@keyframes split-word-rise {
+ from { opacity:.25; transform:translateY(105%); }
+ to { opacity:1; transform:translateY(0); }
+}
+@media print {
+ .splitClip { overflow:visible !important; }
+ .splitWord { animation:none !important; transform:none !important; opacity:1 !important; }
 }
