@@ -815,9 +815,6 @@ html::-webkit-scrollbar-track { background: transparent; }
  }
  .portfolio-sidebar-brand { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px; }
  .portfolio-sidebar-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; }
- .portfolio-sidebar-toggle { display: grid; place-items: center; width: 36px; height: 36px; color: #667180; background: transparent; border: 0; border-radius: 10px; flex-shrink: 0; }
- .portfolio-sidebar-toggle:hover { color: #25303b; background: #eeeff1; }
- .portfolio-sidebar-toggle svg { width: 19px; height: 19px; }
  .portfolio-sidebar-links { flex-direction: column; gap: 5px; margin-top: 62px; overflow-y: auto; padding: 3px; }
  .portfolio-sidebar-item { min-height: 46px; padding: 0 12px; gap: 12px; font-size: 13px; font-weight: 500; }
  .portfolio-sidebar-label { white-space: nowrap; }
@@ -827,7 +824,6 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-sidebar-status-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #25a86b; flex-shrink: 0; box-shadow: 0 0 0 3px #e4f4eb; }
  .portfolio-light nav.portfolio-sidebar[aria-label="Main navigation"][data-collapsed="true"], nav.portfolio-sidebar[data-collapsed="true"] { width:72px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-brand { justify-content:center; padding:0; }
- .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-toggle { position:absolute; top:68px; left:18px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-links { margin-top:62px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-item { justify-content: center; padding: 0; }
  .portfolio-sidebar[data-collapsed="true"] :is(.portfolio-sidebar-label,.portfolio-sidebar-status-label) { display: none; }
