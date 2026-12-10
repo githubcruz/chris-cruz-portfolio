@@ -119,7 +119,7 @@ export default function Navbar() {
    </div>
    <div id="portfolio-destinations" className="portfolio-sidebar-links">
     {LINKS.map(({ label, short, href, icon: Icon }) => (
-     <Link key={href} href={href} aria-label={label} aria-current={isActive(href) ? "page" : undefined} title={label} className="portfolio-sidebar-item">
+     <Link key={href} href={href} aria-label={label} aria-current={isActive(href) ? "page" : undefined} className="portfolio-sidebar-item">
       <span className="portfolio-sidebar-icon"><Icon aria-hidden="true"/></span>
       <span className="portfolio-sidebar-label">{label}</span>
       <span className="portfolio-dock-label" aria-hidden="true">{short}</span>

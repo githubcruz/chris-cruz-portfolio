@@ -784,7 +784,7 @@ html::-webkit-scrollbar-track { background: transparent; }
 .portfolio-sidebar-item {
  display: flex; align-items: center; text-decoration: none;
  color: #4a5563; border-radius: 14px; min-width: 0;
- transition: color .18s ease, background .18s ease, transform .18s ease;
+ transition: color .2s ease, background .2s ease, transform .18s ease;
 }
 .portfolio-sidebar-icon { display: grid; place-items: center; flex-shrink: 0; }
 .portfolio-sidebar-icon svg { width: 20px; height: 20px; stroke-width: 1.75; }
@@ -794,10 +794,11 @@ html::-webkit-scrollbar-track { background: transparent; }
 }
 .portfolio-sidebar-item[aria-current="page"] .portfolio-sidebar-icon { color: #526b85; }
 .portfolio-sidebar-item:active { transform: scale(.95); }
+/* Blue is an interaction cue; the current destination stays neutral. */
 @media (hover: hover) {
- .portfolio-sidebar-item:hover, .portfolio-light .portfolio-sidebar-item:hover { color: #25303b; background: #f0f1f3; }
- .portfolio-sidebar-item[aria-current="page"]:hover { background: #e4e7eb; }
+ .portfolio-light .portfolio-sidebar-item:not([aria-current="page"]):hover { color:#005FCC; background:#EFF6FF; }
 }
+.portfolio-light .portfolio-sidebar-item:not([aria-current="page"]):focus-visible { color:#005FCC; background:#EFF6FF; }
 @media (min-width: 1024px) {
  main:has(> .portfolio-sidebar) {
   --portfolio-nav-width: 220px;
