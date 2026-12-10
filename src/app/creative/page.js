@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
 import CreativeArtwork from "@/components/CreativeArtwork";
+import ProjectReveal from "@/components/ProjectReveal";
 import {creativeProjects} from "@/data/creativeProjects";
 import {creativeMedia, creativeHighlights} from "@/data/creativeMedia";
 
@@ -23,7 +24,7 @@ function ArtworkPreview({project}) {
 
 function FeaturedProject({project}) {
   return (
-    <article className="grid gap-9 border-b border-[#DFE5EA] py-14 lg:grid-cols-[minmax(240px,.52fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
+    <ProjectReveal className="grid gap-9 border-b border-[#DFE5EA] py-14 lg:grid-cols-[minmax(240px,.52fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
       <div className="lg:pt-5">
         <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.15em] text-[#0072FF]">{project.category}</p>
         <h2 className="max-w-[520px] text-[clamp(2.45rem,4.7vw,4.8rem)] font-bold leading-[1.05] tracking-[-.055em]">{project.title}</h2>
@@ -34,12 +35,12 @@ function FeaturedProject({project}) {
       <Link href={`/creative/${project.slug}`} aria-label={`Explore all ${project.title} visual work`} className="block transition-transform duration-300 hover:-translate-y-1">
         <ArtworkPreview project={project}/>
       </Link>
-    </article>
+    </ProjectReveal>
   );
 }
-function ProjectCard({project}) {
+function ProjectCard({project,index=0}) {
   return (
-    <article className="group min-w-0">
+    <ProjectReveal className="group min-w-0" delay={(index % 3) * 65}>
       <Link href={`/creative/${project.slug}`} className="block">
         <ArtworkPreview project={project}/>
         <div className="mt-5 flex items-start justify-between gap-3">
@@ -52,7 +53,7 @@ function ProjectCard({project}) {
         <p className="mt-3 text-sm leading-[1.8] text-[#596875]">{project.intro}</p>
         <p className="mt-3 text-xs font-medium text-[#8B98A2]">{(creativeMedia[project.slug]??[]).length} artwork images & concept applications</p>
       </Link>
-    </article>
+    </ProjectReveal>
   );
 }
 
@@ -78,7 +79,7 @@ export default function CreativePage() {
             <p className="text-sm text-[#75828D]">{creativeProjects.length} projects · {creativeProjects.reduce((count,project)=>count+(creativeMedia[project.slug]??[]).length,0)} artwork images & concepts</p>
           </div>
           <div className="grid grid-cols-1 gap-x-7 gap-y-16 sm:grid-cols-2 xl:grid-cols-3">
-            {creativeProjects.slice(2).map(project=><ProjectCard key={project.slug} project={project}/>)}
+            {creativeProjects.slice(2).map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
           </div>
         </section>
         <div className="mt-24 border-t border-[#DFE5EA] pt-10">

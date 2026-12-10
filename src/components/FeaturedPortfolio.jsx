@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./FeaturedPortfolio.module.css";
 import HeadlineStroke from "./HeadlineStroke";
 import PortfolioMagnet from "./PortfolioMagnet";
+import ProjectReveal from "./ProjectReveal";
 
 const projects = [
   {
@@ -51,7 +52,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
         </header>
         <div className={styles.grid}>
           {entries.map((project, index) => (
-            <article key={project.href} className={index === 0 ? styles.featured : styles.card}>
+            <ProjectReveal key={project.href} className={index === 0 ? styles.featured : styles.card} delay={index === 2 ? 90 : 0}>
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
                 <div className={styles.media}>
                   <Image fill src={project.image} alt={project.alt}
@@ -64,7 +65,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
                   <div className={styles.action} aria-hidden="true"><PortfolioMagnet>View case study <Arrow/></PortfolioMagnet></div>
                 </div>
               </Link>
-            </article>
+            </ProjectReveal>
           ))}
         </div>
         <div className={styles.more}>
