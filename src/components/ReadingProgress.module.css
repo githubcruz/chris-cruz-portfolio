@@ -1,7 +1,7 @@
 .track {
- position:absolute;
- top:100%;
- left:0;
+ position:fixed;
+ top:0;
+ left:var(--portfolio-nav-width,0px);
  right:0;
  height:2px;
  pointer-events:none;
