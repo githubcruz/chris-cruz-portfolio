@@ -565,16 +565,18 @@ html::-webkit-scrollbar-track { background: transparent; }
   }
 }
 
-/* Shared homepage hero and contact headline scale; other pages unchanged. */
-.portfolio-light .portfolio-page-title.hero-geist-title {
+/* Primary page titles use the homepage's responsive scale on every portfolio route.
+   Preserve secondary section headings and existing per-page weight/letter spacing. */
+.portfolio-light :is(h1.portfolio-page-title, .portfolio-page-title.hero-geist-title) {
   font-size: clamp(2rem, 9.75vw, 2.375rem);
   line-height: 1.08;
+}
+.portfolio-light .portfolio-page-title.hero-geist-title {
   font-weight: 600;
   letter-spacing: -.055em;
 }
-
 @media (min-width: 640px) {
-  .portfolio-light .portfolio-page-title.hero-geist-title {
+  .portfolio-light :is(h1.portfolio-page-title, .portfolio-page-title.hero-geist-title) {
     font-size: clamp(2.375rem, 5.4vw, 4.25rem);
     line-height: 1.04;
   }
