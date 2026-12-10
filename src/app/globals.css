@@ -860,3 +860,9 @@ html::-webkit-scrollbar-track { background: transparent; }
  main:has(> .portfolio-sidebar) { padding-inline-start: 0 !important; padding-bottom: 0 !important; }
  nav.portfolio-sidebar { display: none !important; }
 }
+
+/* Native scroll remains enabled; replace its visible desktop thumb only with an active section rail. */
+@media (min-width:1024px) and (pointer:fine) and (forced-colors:none) {
+ html[data-section-rail="true"] { scrollbar-width:none; }
+ html[data-section-rail="true"]::-webkit-scrollbar { display:none; }
+}
