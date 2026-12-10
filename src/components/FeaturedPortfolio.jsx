@@ -47,7 +47,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
         <header className={styles.header}>
           <div>
             <p className={styles.label}>Portfolio / 01–03</p>
-            <Heading id="selected-work-heading" className={styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Selected" accent="work." variant="section" onScroll/>}</Heading>
+            <Heading id="selected-work-heading" className={indexPage ? `${styles.heading} portfolio-page-title` : styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Selected" accent="work." variant="section" onScroll/>}</Heading>
           </div>
           {!indexPage && <PortfolioMagnet><Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link></PortfolioMagnet>}
         </header>
