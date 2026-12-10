@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { LuMail, LuSend, LuCheck } from "react-icons/lu";
 
+const FORM_ENDPOINT = "https://formspree.io/f/moewjkla";
 const EMPTY = { name: "", email: "", message: "" };
 const field = "w-full rounded-xl border border-[#DCE3EB] bg-white px-4 py-3 text-[16px] text-[#17212B] placeholder:text-[#717B86] transition-colors focus:border-[#0072FF] focus:outline-none focus:ring-2 focus:ring-[#0072FF]/20 disabled:opacity-70";
 
@@ -25,14 +26,17 @@ export default function ContactForm({ email }) {
   setStatus("sending");
   setError("");
   try {
-   const response = await fetch("/api/contact", {
+   const data = new FormData();
+   data.set("name", values.name.trim());
+   data.set("email", values.email.trim());
+   data.set("message", values.message.trim());
+   const response = await fetch(FORM_ENDPOINT, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: values.name.trim(), email: values.email.trim(), message: values.message.trim() }),
+    headers: { Accept: "application/json" },
+    body: data,
    });
-   const result = await response.json().catch(() => ({}));
-   if (!response.ok || result.success !== true) {
-    setError(response.status === 429 ? "The daily message limit has been reached. Please email me directly." : "Your message could not be sent. Please try again or open your email app.");
+   if (!response.ok) {
+    setError(response.status === 429 ? "The message limit has been reached. Please try again later or email me directly." : "Your message could not be sent. Please try again or open your email app.");
     setStatus("error");
     return;
    }
@@ -48,7 +52,7 @@ export default function ContactForm({ email }) {
 
  const sending = status === "sending";
  return (
-  <form aria-labelledby={id+"-title"} aria-busy={sending} onSubmit={submit} className="portfolio-enter-item w-full min-w-0 rounded-[24px] border border-[#E1E7EE] bg-[#FAFCFE] p-5 sm:p-7 lg:p-8" style={{"--enter-delay":"220ms"}}>
+  <form action={FORM_ENDPOINT} method="POST" aria-labelledby={id+"-title"} aria-busy={sending} onSubmit={submit} className="portfolio-enter-item w-full min-w-0 rounded-[24px] border border-[#E1E7EE] bg-[#FAFCFE] p-5 sm:p-7 lg:p-8" style={{"--enter-delay":"220ms"}}>
    <div className="mb-6 flex items-center gap-3">
     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F2FF] text-[#005FCC]"><LuMail size={19} aria-hidden="true"/></span>
     <div>
