@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import PortfolioPageTransition from "@/components/PortfolioPageTransition";
 import SectionIndicator from "@/components/SectionIndicator";
+import OverscrollReveal from "@/components/OverscrollReveal";
 
 const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-geist-sans", display: "swap" });
 const spaceGrotesk = localFont({ src: "../components/hero-fonts/SpaceGrotesk-Variable.woff2", weight: "300 700", variable: "--font-space-heading", display: "swap" });
@@ -41,5 +42,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
- return <html lang="en" className={`${geist.variable} ${spaceGrotesk.variable} ${playfair.variable} ${sora.variable}`}><body>{children}<PortfolioPageTransition/><SectionIndicator/><Analytics/></body></html>;
+ return <html lang="en" className={`${geist.variable} ${spaceGrotesk.variable} ${playfair.variable} ${sora.variable}`}><body>{children}<PortfolioPageTransition/><SectionIndicator/><OverscrollReveal/><Analytics/></body></html>;
 }
