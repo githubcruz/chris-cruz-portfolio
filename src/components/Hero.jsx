@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import HeadlineStroke from "@/components/HeadlineStroke";
 import HeroCircularGallery from "./HeroCircularGallery";
+import PortfolioMagnet from "./PortfolioMagnet";
 
 const galleryLabels = [
   "Markt — advertising creative",
@@ -35,10 +36,10 @@ export default function Hero() {
             Multidisciplinary designer with 6+ years of experience at Meta, simplifying complex problems through product design, scalable systems, and creative technology.
           </p>
           <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-x-8 gap-y-1">
-            <a href="#work-section" className="inline-flex min-h-11 items-center gap-3 text-[#005FCC] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-xs hover:text-[#005ACC] transition-colors hero-entrance-cta focus-visible:underline underline-offset-8">
+            <PortfolioMagnet><a href="#work-section" className="inline-flex min-h-11 items-center gap-3 text-[#005FCC] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-xs hover:text-[#005ACC] transition-colors hero-entrance-cta focus-visible:underline underline-offset-8">
               Explore selected work <span aria-hidden="true" className="hero-cta-arrow">↓</span>
-            </a>
-            <a href="/resume" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-[#005FCC] hover:underline focus-visible:underline underline-offset-8">View résumé <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+            </a></PortfolioMagnet>
+            <PortfolioMagnet><a href="/resume" className="inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] font-semibold text-[#005FCC] hover:underline focus-visible:underline underline-offset-8">View résumé <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a></PortfolioMagnet>
           </div>
         </div>
         <HeroCircularGallery uploadedItems={uploadedItems} />

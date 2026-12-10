@@ -3,6 +3,7 @@ import HeadlineStroke from "@/components/HeadlineStroke";
 import { useState } from "react";
 import Link from "next/link";
 import ContactForm from "./ContactForm";
+import PortfolioMagnet from "./PortfolioMagnet";
 
 import { LuLinkedin, LuFileText, LuCopy, LuCheck } from "react-icons/lu";
 
@@ -38,12 +39,12 @@ export default function Contact({ standalone = false }) {
       Have an opportunity or a project in mind? I’d love to hear from you.
      </p>
      <div className="portfolio-enter-item mt-8 flex flex-wrap gap-3" style={{"--enter-delay":"250ms"}}>
-      <a href="https://www.linkedin.com/in/cruzchris/" target="_blank" rel="noopener noreferrer" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FF] px-6 py-3 text-sm font-semibold text-[#0072FF]">
+      <PortfolioMagnet><a href="https://www.linkedin.com/in/cruzchris/" target="_blank" rel="noopener noreferrer" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FF] px-6 py-3 text-sm font-semibold text-[#0072FF]">
        <span className="portfolio-wipe-content"><LuLinkedin size={17} aria-hidden="true"/> LinkedIn <span aria-hidden="true">↗</span></span>
-      </a>
-      <Link href="/resume" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FF] px-6 py-3 text-sm font-semibold text-[#0072FF]">
+      </a></PortfolioMagnet>
+      <PortfolioMagnet><Link href="/resume" className="portfolio-wipe-button inline-flex min-h-11 items-center justify-center rounded-full border border-[#0072FF] px-6 py-3 text-sm font-semibold text-[#0072FF]">
        <span className="portfolio-wipe-content"><LuFileText size={17} aria-hidden="true"/> Résumé <span aria-hidden="true">↗</span></span>
-      </Link>
+      </Link></PortfolioMagnet>
      </div>
      <div className="portfolio-enter-item mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[#E8EDF3] pt-5" style={{"--enter-delay":"330ms"}}>
       <span className="text-xs font-semibold uppercase tracking-[.12em] text-[#7D8995]">Prefer direct email?</span>

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
 
 function Eyebrow({children}) {
   return <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.24em]">{children}</p>;
@@ -14,17 +15,18 @@ function SectionHeading({index,label,title,description}) {
   </div>;
 }
 /* The image frames have a graceful fallback until the original approved assets are uploaded. */
-function Asset({src,alt,title,caption,aspect="aspect-[8/5]",maxWidth="w-full max-w-[1100px] mx-auto"}) {
+function Asset({src,alt,title,caption,aspect="aspect-[8/5]",maxWidth="w-full max-w-[1100px] mx-auto",expand=false}) {
   const [available,setAvailable]=useState(true);
+  const Frame = expand ? CaseStudyScrollExpand : "div";
   return <figure className={maxWidth}>
-    <div className={"relative flex items-center justify-center overflow-hidden rounded-[20px] border border-[#E6EAF0] bg-[#FAFBFD] " + aspect}>
+    <Frame className={"relative flex items-center justify-center overflow-hidden rounded-[20px] border border-[#E6EAF0] bg-[#FAFBFD] " + aspect}>
       {available ? <Image src={src} alt={alt} fill sizes="(max-width: 768px) 94vw, (max-width: 1200px) 84vw, 1100px" className="object-contain" unoptimized onError={()=>setAvailable(false)}/> :
         <div className="px-7 max-w-sm text-center">
           <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D6E5FD] bg-[#EBF3FF] text-[#0072FF] text-2xl">↗</div>
           <p className="text-[#172B4A] font-semibold text-lg">{title}</p>
           <p className="mt-3 text-[#6A778A] text-sm leading-relaxed">Approved design image ready to be added to this section.</p>
         </div>}
-    </div>
+    </Frame>
     {caption && <figcaption className="mt-3 text-[#7A7A7A] text-xs leading-relaxed">{caption}</figcaption>}
     {available && <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex mt-2 text-[#0072FF] text-xs font-semibold hover:underline underline-offset-4">View image full size ↗</a>}
   </figure>;
@@ -51,7 +53,7 @@ export default function SafeShareCaseStudy(){
   </div>
 
   <section className="mt-14 md:mt-20">
-    <Asset src="/portfolio-media/safeshare-hero-final.webp" title="Screenshot Protection — final concept hero" alt="Two overlapping mobile new-post concept screens: an inline screenshot-protection toggle in front and a confirmation sheet behind, against a soft pastel gradient." caption="UI concept: a visible screenshot-protection toggle and supporting explanation sheet, not a launched feature." aspect="aspect-[8/5]"/>
+    <Asset expand src="/portfolio-media/safeshare-hero-final.webp" title="Screenshot Protection — final concept hero" alt="Two overlapping mobile new-post concept screens: an inline screenshot-protection toggle in front and a confirmation sheet behind, against a soft pastel gradient." caption="UI concept: a visible screenshot-protection toggle and supporting explanation sheet, not a launched feature." aspect="aspect-[8/5]"/>
   </section>
 
   <section className="mt-20 md:mt-24">

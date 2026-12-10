@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
 
 const decisionResults = [
   {name:"Gate configuration",value:"63.6%",decision:"Single gate",n:"22 participants",note:"Preferred the single-gate concept"},
@@ -59,11 +60,11 @@ export default function BartCaseStudy(){
     {[["Project type","Academic concept · Fall 2019"],["My role","Collaborative end-to-end design"],["Methods","Research · Prototyping · A/B tests"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FF]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
   </div>
   <figure className="mt-12">
-   <div className="overflow-hidden rounded-[28px] border border-[#DFE6EE] bg-[#F3F5F7]">
+   <CaseStudyScrollExpand className="overflow-hidden rounded-[28px] border border-[#DFE6EE] bg-[#F3F5F7]">
     <div className="relative aspect-[16/9] w-full overflow-hidden">
      <Image src="/portfolio-media/bart-final-recreated.webp" alt="Recreated presentation image of the Bargate fare-gate concept, with a BART logo and labels identifying the Clipper reader, glass doors, evasion sensor, fare display, and reversible entry sign" fill sizes="(max-width: 767px) 94vw, 1180px" className="object-cover object-center" priority unoptimized/>
     </div>
-   </div>
+   </CaseStudyScrollExpand>
    <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#71808E]"><span>Visual recreation of the team’s 2019 Bargate concept, using the original presentation as reference.</span><span>Academic concept · Not an official BART design or deployment.</span></figcaption>
   </figure>
 

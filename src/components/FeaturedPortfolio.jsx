@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./FeaturedPortfolio.module.css";
 import HeadlineStroke from "./HeadlineStroke";
+import PortfolioMagnet from "./PortfolioMagnet";
 
 const projects = [
   {
@@ -46,7 +47,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
             <p className={styles.label}>Portfolio / 01–03</p>
             <Heading id="selected-work-heading" className={styles.heading}>{indexPage ? <>Turning complex problems into <HeadlineStroke text="meaningful experiences."/></> : <>Selected <HeadlineStroke text="work."/></>}</Heading>
           </div>
-          {!indexPage && <Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link>}
+          {!indexPage && <PortfolioMagnet><Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link></PortfolioMagnet>}
         </header>
         <div className={styles.grid}>
           {entries.map((project, index) => (
@@ -60,14 +61,14 @@ export default function FeaturedPortfolio({indexPage=false}) {
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
                   <h3 className={styles.title}>{project.name}</h3>
                   <p className={styles.description}>{project.description}</p>
-                  <span className={styles.action} aria-hidden="true">View case study <Arrow/></span>
+                  <div className={styles.action} aria-hidden="true"><PortfolioMagnet>View case study <Arrow/></PortfolioMagnet></div>
                 </div>
               </Link>
             </article>
           ))}
         </div>
         <div className={styles.more}>
-          <Link className={styles.textLink} href="/creative">Explore more brand work <Arrow/></Link>
+          <PortfolioMagnet><Link className={styles.textLink} href="/creative">Explore more brand work <Arrow/></Link></PortfolioMagnet>
         </div>
       </div>
     </section>

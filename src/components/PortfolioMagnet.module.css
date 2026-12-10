@@ -1,0 +1,4 @@
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+ .inner { transform: none !important; }
+}
+.inner:has(:focus-visible) { transform: none !important; }
