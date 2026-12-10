@@ -1,5 +1,4 @@
 import Link from "next/link";
-import FooterMotion from "./FooterMotion";
 import styles from "./Footer.module.css";
 
 const links = [
@@ -13,9 +12,6 @@ const links = [
 export default function Footer() {
   return (
     <footer className={`relative px-6 sm:px-7 md:px-20 py-14 ${styles.footer}`}>
-      <div className={styles.background} aria-hidden="true">
-        <FooterMotion/>
-      </div>
       <div className={`mx-auto w-full max-w-[1180px] ${styles.content}`}>
         <div className="flex flex-col md:flex-row md:justify-between gap-8">
           <div>
