@@ -1,0 +1,30 @@
+.section { min-width: 0; }
+.header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1.25rem; }
+.toggle { display:inline-flex; align-items:center; gap:.3rem; min-height:36px; padding:.35rem .6rem; border:1px solid #e2e8f0; border-radius:999px; background:white; color:#465568; font-size:.75rem; cursor:pointer; }
+.toggle:hover { color:#005fcc; border-color:#b9d7ff; }
+.toggle:focus-visible { outline:2px solid #0072ff; outline-offset:3px; }
+.viewport { position:relative; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.track { display:flex; width:max-content; animation:tools-loop 46s linear infinite; }
+.list { display:flex; flex:none; align-items:center; gap:0; list-style:none; margin:0; padding:0; }
+.tool { box-sizing:border-box; flex:none; width:128px; min-height:95px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; padding:12px 7px; color:#465568; font-size:.76rem; font-weight:550; text-align:center; white-space:nowrap; }
+.logo { width:32px; height:32px; color:#344355; transition:color 200ms ease,transform 200ms ease; }
+@media (hover:hover) and (pointer:fine) {
+ .viewport:hover .track { animation-play-state:paused; }
+ .tool:hover .logo { color:#0072ff; transform:translateY(-2px); }
+}
+@keyframes tools-loop { to { transform:translateX(-50%); } }
+.viewport[data-paused="true"] { mask-image:none; -webkit-mask-image:none; }
+.viewport[data-paused="true"] .track { animation:none; width:100%; }
+.viewport[data-paused="true"] .list { flex-wrap:wrap; width:100%; }
+.viewport[data-paused="true"] .list[aria-hidden="true"] { display:none; }
+.viewport[data-paused="true"] .tool { width:auto; min-width:100px; flex:1 0 100px; }
+@media (prefers-reduced-motion:reduce) {
+ .toggle { display:none; }
+ .viewport { mask-image:none; -webkit-mask-image:none; }
+ .track { animation:none; width:100%; }
+ .list { flex-wrap:wrap; width:100%; }
+ .list[aria-hidden="true"] { display:none; }
+ .tool { width:auto; min-width:100px; flex:1 0 100px; }
+ .logo { transition:none; }
+ .tool:hover .logo { transform:none; }
+}

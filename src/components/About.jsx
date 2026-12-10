@@ -2,11 +2,12 @@
 import HeadlineStroke from "@/components/HeadlineStroke";
 import { useEffect, useRef } from "react";
 import AboutPortrait from "./AboutPortrait";
+import AboutLogoLoop from "./AboutLogoLoop";
 import { LuFileText, LuMail } from "react-icons/lu";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SECTION, BIO, TECH, CREATIVE, EXPERIENCE } from "@/app/about/content";
+import { SECTION, BIO, EXPERIENCE } from "@/app/about/content";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About({ standalone = false }) {
@@ -40,8 +41,7 @@ export default function About({ standalone = false }) {
     </div>
    </div>
    {standalone && <div className="border-t border-[#E4E4E4] mt-16 pt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
-    <div><p className="text-[#0072FF] uppercase tracking-[.22em] text-xs font-bold mb-5">Digital foundations</p><div className="flex flex-wrap gap-2">{TECH.map(s=><span key={s.name} className="about-tool-pill"><s.icon aria-hidden="true"/>{s.name}</span>)}</div></div>
-    <div><p className="text-[#0072FF] uppercase tracking-[.22em] text-xs font-bold mb-5">Creative tools</p><div className="flex flex-wrap gap-2">{CREATIVE.map(s=><span key={s.name} className="about-tool-pill"><s.icon aria-hidden="true"/>{s.name}</span>)}</div></div>
+    <div className="min-w-0 md:col-span-2"><AboutLogoLoop/></div>
     <div><p className="text-[#0072FF] uppercase tracking-[.22em] text-xs font-bold mb-5">Experience</p>{EXPERIENCE.map(x=><p key={x.role} className="mb-3 text-sm"><span className="text-[#222] font-semibold">{x.role}</span><span className="block text-[#888] text-xs uppercase tracking-widest mt-1">{x.period}</span></p>)}</div>
    </div>}
   </div>
