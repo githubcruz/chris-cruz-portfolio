@@ -1,3 +1,4 @@
+import MotionHeadline from "@/components/MotionHeadline";
 import Link from "next/link";
 import Image from "next/image";
 import {notFound} from "next/navigation";
@@ -75,7 +76,7 @@ export default async function CreativeProjectPage({params}){
         <header className="mt-10 grid gap-8 border-b border-[#DEE5EA] pb-12 md:pb-16 lg:grid-cols-[minmax(0,1.55fr)_minmax(220px,.45fr)]">
           <div>
             <p className="portfolio-eyebrow mb-5 text-[#0072FF]">{project.category.toUpperCase()}</p>
-            <h1 className="portfolio-page-title max-w-[930px] font-bold tracking-[-.06em]">{project.title}</h1>
+            <h1 className="portfolio-page-title max-w-[930px] font-bold tracking-[-.06em]"><MotionHeadline text={project.title} variant="caseStudy"/></h1>
             <p className="mt-7 max-w-[690px] text-[clamp(1rem,2vw,1.25rem)] leading-[1.85] text-[#566674]">{project.intro}</p>
           </div>
           <aside className="self-end">
@@ -96,7 +97,7 @@ export default async function CreativeProjectPage({params}){
           </div>
           <div className="lg:self-center">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Project overview</p>
-            <h2 id="lead-artwork-heading" className="text-[clamp(1.8rem,2.8vw,3rem)] font-bold leading-[1.13] tracking-[-.045em]">{slug==="raices-real-estate" ? "One identity, from website to print." : "The design, in detail."}</h2>
+            <h2 id="lead-artwork-heading" className="text-[clamp(1.8rem,2.8vw,3rem)] font-bold leading-[1.13] tracking-[-.045em]"><MotionHeadline text={slug==="raices-real-estate" ? "One identity, from website to print." : "The design, in detail."} variant="section" onScroll/></h2>
             <p className="mt-5 text-sm leading-[1.85] text-[#566673]">{project.details[0]}</p>
             <p className="mt-4 text-sm leading-[1.85] text-[#566673]">{project.details[1]}</p>
           </div>
@@ -105,7 +106,7 @@ export default async function CreativeProjectPage({params}){
         {project.concept && (
           <section aria-labelledby="creative-concept-heading" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Behind the identity</p>
-            <h2 id="creative-concept-heading" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">The Concept</h2>
+            <h2 id="creative-concept-heading" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"The Concept"} variant="section" onScroll/></h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
                 <h3 className="mb-4 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[.12em] text-[#566674]">
@@ -124,7 +125,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="optik" && (
           <section aria-labelledby="optik-design-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Identity direction</p>
-            <h2 id="optik-design-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Brand &amp; interface system</h2>
+            <h2 id="optik-design-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Brand & interface system"} variant="section" onScroll/></h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
                 <h3 className="mb-4 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Visual direction</h3>
@@ -156,7 +157,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="optik" && (
           <section aria-labelledby="optik-visual-story" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Expanded brand identity</p>
-            <h2 id="optik-visual-story" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A visual system built for clarity.</h2>
+            <h2 id="optik-visual-story" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"A visual system built for clarity."} variant="section" onScroll/></h2>
             <div className="grid gap-6 md:grid-cols-3">
               {[
                 {number:"01",title:"Immediate recognition",detail:"A simplified eye makes the link to vision care obvious without requiring supporting graphics."},
@@ -177,7 +178,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="steamboat" && (
           <section aria-labelledby="steamboat-identity" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed identity system</p>
-            <h2 id="steamboat-identity" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A bowl of fun.</h2>
+            <h2 id="steamboat-identity" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"A bowl of fun."} variant="section" onScroll/></h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
                 <h3 className="mb-4 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Core palette · red accent</h3>
@@ -223,7 +224,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="foodpoint" && (
           <section aria-labelledby="foodpoint-identity" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed brand identity</p>
-            <h2 id="foodpoint-identity" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Food meets location.</h2>
+            <h2 id="foodpoint-identity" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Food meets location."} variant="section" onScroll/></h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
                 <h3 className="mb-4 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Proposed color palette</h3>
@@ -271,7 +272,7 @@ export default async function CreativeProjectPage({params}){
           <>
             <section aria-labelledby="litter-free-brand-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Brand guidelines · proposed extension</p>
-              <h2 id="litter-free-brand-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Keep the original. Build a system around it.</h2>
+              <h2 id="litter-free-brand-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Keep the original. Build a system around it."} variant="section" onScroll/></h2>
               <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
                 <div>
                   <h3 className="mb-4 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Suggested supporting palette</h3>
@@ -314,7 +315,7 @@ export default async function CreativeProjectPage({params}){
             </section>
             <section aria-labelledby="litter-free-applications" className="border-b border-[#E0E5E9] py-12 md:py-16">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Brand applications · conceptual studies</p>
-              <h2 id="litter-free-applications" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A cleaner community, one action at a time.</h2>
+              <h2 id="litter-free-applications" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"A cleaner community, one action at a time."} variant="section" onScroll/></h2>
               <div className="grid gap-6 md:grid-cols-3">
                 {[
                   {index:102,title:"Community awareness poster",note:"Conceptual poster application; no event announced"},
@@ -344,7 +345,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="green-and-clean" && (
           <section aria-labelledby="green-clean-design-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Brand identity / proposed guidelines</p>
-            <h2 id="green-clean-design-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">A cleaner space, a greener planet.</h2>
+            <h2 id="green-clean-design-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"A cleaner space, a greener planet."} variant="section" onScroll/></h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
               <div>
                 <h3 className="mb-4 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Proposed supporting palette</h3>
@@ -392,7 +393,7 @@ export default async function CreativeProjectPage({params}){
           <>
             <section aria-labelledby="drone-identity-system" className="border-b border-[#E0E5E9] py-12 md:py-16">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed identity system</p>
-              <h2 id="drone-identity-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Cinematic views from above.</h2>
+              <h2 id="drone-identity-system" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Cinematic views from above."} variant="section" onScroll/></h2>
               <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:grid-cols-2 md:gap-12 md:p-9">
                 <div>
                   <h3 className="mb-4 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Proposed supporting palette</h3>
@@ -440,7 +441,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="raices-real-estate" && (
           <section aria-labelledby="raices-brand-kit" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Identity system</p>
-            <h2 id="raices-brand-kit" className="mb-7 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Branding kit</h2>
+            <h2 id="raices-brand-kit" className="mb-7 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Branding kit"} variant="section" onScroll/></h2>
             <div className="grid gap-8 rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:grid-cols-2 md:p-9">
               <div>
                 <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Color palette</h3>
@@ -477,7 +478,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="raices-real-estate" && project.external && (
           <section aria-labelledby="raices-website-heading" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Digital brand experience</p>
-            <h2 id="raices-website-heading" className="text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">From identity to website.</h2>
+            <h2 id="raices-website-heading" className="text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"From identity to website."} variant="section" onScroll/></h2>
             <p className="mt-5 max-w-[760px] text-sm leading-[1.9] text-[#566674]">I designed and developed the Raíces brand website, translating its navy-and-gold identity into listings, agent storytelling, community content, and ways for clients to connect.</p>
             <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <figure className="overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-[#F7F5EF]">
@@ -523,7 +524,7 @@ export default async function CreativeProjectPage({params}){
         {slug==="pekaboo" && (
           <section aria-labelledby="pekaboo-typeface" className="border-b border-[#E0E5E9] py-12 md:py-16">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Identity system</p>
-            <h2 id="pekaboo-typeface" className="mb-7 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Branding kit</h2>
+            <h2 id="pekaboo-typeface" className="mb-7 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Branding kit"} variant="section" onScroll/></h2>
             <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-7 md:p-10">
               <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Official color palette</h3>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -553,7 +554,7 @@ export default async function CreativeProjectPage({params}){
           <>
             <section aria-labelledby="museum-brand-kit" className="border-b border-[#E0E5E9] py-12 md:py-16">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Proposed identity system</p>
-              <h2 id="museum-brand-kit" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Branding kit</h2>
+              <h2 id="museum-brand-kit" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Branding kit"} variant="section" onScroll/></h2>
               <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-6 md:p-9">
                 <h3 className="mb-5 text-xs font-semibold uppercase tracking-[.14em] text-[#82909C]">Color palette</h3>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -594,7 +595,7 @@ export default async function CreativeProjectPage({params}){
 
             <section aria-labelledby="museum-elements" className="border-b border-[#E0E5E9] py-12 md:py-16">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">Visual language</p>
-              <h2 id="museum-elements" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">Key design elements</h2>
+              <h2 id="museum-elements" className="mb-8 text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={"Key design elements"} variant="section" onScroll/></h2>
               <div className="grid gap-5 md:grid-cols-3">
                 {[
                   {no:"01",name:"Ollin-inspired geometry",description:"A contemporary reinterpretation inspired by the Aztec Ollin symbol, using balanced, interlocking shapes to suggest motion, cultural continuity, and change.",bands:["#FC072C","#15EE97"]},
@@ -627,7 +628,7 @@ export default async function CreativeProjectPage({params}){
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-[#0072FF]">{String(sectionIndex+1).padStart(2,"0")} / {project.title}</p>
-                <h2 id={`creative-section-${sectionIndex}`} className="text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]">{section.heading}</h2>
+                <h2 id={`creative-section-${sectionIndex}`} className="text-[clamp(1.7rem,3.2vw,2.75rem)] font-bold leading-tight tracking-[-.04em]"><MotionHeadline text={section.heading} variant="section" onScroll/></h2>
               </div>
               <p className="text-xs font-medium text-[#7E8A96]">{section.items.length} {section.items.length===1?"image":"images"}</p>
             </div>

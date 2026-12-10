@@ -1,3 +1,4 @@
+import MotionHeadline from "@/components/MotionHeadline";
 import Link from "next/link";
 import Image from "next/image";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
@@ -45,14 +46,14 @@ const revisions=[
 ];
 
 function Eyebrow({children}){return <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.22em]">{children}</p>}
-function SectionHeading({number,title,children}){return <div className="max-w-4xl"><Eyebrow>{number}</Eyebrow><h2 className="portfolio-section-heading mt-4 font-bold text-[#111]">{title}</h2>{children && <p className="mt-5 text-base md:text-lg leading-[1.75] text-[#60707D]">{children}</p>}</div>}
+function SectionHeading({number,title,children}){return <div className="max-w-4xl"><Eyebrow>{number}</Eyebrow><h2 className="portfolio-section-heading mt-4 font-bold text-[#111]"><MotionHeadline text={title} variant="section" onScroll/></h2>{children && <p className="mt-5 text-base md:text-lg leading-[1.75] text-[#60707D]">{children}</p>}</div>}
 
 export default function BartCaseStudy(){
  return <article className="mx-auto max-w-[1340px] px-7 md:px-20 pb-24 pt-32 md:pt-40">
   <Link href="/projects" className="inline-flex text-xs font-semibold uppercase tracking-[.2em] text-[#0072FF] hover:underline underline-offset-4">← All projects</Link>
   <header className="mt-12 max-w-5xl">
    <Eyebrow>03 / HUMAN-CENTERED PRODUCT DESIGN · 2019 TEAM PROJECT</Eyebrow>
-   <h1 className="portfolio-page-title mt-5 font-bold text-[#111]">BART <span className="portfolio-display-accent">fare gates.</span></h1>
+   <h1 className="portfolio-page-title mt-5 font-bold text-[#111]"><MotionHeadline text="BART" accent="fare gates." variant="caseStudy"/></h1>
    <p className="portfolio-page-lead mt-7 max-w-4xl font-semibold text-[#263443]">What makes a fare gate intuitive for riders?</p>
    <p className="mt-6 max-w-3xl text-base md:text-lg leading-[1.75] text-[#61707C]">In a Fall 2019 human-centered design course, our three-person team explored how to make bypassing transit fare gates more difficult while keeping the entry experience intuitive. We collaborated across research, ideation, physical prototyping, concept testing, and the final design.</p>
   </header>
@@ -73,7 +74,7 @@ export default function BartCaseStudy(){
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
         <Eyebrow>Project at a glance</Eyebrow>
-        <h2 id="bart-at-a-glance" className="mt-3 text-[clamp(1.6rem,3vw,2.5rem)] font-bold leading-tight tracking-[-.045em] text-[#152A3D]">From rider concerns to a testable gate concept.</h2>
+        <h2 id="bart-at-a-glance" className="mt-3 text-[clamp(1.6rem,3vw,2.5rem)] font-bold leading-tight tracking-[-.045em] text-[#152A3D]"><MotionHeadline text={"From rider concerns to a testable gate concept."} variant="section" onScroll/></h2>
       </div>
       <a href="#bart-results" className="text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">Explore the testing ↗</a>
     </div>

@@ -1,4 +1,4 @@
-import HeadlineStroke from "@/components/HeadlineStroke";
+import MotionHeadline from "@/components/MotionHeadline";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Cursor from "@/components/Cursor";
@@ -64,7 +64,7 @@ export default function CreativePage() {
       <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-36 md:px-12 lg:px-20 lg:pt-44">
         <header className="border-b border-[#DFE5EB] pb-12 md:pb-16">
           <p className="portfolio-eyebrow mb-5 text-[#0072FF]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
-          <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]">Designing brands that <HeadlineStroke text="tell a story."/></h1>
+          <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]"><MotionHeadline text="Designing brands that" accent="tell a story."/></h1>
           <div className="mt-7 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <p className="max-w-[720px] text-base leading-[1.85] text-[#576775] md:text-lg">A broader look at my creative work—brand identities, lettering, campaigns, graphics and product explorations. Each project opens to original designs, explorations, and clearly labeled concept applications.</p>
             <Link href="/projects" className="shrink-0 text-xs font-semibold uppercase tracking-[.12em] text-[#0072FF] hover:underline underline-offset-4">Product case studies ↗</Link>
@@ -75,7 +75,7 @@ export default function CreativePage() {
         </section>
         <section aria-label="Additional creative projects" className="pt-14 md:pt-20">
           <div className="mb-11 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]">More explorations</h2>
+            <h2 className="text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]"><MotionHeadline text="More explorations" variant="section" onScroll/></h2>
             <p className="text-sm text-[#75828D]">{creativeProjects.length} projects · {creativeProjects.reduce((count,project)=>count+(creativeMedia[project.slug]??[]).length,0)} artwork images & concepts</p>
           </div>
           <div className="grid grid-cols-1 gap-x-7 gap-y-16 sm:grid-cols-2 xl:grid-cols-3">

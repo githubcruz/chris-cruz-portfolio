@@ -1,3 +1,4 @@
+import MotionHeadline from "@/components/MotionHeadline";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./BlueprintCaseStudy.module.css";
@@ -33,7 +34,7 @@ export default function BlueprintCaseStudy() {
   <Link href="/projects" className={styles.link}>← All case studies</Link>
   <header className={styles.header}>
    <p className={styles.kicker}>Meta / Published work</p>
-   <h1 className="portfolio-page-title font-semibold">Meta <span className="portfolio-display-accent">Blueprint.</span></h1>
+   <h1 className="portfolio-page-title font-semibold"><MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/></h1>
    <p className={styles.deck}>A reusable design system for global advertiser education</p>
    <p className={styles.body}>I helped redesign 16 Meta Blueprint courses by building reusable Figma components and carrying those patterns into published web and learning experiences. The goal was to make complex advertising concepts easier to learn without starting each lesson from scratch.</p>
   </header>
@@ -51,7 +52,7 @@ export default function BlueprintCaseStudy() {
   {chapters.map(c=><section className={styles.chapter} key={c.id} aria-labelledby={c.id}>
    {c.aliases.map(id=><span key={id} id={id} aria-hidden="true" className={styles.anchor}/>)}
    <div className={styles.chapterIntro}>
-    <div><p className={styles.kicker}>{c.n}</p><h2 id={c.id} className="portfolio-section-heading font-semibold">{c.title}</h2></div>
+    <div><p className={styles.kicker}>{c.n}</p><h2 id={c.id} className="portfolio-section-heading font-semibold"><MotionHeadline text={c.title} variant="section" onScroll/></h2></div>
     <p className={styles.body}>{c.body}</p>
    </div>
    <Figure file={c.file} alt={c.alt} caption={c.caption}/>
@@ -60,7 +61,7 @@ export default function BlueprintCaseStudy() {
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
    <p className={styles.kicker}>04 / Outcome</p>
-   <h2 id="outcome" className="portfolio-section-heading font-semibold">What changed</h2>
+   <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text={"What changed"} variant="section" onScroll/></h2>
    <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
    <dl className={styles.metrics}>
     <div><dt>Course redesigns contributed to</dt><dd><MetricCountUp value="16"/></dd></div>

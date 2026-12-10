@@ -1,4 +1,5 @@
 "use client";
+import MotionHeadline from "@/components/MotionHeadline";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +11,7 @@ function Eyebrow({children}) {
 function SectionHeading({index,label,title,description}) {
   return <div className="max-w-3xl">
     <Eyebrow>{index} / {label}</Eyebrow>
-    <h2 className="portfolio-section-heading mt-4 font-bold">{title}</h2>
+    <h2 className="portfolio-section-heading mt-4 font-bold"><MotionHeadline text={title} variant="section" onScroll/></h2>
     {description && <p className="mt-5 text-[#5D5D5D] text-lg leading-relaxed">{description}</p>}
   </div>;
 }
@@ -43,7 +44,7 @@ export default function SafeShareCaseStudy(){
   <Link href="/projects" className="text-[#0072FF] uppercase tracking-[.2em] text-xs font-bold hover:underline underline-offset-4">← All projects</Link>
   <header className="mt-14 max-w-6xl">
    <Eyebrow>Safeshare / Product concept · Not shipped</Eyebrow>
-   <h1 className="portfolio-page-title mt-5 font-bold">Safeshare: <span className="portfolio-display-accent">screenshot protection.</span></h1>
+   <h1 className="portfolio-page-title mt-5 font-bold"><MotionHeadline text="Safeshare:" accent="screenshot protection." variant="caseStudy"/></h1>
    <p className="portfolio-page-lead mt-7 max-w-4xl font-medium">Putting privacy controls where parents decide what to share.</p>
    <p className="mt-6 max-w-3xl text-[#636363] text-lg leading-relaxed">I designed the mobile flows and made the concept video so leadership could evaluate how screenshot protection might work. I compared a separate settings entry with a toggle on the posting screen, where people were already deciding what to share. This was a proposal, not a launched feature.</p>
   </header>

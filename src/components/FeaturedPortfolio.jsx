@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./FeaturedPortfolio.module.css";
-import HeadlineStroke from "./HeadlineStroke";
+import MotionHeadline from "@/components/MotionHeadline";
 import PortfolioMagnet from "./PortfolioMagnet";
 import ProjectReveal from "./ProjectReveal";
 
@@ -46,7 +46,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
         <header className={styles.header}>
           <div>
             <p className={styles.label}>Portfolio / 01–03</p>
-            <Heading id="selected-work-heading" className={styles.heading}>{indexPage ? <>Turning complex problems into <HeadlineStroke text="meaningful experiences."/></> : <>Selected <HeadlineStroke text="work."/></>}</Heading>
+            <Heading id="selected-work-heading" className={styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Selected" accent="work." variant="section" onScroll/>}</Heading>
           </div>
           {!indexPage && <PortfolioMagnet><Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link></PortfolioMagnet>}
         </header>

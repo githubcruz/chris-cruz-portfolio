@@ -25,3 +25,23 @@
 @media print {
  .word { animation:none !important; filter:none !important; opacity:1 !important; transform:none !important; }
 }
+
+/* Shared, restrained variants. The original homepage trial is unchanged. */
+.revealWord {
+ display:inline-block;
+ max-width:100%;
+ overflow-wrap:anywhere;
+ vertical-align:baseline;
+}
+@media (prefers-reduced-motion:no-preference) {
+ .reveal[data-motion-enter="true"] .revealWord {
+  animation:shared-motion-blur var(--motion-duration,700ms) cubic-bezier(.22,1,.36,1) both;
+  animation-delay:var(--word-delay,0ms);
+ }
+}
+@keyframes shared-motion-blur {
+ from { opacity:0; filter:blur(var(--motion-blur,5px)); transform:translateY(var(--motion-rise,10px)); }
+ 60% { opacity:1; }
+ to { opacity:1; filter:blur(0); transform:translateY(0); }
+}
+@media print { .revealWord { animation:none !important; filter:none !important; opacity:1 !important; transform:none !important; } }

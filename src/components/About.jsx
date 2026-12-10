@@ -1,5 +1,5 @@
 "use client";
-import HeadlineStroke from "@/components/HeadlineStroke";
+import MotionHeadline from "@/components/MotionHeadline";
 import { useEffect, useRef } from "react";
 import AboutPortrait from "./AboutPortrait";
 import AboutLogoLoop from "./AboutLogoLoop";
@@ -25,7 +25,7 @@ export default function About({ standalone = false }) {
    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,.88fr)] gap-12 lg:gap-16 xl:gap-24 items-center">
     <div className="relative z-10">
      <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FF]">{SECTION.label}</p>
-     <Heading className="portfolio-page-title portfolio-enter-item mb-7 font-bold text-[#111111]" style={{"--enter-delay":"90ms"}}>Designing what <HeadlineStroke text="matters."/></Heading>
+     <Heading className="portfolio-page-title mb-7 font-bold text-[#111111]"><MotionHeadline text="Designing what" accent="matters." variant={standalone?"primary":"section"} onScroll={!standalone}/></Heading>
      <div className="portfolio-enter-item max-w-2xl space-y-5 text-[#595959] text-base md:text-[17px] leading-[1.75]" style={{"--enter-delay":"170ms"}}>
       <p className="text-[#303030] text-lg md:text-xl leading-[1.5]">I’m a senior visual and product designer focused on creating thoughtful digital experiences that feel simple, clear, and human.</p>
       {(standalone ? BIO : BIO.slice(0,1)).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
