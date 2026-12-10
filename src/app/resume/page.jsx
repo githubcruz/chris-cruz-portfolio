@@ -46,9 +46,9 @@ export default function ResumePage() {
   <main className="portfolio-cursor portfolio-light resume-page min-h-screen bg-white text-[#17232f]">
    <Cursor light/>
    <Navbar/>
-   <div className="resume-content mx-auto max-w-[900px] px-6 pb-24 pt-32 sm:px-7 md:px-12 md:pt-40">
+   <div className="resume-content mx-auto max-w-[900px] px-6 pb-24 pt-10 sm:px-7 md:px-12 lg:pt-40">
     <Link href="/" className="resume-link text-xs font-bold uppercase tracking-[.16em] text-[#0072FF]">← Portfolio</Link>
-    <header className="mt-12 border-b border-[#E1E7EC] pb-8">
+    <header className="mt-6 lg:mt-12 border-b border-[#E1E7EC] pb-8">
      <h1 className="portfolio-page-title font-bold tracking-[-.07em]">Chris Cruz<span className="text-[#0072FF]">.</span></h1>
      <p className="mt-3 text-[clamp(1rem,2vw,1.25rem)] font-semibold text-[#253849]">Senior Visual &amp; Product Designer <span className="font-normal text-[#637385]">/ Web, Design Systems &amp; Motion</span></p>
      <p className="mt-3 text-sm leading-[1.8] text-[#617182]">

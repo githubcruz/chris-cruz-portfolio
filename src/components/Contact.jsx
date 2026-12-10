@@ -26,7 +26,7 @@ export default function Contact({ standalone = false }) {
    id="contact-section"
    aria-labelledby="contact-heading"
    className={`relative isolate overflow-hidden bg-white px-7 md:px-20 ${standalone
-    ? "portfolio-page-enter min-h-[85svh] pt-36 pb-24 md:pt-40 md:pb-28"
+    ? "portfolio-page-enter pt-10 pb-24 md:pb-28 lg:min-h-[85svh] lg:pt-40"
     : "min-h-[48vh] py-16 md:py-20"}`}
   >
    <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
