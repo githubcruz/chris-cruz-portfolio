@@ -11,7 +11,14 @@ export async function middleware(request) {
   /\.(?:ico|png|jpg|jpeg|webp|svg|woff2?|css|js|txt|xml|mp4)$/i.test(pathname);
  if (PUBLIC_PATHS.has(pathname) || isStatic || pathname.startsWith("/api/portfolio-access")) return NextResponse.next();
 
- if (true) {
+ // Temporarily open only the intended public-facing portfolio routes.
+ // Set PORTFOLIO_PASSWORD_REQUIRED=true to restore the visitor password gate.
+ // Admin, legacy routes and private APIs continue to require the existing gate.
+ const publicPortfolio = pathname === "/" ||
+  /^\/(?:about|contact|resume|projects|creative)\/?$/.test(pathname) ||
+  /^\/(?:projects|creative)\/[^/]+\/?$/.test(pathname);
+ const requirePassword = process.env.PORTFOLIO_PASSWORD_REQUIRED === "true" || !publicPortfolio;
+ if (requirePassword) {
   const token = passwordConfigured ? request.cookies.get("portfolio_access")?.value : undefined;
   let allowed = false;
   if (token) {
@@ -28,7 +35,7 @@ export async function middleware(request) {
   }
  }
 
- // Retain admin login gate for authenticated portfolio visitors.
+ // Retain the separate admin login gate.
  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
   const token = request.cookies.get("admin_token")?.value;
   if (!token) return NextResponse.redirect(new URL("/admin/login", request.url));
