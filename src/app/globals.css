@@ -703,3 +703,39 @@ html::-webkit-scrollbar-track { background: transparent; }
 @media (forced-colors:active), print {
   .portfolio-wordmark-dot-gradient { background:none; color:currentColor; -webkit-text-fill-color:currentColor; animation:none; }
 }
+
+
+/* On hover, keep the name dark with a subtle graphite reflection instead
+   of turning the wordmark blue. The period retains its blue gradient. */
+@keyframes portfolio-wordmark-graphite {
+  0%,100% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+}
+.portfolio-home-link:focus-visible .portfolio-wordmark-face { color:var(--wordmark-ink); }
+@media (hover:hover) and (pointer:fine) {
+  .portfolio-home-link:hover .portfolio-wordmark-face { color:var(--wordmark-ink); }
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .portfolio-home-link:focus-visible .portfolio-wordmark-face {
+    background-image:linear-gradient(110deg,var(--wordmark-ink) 0%,var(--wordmark-ink) 42%,#515C6A 58%,var(--wordmark-ink) 76%,var(--wordmark-ink) 100%);
+    background-size:240% 100%;
+    background-position:0% 50%;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .portfolio-home-link:hover .portfolio-wordmark-face {
+      background-image:linear-gradient(110deg,var(--wordmark-ink) 0%,var(--wordmark-ink) 42%,#515C6A 58%,var(--wordmark-ink) 76%,var(--wordmark-ink) 100%);
+      background-size:240% 100%;
+      background-position:0% 50%;
+      color:transparent;
+      -webkit-text-fill-color:transparent;
+    }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .portfolio-home-link:focus-visible .portfolio-wordmark-face { animation:portfolio-wordmark-graphite 12s ease-in-out infinite; }
+  }
+  @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+    .portfolio-home-link:hover .portfolio-wordmark-face { animation:portfolio-wordmark-graphite 12s ease-in-out infinite; }
+  }
+}
