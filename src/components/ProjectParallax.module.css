@@ -13,3 +13,21 @@
 @media print {
  .layer { transform:none !important; }
 }
+
+
+/* Distinct layers let entrance, parallax and pointer motion compose without
+   competing for a single transform or changing the card's clickable bounds. */
+.mask, .tilt {
+ position:absolute;
+ inset:0;
+}
+@media (min-width:960px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .tilt {
+  transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform 220ms cubic-bezier(.22,1,.36,1);
+ }
+}
+@media print {
+ .mask { clip-path:none !important; }
+ .tilt { transform:none !important; }
+}
