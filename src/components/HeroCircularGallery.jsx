@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import CircularGallery from "./CircularGallery";
+import { LuPause, LuPlay } from "react-icons/lu";
 import styles from "./HeroCircularGallery.module.css";
 
 // Temporary portfolio artwork. Replace with eight portrait exports.
@@ -44,6 +45,7 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
   const items = uploadedItems.length ? uploadedItems : temporaryItems;
   const rootRef = useRef(null);
   const [supported, setSupported] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -81,6 +83,7 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
           textColor="#111111"
           borderRadius={0.05}
           scrollEase={0.05}
+          autoScroll={paused ? 0 : 0.65}
           showTitles={false}
           grayscale={false}
           itemSize={0.82}
@@ -93,6 +96,11 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
             <img key={item.image} src={item.image} alt={item.text} loading="lazy" />
           ))}
         </div>
+      )}
+      {supported && (
+        <button type="button" className={styles.pause} onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume gallery autoplay" : "Pause gallery autoplay"}>
+          {paused ? <LuPlay size={14} aria-hidden="true" /> : <LuPause size={14} aria-hidden="true" />}
+        </button>
       )}
     </div>
   );

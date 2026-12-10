@@ -31,3 +31,20 @@
 @media (min-width: 1024px) {
   .gallery { height: 600px; margin-right: 0; }
 }
+
+.pause {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e5eaf0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .9);
+  color: #526174;
+  cursor: pointer;
+}
+.pause:hover, .pause:focus-visible { color: #0072ff; border-color: #0072ff; }
