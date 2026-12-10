@@ -32,7 +32,7 @@ export default function Contact({ standalone = false }) {
    <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
     <div className="relative z-10">
      <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FF]">Get in touch</p>
-     <Heading id="contact-heading" className="portfolio-page-title max-w-[790px] font-bold text-[#111]">
+     <Heading id="contact-heading" className={`portfolio-page-title max-w-[790px] font-bold text-[#111]${standalone?"":" hero-geist-title"}`}>
       <MotionHeadline text="Let’s" accent="connect." variant={standalone?"primary":"section"} onScroll={!standalone}/>
      </Heading>
      <p className="portfolio-enter-item mt-6 max-w-[560px] text-base leading-[1.75] text-[#5E6875] md:text-[17px]" style={{"--enter-delay":"170ms"}}>

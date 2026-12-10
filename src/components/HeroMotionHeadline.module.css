@@ -26,7 +26,8 @@
  .word { animation:none !important; filter:none !important; opacity:1 !important; transform:none !important; }
 }
 
-/* Shared, restrained variants. The original homepage trial is unchanged. */
+/* Shared Split Text variants; preserve responsive text and one-time scroll reveals. */
+.revealClip,
 .revealWord {
  display:inline-block;
  max-width:100%;
@@ -34,17 +35,21 @@
  vertical-align:baseline;
 }
 @media (prefers-reduced-motion:no-preference) {
+ .reveal[data-motion-enter="true"] .revealClip {
+  overflow:clip;
+  overflow-clip-margin:.12em;
+  padding-block:.08em;
+  margin-block:-.08em;
+ }
  .reveal[data-motion-enter="true"] .revealWord {
-  animation:shared-motion-blur var(--motion-duration,700ms) cubic-bezier(.22,1,.36,1) both;
+  animation:split-word-rise var(--motion-duration,650ms) cubic-bezier(.22,1,.36,1) both;
   animation-delay:var(--word-delay,0ms);
  }
 }
-@keyframes shared-motion-blur {
- from { opacity:0; filter:blur(var(--motion-blur,5px)); transform:translateY(var(--motion-rise,10px)); }
- 60% { opacity:1; }
- to { opacity:1; filter:blur(0); transform:translateY(0); }
+@media print {
+ .revealClip { overflow:visible !important; }
+ .revealWord { animation:none !important; opacity:1 !important; transform:none !important; }
 }
-@media print { .revealWord { animation:none !important; filter:none !important; opacity:1 !important; transform:none !important; } }
 
 /* Masked Heading-inspired inline gradient fill: all existing headline accents.
    Real HTML text remains selectable; no image, video, or SVG layout layer. */
@@ -74,7 +79,7 @@
  .maskedAccent { background:none; color:inherit; -webkit-text-fill-color:currentColor; animation:none !important; }
 }
 
-/* Homepage-only Split Text trial. Matching negative margins preserve
+/* Homepage Split Text. Matching negative margins preserve
    the original word metrics, with room for glyph descenders. */
 .splitClip {
  display:inline-block;

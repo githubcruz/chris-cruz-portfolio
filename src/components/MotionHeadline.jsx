@@ -4,9 +4,9 @@ import { Fragment, useEffect, useRef } from "react";
 import styles from "./HeroMotionHeadline.module.css";
 
 const settings = {
- primary: { duration:700, stagger:48, blur:8, rise:14 },
- caseStudy: { duration:600, stagger:40, blur:5, rise:10 },
- section: { duration:500, stagger:22, blur:3, rise:7 }
+ primary: { duration:650, stagger:65 },
+ caseStudy: { duration:600, stagger:40 },
+ section: { duration:500, stagger:22 }
 };
 
 export default function MotionHeadline({ text, accent = "", variant = "primary", onScroll = false }) {
@@ -29,7 +29,7 @@ export default function MotionHeadline({ text, accent = "", variant = "primary",
   observer.observe(el);
   return () => { observer.disconnect(); el.removeAttribute("data-motion-enter"); };
  }, [text,accent,onScroll]);
- return <span ref={root} className={styles.reveal} data-motion-enter={onScroll?undefined:"true"} style={{"--motion-duration":config.duration+"ms","--motion-blur":config.blur+"px","--motion-rise":config.rise+"px"}}>
-  {words.map(({word,accent},i)=><Fragment key={i}>{i>0?" ":null}<span className={styles.revealWord+(accent?" "+styles.accent:"")} style={{"--word-delay":Math.min(i*config.stagger,240)+"ms"}}>{accent ? <span className={styles.maskedAccent}>{word}</span> : word}</span></Fragment>)}
+ return <span ref={root} className={styles.reveal} data-motion-enter={onScroll?undefined:"true"} style={{"--motion-duration":config.duration+"ms"}}>
+  {words.map(({word,accent},i)=><Fragment key={i}>{i>0?" ":null}<span className={styles.revealClip}><span className={styles.revealWord+(accent?" "+styles.accent:"")} style={{"--word-delay":Math.min(i*config.stagger,240)+"ms"}}>{accent ? <span className={styles.maskedAccent}>{word}</span> : word}</span></span></Fragment>)}
  </span>;
 }
