@@ -596,10 +596,9 @@ html::-webkit-scrollbar-track { background: transparent; }
 }
 
 
-/* Brand wordmark: smooth blue sweep and a single playful period bounce. */
+/* Brand wordmark: dark lettering and a single playful period bounce. */
 .portfolio-home-link {
   --wordmark-ink: #fff;
-  --wordmark-sweep: 100%;
 }
 .portfolio-light .portfolio-home-link { --wordmark-ink: #111; }
 .portfolio-wordmark {
@@ -607,47 +606,34 @@ html::-webkit-scrollbar-track { background: transparent; }
   align-items: baseline;
   white-space: nowrap;
   line-height: 1.2;
+  font-family: var(--font-sora-wordmark), var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.04em;
 }
 .portfolio-wordmark-face {
   display: inline-block;
+  white-space: pre;
   color: var(--wordmark-ink);
-  transition: color 450ms ease;
+}
+.portfolio-wordmark-letter, .portfolio-wordmark-glyph {
+  display: inline-block;
 }
 .portfolio-wordmark-dot {
   display: inline-block;
   color: #0072FF;
   transform-origin: center bottom;
 }
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .portfolio-wordmark-face {
-    background-image: linear-gradient(90deg, #0072FF 50%, var(--wordmark-ink) 50%);
-    background-size: 200% 100%;
-    background-position: var(--wordmark-sweep) 0;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    transition: background-position 450ms cubic-bezier(.22,.61,.36,1);
-  }
-}
 @keyframes portfolio-wordmark-dot-bounce {
   0%, 100% { transform: translateY(0) scale(1); }
   36% { transform: translateY(-.32em) scale(1.12); }
   68% { transform: translateY(.04em) scale(1.03,.93); }
 }
-.portfolio-home-link:focus-visible { --wordmark-sweep: 0%; }
 .portfolio-home-link:focus-visible .portfolio-wordmark-dot {
   animation: portfolio-wordmark-dot-bounce 550ms cubic-bezier(.25,.7,.3,1) 1;
 }
 @media (hover: hover) and (pointer: fine) {
-  .portfolio-home-link:hover { --wordmark-sweep: 0%; }
   .portfolio-home-link:hover .portfolio-wordmark-dot {
     animation: portfolio-wordmark-dot-bounce 550ms cubic-bezier(.25,.7,.3,1) 1;
-  }
-}
-@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
-  .portfolio-home-link:focus-visible .portfolio-wordmark-face { color: #0072FF; }
-  @media (hover: hover) and (pointer: fine) {
-    .portfolio-home-link:hover .portfolio-wordmark-face { color: #0072FF; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -705,37 +691,60 @@ html::-webkit-scrollbar-track { background: transparent; }
 }
 
 
-/* On hover, keep the name dark with a subtle graphite reflection instead
-   of turning the wordmark blue. The period retains its blue gradient. */
+/* Split Text-inspired, one-time letter lift on hover or keyboard focus.
+   Separate glyph and lift layers preserve the graphite reflection and dot bounce. */
+@keyframes portfolio-wordmark-lift {
+  0%,100% { transform:translateY(0); }
+  45% { transform:translateY(-.18em); }
+}
 @keyframes portfolio-wordmark-graphite {
   0%,100% { background-position:0% 50%; }
   50% { background-position:100% 50%; }
 }
-.portfolio-home-link:focus-visible .portfolio-wordmark-face { color:var(--wordmark-ink); }
-@media (hover:hover) and (pointer:fine) {
-  .portfolio-home-link:hover .portfolio-wordmark-face { color:var(--wordmark-ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .portfolio-home-link:focus-visible .portfolio-wordmark-letter {
+    animation:portfolio-wordmark-lift 550ms cubic-bezier(.2,.8,.2,1) var(--letter-delay,0ms) 1 both;
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .portfolio-home-link:hover .portfolio-wordmark-letter {
+    animation:portfolio-wordmark-lift 550ms cubic-bezier(.2,.8,.2,1) var(--letter-delay,0ms) 1 both;
+  }
 }
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
-  .portfolio-home-link:focus-visible .portfolio-wordmark-face {
+  .portfolio-home-link:focus-visible .portfolio-wordmark-glyph {
     background-image:linear-gradient(110deg,var(--wordmark-ink) 0%,var(--wordmark-ink) 42%,#515C6A 58%,var(--wordmark-ink) 76%,var(--wordmark-ink) 100%);
     background-size:240% 100%;
     background-position:0% 50%;
+    background-clip:text;
+    -webkit-background-clip:text;
     color:transparent;
     -webkit-text-fill-color:transparent;
   }
   @media (hover:hover) and (pointer:fine) {
-    .portfolio-home-link:hover .portfolio-wordmark-face {
+    .portfolio-home-link:hover .portfolio-wordmark-glyph {
       background-image:linear-gradient(110deg,var(--wordmark-ink) 0%,var(--wordmark-ink) 42%,#515C6A 58%,var(--wordmark-ink) 76%,var(--wordmark-ink) 100%);
       background-size:240% 100%;
       background-position:0% 50%;
+      background-clip:text;
+      -webkit-background-clip:text;
       color:transparent;
       -webkit-text-fill-color:transparent;
     }
   }
   @media (prefers-reduced-motion:no-preference) {
-    .portfolio-home-link:focus-visible .portfolio-wordmark-face { animation:portfolio-wordmark-graphite 12s ease-in-out infinite; }
+    .portfolio-home-link:focus-visible .portfolio-wordmark-glyph { animation:portfolio-wordmark-graphite 12s ease-in-out var(--shine-delay,0ms) infinite; }
   }
   @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-    .portfolio-home-link:hover .portfolio-wordmark-face { animation:portfolio-wordmark-graphite 12s ease-in-out infinite; }
+    .portfolio-home-link:hover .portfolio-wordmark-glyph { animation:portfolio-wordmark-graphite 12s ease-in-out var(--shine-delay,0ms) infinite; }
   }
+}
+@media (forced-colors:active), print {
+  .portfolio-home-link .portfolio-wordmark-glyph {
+    background:none !important;
+    color:var(--wordmark-ink) !important;
+    -webkit-text-fill-color:currentColor !important;
+    animation:none !important;
+  }
+  .portfolio-home-link .portfolio-wordmark-letter { animation:none !important; }
 }

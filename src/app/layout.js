@@ -1,4 +1,4 @@
-import { Playfair_Display } from "next/font/google";
+import { Playfair_Display, Sora } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -7,6 +7,7 @@ import PortfolioPageTransition from "@/components/PortfolioPageTransition";
 const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-geist-sans", display: "swap" });
 const spaceGrotesk = localFont({ src: "../components/hero-fonts/SpaceGrotesk-Variable.woff2", weight: "300 700", variable: "--font-space-heading", display: "swap" });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
+const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora-wordmark", display: "swap" });
 const title = "Chris Cruz — Senior Visual & Product Designer";
 const description = "Selected work by Chris Cruz, a Bay Area senior visual and product designer focused on web experiences, design systems, UI, and motion.";
 
@@ -39,5 +40,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
- return <html lang="en" className={`${geist.variable} ${spaceGrotesk.variable} ${playfair.variable}`}><body>{children}<PortfolioPageTransition/><Analytics/></body></html>;
+ return <html lang="en" className={`${geist.variable} ${spaceGrotesk.variable} ${playfair.variable} ${sora.variable}`}><body>{children}<PortfolioPageTransition/><Analytics/></body></html>;
 }
