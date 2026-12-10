@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LuHouse, LuLayers, LuPalette, LuUserRound, LuMail, LuPanelLeftClose, LuPanelLeftOpen, LuCalendarDays, LuClock3 } from "react-icons/lu";
+import { LuHouse, LuLayers, LuPalette, LuUserRound, LuMail, LuCalendarDays, LuClock3 } from "react-icons/lu";
 import ReadingProgress from "./ReadingProgress";
 
 const LINKS = [
@@ -48,7 +48,6 @@ function SidebarClock() {
 
 export default function Navbar() {
  const pathname = usePathname() || "/";
- const navRef = useRef(null);
  const [scrollCollapsed, setScrollCollapsed] = useState(false);
  const [hovered, setHovered] = useState(false);
  const [keyboardFocus, setKeyboardFocus] = useState(false);
@@ -101,19 +100,14 @@ export default function Navbar() {
    reduce.removeEventListener("change",reset);
   };
  },[pathname]);
- function toggleSidebar() {
-  setScrollCollapsed(!collapsed);
-  setHovered(false);
-  setKeyboardFocus(false);
- }
  function handlePointerEnter(event) {
   if (event.pointerType === "mouse" && window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)").matches) setHovered(true);
  }
  const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href + "/")) || (href === "/projects" && pathname.startsWith("/project/"));
  return (
-  <nav ref={navRef} aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed} data-dock-hidden={dockHidden}
+  <nav aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed} data-dock-hidden={dockHidden}
    onPointerEnter={handlePointerEnter} onPointerLeave={()=>setHovered(false)}
-   onFocusCapture={event=>{ if (event.target.matches(":focus-visible") && !event.target.closest(".portfolio-sidebar-toggle")) setKeyboardFocus(true); }}
+   onFocusCapture={event=>{ if (event.target.matches(":focus-visible")) setKeyboardFocus(true); }}
    onBlurCapture={event=>{ if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
    <div className="portfolio-sidebar-brand">
     <Link href="/" className="portfolio-home-link portfolio-sidebar-logo" aria-label="Chris Cruz — home">
@@ -122,9 +116,6 @@ export default function Navbar() {
       <Image src="/logo-hover-animated-dark.svg" alt="" width={36} height={36} className="portfolio-nav-mark-hover absolute inset-0 h-full w-full object-contain" priority/>
      </span>
     </Link>
-    <button type="button" className="portfolio-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="portfolio-destinations" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
-     {collapsed ? <LuPanelLeftOpen aria-hidden="true"/> : <LuPanelLeftClose aria-hidden="true"/>}
-    </button>
    </div>
    <div id="portfolio-destinations" className="portfolio-sidebar-links">
     {LINKS.map(({ label, short, href, icon: Icon }) => (
