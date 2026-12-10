@@ -1,4 +1,5 @@
 import Image from "next/image";
+import styles from "./CreativeArtwork.module.css";
 
 export default function CreativeArtwork({
   media,
@@ -10,6 +11,7 @@ export default function CreativeArtwork({
   whiteBackground = false,
   darkBackground = false,
   coverInset = false,
+  glare = false,
 }) {
   if (!media) return null;
   const isSmallSource = media.index >= 13 && media.index <= 16 && media.src.startsWith("/creative-media/work/");
@@ -23,6 +25,7 @@ export default function CreativeArtwork({
           ? "rounded-[10px] border border-[#E7EAEE] bg-white"
           : "rounded-[10px] border border-[#E7EAEE] bg-[#F7F8F9]",
     aspect === "square" ? "aspect-square" : aspect === "wide" ? "aspect-[16/10]" : "aspect-[4/3]",
+    glare ? styles.glareFrame : "",
     className,
   ].join(" ");
 

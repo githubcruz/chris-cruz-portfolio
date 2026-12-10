@@ -1,0 +1,27 @@
+/* Glare Hover-inspired single-pass sheen, confined to the existing artwork frame. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glareFrame::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    top: -30%;
+    left: 0;
+    width: 42%;
+    height: 160%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.05) 22%, rgba(255,255,255,.26) 48%, rgba(255,255,255,.12) 64%, transparent 100%);
+    transform: translateX(-180%) skewX(-22deg);
+    opacity: 0;
+  }
+  .glareFrame:hover::after,
+  :global(a:focus-visible) .glareFrame::after,
+  .glareFrame:focus-visible::after {
+    animation: portfolio-glare-sweep 780ms cubic-bezier(.3,.15,.35,1) both;
+  }
+}
+@keyframes portfolio-glare-sweep {
+  0% { transform: translateX(-180%) skewX(-22deg); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateX(380%) skewX(-22deg); opacity: 0; }
+}
