@@ -20,7 +20,7 @@ export default function About({ standalone = false }) {
   },ref);
   return ()=>ctx.revert();
  },[standalone]);
- return <section id="about-section" ref={ref} className={`relative overflow-hidden bg-white px-7 md:px-20 ${standalone ? "portfolio-page-enter pt-36 pb-20 md:pt-40 md:pb-24" : "pt-20 pb-16 md:py-24"}`}>
+ return <section id="about-section" ref={ref} className={`relative overflow-hidden bg-white px-7 md:px-20 ${standalone ? "portfolio-page-enter pt-10 pb-20 md:pb-24 lg:pt-40" : "pt-20 pb-16 md:py-24"}`}>
   <div className="mx-auto max-w-[1180px]">
    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,.88fr)] gap-12 lg:gap-16 xl:gap-24 items-center">
     <div className="relative z-10">

@@ -857,7 +857,8 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-dock-label { font-size: clamp(9px,2.65vw,11px); font-weight: 550; white-space: nowrap; line-height: 1.2; }
  .portfolio-sidebar-icon svg { width: 21px; height: 21px; }
  .portfolio-sidebar-item[aria-current="page"] { box-shadow: inset 0 1px 1px rgba(255,255,255,.95); }
- .portfolio-light .portfolio-home-hero { padding-top: 4rem; }
+ .portfolio-light .portfolio-home-hero { padding-top: 2.5rem; min-height: 0; justify-content: flex-start; }
+ .portfolio-light [id] { scroll-margin-top: 1.5rem; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
  .portfolio-light .portfolio-home-hero-grid { grid-template-columns: minmax(0,1fr); }

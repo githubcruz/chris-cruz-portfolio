@@ -15,7 +15,7 @@ export const metadata = {
 export default function ProjectsPage() {
  return <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
   <Cursor light/><Navbar/>
-  <div className="pt-24"><FeaturedPortfolio indexPage/></div>
+  <div className="lg:pt-24"><FeaturedPortfolio indexPage/></div>
   <div className="px-7 pb-24 md:px-20"><Link href="/" className="text-sm font-semibold text-[#0072FF]">← Back to homepage</Link></div>
  <Footer/>
  </main>;

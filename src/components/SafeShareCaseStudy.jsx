@@ -40,9 +40,9 @@ function MiniCard({num,title,body}) {
  </div>;
 }
 export default function SafeShareCaseStudy(){
- return <article className="mx-auto max-w-[1320px] px-7 md:px-20 pt-32 md:pt-40 pb-28 text-[#111]">
+ return <article className="mx-auto max-w-[1320px] px-7 md:px-20 pt-10 lg:pt-40 pb-28 text-[#111]">
   <Link href="/projects" className="text-[#0072FF] uppercase tracking-[.2em] text-xs font-bold hover:underline underline-offset-4">← All projects</Link>
-  <header className="mt-14 max-w-6xl">
+  <header className="mt-6 lg:mt-14 max-w-6xl">
    <Eyebrow>Safeshare / Product concept · Not shipped</Eyebrow>
    <h1 className="portfolio-page-title mt-5 font-bold"><MotionHeadline text="Safeshare:" accent="screenshot protection." variant="caseStudy"/></h1>
    <p className="portfolio-page-lead mt-7 max-w-4xl font-medium">Putting privacy controls where parents decide what to share.</p>

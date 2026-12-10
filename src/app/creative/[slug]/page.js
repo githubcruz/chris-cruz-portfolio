@@ -71,9 +71,9 @@ export default async function CreativeProjectPage({params}){
   return (
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
-      <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-32 md:px-12 lg:px-20 lg:pt-40">
+      <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-40">
         <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.14em] text-[#0072FF] hover:underline underline-offset-4">← Brand work</Link>
-        <header className="mt-10 grid gap-8 border-b border-[#DEE5EA] pb-12 md:pb-16 lg:grid-cols-[minmax(0,1.55fr)_minmax(220px,.45fr)]">
+        <header className="mt-6 lg:mt-10 grid gap-8 border-b border-[#DEE5EA] pb-12 md:pb-16 lg:grid-cols-[minmax(0,1.55fr)_minmax(220px,.45fr)]">
           <div>
             <p className="portfolio-eyebrow mb-5 text-[#0072FF]">{project.category.toUpperCase()}</p>
             <h1 className="portfolio-page-title max-w-[930px] font-bold tracking-[-.06em]"><MotionHeadline text={project.title} variant="caseStudy"/></h1>
