@@ -1,0 +1,8 @@
+.root { width: 100%; min-width: 0; }
+.frame {
+  transform: scale(var(--expand-scale, 1));
+  transform-origin: center center;
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .frame { transform: none; }
+}

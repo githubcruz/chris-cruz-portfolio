@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./BlueprintCaseStudy.module.css";
+import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
 
 const media = "/portfolio-media";
 const chapters = [
@@ -17,9 +18,11 @@ const chapters = [
 
 function Figure({file,alt,caption,lead=false}) {
  return <figure className={styles.figure}>
-  <div className={styles.image}>
-   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px" priority={lead}/>
-  </div>
+  {lead ? <CaseStudyScrollExpand className={styles.image}>
+   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px" priority/>
+  </CaseStudyScrollExpand> : <div className={styles.image}>
+   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
+  </div>}
   <figcaption>{caption}</figcaption>
  </figure>;
 }
