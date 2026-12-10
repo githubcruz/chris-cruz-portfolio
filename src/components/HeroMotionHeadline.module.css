@@ -46,7 +46,7 @@
 }
 @media print { .revealWord { animation:none !important; filter:none !important; opacity:1 !important; transform:none !important; } }
 
-/* Masked Heading-inspired inline gradient fill: homepage accent only.
+/* Masked Heading-inspired inline gradient fill: all existing headline accents.
    Real HTML text remains selectable; no image, video, or SVG layout layer. */
 .maskedAccent { color:#0072ff; -webkit-text-fill-color:#0072ff; }
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
@@ -60,7 +60,8 @@
   -webkit-text-fill-color:transparent;
  }
  @media (prefers-reduced-motion:no-preference) {
-  .maskedAccent { animation:hero-mask-flow 3.8s ease-in-out 1.5s 1 both; }
+  .word .maskedAccent,
+  .reveal[data-motion-enter="true"] .maskedAccent { animation:hero-mask-flow 3.8s ease-in-out 1.5s 1 both; }
  }
  .maskedAccent::selection { color:#0054c7; -webkit-text-fill-color:#0054c7; background:#dbeafe; }
 }
@@ -69,5 +70,5 @@
  50% { background-position:100% 50%; }
 }
 @media (forced-colors:active), print {
- .maskedAccent { background:none; color:inherit; -webkit-text-fill-color:currentColor; animation:none; }
+ .maskedAccent { background:none; color:inherit; -webkit-text-fill-color:currentColor; animation:none !important; }
 }

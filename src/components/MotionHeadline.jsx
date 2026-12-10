@@ -30,6 +30,6 @@ export default function MotionHeadline({ text, accent = "", variant = "primary",
   return () => { observer.disconnect(); el.removeAttribute("data-motion-enter"); };
  }, [text,accent,onScroll]);
  return <span ref={root} className={styles.reveal} data-motion-enter={onScroll?undefined:"true"} style={{"--motion-duration":config.duration+"ms","--motion-blur":config.blur+"px","--motion-rise":config.rise+"px"}}>
-  {words.map(({word,accent},i)=><Fragment key={i}>{i>0?" ":null}<span className={styles.revealWord+(accent?" "+styles.accent:"")} style={{"--word-delay":Math.min(i*config.stagger,240)+"ms"}}>{word}</span></Fragment>)}
+  {words.map(({word,accent},i)=><Fragment key={i}>{i>0?" ":null}<span className={styles.revealWord+(accent?" "+styles.accent:"")} style={{"--word-delay":Math.min(i*config.stagger,240)+"ms"}}>{accent ? <span className={styles.maskedAccent}>{word}</span> : word}</span></Fragment>)}
  </span>;
 }
