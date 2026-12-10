@@ -6,6 +6,6 @@ import styles from "./HeroMotionHeadline.module.css";
 export default function HeroMotionHeadline({ text, accent }) {
  const words = [...text.split(" ").map(word=>({word,accent:false})), ...accent.split(" ").map(word=>({word,accent:true}))];
  return <span>{words.map(({word,accent},index)=><Fragment key={index}>
-  {index > 0 ? " " : null}<span className={styles.word + (accent ? " " + styles.accent : "")} style={{"--word-delay":`${index * 65}ms`}}>{word}</span>
+  {index > 0 ? " " : null}<span className={styles.word + (accent ? " " + styles.accent : "")} style={{"--word-delay":`${index * 65}ms`}}>{accent ? <span className={styles.maskedAccent}>{word}</span> : word}</span>
  </Fragment>)}</span>;
 }
