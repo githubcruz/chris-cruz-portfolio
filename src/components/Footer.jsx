@@ -24,7 +24,7 @@ export default function Footer() {
             ))}
           </nav>
         </div>
-        <p className={`mt-16 text-xs leading-relaxed text-left ${styles.copyright}`}>© {new Date().getFullYear()} Chris Cruz. All rights reserved. Designed &amp; developed by <span className="font-semibold">Chris Cruz.</span></p>
+        <p className={`mt-16 text-xs leading-relaxed text-left ${styles.copyright}`}>Designed &amp; built by <span className="font-semibold">Chris Cruz</span> © {new Date().getFullYear()}</p>
       </div>
     </footer>
   );
