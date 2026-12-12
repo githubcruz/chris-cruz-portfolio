@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiMeta, SiInstagram } from "react-icons/si";
 import styles from "./FeaturedPortfolio.module.css";
 import MotionHeadline from "@/components/MotionHeadline";
 import PortfolioMagnet from "./PortfolioMagnet";
@@ -9,6 +10,7 @@ import ProjectParallax from "./ProjectParallax";
 const projects = [
   {
     name: "Meta Blueprint",
+    brand: "meta",
     type: "Visual design · Design systems",
     status: "Published work",
     description: "I designed reusable Figma components and carried them into published web lessons, contributing to a 16-course redesign for Meta’s global advertiser education program.",
@@ -18,6 +20,7 @@ const projects = [
   },
   {
     name: "Safeshare",
+    brand: "instagram",
     type: "Interaction design · Product concept",
     status: "Not shipped",
     description: "I designed mobile flows and made a video to help leadership evaluate a proposed screenshot protection feature.",
@@ -27,12 +30,19 @@ const projects = [
   },
 ];
 
+function ProjectBrand({ brand }) {
+  if (brand === "meta") return <SiMeta aria-hidden="true" className={`${styles.brandIcon} ${styles.metaBrand}`}/>;
+  if (brand === "instagram") return <SiInstagram role="img" aria-label="Instagram visual reference" className={`${styles.brandIcon} ${styles.instagramBrand}`}/>;
+  if (brand === "bart") return <Image src="https://upload.wikimedia.org/wikipedia/commons/2/26/Bart-logo.svg" alt="" width={38} height={23} unoptimized className={styles.bartBrand}/>;
+  return null;
+}
+
 function Arrow() {
   return <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" className={styles.arrow}><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 
 const bart = {
-  name: "BART Fare Gates", type: "Research · Prototyping", status: "Academic concept",
+  name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "Academic concept",
   description: "Our three-person team researched rider needs, built physical mockups, and tested different fare-gate configurations.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
   alt: "A rendering of the team's 2019 academic fare-gate concept",
@@ -61,7 +71,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
                 </ProjectParallax>
                 <div className={styles.copy}>
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
-                  <h3 className={styles.title}>{project.name}</h3>
+                  <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>
                   <p className={styles.description}>{project.description}</p>
                   <div className={styles.action} aria-hidden="true"><PortfolioMagnet>View case study <Arrow/></PortfolioMagnet></div>
                 </div>

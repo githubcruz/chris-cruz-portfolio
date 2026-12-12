@@ -13,7 +13,12 @@
 .copy { display:grid; gap:.55rem; align-content:center; }
 .meta { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .72rem; letter-spacing:.065em; }
 .status { text-transform:none; letter-spacing:0; color:#445467; padding:.22rem .48rem; border-radius:.32rem; background:#eef3f8; }
-.title { font-size:clamp(1.65rem,3.1vw,2.9rem); line-height:1.08; font-weight:650; letter-spacing:-.049em; }
+.title { display:flex; align-items:center; gap:clamp(.55rem,1vw,.8rem); font-size:clamp(1.65rem,3.1vw,2.9rem); line-height:1.08; font-weight:650; letter-spacing:-.049em; }
+.title > span { min-width:0; }
+.brandIcon { display:block; width:clamp(1.45rem,2.6vw,2rem); height:clamp(1.45rem,2.6vw,2rem); flex:none; }
+.metaBrand { color:#0866ff; }
+.instagramBrand { color:#e4405f; }
+.bartBrand { display:block; width:clamp(1.9rem,3.1vw,2.5rem); height:auto; object-fit:contain; flex:none; }
 .description { max-width:44ch; color:#465568; font-size:1rem; line-height:1.6; }
 .action,.textLink { color:#005fcc; font-size:.89rem; font-weight:650; padding-block:.5rem; width:fit-content; }
 .action { margin-top:.2rem; }
