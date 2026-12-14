@@ -83,3 +83,31 @@
 @media (prefers-reduced-motion:reduce) {
  .title > span,.action,.actionLabel::after,.brandIcon,.bartBrand,.action .arrow { transition:none; }
 }
+
+/* Match the headline's moving masked gradient, only on project-title hover/focus. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+ .projectLink:focus-visible .title > span {
+  background-image:linear-gradient(110deg,#0054c7 0%,#0072ff 28%,#308bff 48%,#0072ff 68%,#0054c7 100%);
+  background-size:260% 100%; background-position:0% 50%;
+  background-clip:text; -webkit-background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+ }
+ @media (hover:hover) and (pointer:fine) {
+  .projectLink:hover .title > span {
+   background-image:linear-gradient(110deg,#0054c7 0%,#0072ff 28%,#308bff 48%,#0072ff 68%,#0054c7 100%);
+   background-size:260% 100%; background-position:0% 50%;
+   background-clip:text; -webkit-background-clip:text;
+   color:transparent; -webkit-text-fill-color:transparent;
+  }
+ }
+ @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .projectLink:hover .title > span { animation:project-title-flow 3.8s ease-in-out infinite; }
+ }
+}
+@keyframes project-title-flow {
+ 0%,100% { background-position:0% 50%; }
+ 50% { background-position:100% 50%; }
+}
+@media (forced-colors:active), print {
+ .projectLink:hover .title > span,.projectLink:focus-visible .title > span { background:none; color:inherit; -webkit-text-fill-color:currentColor; animation:none; }
+}
