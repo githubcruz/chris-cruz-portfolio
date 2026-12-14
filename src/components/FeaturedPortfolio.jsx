@@ -30,6 +30,7 @@ const projects = [
     description: "I designed mobile flows and made a video to help leadership evaluate a proposed screenshot protection feature.",
     href: "/projects/meta-image-privacy",
     image: "/portfolio-media/safeshare-hero-final.webp",
+    video: "/portfolio-media/safeshare-card.mp4",
     alt: "Mobile screens from the Safeshare screenshot protection concept",
   },
 ];
@@ -49,6 +50,7 @@ const bart = {
   name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "Academic concept",
   description: "Our three-person team researched rider needs, built physical mockups, and tested different fare-gate configurations.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
+  video: "/portfolio-media/bart-card.mp4",
   alt: "A rendering of the team's 2019 academic fare-gate concept",
 };
 
@@ -69,7 +71,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
           {entries.map((project, index) => (
             <ProjectReveal key={project.href} className={index === 0 ? styles.featured : styles.card} delay={index === 2 ? 90 : 0}>
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
-                <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} contain={index === 0}>
+                <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} interactive contain={index === 0 || project.hasVideo}>
                   <Image fill src={project.image} alt={project.alt}
                     sizes={!indexPage || index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
                   {project.hasVideo && <ProjectCardVideo src={project.video} className={styles.cardVideo}/> }
@@ -78,7 +80,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
                   <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>
                   <p className={styles.description}>{project.description}</p>
-                  <div className={styles.action} aria-hidden="true"><PortfolioMagnet>View case study <Arrow/></PortfolioMagnet></div>
+                  <div className={styles.action} aria-hidden="true"><PortfolioMagnet><span className={styles.actionLabel}>View case study <Arrow/></span></PortfolioMagnet></div>
                 </div>
               </Link>
             </ProjectReveal>
