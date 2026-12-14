@@ -59,6 +59,7 @@
 
 /* Motion cover: retain the original 16:9 composition and static fallback. */
 .videoMedia { aspect-ratio:16/9; }
+.featured .videoMedia { border:0; background:#fff; box-shadow:none; }
 .cardVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; opacity:0; pointer-events:none; }
 .cardVideo[data-playing="true"] { opacity:1; }
 @media (prefers-reduced-motion:reduce) { .cardVideo { display:none; } }
