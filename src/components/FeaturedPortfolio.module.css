@@ -56,3 +56,9 @@
  .editorial .card:nth-child(even) .media { grid-column:2; grid-row:1; }
  .editorial .card:nth-child(even) .copy { grid-column:1; grid-row:1; }
 }
+
+/* Motion cover: retain the original 16:9 composition and static fallback. */
+.videoMedia { aspect-ratio:16/9; }
+.cardVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; opacity:0; pointer-events:none; }
+.cardVideo[data-playing="true"] { opacity:1; }
+@media (prefers-reduced-motion:reduce) { .cardVideo { display:none; } }
