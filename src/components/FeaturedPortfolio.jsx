@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import ProjectCardVideo from "./ProjectCardVideo";
 import Link from "next/link";
 import { SiMeta, SiInstagram } from "react-icons/si";
 import styles from "./FeaturedPortfolio.module.css";
@@ -16,6 +19,7 @@ const projects = [
     description: "I designed reusable Figma components and carried them into published web lessons, contributing to a 16-course redesign for Meta’s global advertiser education program.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-featured.webp",
+    video: "/portfolio-media/meta-blueprint-card.mp4",
     alt: "Desktop and mobile layouts from published Meta Blueprint courses",
   },
   {
@@ -49,7 +53,7 @@ const bart = {
 };
 
 export default function FeaturedPortfolio({indexPage=false}) {
-  const entries=[...projects,bart];
+  const entries=[...projects,bart].map(project => ({...project, hasVideo: Boolean(project.video && existsSync(join(process.cwd(), "public", project.video.replace(/^\//, ""))))}));
   const Heading=indexPage ? "h1" : "h2";
   return (
     <section id="work-section" className={styles.section} aria-labelledby="selected-work-heading">
@@ -65,9 +69,10 @@ export default function FeaturedPortfolio({indexPage=false}) {
           {entries.map((project, index) => (
             <ProjectReveal key={project.href} className={index === 0 ? styles.featured : styles.card} delay={index === 2 ? 90 : 0}>
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
-                <ProjectParallax className={styles.media} enabled={!indexPage} contain={index === 0}>
+                <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} contain={index === 0}>
                   <Image fill src={project.image} alt={project.alt}
                     sizes={!indexPage || index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
+                  {project.hasVideo && <ProjectCardVideo src={project.video} className={styles.cardVideo}/> }
                 </ProjectParallax>
                 <div className={styles.copy}>
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
