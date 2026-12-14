@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import styles from "./ProjectParallax.module.css";
 
 // Scroll-driven image movement only; the outer frame and text stay still.
-export default function ProjectParallax({ children, className, enabled = true, contain = false }) {
+export default function ProjectParallax({ children, className, enabled = true, contain = false, interactive = false }) {
  const frameRef = useRef(null);
  const layerRef = useRef(null);
  const maskRef = useRef(null);
@@ -101,7 +101,7 @@ export default function ProjectParallax({ children, className, enabled = true, c
 
  // Small pointer-driven perspective, restricted to the artwork and fine pointers.
  useEffect(() => {
-  if (!enabled) return;
+  if (!enabled && !interactive) return;
   const frame = frameRef.current;
   const tilt = tiltRef.current;
   if (!frame || !tilt) return;
@@ -145,11 +145,11 @@ export default function ProjectParallax({ children, className, enabled = true, c
    window.removeEventListener("blur", reset);
    motion.removeEventListener("change", reset);
   };
- }, [enabled, contain]);
+ }, [enabled, contain, interactive]);
 
- // Retain the exact existing image structure when parallax is disabled.
- if (!enabled) return <div className={className}>{children}</div>;
- return <div ref={frameRef} className={className}>
+ // Retain the exact existing image structure when both effects are disabled.
+ if (!enabled && !interactive) return <div className={className}>{children}</div>;
+ return <div ref={frameRef} className={className} data-project-preview={interactive ? "" : undefined}>
   <div ref={maskRef} className={styles.mask}>
    <div ref={layerRef} className={styles.layer} data-contain={contain ? "true" : undefined}>
     <div ref={tiltRef} className={styles.tilt}>
