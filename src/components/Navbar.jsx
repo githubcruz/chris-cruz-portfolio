@@ -112,6 +112,7 @@ export default function Navbar() {
  function handlePointerEnter(event) {
   if (event.pointerType === "mouse" && window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)").matches) setHovered(true);
  }
+ const Brand = pathname === "/" ? "span" : Link;
  const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href + "/")) || (href === "/projects" && pathname.startsWith("/project/"));
  return (
   <nav aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed} data-dock-hidden={dockHidden}
@@ -119,12 +120,12 @@ export default function Navbar() {
    onFocusCapture={event=>{ if (event.target.matches(":focus-visible")) setKeyboardFocus(true); }}
    onBlurCapture={event=>{ if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
    <div className="portfolio-sidebar-brand">
-    <Link href="/" className="portfolio-home-link portfolio-sidebar-logo" aria-label="Chris Cruz — home">
+    <Brand {...(pathname === "/" ? { "aria-hidden": true } : { href: "/", "aria-label": "Chris Cruz — home" })} className="portfolio-home-link portfolio-sidebar-logo">
      <span className="portfolio-nav-mark relative block h-9 w-9 shrink-0" aria-hidden="true">
       <Image src="/brand-mark-animated-bright.svg" alt="" width={36} height={36} className="portfolio-nav-mark-default absolute inset-0 h-full w-full object-contain" priority/>
       <Image src="/logo-hover-animated-dark.svg" alt="" width={36} height={36} className="portfolio-nav-mark-hover absolute inset-0 h-full w-full object-contain" priority/>
      </span>
-    </Link>
+    </Brand>
    </div>
    <div id="portfolio-destinations" className="portfolio-sidebar-links">
     {LINKS.map(({ label, short, href, icon: Icon }) => (
