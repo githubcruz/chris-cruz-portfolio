@@ -3,7 +3,7 @@
   width: 100%;
   min-width: 0;
   max-width: 560px;
-  height: 360px;
+  height: clamp(240px, 66vw, 340px);
   margin-inline: auto;
 }
 .fallback {
@@ -26,10 +26,10 @@
   scroll-snap-align: center;
 }
 @media (min-width: 640px) {
-  .gallery { height: 480px; }
+  .gallery { height: clamp(340px, 48vw, 440px); }
 }
 @media (min-width: 1024px) {
-  .gallery { height: 600px; margin-right: 0; }
+  .gallery { height: 420px; margin-right: 0; }
 }
 
 .pause {
@@ -48,3 +48,7 @@
   cursor: pointer;
 }
 .pause:hover, .pause:focus-visible { color: #0072ff; border-color: #0072ff; }
+
+@media (min-width: 1280px) {
+ .gallery { height: clamp(440px, 35vw, 560px); }
+}
