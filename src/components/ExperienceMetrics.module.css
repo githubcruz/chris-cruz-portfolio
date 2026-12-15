@@ -34,7 +34,7 @@
   color: #0072ff;
 }
 .label {
-  font-size: clamp(.75rem,1.15vw,.9375rem);
+  font-size: clamp(.8125rem,1.15vw,.9375rem);
   line-height: 1.5;
   color: #465568;
   max-width: 25ch;
