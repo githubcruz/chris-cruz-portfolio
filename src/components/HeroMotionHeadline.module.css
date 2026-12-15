@@ -61,7 +61,7 @@
   background-position:0% 50%;
   background-clip:text;
   -webkit-background-clip:text;
-  color:transparent;
+  color:#0054c7;
   -webkit-text-fill-color:transparent;
  }
  @media (prefers-reduced-motion:no-preference) {
@@ -100,10 +100,15 @@
  }
 }
 @keyframes split-word-rise {
- from { opacity:.25; transform:translateY(105%); }
- to { opacity:1; transform:translateY(0); }
+ from { transform:translateY(105%); }
+ to { transform:translateY(0); }
 }
 @media print {
  .splitClip { overflow:visible !important; }
  .splitWord { animation:none !important; transform:none !important; opacity:1 !important; }
+}
+
+/* Keep the type legible during entrance; preserve the masked motion. */
+@media (prefers-reduced-motion:no-preference) {
+ .splitWord { animation-duration:420ms; animation-delay:min(var(--word-delay,0ms),260ms); }
 }
