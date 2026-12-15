@@ -7,7 +7,7 @@ Chris contributed to Meta Blueprint's 16-course redesign, created 60+ courses, a
 ## Selected work
 
 - [Meta Blueprint](https://www.chriscruz.tech/projects/meta-blueprint): Published educational experiences, reusable Figma components and web lessons.
-- [Safeshare](https://www.chriscruz.tech/projects/meta-image-privacy): Exploratory screenshot protection concept, not shipped; mobile flows and visual communication for leadership review.
+- [Safeshare](https://www.chriscruz.tech/projects/meta-image-privacy): Hackathon project exploring screenshot protection; a concept that was not shipped, with mobile flows and visual communication for leadership review.
 - [BART Fare Gates](https://www.chriscruz.tech/projects/bart-fare-gates): Academic team research and physical prototyping project; not presented as an official BART commission.
 
 ## About and contact
