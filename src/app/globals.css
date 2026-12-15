@@ -40,6 +40,15 @@ html:has(main.portfolio-light) {
   background-attachment: fixed;
 }
 
+/* Mobile browser chrome and native bounce can expose the root canvas.
+   Match it to the white portfolio rather than the desktop overscroll tint. */
+@media (max-width: 1023px), (pointer: coarse) {
+  html:has(main.portfolio-light), body:has(main.portfolio-light) {
+    background: #fff;
+  }
+  .portfolio-light .portfolio-home-hero { background-color: #fff; }
+}
+
 /* A quiet scrollbar still shows readers where they are on long case studies. */
 html {
   scrollbar-width: thin;
