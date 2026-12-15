@@ -971,3 +971,39 @@ html::-webkit-scrollbar-track { background: transparent; }
 @media (forced-colors:active) {
  nav.portfolio-sidebar::after { background:CanvasText; }
 }
+
+
+/* Homepage-only editorial type scale. Leave standalone routes unchanged. */
+.portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title {
+ font-size:clamp(2.125rem,9.5vw,2.375rem); line-height:1.08; letter-spacing:-.045em;
+}
+.portfolio-light.portfolio-home .portfolio-home-hero .portfolio-eyebrow {
+ font-size:.75rem; letter-spacing:.09em; line-height:1.6;
+}
+.portfolio-light.portfolio-home .portfolio-home-intro { font-size:1rem; line-height:1.65; max-width:58ch; }
+.portfolio-light.portfolio-home :is(#selected-work-heading,#contact-heading) {
+ font-size:clamp(1.875rem,8.2vw,2.125rem); line-height:1.1; font-weight:650; letter-spacing:-.05em;
+}
+.portfolio-light.portfolio-home .portfolio-hero-primary {
+ background:#005fcc; color:#fff; transition:background-color 220ms ease, color 220ms ease;
+}
+.portfolio-light.portfolio-home .portfolio-hero-primary:hover,
+.portfolio-light.portfolio-home .portfolio-hero-primary:focus-visible { background:#0054c7; color:#fff; }
+@media (min-width:640px) {
+ .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(2.75rem,5.2vw,3.5rem); line-height:1.06; }
+ .portfolio-light.portfolio-home :is(#selected-work-heading,#contact-heading) { font-size:clamp(2.25rem,4.2vw,3.5rem); }
+ .portfolio-light.portfolio-home .portfolio-home-intro { font-size:1.0625rem; }
+}
+@media (min-width:1024px) {
+ .portfolio-light.portfolio-home .portfolio-home-hero { padding-top:clamp(5.5rem,8vw,8.5rem); padding-bottom:clamp(3.5rem,4.8vw,4.5rem); }
+ .portfolio-light.portfolio-home .portfolio-home-intro { font-size:1.125rem; }
+}
+@media (min-width:1280px) {
+ .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(3.5rem,4.7vw,4.5rem); line-height:1.04; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .portfolio-light.portfolio-home .portfolio-hero-primary { transition:none; }
+}
+@media (forced-colors:active) {
+ .portfolio-light.portfolio-home .portfolio-hero-primary { border:1px solid ButtonText; }
+}
