@@ -1,0 +1,43 @@
+.section {
+  background:#fff;
+  color:#111827;
+  padding:clamp(3rem,6vw,5.5rem) clamp(1.5rem,6.25vw,5rem);
+}
+.inner { max-width:1180px; margin-inline:auto; }
+.header { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:1rem 2rem; }
+.header > div { min-width:0; }
+.heading {
+  font-family:var(--font-space-heading),var(--font-geist-sans),system-ui,sans-serif;
+  font-size:clamp(1.875rem,8.2vw,2.125rem);
+  line-height:1.1; font-weight:650; letter-spacing:-.05em;
+  max-width:24ch; margin:0;
+}
+.intro { color:#465568; font-size:1rem; line-height:1.65; max-width:58ch; margin-top:.85rem; }
+.link {
+  color:#005fcc; font-size:.9375rem; font-weight:650; display:inline-flex;
+  align-items:center; gap:.35rem; min-height:44px; width:fit-content;
+  text-decoration:none;
+}
+.link span { display:inline-block; transition:transform 240ms ease; }
+.link:hover,.link:focus-visible { text-decoration:underline; text-underline-offset:.25em; }
+.link:focus-visible { outline:2px solid #005fcc; outline-offset:4px; }
+.grid {
+  display:grid; grid-template-columns:minmax(0,1fr); list-style:none; padding:0; margin:clamp(1.5rem,3vw,2.5rem) 0 0;
+  border-top:1px solid #e5eaf0;
+}
+.item { display:flex; gap:1rem; align-items:flex-start; min-width:0; padding:1.5rem 0; border-bottom:1px solid #e5eaf0; }
+.icon { color:#0072ff; flex:none; margin-top:.12rem; }
+.title { font-family:var(--font-space-heading),var(--font-geist-sans),system-ui,sans-serif; font-size:clamp(1.25rem,2vw,1.5rem); font-weight:650; letter-spacing:-.03em; line-height:1.25; margin:0; }
+.description { color:#465568; font-size:1rem; line-height:1.65; margin-top:.5rem; max-width:43ch; }
+@media (min-width:640px) {
+ .heading { font-size:clamp(2.25rem,4.2vw,3.5rem); }
+ .intro { font-size:1.0625rem; }
+}
+@media (min-width:768px) and (max-width:1023px), (min-width:1180px) {
+ .grid { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(1.5rem,4vw,3.5rem); }
+ .item { padding:clamp(1.5rem,2.5vw,2.25rem) 0; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .link:hover span { transform:translate(2px,-2px); }
+}
+@media (prefers-reduced-motion:reduce) { .link span { transition:none; } }
