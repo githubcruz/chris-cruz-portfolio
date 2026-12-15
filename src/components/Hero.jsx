@@ -36,7 +36,7 @@ export default function Hero() {
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
             Multidisciplinary designer with 6+ years of experience at Meta, simplifying complex problems through product design, scalable systems, and creative technology.
           </p>
-          <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <PortfolioMagnet><a href="#work-section" className="portfolio-hero-primary inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-semibold hero-entrance-cta">
               Explore my work <span aria-hidden="true" className="hero-cta-arrow">↓</span>
             </a></PortfolioMagnet>
