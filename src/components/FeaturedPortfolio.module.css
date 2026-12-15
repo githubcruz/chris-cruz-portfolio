@@ -145,3 +145,5 @@
  .homeSection .editorial .projectLink { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
  .homeSection .editorial .card:nth-child(even) .projectLink { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); }
 }
+
+@media (prefers-reduced-motion:reduce) { .motionToggle { display:none; } }
