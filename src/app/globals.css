@@ -981,7 +981,8 @@ html::-webkit-scrollbar-track { background: transparent; }
  font-size:.75rem; letter-spacing:.09em; line-height:1.6;
 }
 .portfolio-light.portfolio-home .portfolio-home-intro { font-size:1rem; line-height:1.65; max-width:58ch; }
-.portfolio-light.portfolio-home :is(#selected-work-heading,#contact-heading) {
+.portfolio-light.portfolio-home #selected-work-heading,
+.portfolio-light .portfolio-contact-section #contact-heading {
  font-size:clamp(1.875rem,8.2vw,2.125rem); line-height:1.1; font-weight:650; letter-spacing:-.05em;
 }
 .portfolio-light.portfolio-home .portfolio-hero-primary {
@@ -991,7 +992,8 @@ html::-webkit-scrollbar-track { background: transparent; }
 .portfolio-light.portfolio-home .portfolio-hero-primary:focus-visible { background:#0054c7; color:#fff; }
 @media (min-width:640px) {
  .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(2.75rem,5.2vw,3.5rem); line-height:1.06; }
- .portfolio-light.portfolio-home :is(#selected-work-heading,#contact-heading) { font-size:clamp(2.25rem,4.2vw,3.5rem); }
+ .portfolio-light.portfolio-home #selected-work-heading,
+.portfolio-light .portfolio-contact-section #contact-heading { font-size:clamp(2.25rem,4.2vw,3.5rem); }
  .portfolio-light.portfolio-home .portfolio-home-intro { font-size:1.0625rem; }
 }
 @media (min-width:1024px) {
@@ -1078,4 +1080,10 @@ html::-webkit-scrollbar-track { background: transparent; }
 @media (max-width:1023px) {
  .portfolio-sidebar-item { min-height:56px; }
  .portfolio-sidebar-item[aria-current="page"] .portfolio-dock-label { font-weight:700; }
+}
+
+/* Unified contact sizing and gutters on standalone and embedded layouts. */
+@media (max-width:639px) {
+ .portfolio-light .portfolio-contact-standalone { padding-inline:clamp(1rem,5.5vw,1.5rem); padding-block:clamp(2.5rem,10vw,3.5rem); }
+ .portfolio-contact-section a { overflow-wrap:anywhere; }
 }
