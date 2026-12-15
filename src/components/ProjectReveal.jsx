@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 
 // Animated Content-inspired reveal, retaining article semantics and grid layout.
 // Content is always visible without JavaScript and after the one-time animation.
-export default function ProjectReveal({ children, className = "", delay = 0 }) {
+export default function ProjectReveal({ children, className = "", delay = 0, animate = true }) {
  const ref = useRef(null);
  useEffect(() => {
   const el = ref.current;
-  if (!el || typeof IntersectionObserver === "undefined" || typeof el.animate !== "function") return;
+  if (!animate || !el || typeof IntersectionObserver === "undefined" || typeof el.animate !== "function") return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduced.matches) return;
   let animation;
@@ -34,6 +34,6 @@ export default function ProjectReveal({ children, className = "", delay = 0 }) {
    el.removeEventListener("focusin", stop);
    reduced.removeEventListener("change", stop);
   };
- }, [delay]);
+ }, [delay, animate]);
  return <article ref={ref} className={className}>{children}</article>;
 }

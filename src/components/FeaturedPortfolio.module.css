@@ -59,7 +59,7 @@
 .videoMedia { border:0; background:#fff; box-shadow:none; }
 .cardVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; z-index:1; pointer-events:none; }
 .cardVideo[data-failed="true"] { display:none; }
-@media (prefers-reduced-motion:reduce) { .cardVideo { display:none; } }
+
 
 /* Shared project hover, matching the display headline accent. */
 .title > span,.action { transition:color 450ms cubic-bezier(.22,1,.36,1); }
@@ -160,4 +160,18 @@
  .homeSection .editorial .copy { gap:.65rem; }
  .homeSection .editorial .action { min-height:44px; display:flex; align-items:center; }
  .homeSection .editorial .title > span { overflow-wrap:anywhere; }
+}
+
+/* Keep playback controls separate from the case-study link, available where the video is. */
+.previewAction { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; margin-top:.25rem; padding:.4rem .15rem; border:0; background:none; color:#005fcc; font-size:.8125rem; font-weight:600; cursor:pointer; }
+.previewAction:focus-visible { outline:2px solid #005fcc; outline-offset:3px; border-radius:4px; }
+@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .previewAction[data-status="playing"] { position:absolute; width:1px; height:1px; min-height:0; margin:0; padding:0; overflow:hidden; clip-path:inset(50%); }
+ .previewAction[data-status="playing"]:focus-visible { position:static; width:auto; height:auto; min-height:44px; margin-top:.25rem; padding:.4rem .15rem; clip-path:none; }
+}
+
+@media (max-width:1023px), (pointer:coarse) {
+ .featured,.card { position:relative; }
+ .previewAction { position:absolute; top:.5rem; right:.5rem; z-index:5; margin:0; min-height:44px; padding:.45rem .75rem; border:1px solid #dbe4ed; border-radius:999px; background:#fff; }
+ .previewAction[data-status="playing"] { opacity:.92; }
 }
