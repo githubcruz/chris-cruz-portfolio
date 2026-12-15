@@ -116,3 +116,34 @@
 .editorial .title { font-size:clamp(1.625rem,2.85vw,2.5rem); line-height:1.12; }
 .editorial .description { font-size:clamp(1rem,1.25vw,1.0625rem); line-height:1.65; }
 .editorial .action { font-size:.9375rem; }
+
+/* Selected work: balance the home editorial rows and keep the index grid intact. */
+.headerActions { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1.1rem; }
+.motionToggle { display:inline-flex; min-height:44px; align-items:center; gap:.4rem; padding:.4rem .15rem; color:#465568; font-size:.8125rem; font-weight:550; background:none; border:0; cursor:pointer; }
+.motionToggle:hover { color:#005fcc; }
+.motionToggle:focus-visible { outline:2px solid #005fcc; outline-offset:3px; border-radius:4px; }
+.homeSection .header { padding-bottom:1.25rem; }
+.homeSection .heading { margin:0; }
+.homeSection .editorial { gap:clamp(3rem,5.5vw,5rem); padding-top:clamp(1.75rem,3vw,2.75rem); }
+.homeSection .editorial .projectLink { gap:clamp(1.125rem,3vw,2.5rem); }
+.homeSection .editorial .media { aspect-ratio:16/9; }
+.homeSection .editorial .media img { object-fit:contain; }
+.videoMedia img { object-fit:contain; }
+.homeSection .editorial .copy { gap:.7rem; }
+.homeSection .editorial .meta { font-size:.75rem; }
+.homeSection .editorial .status { font-size:.7rem; }
+.homeSection .editorial .description { max-width:48ch; }
+.homeSection .more { margin-top:clamp(2rem,4vw,3rem); }
+.homeSection .textLink { min-height:44px; display:inline-flex; align-items:center; gap:.25rem; font-size:.9375rem; }
+@media (max-width:1279px) {
+ .homeSection .editorial .projectLink,
+ .homeSection .editorial .card:nth-child(even) .projectLink { grid-template-columns:minmax(0,1fr); }
+ .homeSection .editorial .card:nth-child(even) .media,
+ .homeSection .editorial .card:nth-child(even) .copy { grid-column:auto; grid-row:auto; }
+}
+@media (min-width:1280px) {
+ .homeSection .editorial .projectLink { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
+ .homeSection .editorial .card:nth-child(even) .projectLink { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); }
+}
+
+@media (prefers-reduced-motion:reduce) { .motionToggle { display:none; } }

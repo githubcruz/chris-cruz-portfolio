@@ -2,6 +2,7 @@ import Image from "next/image";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import ProjectCardVideo from "./ProjectCardVideo";
+import { ProjectMotionProvider, ProjectMotionToggle } from "./ProjectMotionControls";
 import Link from "next/link";
 import { SiMeta, SiInstagram } from "react-icons/si";
 import styles from "./FeaturedPortfolio.module.css";
@@ -16,7 +17,7 @@ const projects = [
     brand: "meta",
     type: "Visual design · Design systems",
     status: "Published work",
-    description: "I designed reusable Figma components and carried them into published web lessons, contributing to a 16-course redesign for Meta’s global advertiser education program.",
+    description: "I designed reusable Figma components and translated them into published web lessons, contributing to Meta Blueprint’s 16-course redesign.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-featured.webp",
     video: "/portfolio-media/meta-blueprint-card.mp4",
@@ -58,14 +59,18 @@ export default function FeaturedPortfolio({indexPage=false}) {
   const entries=[...projects,bart].map(project => ({...project, hasVideo: Boolean(project.video && existsSync(join(process.cwd(), "public", project.video.replace(/^\//, ""))))}));
   const Heading=indexPage ? "h1" : "h2";
   return (
-    <section id="work-section" className={styles.section} aria-labelledby="selected-work-heading">
+    <ProjectMotionProvider>
+    <section id="work-section" className={`${styles.section}${indexPage ? "" : " "+styles.homeSection}`} aria-labelledby="selected-work-heading">
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
-            <p className={styles.label}>Portfolio / 01–03</p>
+            {indexPage && <p className={styles.label}>Portfolio / 01–03</p>}
             <Heading id="selected-work-heading" className={indexPage ? `${styles.heading} portfolio-page-title` : styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Selected" accent="work." variant="section" onScroll/>}</Heading>
           </div>
-          {!indexPage && <PortfolioMagnet><Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link></PortfolioMagnet>}
+          <div className={styles.headerActions}>
+            {entries.some(project => project.hasVideo) && <ProjectMotionToggle className={styles.motionToggle}/>}
+            {!indexPage && <PortfolioMagnet><Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link></PortfolioMagnet>}
+          </div>
         </header>
         <div className={`${styles.grid}${indexPage ? "" : " "+styles.editorial}`}>
           {entries.map((project, index) => (
@@ -91,5 +96,6 @@ export default function FeaturedPortfolio({indexPage=false}) {
         </div>
       </div>
     </section>
+    </ProjectMotionProvider>
   );
 }
