@@ -8,7 +8,8 @@ const FORM_ENDPOINT = "https://formspree.io/f/moewjkla";
 const EMPTY = { name: "", email: "", message: "" };
 const field = "w-full rounded-xl border border-[#DCE3EB] bg-white px-4 py-3 text-[16px] text-[#17212B] placeholder:text-[#717B86] transition-colors focus:border-[#0072FF] focus:outline-none focus:ring-2 focus:ring-[#0072FF]/20 disabled:opacity-70";
 
-export default function ContactForm({ email }) {
+export default function ContactForm({ email, compact = false }) {
+ const Heading = compact ? "h3" : "h2";
  const id = useId();
  const busy = useRef(false);
  const [values, setValues] = useState(EMPTY);
@@ -58,12 +59,12 @@ export default function ContactForm({ email }) {
 
  const sending = status === "sending";
  return (
-  <form action={FORM_ENDPOINT} method="POST" aria-labelledby={id+"-title"} aria-busy={sending} onSubmit={submit} className="portfolio-enter-item w-full min-w-0 rounded-[24px] border border-[#E1E7EE] bg-[#FAFCFE] p-5 sm:p-7 lg:p-8" style={{"--enter-delay":"220ms"}}>
+  <form action={FORM_ENDPOINT} method="POST" aria-labelledby={id+"-title"} aria-busy={sending} onSubmit={submit} className={`portfolio-enter-item w-full min-w-0 border border-[#E1E7EE] ${compact ? "rounded-2xl bg-white p-5 sm:p-6" : "rounded-[24px] bg-[#FAFCFE] p-5 sm:p-7 lg:p-8"}`} style={{"--enter-delay":"220ms"}}>
    <div className="mb-6 flex items-center gap-3">
     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F2FF] text-[#005FCC]"><LuMail size={19} aria-hidden="true"/></span>
     <div>
-     <h2 id={id+"-title"} className="text-xl font-bold tracking-tight text-[#111]">Send me a message.</h2>
-     <p className="mt-1 text-sm text-[#596575]">Tell me a little about your opportunity.</p>
+     <Heading id={id+"-title"} className="text-xl font-bold tracking-tight text-[#111]">Send me a message.</Heading>
+     {!compact && <p className="mt-1 text-sm text-[#596575]">Tell me a little about your opportunity.</p>}
     </div>
    </div>
    <div className="grid gap-4">
@@ -73,13 +74,13 @@ export default function ContactForm({ email }) {
       <input id={id+"-name"} name="name" autoComplete="name" type="text" className={field} placeholder="Jane Smith" required maxLength={120} value={values.name} onChange={set("name")} disabled={sending}/>
      </div>
      <div className="min-w-0">
-      <label htmlFor={id+"-email"} className="mb-2 block text-sm font-semibold text-[#303B48]">From (email)</label>
+      <label htmlFor={id+"-email"} className="mb-2 block text-sm font-semibold text-[#303B48]">{compact ? "Your email" : "From (email)"}</label>
       <input id={id+"-email"} name="email" autoComplete="email" type="email" className={field} placeholder="you@example.com" required maxLength={254} value={values.email} onChange={set("email")} disabled={sending}/>
      </div>
     </div>
     <div>
      <label htmlFor={id+"-message"} className="mb-2 block text-sm font-semibold text-[#303B48]">Message</label>
-     <textarea id={id+"-message"} name="message" rows={5} className={field+" min-h-[140px] resize-y"} placeholder="Hi Chris, I'd love to connect about..." required maxLength={4000} value={values.message} onChange={set("message")} disabled={sending}/>
+     <textarea id={id+"-message"} name="message" rows={compact ? 4 : 5} className={field+" min-h-[140px] resize-y"} placeholder="Hi Chris, I'd love to connect about..." required maxLength={4000} value={values.message} onChange={set("message")} disabled={sending}/>
     </div>
    </div>
    <div className="mt-5 flex flex-wrap items-center justify-between gap-4">

@@ -3,7 +3,7 @@ import styles from "./ExperienceMetrics.module.css";
 
 const metrics = [
   { value: "6+", label: "Years of experience at Meta" },
-  { value: "16", label: "Meta Blueprint course redesigns contributed to" },
+  { value: "60+", label: "Meta Blueprint courses created" },
   { value: "20+", label: "Languages supported by localized learning content" },
 ];
 
