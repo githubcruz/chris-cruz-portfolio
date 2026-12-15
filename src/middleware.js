@@ -15,6 +15,7 @@ export async function middleware(request) {
  // Set PORTFOLIO_PASSWORD_REQUIRED=true to restore the visitor password gate.
  // Admin, legacy routes and private APIs continue to require the existing gate.
  const publicPortfolio = pathname === "/" ||
+  pathname === "/Chris_Cruz_Product_Designer_ATS.pdf" || pathname === "/Chris_Cruz_Visual_Designer_ATS.pdf" ||
   /^\/(?:about|contact|resume|projects|creative)\/?$/.test(pathname) ||
   /^\/(?:projects|creative)\/[^/]+\/?$/.test(pathname);
  const requirePassword = process.env.PORTFOLIO_PASSWORD_REQUIRED === "true" || !publicPortfolio;
