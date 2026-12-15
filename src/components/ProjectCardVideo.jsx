@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useProjectMotion } from "./ProjectMotionControls";
 
 export default function ProjectCardVideo({ src, className }) {
   const ref = useRef(null);
+  const { paused } = useProjectMotion();
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -14,7 +16,7 @@ export default function ProjectCardVideo({ src, className }) {
     let disposed = false;
     const sync = () => {
       if (disposed) return;
-      if (!inView || motion.matches || document.hidden) {
+      if (!inView || paused || motion.matches || document.hidden) {
         video.pause();
         if (motion.matches) setPlaying(false);
         return;
@@ -39,7 +41,7 @@ export default function ProjectCardVideo({ src, className }) {
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [src]);
+  }, [src, paused]);
 
   return <video ref={ref} src={src} muted loop playsInline preload="none"
     aria-hidden="true" tabIndex={-1} className={className}
