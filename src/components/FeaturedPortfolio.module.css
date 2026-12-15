@@ -169,3 +169,9 @@
  .previewAction[data-status="playing"] { position:absolute; width:1px; height:1px; min-height:0; margin:0; padding:0; overflow:hidden; clip-path:inset(50%); }
  .previewAction[data-status="playing"]:focus-visible { position:static; width:auto; height:auto; min-height:44px; margin-top:.25rem; padding:.4rem .15rem; clip-path:none; }
 }
+
+@media (max-width:1023px), (pointer:coarse) {
+ .featured,.card { position:relative; }
+ .previewAction { position:absolute; top:.5rem; right:.5rem; z-index:5; margin:0; min-height:44px; padding:.45rem .75rem; border:1px solid #dbe4ed; border-radius:999px; background:#fff; }
+ .previewAction[data-status="playing"] { opacity:.92; }
+}
