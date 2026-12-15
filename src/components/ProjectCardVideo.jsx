@@ -41,6 +41,7 @@ export default function ProjectCardVideo({ src, poster, className }) {
       video.play().catch(error => {
         if (disposed || token !== attempt) return;
         if (error.name === "AbortError") return;
+        if (video.error) { reportStatus(src, "error"); return; }
         blocked = true;
         video.autoplay = false;
         reportStatus(src, "blocked");
