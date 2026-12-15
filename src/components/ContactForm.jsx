@@ -8,8 +8,8 @@ const FORM_ENDPOINT = "https://formspree.io/f/moewjkla";
 const EMPTY = { name: "", email: "", message: "" };
 const field = "w-full rounded-xl border border-[#7E8B99] bg-white px-4 py-3 text-[16px] text-[#17212B] placeholder:text-[#596575] transition-colors focus:border-[#0072FF] focus:outline-none focus:ring-2 focus:ring-[#0072FF]/20 disabled:opacity-70";
 
-export default function ContactForm({ email, compact = false }) {
- const Heading = compact ? "h3" : "h2";
+export default function ContactForm({ email, compact = false, headingLevel }) {
+ const Heading = headingLevel || (compact ? "h3" : "h2");
  const id = useId();
  const busy = useRef(false);
  const [values, setValues] = useState(EMPTY);
