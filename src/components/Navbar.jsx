@@ -15,8 +15,9 @@ const LINKS = [
  { label: "Get in touch", short: "Contact", href: "/contact", icon: LuMail },
 ];
 
-const pacificDate = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "short", day: "numeric" });
-const pacificTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", hour12: true });
+// Format on the client in the visitor’s device timezone. No location permission needed.
+const formatLocalDate = date => date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const formatLocalTime = date => date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
 
 function SidebarClock() {
  const [now, setNow] = useState(null);
@@ -36,17 +37,17 @@ function SidebarClock() {
    document.removeEventListener("visibilitychange", tick);
   };
  }, []);
- const date = now ? pacificDate.format(now) : "Pacific Time";
- const time = now ? pacificTime.format(now) : "—";
+ const date = now ? formatLocalDate(now) : "Local date";
+ const time = now ? formatLocalTime(now) : "—";
  return (
-  <div className="portfolio-sidebar-clock" title={date + " · " + time + " PT"}>
+  <div className="portfolio-sidebar-clock" title={date + " · " + time + " · Local time"}>
    <div className="portfolio-sidebar-meta-row">
     <LuCalendarDays className="size-[15px] shrink-0" aria-hidden="true"/>
     <span className="whitespace-nowrap group-data-[collapsed=true]/side:hidden">{date}</span>
    </div>
    <div className="portfolio-sidebar-meta-row portfolio-sidebar-time-row">
     <LuClock3 className="size-[15px] shrink-0" aria-hidden="true"/>
-    <time dateTime={now?.toISOString()} className="whitespace-nowrap tabular-nums group-data-[collapsed=true]/side:text-[9px]">{time}<span className="ml-1 group-data-[collapsed=true]/side:block group-data-[collapsed=true]/side:ml-0 group-data-[collapsed=true]/side:text-center">PT</span></time>
+    <time dateTime={now?.toISOString()} className="whitespace-nowrap tabular-nums group-data-[collapsed=true]/side:text-[9px]">{time}</time>
    </div>
   </div>
  );
