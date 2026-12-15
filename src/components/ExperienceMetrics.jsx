@@ -9,7 +9,7 @@ const metrics = [
 
 export default function ExperienceMetrics() {
   return (
-    <section className={styles.section} aria-labelledby="experience-heading">
+    <section id="experience-section" className={styles.section} aria-labelledby="experience-heading">
       <div className={styles.inner}>
         <h2 id="experience-heading" className="sr-only">Experience at a glance</h2>
         <dl className={styles.metrics}>
