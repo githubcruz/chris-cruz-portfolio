@@ -5,74 +5,89 @@ import { useProjectMotion } from "./ProjectMotionControls";
 
 export default function ProjectCardVideo({ src, poster, className }) {
   const ref = useRef(null);
-  const { paused, register, reportBlocked } = useProjectMotion();
+  const syncRef = useRef(null);
+  const { paused, register, reportStatus } = useProjectMotion();
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = false;
-    let disposed = false;
+    const frame = video.closest("[data-project-preview]") || video;
+    let visible = false, disposed = false, blocked = false, localPause = false, manualMotion = false;
     let attempt = 0;
-    let blocked = false;
-    video.muted = true;
     video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
 
-    const sync = (manual = false) => {
-      if (disposed) return;
-      if (!inView || paused || motion.matches || document.hidden) {
-        ++attempt;
-        video.autoplay = false;
-        video.pause();
-        return;
-      }
-      if (blocked && !manual) return;
+    const pause = () => {
+      ++attempt;
+      video.autoplay = false;
+      video.pause();
+    };
+    const play = (manual = false) => {
+      if (disposed || document.hidden) return;
+      if (manual) {
+        localPause = false;
+        blocked = false;
+        manualMotion = true;
+      } else if (!visible || pausedRef.current || localPause || (motion.matches && !manualMotion) || blocked) return;
       const token = ++attempt;
       video.muted = true;
-      video.playsInline = true;
       video.preload = "auto";
-      video.autoplay = true;
-      video.play().then(() => {
+      video.autoplay = !motion.matches && !pausedRef.current;
+      video.play().catch(error => {
         if (disposed || token !== attempt) return;
-        blocked = false;
-        reportBlocked(src, false);
-      }).catch(error => {
-        if (disposed || token !== attempt) return;
-        if (error.name === "NotAllowedError") {
-          blocked = true;
-          video.autoplay = false;
-          reportBlocked(src, true);
-        }
+        if (error.name === "AbortError") return;
+        blocked = true;
+        video.autoplay = false;
+        reportStatus(src, "blocked");
       });
     };
-    const unregister = register(src, () => sync(true));
+    const sync = () => {
+      if (disposed) return;
+      if (!visible || pausedRef.current || localPause || document.hidden || (motion.matches && !manualMotion)) pause();
+      else if (video.paused) play();
+    };
+    syncRef.current = sync;
+    const unregister = register(src, {
+      play: () => play(true),
+      pause: () => { localPause = true; manualMotion = false; pause(); }
+    });
     const observer = typeof IntersectionObserver !== "undefined"
-      ? new IntersectionObserver(entries => {
-          inView = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.15);
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
           sync();
-        }, { threshold: 0.15 })
+        }, { threshold: [0, 0.1] })
       : null;
-    if (observer) observer.observe(video.parentElement || video);
-    else { inView = true; sync(); }
-    const visibility = () => sync();
-    motion.addEventListener("change", visibility);
-    document.addEventListener("visibilitychange", visibility);
+    if (observer) observer.observe(frame);
+    else { visible = true; sync(); }
+    const motionChange = () => { manualMotion = false; sync(); };
+    motion.addEventListener("change", motionChange);
+    document.addEventListener("visibilitychange", sync);
+    // A visible video may have been paused by the browser during scrolling.
+    const retry = () => { if (!blocked) sync(); };
+    window.addEventListener("pageshow", retry);
     return () => {
       disposed = true;
       observer?.disconnect();
       unregister();
-      reportBlocked(src, false);
-      motion.removeEventListener("change", visibility);
-      document.removeEventListener("visibilitychange", visibility);
-      video.autoplay = false;
-      video.pause();
+      syncRef.current = null;
+      motion.removeEventListener("change", motionChange);
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pageshow", retry);
+      pause();
     };
-  }, [src, paused, register, reportBlocked]);
+  }, [src, register, reportStatus]);
 
-  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none"
+  useEffect(() => { syncRef.current?.(); }, [paused]);
+
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata"
     aria-hidden="true" tabIndex={-1} className={className}
     data-failed={failed ? "true" : "false"}
-    onPlaying={() => reportBlocked(src, false)}
-    onError={() => { setFailed(true); reportBlocked(src, false); }}/>;
+    onPlaying={() => { setFailed(false); reportStatus(src, "playing"); }}
+    onPause={() => reportStatus(src, "paused")}
+    onError={() => { setFailed(true); reportStatus(src, "error"); }}/>;
 }
