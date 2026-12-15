@@ -111,3 +111,8 @@
 @media (forced-colors:active), print {
  .projectLink:hover .title > span,.projectLink:focus-visible .title > span { background:none; color:inherit; -webkit-text-fill-color:currentColor; animation:none; }
 }
+
+/* Homepage project hierarchy; keep the dedicated Work index scale. */
+.editorial .title { font-size:clamp(1.625rem,2.85vw,2.5rem); line-height:1.12; }
+.editorial .description { font-size:clamp(1rem,1.25vw,1.0625rem); line-height:1.65; }
+.editorial .action { font-size:.9375rem; }
