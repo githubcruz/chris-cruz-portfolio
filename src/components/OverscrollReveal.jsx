@@ -78,7 +78,7 @@ export default function OverscrollReveal() {
  const artwork = () => <>
   <div className="portfolio-edge-digits">
    {Array.from({length:6},(_,row)=><div key={row} className="portfolio-edge-digit-row" style={{"--digit-delay":`${-row*.19}s`}}>
-    {Array.from({length:5},(_,group)=><span key={group} style={{"--group-delay":`${-((row*7+group*3)%11)*.13}s`}}>{Array.from({length:48},(_,i)=>String((Math.imul(1103515245, i + row*53 + group*317 + 1) >>> 16) & 1)).join(" ")}</span>)}
+    {Array.from({length:5},(_,group)=><span key={group} data-digits={Array.from({length:48},(_,i)=>String((Math.imul(1103515245, i + row*53 + group*317 + 1) >>> 16) & 1)).join(" ")} style={{"--group-delay":`${-((row*7+group*3)%11)*.13}s`}}/>)}
    </div>)}
   </div>
  </>;

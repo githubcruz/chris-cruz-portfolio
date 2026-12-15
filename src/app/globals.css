@@ -1020,3 +1020,24 @@ html::-webkit-scrollbar-track { background: transparent; }
  html[data-section-rail="true"]:has(main.portfolio-home) { scrollbar-width:auto; }
  html[data-section-rail="true"]:has(main.portfolio-home)::-webkit-scrollbar { display:block; }
 }
+
+
+/* Accessible reading colors and practical small-label sizing. */
+.portfolio-light.portfolio-home a:hover { color:#005fcc; }
+.portfolio-light.portfolio-home .portfolio-hero-primary:hover,
+.portfolio-light.portfolio-home .portfolio-hero-primary:focus-visible { color:#fff; }
+.portfolio-light.portfolio-home .portfolio-home-hero .portfolio-eyebrow { font-size:.8125rem; }
+.portfolio-edge-digit-row span::before { content:attr(data-digits); }
+@media (prefers-reduced-motion:no-preference) {
+ .portfolio-light.portfolio-home .hero-entrance-label,
+ .portfolio-light.portfolio-home .hero-entrance-desc,
+ .portfolio-light.portfolio-home .hero-entrance-cta { animation:home-readable-rise 420ms cubic-bezier(.22,1,.36,1) both; }
+}
+@keyframes home-readable-rise { from { transform:translateY(8px); } to { transform:translateY(0); } }
+@media (min-width:1024px) {
+ .portfolio-sidebar-meta { font-size:12px; color:#465568; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-time-row time { font-size:12px; }
+}
+@media (max-width:1023px) {
+ .portfolio-dock-label { font-size:clamp(10px,2.9vw,12px); color:#465568; }
+}
