@@ -112,3 +112,8 @@
 @media (prefers-reduced-motion:no-preference) {
  .splitWord { animation-duration:420ms; animation-delay:min(var(--word-delay,0ms),260ms); }
 }
+
+/* Emergency wrapping for narrow phones and enlarged text. */
+@media (max-width:639px) {
+ .splitClip,.splitWord { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+}

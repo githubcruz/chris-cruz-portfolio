@@ -1041,3 +1041,41 @@ html::-webkit-scrollbar-track { background: transparent; }
 @media (max-width:1023px) {
  .portfolio-dock-label { font-size:clamp(10px,2.9vw,12px); color:#465568; }
 }
+
+
+/* Phone-first homepage tokens, shared by the existing editorial sections. */
+@media (max-width:639px) {
+ .portfolio-light.portfolio-home {
+  --home-phone-gutter:clamp(1rem,5.5vw,1.5rem);
+  --home-phone-section-space:clamp(2.5rem,10vw,3.5rem);
+ }
+ .portfolio-light.portfolio-home .portfolio-home-hero,
+ .portfolio-light.portfolio-home :is(#experience-section,#work-section,#capabilities-section,#contact-section),
+ .portfolio-light.portfolio-home > footer { padding-inline:var(--home-phone-gutter); }
+ .portfolio-light.portfolio-home :is(#work-section,#capabilities-section,#contact-section) { padding-block:var(--home-phone-section-space); }
+ .portfolio-light.portfolio-home .portfolio-home-hero { padding-top:2.5rem; padding-bottom:2rem; }
+ .portfolio-light.portfolio-home .portfolio-home-hero-grid { gap:1.75rem; }
+ .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(2rem,9.5vw,2.375rem); line-height:1.1; }
+ .portfolio-light.portfolio-home .portfolio-home-hero .portfolio-eyebrow { line-height:1.55; letter-spacing:.065em; }
+ .portfolio-light.portfolio-home .portfolio-home-intro { line-height:1.65; }
+ .portfolio-home .portfolio-hero-actions { gap:.5rem 1rem; margin-top:1.5rem; }
+ .portfolio-home .portfolio-hero-actions a { min-height:48px; }
+ .portfolio-home #contact-section a { overflow-wrap:anywhere; }
+}
+@media (max-width:359px) {
+ .portfolio-home .portfolio-hero-actions { flex-direction:column; align-items:stretch; }
+ .portfolio-home .portfolio-hero-actions .portfolio-hero-primary { width:100%; }
+}
+/* Keep the glass dock available during browsing, but out of the way of
+   the software keyboard while a touch user edits a field. */
+@media (max-width:1023px) and (pointer:coarse) {
+ html:has(main > nav.portfolio-sidebar) { scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom,0px)); }
+ main:has(:is(input,textarea,select,[contenteditable="true"]):focus) > nav.portfolio-sidebar:not(:focus-within) {
+  transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom,0px)));
+  opacity:0; pointer-events:none;
+ }
+}
+@media (max-width:1023px) {
+ .portfolio-sidebar-item { min-height:56px; }
+ .portfolio-sidebar-item[aria-current="page"] .portfolio-dock-label { font-weight:700; }
+}
