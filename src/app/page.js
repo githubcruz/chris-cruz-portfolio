@@ -7,6 +7,7 @@ import Cursor from "../components/Cursor";
 import Hero from "../components/Hero";
 import ExperienceMetrics from "../components/ExperienceMetrics";
 import FeaturedPortfolio from "../components/FeaturedPortfolio";
+import Capabilities from "../components/Capabilities";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
@@ -18,6 +19,7 @@ export default function Home() {
       <Hero />
       <ExperienceMetrics />
       <FeaturedPortfolio />
+      <Capabilities />
       <Contact />
       <Footer />
     </main>
