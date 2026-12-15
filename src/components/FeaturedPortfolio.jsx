@@ -78,7 +78,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
                 <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} interactive contain={index === 0 || project.hasVideo}>
                   <Image fill src={project.image} alt={project.alt}
-                    sizes={!indexPage || index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
+                    sizes={!indexPage ? "(min-width: 1560px) 708px, (min-width: 1280px) 46vw, (min-width: 1024px) 75vw, 88vw" : index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
                   {project.hasVideo && <ProjectCardVideo src={project.video} className={styles.cardVideo}/> }
                 </ProjectParallax>
                 <div className={styles.copy}>
