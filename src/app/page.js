@@ -5,6 +5,7 @@ export const metadata = {
 import Navbar from "../components/Navbar";
 import Cursor from "../components/Cursor";
 import Hero from "../components/Hero";
+import ExperienceMetrics from "../components/ExperienceMetrics";
 import FeaturedPortfolio from "../components/FeaturedPortfolio";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
@@ -15,6 +16,7 @@ export default function Home() {
       <Cursor light />
       <Navbar />
       <Hero />
+      <ExperienceMetrics />
       <FeaturedPortfolio />
       <Contact />
       <Footer />
