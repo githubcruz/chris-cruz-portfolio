@@ -3,13 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import { useProjectMotion } from "./ProjectMotionControls";
 
-export default function ProjectCardVideo({ src, poster, className }) {
+export default function ProjectCardVideo({ src, poster, mobilePoster, className }) {
   const ref = useRef(null);
   const syncRef = useRef(null);
   const { paused, register, reportStatus } = useProjectMotion();
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   const [failed, setFailed] = useState(false);
+  const [resolvedPoster, setResolvedPoster] = useState(null);
+
+  useEffect(() => {
+    if (!mobilePoster) return;
+    const media = window.matchMedia("(max-width: 1023px)");
+    const update = () => {
+      const next = media.matches ? mobilePoster : poster;
+      // Apply the poster before the playback observer starts, without waiting for playback.
+      if (ref.current) ref.current.poster = next;
+      setResolvedPoster(next);
+    };
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [mobilePoster, poster]);
 
   useEffect(() => {
     const video = ref.current;
@@ -85,7 +100,8 @@ export default function ProjectCardVideo({ src, poster, className }) {
 
   useEffect(() => { syncRef.current?.(); }, [paused]);
 
-  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata"
+  return <video ref={ref} src={src} poster={resolvedPoster || poster} muted loop playsInline preload="metadata"
+    data-poster-pending={mobilePoster && !resolvedPoster ? "true" : undefined}
     aria-hidden="true" tabIndex={-1} className={className}
     data-failed={failed ? "true" : "false"}
     onPlaying={() => { setFailed(false); reportStatus(src, "playing"); }}
