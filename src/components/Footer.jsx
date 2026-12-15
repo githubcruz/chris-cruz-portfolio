@@ -3,7 +3,7 @@ import styles from "./Footer.module.css";
 
 const links = [
   { label: "Work", href: "/projects" },
-  { label: "Brand", href: "/creative" },
+  { label: "Creative", href: "/creative" },
   { label: "About", href: "/about" },
   { label: "Résumé", href: "/resume" },
   { label: "Contact", href: "/contact" }
@@ -11,20 +11,14 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className={`relative px-6 sm:px-7 md:px-20 py-14 ${styles.footer}`}>
-      <div className={`mx-auto w-full max-w-[1180px] ${styles.content}`}>
-        <div className="flex flex-col md:flex-row md:justify-between gap-8">
-          <div>
-            <p className="text-[#0072FF] text-xs tracking-[.25em] uppercase mb-3">Senior Visual &amp; Product Designer</p>
-            <p className="text-3xl md:text-5xl font-bold tracking-tighter">Chris Cruz.</p>
-          </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-4 items-end">
-            {links.map(x => (
-              <Link key={x.href} href={x.href} className={`text-xs uppercase tracking-widest ${styles.link}`}>{x.label}</Link>
-            ))}
-          </nav>
-        </div>
-        <p className={`mt-16 text-xs leading-relaxed text-left ${styles.copyright}`}>Designed &amp; built by <span className="font-semibold">Chris Cruz</span> © {new Date().getFullYear()}</p>
+    <footer className={styles.footer}>
+      <div className={styles.content}>
+        <nav aria-label="Footer" className={styles.nav}>
+          {links.map(({ label, href }) => (
+            <Link key={href} href={href} className={styles.link}>{label}</Link>
+          ))}
+        </nav>
+        <p className={styles.copyright}>Designed &amp; built by <span className="font-semibold">Chris Cruz</span> © {new Date().getFullYear()}</p>
       </div>
     </footer>
   );
