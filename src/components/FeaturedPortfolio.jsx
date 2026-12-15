@@ -22,6 +22,7 @@ const projects = [
     image: "/portfolio-media/meta-blueprint-featured.webp",
     video: "/portfolio-media/meta-blueprint-card.mp4",
     videoVersion: "16bfc8f",
+    mobilePoster: "/portfolio-media/meta-blueprint-mobile-poster.webp",
     alt: "Desktop and mobile layouts from published Meta Blueprint courses",
   },
   {
@@ -57,7 +58,8 @@ const bart = {
 };
 
 export default function FeaturedPortfolio({indexPage=false}) {
-  const entries=[...projects,bart].map(project => ({...project, hasVideo: Boolean(project.video && existsSync(join(process.cwd(), "public", project.video.replace(/^\//, ""))))}));
+  const assetExists = path => Boolean(path && existsSync(join(process.cwd(), "public", path.replace(/^\//, ""))));
+  const entries = [...projects,bart].map(project => ({...project, hasVideo: assetExists(project.video), mobilePoster: assetExists(project.mobilePoster) ? project.mobilePoster : undefined}));
   const videoSrc = project => project.videoVersion ? project.video + "?v=" + project.videoVersion : project.video;
   const Heading=indexPage ? "h1" : "h2";
   return (
@@ -79,9 +81,12 @@ export default function FeaturedPortfolio({indexPage=false}) {
             <ProjectReveal key={project.href} className={index === 0 ? styles.featured : styles.card} delay={index === 2 ? 90 : 0} animate={!project.hasVideo}>
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
                 <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} interactive contain={index === 0 || project.hasVideo}>
+                  <picture>
+                  {project.mobilePoster && <source media="(max-width: 1023px)" srcSet={project.mobilePoster}/>}
                   <Image fill src={project.image} alt={project.alt}
                     sizes={!indexPage ? "(min-width: 1560px) 708px, (min-width: 1280px) 46vw, (min-width: 1024px) 75vw, 88vw" : index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
-                  {project.hasVideo && <ProjectCardVideo src={videoSrc(project)} poster={project.image} className={styles.cardVideo}/> }
+                  </picture>
+                  {project.hasVideo && <ProjectCardVideo src={videoSrc(project)} poster={project.image} mobilePoster={project.mobilePoster} className={styles.cardVideo}/> }
                 </ProjectParallax>
                 <div className={styles.copy}>
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
