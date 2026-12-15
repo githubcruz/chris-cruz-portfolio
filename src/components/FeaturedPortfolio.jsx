@@ -27,7 +27,7 @@ const projects = [
     name: "Safeshare",
     brand: "instagram",
     type: "Interaction design · Product concept",
-    status: "Not shipped",
+    status: "Hackathon project",
     description: "I designed mobile flows and made a video to help leadership evaluate a proposed screenshot protection feature.",
     href: "/projects/meta-image-privacy",
     image: "/portfolio-media/safeshare-hero-final.webp",
