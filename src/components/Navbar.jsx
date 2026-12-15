@@ -21,12 +21,18 @@ const pacificTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_An
 function SidebarClock() {
  const [now, setNow] = useState(null);
  useEffect(() => {
-  const tick = () => setNow(new Date());
+  let timer;
+  const tick = () => {
+   window.clearTimeout(timer);
+   if (document.hidden) return;
+   const date = new Date();
+   setNow(date);
+   timer = window.setTimeout(tick, 60000 - date.getTime() % 60000 + 50);
+  };
   tick();
-  const timer = window.setInterval(tick, 1000);
   document.addEventListener("visibilitychange", tick);
   return () => {
-   window.clearInterval(timer);
+   window.clearTimeout(timer);
    document.removeEventListener("visibilitychange", tick);
   };
  }, []);
@@ -55,6 +61,7 @@ export default function Navbar() {
  const collapsed = scrollCollapsed && !hovered && !keyboardFocus;
  useEffect(() => {
   const desktop = window.matchMedia("(min-width: 1024px)");
+  const hoverable = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let last = Math.max(0, window.scrollY);
   let travel = 0;
@@ -85,18 +92,20 @@ export default function Navbar() {
    travel += Math.abs(delta);
    if (travel < (sign > 0 ? 56 : 30)) return;
    travel = 0;
-   if (desktop.matches) { setScrollCollapsed(sign > 0); setDockHidden(false); }
+   if (desktop.matches) { setScrollCollapsed(hoverable.matches && sign > 0); setDockHidden(false); }
    else { setDockHidden(sign > 0); setScrollCollapsed(false); }
   };
   const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
   reset();
   window.addEventListener("scroll",schedule,{passive:true});
   desktop.addEventListener("change",reset);
+  hoverable.addEventListener("change",reset);
   reduce.addEventListener("change",reset);
   return () => {
    if (raf) cancelAnimationFrame(raf);
    window.removeEventListener("scroll",schedule);
    desktop.removeEventListener("change",reset);
+   hoverable.removeEventListener("change",reset);
    reduce.removeEventListener("change",reset);
   };
  },[pathname]);
@@ -119,7 +128,7 @@ export default function Navbar() {
    </div>
    <div id="portfolio-destinations" className="portfolio-sidebar-links">
     {LINKS.map(({ label, short, href, icon: Icon }) => (
-     <Link key={href} href={href} aria-label={label} aria-current={isActive(href) ? "page" : undefined} className="portfolio-sidebar-item">
+     <Link key={href} href={href} title={label} aria-label={label} aria-current={isActive(href) ? "page" : undefined} className="portfolio-sidebar-item">
       <span className="portfolio-sidebar-icon"><Icon aria-hidden="true"/></span>
       <span className="portfolio-sidebar-label">{label}</span>
       <span className="portfolio-dock-label" aria-hidden="true">{short}</span>

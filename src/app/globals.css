@@ -1007,3 +1007,16 @@ html::-webkit-scrollbar-track { background: transparent; }
 @media (forced-colors:active) {
  .portfolio-light.portfolio-home .portfolio-hero-primary { border:1px solid ButtonText; }
 }
+
+
+/* Final homepage UX pass: consistent alignment and keyboard access. */
+.portfolio-light.portfolio-home .portfolio-home-hero { padding-inline:clamp(1.5rem,6.25vw,5rem); }
+.portfolio-skip-link { position:fixed; z-index:100000; top:12px; left:12px; padding:12px 18px; border-radius:8px; background:#005fcc; color:#fff; font-weight:650; transform:translateY(calc(-100% - 20px)); }
+.portfolio-light .portfolio-skip-link:hover { color:#fff; }
+.portfolio-skip-link:focus { transform:none; outline:2px solid #111; outline-offset:3px; }
+.portfolio-home #home-intro { scroll-margin-top:0; }
+/* Retain the section rail, but also allow scrollbar dragging on the homepage. */
+@media (min-width:1024px) and (pointer:fine) and (forced-colors:none) {
+ html[data-section-rail="true"]:has(main.portfolio-home) { scrollbar-width:auto; }
+ html[data-section-rail="true"]:has(main.portfolio-home)::-webkit-scrollbar { display:block; }
+}

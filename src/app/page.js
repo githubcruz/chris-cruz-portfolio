@@ -14,6 +14,7 @@ import Footer from "../components/Footer";
 export default function Home() {
   return (
     <main className="portfolio-cursor portfolio-light portfolio-home min-h-screen bg-white text-[#111111] overflow-x-hidden">
+      <a href="#home-intro" className="portfolio-skip-link">Skip to content</a>
       <Cursor light />
       <Navbar />
       <Hero />

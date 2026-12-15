@@ -24,13 +24,13 @@ export default function Hero() {
       : [];
   });
   return (
-    <section className="portfolio-home-hero relative min-h-[63svh] px-6 sm:px-7 md:px-20 pt-32 sm:pt-36 md:pt-40 pb-14 sm:pb-20 md:pb-20 flex flex-col justify-center">
+    <section id="home-intro" tabIndex={-1} aria-labelledby="home-heading" className="portfolio-home-hero relative min-h-[63svh] px-6 sm:px-7 md:px-20 pt-32 sm:pt-36 md:pt-40 pb-14 sm:pb-20 md:pb-20 flex flex-col justify-center">
       <div className="portfolio-home-hero-grid relative z-10 mx-auto w-full max-w-[1180px] grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.9fr)] gap-10 lg:gap-12 xl:gap-16 items-center">
         <div className="min-w-0">
           <p className="portfolio-eyebrow text-[#005FCC] mb-5 sm:mb-6 hero-entrance-label">
             Chris Cruz <span aria-hidden="true">·</span> Senior Product &amp; Visual Designer
           </p>
-          <h1 className={`portfolio-page-title text-white mb-5 sm:mb-7 hero-entrance-title hero-geist-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
+          <h1 id="home-heading" className={`portfolio-page-title text-white mb-5 sm:mb-7 hero-entrance-title hero-geist-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
             <HeroMotionHeadline text="Designing at the intersection of technology and" accent="human experience."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">

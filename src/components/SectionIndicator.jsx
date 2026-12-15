@@ -8,10 +8,10 @@ function getSections(main, path) {
  const footer = main.querySelector(":scope > footer");
  const items = [{label:"Overview", target:main}];
  if (path === "/") {
-  const work = main.querySelector("#work-section");
-  const contact = main.querySelector("#contact-section");
-  if (work) items.push({label:"Selected work",target:work});
-  if (contact) items.push({label:"Contact",target:contact});
+  for (const [label, selector] of [["Experience","#experience-section"],["Selected work","#work-section"],["Capabilities","#capabilities-section"],["Contact","#contact-section"]]) {
+   const target = main.querySelector(selector);
+   if (target) items.push({label,target});
+  }
  } else {
   const headings = Array.from(main.querySelectorAll("h2")).filter(el => !el.closest("nav, footer, [aria-hidden='true']") && el.getClientRects().length);
   // Keep the rail compact on lengthy case studies.
@@ -72,9 +72,13 @@ export default function SectionIndicator() {
     sections.current = [];
     setItems([]); setEnabled(false); return;
    }
-   sections.current = getSections(main,path);
-   setItems(sections.current.map(({label})=>label));
-   current = -1;
+   const next = getSections(main,path);
+   const same = next.length === sections.current.length && next.every((item,index) => item.target === sections.current[index].target && item.label === sections.current[index].label);
+   if (!same) {
+    sections.current = next;
+    setItems(next.map(({label})=>label));
+    current = -1;
+   }
    if (sections.current.length < 2) { root.removeAttribute("data-section-rail"); setEnabled(false); }
    schedule();
   };
