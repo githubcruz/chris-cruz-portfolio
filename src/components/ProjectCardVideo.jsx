@@ -26,7 +26,7 @@ export default function ProjectCardVideo({ src, className }) {
     };
     const observer = typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver(entries => {
-          inView = entries.some(entry => entry.isIntersecting);
+          inView = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.15);
           sync();
         }, { threshold: 0.15 })
       : null;
