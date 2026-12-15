@@ -55,11 +55,24 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
     } catch {}
     const available = Boolean(gl);
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    const sync = () => setSupported(available && !media.matches);
+    let disposed = false;
+    const sync = () => {
+      if (!available || media.matches) { setSupported(false); return; }
+      // Keep the initial static art visible until the first gallery images are cached.
+      const first = items.slice(0, 3).map(item => {
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.src = item.image;
+        return image.decode();
+      });
+      Promise.allSettled(first).then(() => {
+        if (!disposed && !media.matches) setSupported(true);
+      });
+    };
     sync();
     media.addEventListener?.("change", sync);
-    return () => media.removeEventListener?.("change", sync);
-  }, []);
+    return () => { disposed = true; media.removeEventListener?.("change", sync); };
+  }, [items]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -75,7 +88,7 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
   }, [supported]);
 
   return (
-    <div ref={rootRef} className={`hero-entrance-desc ${styles.gallery}`}>
+    <div ref={rootRef} className={styles.gallery}>
       {supported ? (
         <CircularGallery
           items={items}
@@ -91,8 +104,8 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
         />
       ) : (
         <div className={styles.fallback} aria-label="Selected portfolio artwork">
-          {items.map(item => (
-            <img key={item.image} src={item.image} alt={item.text} loading="lazy" />
+          {items.map((item, index) => (
+            <img key={item.image} src={item.image} alt={item.text} crossOrigin="anonymous" loading={index < 3 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
           ))}
         </div>
       )}
