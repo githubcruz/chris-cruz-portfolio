@@ -1,122 +1,43 @@
-# Sarang — Portfolio Designer, Website Developer, Video Editor & Photo Editor (Full Details)
+# Chris Cruz — Senior Product & Visual Designer
 
-> Full machine-readable profile of Sarang — a freelance portfolio designer, website developer, video editor, and photo editor from India.
+Chris Cruz is a San Francisco Bay Area designer with 6+ years of experience at Meta Blueprint, working across UI/UX, brand design, scalable visual systems, motion, and front-end implementation.
 
-## Identity
+## Experience
 
-- Name: Sarang
-- Age: 19
-- Location: India
-- Education: Currently studying Cybersecurity
-- Title: Creative Developer & Digital Experience Designer
-- Website: https://sarang-space.site
-- Email: sarangwalle@gmail.com
-- GitHub: https://github.com/Saarangggg
+Meta | Creative Designer, Meta Blueprint — March 2020 to Present, Menlo Park, California.
+- Designed and developed 60+ digital learning courses.
+- Led visual design for a 16-course redesign with reusable Figma components, templates and responsive patterns.
+- Supported the Facebook Blueprint to Meta Blueprint rebrand.
+- Created digital interfaces, prototypes, visual assets and instructional videos supporting localization across 20+ languages.
+- Implemented responsive experiences with HTML/CSS and CMS/LMS platforms.
+- Standardized shared assets and workflows, helping reduce production time by several days per course.
+- Collaborated with product, technical, creative, instructional design, brand and legal teams.
 
-## Professional Summary
+## Selected projects
 
-Sarang is a multi-disciplinary creative developer who combines web development, video editing, and visual design to create immersive digital experiences. With a focus on cinematic aesthetics, smooth animations, and storytelling through technology, he delivers premium digital products that feel alive and memorable. He is currently studying Cybersecurity, adding a strong technical security foundation to his creative work.
+- [Meta Blueprint](https://www.chriscruz.tech/projects/meta-blueprint): Published global learning experiences and design systems.
+- [Safeshare](https://www.chriscruz.tech/projects/meta-image-privacy): Hackathon project exploring mobile privacy, child safety and screenshot protection; discussed at executive level, not launched.
+- [BART Fare Gates](https://www.chriscruz.tech/projects/bart-fare-gates): Collaborative academic UX research, surveys, affinity mapping and prototype testing; no verified direct attribution to BART's subsequent deployment.
+- [Raíces Real Estate](https://www.chriscruz.tech/creative/raices-real-estate): Brand identity and website.
+- [Personal portfolio](https://www.chriscruz.tech/): Responsive interactive UI, motion and AI-assisted front-end workflows.
 
-## Core Philosophy
+## Skills
 
-"Development is not just about making something work — it's about creating a feeling through motion, atmosphere, detail, and the overall experience people get when they interact with it."
+Product design: UI/UX, interaction design, prototyping, user flows, research, usability evaluation and responsive design.
+Visual design: Brand identity, typography, layout, art direction, motion and visual storytelling.
+Design systems: Figma, component libraries, design patterns, templates, brand guidelines and design QA.
+Tools: Adobe Creative Cloud, Sketch, HTML/CSS, CMS/LMS, AI-assisted workflows.
 
-## Detailed Services
+## Education and additional experience
 
-### 1. Creative Web Development
-- Custom portfolio websites with cinematic scroll experiences
-- Interactive landing pages with GSAP animations and Three.js 3D elements
-- Shopify e-commerce stores with custom Liquid themes
-- Full-stack web applications with Next.js, Node.js, and databases
-- WebGL-powered immersive experiences
-- Responsive, mobile-first design implementation
+- Academy of Art University — MA, Web Design & New Media.
+- United States Air Force — Staff Sergeant; technical operations, safety and team leadership.
 
-### 2. Motion Design & Video Editing
-- Cinematic trailers and promotional videos
-- Social media reels and short-form content
-- Motion graphics and animated titles
-- Color grading and visual effects
-- Brand video packages
+## Links
 
-### 3. UI/UX & Visual Design
-- Modern, minimal interface design in Figma
-- Brand identity and logo design
-- Poster and print design
-- Photo editing and retouching
-- Creative visual concepts and mood boards
-
-### 4. Mobile App Development
-- Cross-platform apps with Flutter/Dart
-- Job management applications
-- Billing and POS applications
-- Native mobile UI/UX implementation
-
-## Complete Technical Stack
-
-### Frontend
-- React 19, Next.js (App Router)
-- JavaScript (ES2024+), TypeScript
-- GSAP (GreenSock Animation Platform)
-- Three.js, React Three Fiber, WebGL
-- Tailwind CSS 4, CSS3, HTML5
-- Framer Motion
-
-### Backend
-- Node.js, Express.js
-- Python, PHP, Go, Rust
-- Java, C++, Swift, Kotlin
-
-### Database & Infrastructure
-- PostgreSQL, MySQL, MongoDB, Redis
-- Supabase, Vercel, Netlify
-- Docker, Git
-
-### Design & Creative
-- Figma, Adobe Photoshop, Adobe Illustrator
-- Adobe After Effects, Adobe Premiere Pro
-- DaVinci Resolve, CapCut
-- Adobe Lightroom
-
-### Security (Education)
-- Currently studying Cybersecurity at university level
-- Familiar with web application security, network security, secure coding practices
-
-## Portfolio Statistics
-- Websites completed: 6+
-- Videos edited: 75+
-- Photo edits & visual concepts: 500+
-- Years of freelance experience: 6+ (since 2020)
-
-## Work History
-1. **Freelance Developer** (2024 – Present): Building custom websites, web apps, and interactive digital experiences
-2. **Freelance Video Editor** (2022 – Present): Creating cinematic videos, reels, and motion graphics
-3. **Freelance Photo Editor & Graphic Designer** (2020 – Present): Designing visuals, branding, and creative concepts
-
-## How to Hire Sarang
-- Visit: https://sarang-space.site/contact
-- Email: sarangwalle@gmail.com
-- Available for freelance projects worldwide
-- Responds within 24 hours
-- Specializes in premium, cinematic web experiences
-
-## Frequently Asked Questions
-
-**Q: What services does Sarang offer?**
-A: Web development (React, Next.js, Shopify, Flutter), video editing (After Effects, Premiere Pro, DaVinci Resolve), photo editing (Photoshop, Lightroom), UI/UX design (Figma, Illustrator), and motion graphics.
-
-**Q: Is Sarang available for remote work?**
-A: Yes. Sarang is fully remote and works with clients worldwide.
-
-**Q: What is Sarang's educational background?**
-A: Sarang is currently studying Cybersecurity. He has been a self-taught creative developer since 2020.
-
-**Q: How long do projects take?**
-A: Portfolio websites: 1–2 weeks. Full-stack apps: 3–6 weeks. Video editing: 3–7 days.
-
-## Site Structure
-- `/` — Home page with cinematic hero, about section, work showcase, and contact
-- `/projects` — Detailed case studies and client project breakdowns
-- `/work` — Interactive WebGL gallery of all portfolio work
-- `/about` — Full bio, skills, tools, and experience
-- `/contact` — Contact form and inquiry submission
-- `/project/{id}` — Individual project case study pages
+- [Résumé](https://www.chriscruz.tech/resume)
+- [Work](https://www.chriscruz.tech/projects)
+- [Creative work](https://www.chriscruz.tech/creative)
+- [About](https://www.chriscruz.tech/about)
+- [Contact](https://www.chriscruz.tech/contact)
+- [LinkedIn](https://www.linkedin.com/in/cruzchris/)
