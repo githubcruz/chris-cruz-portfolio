@@ -79,7 +79,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
                 <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} interactive contain={index === 0 || project.hasVideo}>
                   <Image fill src={project.image} alt={project.alt}
                     sizes={!indexPage ? "(min-width: 1560px) 708px, (min-width: 1280px) 46vw, (min-width: 1024px) 75vw, 88vw" : index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
-                  {project.hasVideo && <ProjectCardVideo src={project.video} className={styles.cardVideo}/> }
+                  {project.hasVideo && <ProjectCardVideo src={project.video} poster={project.image} className={styles.cardVideo}/> }
                 </ProjectParallax>
                 <div className={styles.copy}>
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
