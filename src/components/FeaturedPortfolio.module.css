@@ -175,3 +175,8 @@
  .previewAction { position:absolute; top:.5rem; right:.5rem; z-index:5; margin:0; min-height:44px; padding:.45rem .75rem; border:1px solid #dbe4ed; border-radius:999px; background:#fff; }
  .previewAction[data-status="playing"] { opacity:.92; }
 }
+
+/* On phones, show the responsive still during hydration, not the desktop poster. */
+@media (max-width:1023px) {
+ .cardVideo[data-poster-pending="true"] { visibility:hidden; }
+}
