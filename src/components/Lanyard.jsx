@@ -722,12 +722,16 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  onReady,
+  onError,
   className = '',
   style
 }) => {
   const containerRef = useRef(null);
   const settingsRef = useRef(null);
   const applyRef = useRef(null);
+  const callbacksRef = useRef({ onReady, onError });
+  callbacksRef.current = { onReady, onError };
 
   settingsRef.current = {
     frontImage,
@@ -764,6 +768,7 @@ const Lanyard = ({
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch {
+      callbacksRef.current.onError?.();
       return undefined;
     }
     renderer.setClearColor(0x000000, 0);
@@ -880,6 +885,8 @@ const Lanyard = ({
     let hovering = false;
     let press = null;
     let imageToken = 0;
+    let texturesReady = false;
+    let firstFrame = false;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const paintFaces = () => {
@@ -967,6 +974,7 @@ const Lanyard = ({
 
       const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
       if (imageKey !== applied.imageKey) {
+        texturesReady = false;
         const token = ++imageToken;
         Promise.all([
           loadImage(imageCache, s.frontImage),
@@ -974,11 +982,17 @@ const Lanyard = ({
           loadImage(imageCache, s.strapImage)
         ]).then(([front, back, strap]) => {
           if (!alive || token !== imageToken) return;
+          if ((s.frontImage && !front) || (s.backImage && !back) || (s.strapImage && !strap)) {
+            callbacksRef.current.onError?.();
+            return;
+          }
           images.front = front;
           images.back = back;
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          texturesReady = true;
+          start();
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
@@ -1095,10 +1109,15 @@ const Lanyard = ({
     };
 
     const render = () => {
+      if (!texturesReady) return;
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
       renderer.render(scene, camera);
+      if (!firstFrame) {
+        firstFrame = true;
+        callbacksRef.current.onReady?.();
+      }
     };
 
     const physics = () => {
@@ -1147,7 +1166,7 @@ const Lanyard = ({
     };
 
     const start = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || !texturesReady) return;
       sim.calm = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);
