@@ -12,23 +12,23 @@ const media = "/portfolio-media";
 const heroVideo = `${media}/meta-blueprint-card.mp4?v=16bfc8f`;
 const heroPoster = `${media}/meta-blueprint-mobile-poster.webp?v=e231252`;
 const chapters = [
- { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"02 / Visual system", title:"One visual language across courses",
-   body:"During the Facebook Blueprint to Meta Blueprint rebrand, I translated Meta’s guidelines into reusable layouts and Figma components. I designed those patterns to accommodate longer translations and kept source files editable so teams could adapt designs without rebuilding them. I worked with instructional designers on lesson structure and with brand and legal through review.",
-   file:"blueprint-design-component-modules.webp", alt:"Reusable Meta Blueprint course modules and visual components", caption:"Reusable course components gave the team a starting point for new lessons." },
- { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"03 / Web implementation", title:"From Figma to published lessons",
+ { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"03 / Design system", title:"Build once. Adapt across courses.",
+   body:"I used Meta’s existing design guidelines and Figma library as the foundation for reusable learning components. I developed layouts and templates around recurring content needs, so the structure could stay consistent while product imagery, instructional copy and examples changed from course to course.",
+   file:"blueprint-design-component-modules.webp", alt:"Blueprint component reference sheet showing a product-platform carousel and iOS and Android interface dimensions", caption:"Component reference: a product-platform carousel and device-specific visual specifications." },
+ { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"04 / Web implementation", title:"From Figma to published lessons",
    body:"For How to create and plan for engaging Instagram posts, I brought the Figma design into the CMS using HTML and CSS. In a separate lesson about testing Instagram ads, I used cards, step-by-step modules, and expandable sections to organize the material for mobile.",
    file:"blueprint-cms-figma-to-cms.webp", alt:"Meta Blueprint Instagram lesson design paired with its CMS implementation", caption:"One course shown from design to implementation.", extra:"blueprint-cms-full-course.webp", extraLabel:"View the full CMS lesson screenshots" },
- { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"04 / Interactive learning", title:"Making AI advertising easier to follow",
+ { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"05 / Interactive learning", title:"Making AI advertising easier to follow",
    body:"For Advertising solutions and AI, I designed layouts and visuals for three lessons in Evolve. Diagrams broke down campaign structure and ad delivery. Interactive tabs let learners explore related ideas, and knowledge checks gave them a chance to apply what they learned.",
    file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three lessons from the Evolve course.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"See the campaign structure diagram" },
 ];
 
-function Figure({file,alt,caption,lead=false}) {
- return <figure className={styles.figure}>
+function Figure({file,alt,caption,lead=false,portrait=false}) {
+ return <figure className={`${styles.figure}${portrait ? ` ${styles.systemFigure}` : ""}`}>
   {lead ? <CaseStudyScrollExpand className={styles.image}>
    <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
-  </CaseStudyScrollExpand> : <div className={styles.image}>
-   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
+  </CaseStudyScrollExpand> : <div className={`${styles.image}${portrait ? ` ${styles.portraitImage}` : ""}`}>
+   <Image src={`${media}/${file}`} alt={alt} fill sizes={portrait ? "(max-width: 849px) 90vw, 520px" : "(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"}/>
   </div>}
   <figcaption>{caption}</figcaption>
  </figure>;
@@ -71,6 +71,7 @@ export default function BlueprintCaseStudy() {
   <nav className={styles.jumps} aria-label="On this page">
    <strong>On this page</strong>
    <a href="#blueprint-challenge" className={styles.link}>The challenge</a>
+   <a href="#blueprint-rebrand" className={styles.link}>The rebrand</a>
    {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
    <a href="#outcome" className={styles.link}>What changed</a>
   </nav>
@@ -93,6 +94,25 @@ export default function BlueprintCaseStudy() {
     <p>Build reusable patterns for recurring learning needs, then adapt the content to each product. This connected visual design, responsive implementation and localization instead of treating them as separate deliverables.</p>
    </div>
   </section>
+  <section className={styles.chapter} aria-labelledby="blueprint-rebrand">
+   <div className={styles.chapterIntro}>
+    <div><p className={styles.kicker}>02 / Brand evolution</p><h2 id="blueprint-rebrand" className="portfolio-section-heading font-semibold"><MotionHeadline text="From Facebook to Meta Blueprint." variant="section" onScroll/></h2></div>
+    <p className={styles.body}>The rebrand was more than a visual refresh for our learning content. It was an opportunity to establish a consistent design language across an evolving family of products. My contribution was translating Meta’s brand guidelines into practical, reusable course layouts, instructional visuals and production assets.</p>
+   </div>
+   <ol className={styles.brandProcess} aria-label="My approach to the rebrand">
+    {[
+     ["01","Interpret the guidelines","Apply the updated visual direction to educational content, using the existing Meta design standards."],
+     ["02","Translate into patterns","Create repeatable templates, product visuals and layouts instead of designing each asset in isolation."],
+     ["03","Bring consistency into production","Work with instructional design, brand and legal partners to review and adapt the assets for publication."]
+    ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
+   </ol>
+   <Figure file="meta-blueprint-gallery.webp" alt="Gallery of Meta Blueprint instructional illustrations and product visuals with consistent color, composition and imagery across multiple topics" caption="Selected Blueprint visuals demonstrate a consistent visual language across different advertising and business-product topics."/>
+   <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>View the visual collection at full size ↗</a>
+   <div className={styles.designResponse}>
+    <p className={styles.kicker}>The design decision</p>
+    <p>Keep the visual structure familiar while letting the product story change. Reusable patterns gave the team a common foundation for new courses and future updates.</p>
+   </div>
+  </section>
   {chapters.map(c=><section className={styles.chapter} key={c.id} aria-labelledby={c.id}>
    {c.aliases.map(id=><span key={id} id={id} aria-hidden="true" className={styles.anchor}/>)}
    <div className={styles.chapterIntro}>
@@ -100,12 +120,26 @@ export default function BlueprintCaseStudy() {
     <p className={styles.body}>{c.body}</p>
    </div>
    {c.id === "implementation" && <Figure lead file="blueprint-cms-course-spotlight.webp" alt="Published course screens showing the Instagram lesson introduction, instructional visuals, modules, and course recap" caption="End-to-end CMS course example: entry, reusable learning interactions, visual teaching examples and recap."/>}
-   <Figure file={c.file} alt={c.alt} caption={c.caption}/>
+   {c.id === "system" ? <div className={styles.systemLayout}>
+    <div className={styles.systemNotes}>
+     {[
+      ["Reusable learning layouts","Repeatable modules such as the product-platform carousel organize related information while letting the content change."],
+      ["Device-specific visual standards","Defined iOS and Android reference dimensions help keep product illustrations consistent across learning materials."],
+      ["Built for updates and localization","Editable source files and flexible layouts give teams room to adapt imagery and longer translations without starting from scratch."]
+     ].map(([title,body])=><div key={title}><h3>{title}</h3><p>{body}</p></div>)}
+     <a className={styles.link} href={`${media}/${c.file}`}>View component reference at full size ↗</a>
+    </div>
+    <Figure file={c.file} alt={c.alt} caption={c.caption} portrait/>
+   </div> : <Figure file={c.file} alt={c.alt} caption={c.caption}/>}
+   {c.id === "system" && <div className={styles.designResponse}>
+    <p className={styles.kicker}>What this enabled</p>
+    <p>A shared starting point for designers and production partners, less repetitive layout work, and a more consistent learning experience across the course library.</p>
+   </div>}
    {c.extra && <a className={styles.link} href={`${media}/${c.extra}`}>{c.extraLabel}</a>}
   </section>)}
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
-   <p className={styles.kicker}>05 / Outcome</p>
+   <p className={styles.kicker}>06 / Outcome</p>
    <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text={"What changed"} variant="section" onScroll/></h2>
    <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
    <dl className={styles.metrics}>
