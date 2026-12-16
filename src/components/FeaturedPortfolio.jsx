@@ -17,7 +17,7 @@ const projects = [
     brand: "meta",
     type: "Visual design · Design systems",
     status: "Published work",
-    description: "Complex advertising tools needed clearer, more consistent learning experiences. I built reusable Figma components and responsive web lessons, helping redesign 16 courses and reduce repetitive production work.",
+    description: "Complex advertising tools needed clearer, more consistent learning experiences. I built reusable Figma components and responsive web lessons, helping standardize design across the Meta Blueprint course library and streamline production.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-featured.webp",
     video: "/portfolio-media/meta-blueprint-card.mp4",
