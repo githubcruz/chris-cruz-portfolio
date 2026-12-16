@@ -42,8 +42,16 @@ const projects = [
 ];
 
 function ProjectBrand({ brand }) {
-  if (brand === "meta") return <SiMeta aria-hidden="true" className={`${styles.brandIcon} ${styles.metaBrand}`}/>;
-  if (brand === "instagram") return <SiInstagram role="img" aria-label="Instagram visual reference" className={`${styles.brandIcon} ${styles.instagramBrand}`}/>;
+  if (brand === "meta") {
+    return existsSync(join(process.cwd(), "public", "portfolio-media", "meta.svg"))
+      ? <Image src="/portfolio-media/meta.svg" alt="" width={1505} height={1000} unoptimized className={`${styles.brandIcon} ${styles.metaLogo}`}/>
+      : <SiMeta aria-hidden="true" className={`${styles.brandIcon} ${styles.metaBrand}`}/>;
+  }
+  if (brand === "instagram") {
+    return existsSync(join(process.cwd(), "public", "portfolio-media", "instagram.svg"))
+      ? <Image src="/portfolio-media/instagram.svg" alt="Instagram visual reference" width={319} height={319} unoptimized className={`${styles.brandIcon} ${styles.instagramLogo}`}/>
+      : <SiInstagram role="img" aria-label="Instagram visual reference" className={`${styles.brandIcon} ${styles.instagramBrand}`}/>;
+  }
   if (brand === "bart") return <Image src="https://upload.wikimedia.org/wikipedia/commons/2/26/Bart-logo.svg" alt="" width={38} height={23} unoptimized className={styles.bartBrand}/>;
   return null;
 }
