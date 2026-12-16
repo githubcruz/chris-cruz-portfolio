@@ -77,3 +77,19 @@
 .designResponse{margin-top:1.75rem;border-left:2px solid #0072ff;padding:.15rem 0 .15rem 1.1rem;max-width:80ch}
 .designResponse>p+p{margin-top:.45rem;font-size:1rem;line-height:1.65;color:#26394d}
 @media(max-width:699px){.challengeGrid{grid-template-columns:1fr;gap:1.15rem}.challengeItem{padding-top:.85rem}}
+
+
+/* Brand evolution and reusable system evidence. */
+.brandProcess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 2rem;list-style:none;padding:0;margin:clamp(1.5rem,4vw,2.5rem) 0 1.5rem}
+.brandProcess li{min-width:0;border-top:2px solid #0072ff;padding-top:1rem}
+.brandProcess h3,.systemNotes h3{font-size:clamp(1.05rem,1.7vw,1.25rem);font-weight:650;line-height:1.35;letter-spacing:-.025em;color:#26394d;margin:.5rem 0 .4rem}
+.brandProcess p,.systemNotes p{font-size:.95rem;line-height:1.65;color:#43566b;margin:0}
+.systemLayout{display:grid;gap:1.5rem 2.5rem;margin-top:clamp(1.5rem,4vw,2.75rem);align-items:start}
+.systemNotes{display:grid;gap:1.25rem;align-content:start}
+.systemNotes>div{border-top:1px solid #dbe4ed;padding-top:.75rem}
+.systemNotes h3{margin-top:0}
+.systemNotes .link{justify-self:start}
+.systemFigure{margin:0;width:100%;max-width:520px;justify-self:center}
+.portraitImage{aspect-ratio:940/1408;background:#fff}
+@media(min-width:850px){.systemLayout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+@media(max-width:699px){.brandProcess{grid-template-columns:1fr;gap:1.1rem}}
