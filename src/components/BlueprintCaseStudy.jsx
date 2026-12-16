@@ -1,4 +1,5 @@
 import MotionHeadline from "@/components/MotionHeadline";
+import BlueprintMetaMark from "./BlueprintMetaMark";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./BlueprintCaseStudy.module.css";
@@ -11,13 +12,13 @@ const media = "/portfolio-media";
 const heroVideo = `${media}/meta-blueprint-card.mp4?v=16bfc8f`;
 const heroPoster = `${media}/meta-blueprint-mobile-poster.webp?v=e231252`;
 const chapters = [
- { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"01 / Visual system", title:"One visual language across courses",
+ { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"02 / Visual system", title:"One visual language across courses",
    body:"During the Facebook Blueprint to Meta Blueprint rebrand, I translated Meta’s guidelines into reusable layouts and Figma components. I designed those patterns to accommodate longer translations and kept source files editable so teams could adapt designs without rebuilding them. I worked with instructional designers on lesson structure and with brand and legal through review.",
    file:"blueprint-design-component-modules.webp", alt:"Reusable Meta Blueprint course modules and visual components", caption:"Reusable course components gave the team a starting point for new lessons." },
- { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"02 / Web implementation", title:"From Figma to published lessons",
+ { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"03 / Web implementation", title:"From Figma to published lessons",
    body:"For How to create and plan for engaging Instagram posts, I brought the Figma design into the CMS using HTML and CSS. In a separate lesson about testing Instagram ads, I used cards, step-by-step modules, and expandable sections to organize the material for mobile.",
    file:"blueprint-cms-figma-to-cms.webp", alt:"Meta Blueprint Instagram lesson design paired with its CMS implementation", caption:"One course shown from design to implementation.", extra:"blueprint-cms-full-course.webp", extraLabel:"View the full CMS lesson screenshots" },
- { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"03 / Interactive learning", title:"Making AI advertising easier to follow",
+ { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"04 / Interactive learning", title:"Making AI advertising easier to follow",
    body:"For Advertising solutions and AI, I designed layouts and visuals for three lessons in Evolve. Diagrams broke down campaign structure and ad delivery. Interactive tabs let learners explore related ideas, and knowledge checks gave them a chance to apply what they learned.",
    file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three lessons from the Evolve course.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"See the campaign structure diagram" },
 ];
@@ -39,7 +40,7 @@ export default function BlueprintCaseStudy() {
   <header className={styles.header}>
    <p className={styles.kicker}>Meta / Published work</p>
    <h1 className={`portfolio-page-title font-semibold ${styles.brandHeading}`}>
-    <Image src={`${media}/meta.svg`} alt="" width={1505} height={1000} unoptimized className={styles.brandLogo}/>
+    <BlueprintMetaMark className={styles.brandLogo}/>
     <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
    </h1>
    <p className={styles.deck}>Designing a scalable learning system for global advertiser education</p>
@@ -69,9 +70,29 @@ export default function BlueprintCaseStudy() {
   </ProjectMotionProvider>
   <nav className={styles.jumps} aria-label="On this page">
    <strong>On this page</strong>
+   <a href="#blueprint-challenge" className={styles.link}>The challenge</a>
    {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
    <a href="#outcome" className={styles.link}>What changed</a>
   </nav>
+  <section className={styles.chapter} aria-labelledby="blueprint-challenge">
+   <div className={styles.chapterIntro}>
+    <div><p className={styles.kicker}>01 / The challenge</p><h2 id="blueprint-challenge" className="portfolio-section-heading font-semibold"><MotionHeadline text="Make complexity easier to learn." variant="section" onScroll/></h2></div>
+    <p className={styles.body}>Meta Blueprint needed to explain evolving advertising products to businesses with different levels of experience. As the course library grew and the brand evolved, the challenge was to make each lesson clear and consistent without rebuilding the same design elements every time.</p>
+   </div>
+   <div className={styles.challengeGrid}>
+    {[
+     ["01","Complex product information","Turn advertising workflows and AI concepts into clear visual examples, step-by-step lessons and purposeful interactions."],
+     ["02","Consistency at scale","Translate brand guidelines into reusable components that work across different courses, web layouts and learning platforms."],
+     ["03","Global production","Design flexible layouts and editable assets for localization, product updates and cross-functional reviews."]
+    ].map(([number,title,body])=><div key={number} className={styles.challengeItem}>
+     <span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p>
+    </div>)}
+   </div>
+   <div className={styles.designResponse}>
+    <p className={styles.kicker}>My design approach</p>
+    <p>Build reusable patterns for recurring learning needs, then adapt the content to each product. This connected visual design, responsive implementation and localization instead of treating them as separate deliverables.</p>
+   </div>
+  </section>
   {chapters.map(c=><section className={styles.chapter} key={c.id} aria-labelledby={c.id}>
    {c.aliases.map(id=><span key={id} id={id} aria-hidden="true" className={styles.anchor}/>)}
    <div className={styles.chapterIntro}>
@@ -84,7 +105,7 @@ export default function BlueprintCaseStudy() {
   </section>)}
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
-   <p className={styles.kicker}>04 / Outcome</p>
+   <p className={styles.kicker}>05 / Outcome</p>
    <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text={"What changed"} variant="section" onScroll/></h2>
    <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
    <dl className={styles.metrics}>

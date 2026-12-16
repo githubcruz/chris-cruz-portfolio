@@ -64,3 +64,16 @@
 .heroPlayback{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem .7rem;border:1px solid #dbe4ed;border-radius:999px;background:#fff;color:#005fcc;font-size:.85rem;font-weight:650;cursor:pointer}
 .heroPlayback:focus-visible{outline:2px solid #005fcc;outline-offset:3px}
 @media(max-width:639px){.heroCaption{flex-direction:column;gap:.5rem}.heroShowcase{margin-bottom:1.5rem}}
+
+
+/* Inline vector has its own reserved dimensions, independent of image loading. */
+.brandHeading{align-items:baseline}
+.brandLogo{display:inline-block;flex:0 0 auto;width:clamp(2.25rem,4.5vw,3.5rem);height:auto;aspect-ratio:1505/1000;max-width:none;align-self:center;overflow:visible;opacity:1;visibility:visible}
+@media(max-width:479px){.brandLogo{width:2rem}}
+.challengeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 2rem;margin-top:clamp(1.5rem,4vw,2.75rem)}
+.challengeItem{border-top:2px solid #0072ff;padding-top:1rem;min-width:0}
+.challengeItem h3{margin:.55rem 0 .5rem;font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.3;font-weight:650;color:#26394d;letter-spacing:-.025em}
+.challengeItem p{margin:0;font-size:.95rem;line-height:1.65;color:#43566b}
+.designResponse{margin-top:1.75rem;border-left:2px solid #0072ff;padding:.15rem 0 .15rem 1.1rem;max-width:80ch}
+.designResponse>p+p{margin-top:.45rem;font-size:1rem;line-height:1.65;color:#26394d}
+@media(max-width:699px){.challengeGrid{grid-template-columns:1fr;gap:1.15rem}.challengeItem{padding-top:.85rem}}
