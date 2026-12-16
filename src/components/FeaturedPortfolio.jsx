@@ -17,7 +17,7 @@ const projects = [
     brand: "meta",
     type: "Visual design · Design systems",
     status: "Published work",
-    description: "I designed reusable Figma components and translated them into published web lessons, contributing to Meta Blueprint’s 16-course redesign.",
+    description: "Complex advertising tools needed clearer, more consistent learning experiences. I built reusable Figma components and responsive web lessons, helping redesign 16 courses and reduce repetitive production work.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-featured.webp",
     video: "/portfolio-media/meta-blueprint-card.mp4",
@@ -30,7 +30,7 @@ const projects = [
     brand: "instagram",
     type: "Interaction design · Product concept",
     status: "Hackathon project",
-    description: "I designed mobile flows and made a video to help leadership evaluate a proposed screenshot protection feature.",
+    description: "Parents risk losing control of their children’s photos after sharing. I designed an inline screenshot-protection toggle and concept video that helped bring the proposal to executive-level discussion.",
     href: "/projects/meta-image-privacy",
     // The same frame from the current animation is the fallback and video poster at every viewport.
     image: "/portfolio-media/safeshare-mobile-poster.webp?v=398b884",
@@ -62,7 +62,7 @@ function Arrow() {
 
 const bart = {
   name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "Academic concept",
-  description: "Our three-person team researched rider needs, built physical mockups, and tested different fare-gate configurations.",
+  description: "Fare evasion challenged gate security and rider access. I helped research, prototype and test a new gate concept. In testing, 96.2% of 26 participants preferred a top-mounted card reader.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
   video: "/portfolio-media/bart-card.mp4",
   videoVersion: "5be9e65",
