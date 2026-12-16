@@ -77,6 +77,7 @@ export default function BlueprintCaseStudy() {
    <a href="#blueprint-localization" className={styles.link}>Localization</a>
    <a href="#blueprint-collaboration" className={styles.link}>Collaboration</a>
    <a href="#outcome" className={styles.link}>What changed</a>
+   <a href="#blueprint-reflection" className={styles.link}>Reflection</a>
   </nav>
   <section className={styles.chapter} aria-labelledby="blueprint-challenge">
    <div className={styles.chapterIntro}>
@@ -289,9 +290,32 @@ export default function BlueprintCaseStudy() {
     <div><dt>Languages supported by localized instructional content</dt><dd><MetricCountUp value="20+"/></dd></div>
    </dl>
   </section>
-  <div className={styles.next}>
-    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>See more Blueprint design work</a>
-    <Link className={styles.link} href="/creative/raices-real-estate">Next case study: Raíces Real Estate →</Link>
-  </div>
+  <section className={styles.chapter} aria-labelledby="blueprint-reflection">
+   <div className={styles.chapterIntro}>
+    <div><p className={styles.kicker}>10 / Reflection</p><h2 id="blueprint-reflection" className="portfolio-section-heading font-semibold"><MotionHeadline text="Design beyond the" accent="individual screen." variant="section" onScroll/></h2></div>
+    <p className={styles.body}>My experience at Meta Blueprint reinforced that good design must work for the people using it and the teams responsible for maintaining it. I learned to balance clarity, consistency and technical constraints while carrying ideas from concept into production.</p>
+   </div>
+   <dl className={styles.decisionList}>
+    <div><dt>Start with understanding</dt><dd>Clarify what people need to learn before deciding how an interface, diagram or interaction should look.</dd></div>
+    <div><dt>Design for change</dt><dd>Build flexible patterns that can evolve with products, languages and team needs.</dd></div>
+    <div><dt>Close the production loop</dt><dd>Consider implementation and review early so the intended design survives the journey into a published experience.</dd></div>
+   </dl>
+   <div className={styles.designResponse}>
+    <p className={styles.kicker}>Looking ahead</p>
+    <p>For future projects, I would connect design-system improvements more directly to learner feedback and production benchmarks, making it easier to evaluate both the user experience and the efficiency of the system.</p>
+   </div>
+  </section>
+  <nav className={styles.projectEnd} aria-label="Continue exploring projects">
+   <div>
+    <p className={styles.kicker}>Explore more</p>
+    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>See more Blueprint design work ↗</a>
+    <Link className={styles.link} href="/projects">All case studies</Link>
+   </div>
+   <Link href="/projects/meta-image-privacy" className={styles.nextProject}>
+    <span className={styles.kicker}>Next case study</span>
+    <span className={styles.nextProjectTitle}>Safeshare <span aria-hidden="true">↗</span></span>
+    <span className={styles.nextProjectDetail}>Interaction design · Child safety and privacy</span>
+   </Link>
+  </nav>
  </article>;
 }
