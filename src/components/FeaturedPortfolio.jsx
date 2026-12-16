@@ -61,8 +61,8 @@ function Arrow() {
 }
 
 const bart = {
-  name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "Academic concept",
-  description: "Fare evasion challenged gate security and rider access. I helped research, prototype and test a new gate concept. In testing, 96.2% of 26 participants preferred a top-mounted card reader.",
+  name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "Transit concept",
+  description: "To address fare evasion without compromising rider access, I helped research, prototype and test a more secure gate with taller sliding barriers. In concept testing, 92.3% preferred tempered glass.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
   video: "/portfolio-media/bart-card.mp4",
   videoVersion: "5be9e65",
