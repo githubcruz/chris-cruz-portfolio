@@ -266,11 +266,26 @@ export default function BlueprintCaseStudy() {
   </section>
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
-   <p className={styles.kicker}>09 / Outcome</p>
-   <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text={"What changed"} variant="section" onScroll/></h2>
-   <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
+   <p className={styles.kicker}>09 / Results and impact</p>
+   <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text="A stronger foundation for" accent="learning at scale." variant="section" onScroll/></h2>
+   <p className={styles.body}>My work connected reusable design patterns with production-ready learning experiences. Instead of recreating common layouts and graphics for every lesson, teams had a shared foundation they could adapt across products, platforms and languages.</p>
+   <div className={styles.impactHighlight}>
+    <p className={styles.kicker}>Production efficiency</p>
+    <h3>Less time rebuilding. More time designing.</h3>
+    <p>Standardizing shared assets and review workflows helped shorten course production and reduce repeated brand revisions. Reusable components made it easier to focus on the learning experience rather than recreate familiar layouts.</p>
+   </div>
+   <div className={styles.productionDecisions}>
+    <p className={styles.kicker}>What changed</p>
+    <dl className={styles.decisionList}>
+     <div><dt>Consistent design</dt><dd>Common visual patterns gave new and updated courses a recognizable design language.</dd></div>
+     <div><dt>Production-ready experiences</dt><dd>Figma components and instructional visuals carried through to published CMS and Evolve lessons.</dd></div>
+     <div><dt>Global adaptability</dt><dd>Flexible layouts and editable source assets supported localization and ongoing product updates.</dd></div>
+    </dl>
+   </div>
+   <p className={styles.kicker}>Scale of my contribution</p>
    <dl className={styles.metrics}>
-    <div><dt>Course redesigns contributed to</dt><dd><MetricCountUp value="16"/></dd></div>
+    <div><dt>Courses designed and developed across my Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
+    <div><dt>Courses in the focused redesign initiative</dt><dd><MetricCountUp value="16"/></dd></div>
     <div><dt>Languages supported by localized instructional content</dt><dd><MetricCountUp value="20+"/></dd></div>
    </dl>
   </section>
