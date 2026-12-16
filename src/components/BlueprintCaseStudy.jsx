@@ -4,8 +4,12 @@ import Link from "next/link";
 import styles from "./BlueprintCaseStudy.module.css";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
 import MetricCountUp from "./MetricCountUp";
+import ProjectCardVideo from "./ProjectCardVideo";
+import { ProjectMotionProvider, ProjectPreviewAction } from "./ProjectMotionControls";
 
 const media = "/portfolio-media";
+const heroVideo = `${media}/meta-blueprint-card.mp4?v=16bfc8f`;
+const heroPoster = `${media}/meta-blueprint-mobile-poster.webp?v=e231252`;
 const chapters = [
  { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"01 / Visual system", title:"One visual language across courses",
    body:"During the Facebook Blueprint to Meta Blueprint rebrand, I translated Meta’s guidelines into reusable layouts and Figma components. I designed those patterns to accommodate longer translations and kept source files editable so teams could adapt designs without rebuilding them. I worked with instructional designers on lesson structure and with brand and legal through review.",
@@ -21,7 +25,7 @@ const chapters = [
 function Figure({file,alt,caption,lead=false}) {
  return <figure className={styles.figure}>
   {lead ? <CaseStudyScrollExpand className={styles.image}>
-   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px" priority/>
+   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
   </CaseStudyScrollExpand> : <div className={styles.image}>
    <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
   </div>}
@@ -51,7 +55,18 @@ export default function BlueprintCaseStudy() {
    <div><dt>Course redesigns supported in the focused redesign initiative</dt><dd><MetricCountUp value="16"/></dd></div>
    <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
-  <Figure lead file="blueprint-cms-course-spotlight.webp" alt="Published course screens showing the Instagram lesson introduction, instructional visuals, modules, and course recap" caption="Selected screens from a published Meta Blueprint CMS course."/>
+  <ProjectMotionProvider>
+   <figure className={styles.heroShowcase}>
+    <div className={styles.heroMedia} data-project-preview="">
+     <Image src={heroPoster} alt="Meta Blueprint motion showcase with advertising examples, product interfaces and visual teaching assets" fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
+     <ProjectCardVideo src={heroVideo} poster={heroPoster} className={styles.heroVideo}/>
+    </div>
+    <figcaption className={styles.heroCaption}>
+     <div><strong>Selected work across the Blueprint course library.</strong><p>Motion showcase of instructional visuals and product concepts. Any figures shown inside the artwork are illustrative, not measured project outcomes.</p></div>
+     <ProjectPreviewAction src={heroVideo} name="Meta Blueprint" className={styles.heroPlayback}/>
+    </figcaption>
+   </figure>
+  </ProjectMotionProvider>
   <nav className={styles.jumps} aria-label="On this page">
    <strong>On this page</strong>
    {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
@@ -63,6 +78,7 @@ export default function BlueprintCaseStudy() {
     <div><p className={styles.kicker}>{c.n}</p><h2 id={c.id} className="portfolio-section-heading font-semibold"><MotionHeadline text={c.title} variant="section" onScroll/></h2></div>
     <p className={styles.body}>{c.body}</p>
    </div>
+   {c.id === "implementation" && <Figure lead file="blueprint-cms-course-spotlight.webp" alt="Published course screens showing the Instagram lesson introduction, instructional visuals, modules, and course recap" caption="End-to-end CMS course example: entry, reusable learning interactions, visual teaching examples and recap."/>}
    <Figure file={c.file} alt={c.alt} caption={c.caption}/>
    {c.extra && <a className={styles.link} href={`${media}/${c.extra}`}>{c.extraLabel}</a>}
   </section>)}
