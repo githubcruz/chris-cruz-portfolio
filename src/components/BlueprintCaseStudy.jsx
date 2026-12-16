@@ -74,6 +74,7 @@ export default function BlueprintCaseStudy() {
    <a href="#blueprint-rebrand" className={styles.link}>The rebrand</a>
    {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
    <a href="#blueprint-motion" className={styles.link}>Motion design</a>
+   <a href="#blueprint-localization" className={styles.link}>Localization</a>
    <a href="#outcome" className={styles.link}>What changed</a>
   </nav>
   <section className={styles.chapter} aria-labelledby="blueprint-challenge">
@@ -213,9 +214,35 @@ export default function BlueprintCaseStudy() {
    </div>
    <a className={styles.link} href="#blueprint-motion-showcase">Revisit the portfolio motion showcase ↑</a>
   </section>
+  <section className={styles.chapter} aria-labelledby="blueprint-localization">
+   <div className={styles.chapterIntro}>
+    <div><p className={styles.kicker}>07 / Global localization</p><h2 id="blueprint-localization" className="portfolio-section-heading font-semibold"><MotionHeadline text="Design for a global audience." variant="section" onScroll/></h2></div>
+    <p className={styles.body}>A learning experience needs to work beyond its original language. At Meta Blueprint, I designed instructional visuals and motion assets supporting localization into 20+ languages. I accounted for text expansion, editable source files and consistent visual hierarchy early in the design process, rather than treating translation as a final layout change.</p>
+   </div>
+   <ol className={styles.brandProcess} aria-label="My localization design approach">
+    {[
+     ["01","Design for flexibility","Allow layouts and text containers to accommodate different copy lengths while preserving readability and hierarchy."],
+     ["02","Make assets adaptable","Maintain organized, editable design and motion files so localized copy and product visuals can be updated without rebuilding the asset."],
+     ["03","Review with localization partners","Collaborate with localization and instructional teams to preserve the meaning, visual consistency and accuracy of the learning content."]
+    ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
+   </ol>
+   <div className={styles.productionDecisions}>
+    <p className={styles.kicker}>Design decisions in practice</p>
+    <h3>One system, room for different languages.</h3>
+    <dl className={styles.decisionList}>
+     <div><dt>Text expansion</dt><dd>Use flexible spacing and wrapping so longer translations do not require a separate design for every language.</dd></div>
+     <div><dt>Visual storytelling</dt><dd>Use product examples, diagrams and motion to communicate concepts alongside written explanations.</dd></div>
+     <div><dt>Reusable source assets</dt><dd>Keep common visual elements consistent while allowing language-specific content to change.</dd></div>
+    </dl>
+   </div>
+   <div className={styles.designResponse}>
+    <p className={styles.kicker}>What this enabled</p>
+    <p>Localization partners could adapt instructional assets for international audiences using a shared visual foundation. The 20+ languages reflect the reach of the localized content I supported, rather than a claim that I personally translated it.</p>
+   </div>
+  </section>
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
-   <p className={styles.kicker}>07 / Outcome</p>
+   <p className={styles.kicker}>08 / Outcome</p>
    <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text={"What changed"} variant="section" onScroll/></h2>
    <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
    <dl className={styles.metrics}>
