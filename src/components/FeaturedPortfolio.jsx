@@ -65,12 +65,23 @@ const bart = {
   description: "Our three-person team researched rider needs, built physical mockups, and tested different fare-gate configurations.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
   video: "/portfolio-media/bart-card.mp4",
-  alt: "A rendering of the team's 2019 academic fare-gate concept",
+  videoVersion: "5be9e65",
+  coverPoster: "/portfolio-media/bart-mobile-poster.webp",
+  posterVersion: "af1a758",
+  alt: "Visual reconstruction of the team’s 2019 academic fare-gate concept",
 };
 
 export default function FeaturedPortfolio({indexPage=false}) {
   const assetExists = path => Boolean(path && existsSync(join(process.cwd(), "public", path.replace(/^\//, ""))));
-  const entries = [...projects,bart].map(project => ({...project, hasVideo: assetExists(project.video), mobilePoster: assetExists(project.mobilePoster) ? project.mobilePoster : undefined}));
+  const entries = [...projects,bart].map(project => {
+    const hasCover = assetExists(project.coverPoster);
+    return {...project,
+      image: hasCover ? project.coverPoster + "?v=" + project.posterVersion : project.image,
+      unoptimizedImage: hasCover || project.unoptimizedImage,
+      hasVideo: assetExists(project.video) && (!project.coverPoster || hasCover),
+      mobilePoster: assetExists(project.mobilePoster) ? project.mobilePoster : undefined
+    };
+  });
   const videoSrc = project => project.videoVersion ? project.video + "?v=" + project.videoVersion : project.video;
   const Heading=indexPage ? "h1" : "h2";
   return (
