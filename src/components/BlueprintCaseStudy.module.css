@@ -131,3 +131,16 @@
 .nextProject:hover .nextProjectTitle,.nextProject:focus-visible .nextProjectTitle{color:#005fcc}
 .nextProject:focus-visible{outline:2px solid #005fcc;outline-offset:3px}
 @media(max-width:639px){.projectEnd{grid-template-columns:1fr;gap:1rem}}
+
+
+/* Optional original rebrand evidence: a responsive pair, never an empty placeholder. */
+.rebrandComparison{margin:clamp(1.5rem,4vw,2.75rem) 0 2rem}
+.rebrandGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.8rem}
+.rebrandFrame{margin:0;min-width:0}
+.rebrandFrame figcaption{font-size:.85rem;line-height:1.45;font-weight:650;color:#43566b;margin-bottom:.55rem}
+.rebrandImage{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid #dbe4ed;border-radius:.7rem;background:#fff}
+.rebrandImage img{object-fit:contain}
+.rebrandImage:hover{border-color:#0072ff}
+.rebrandImage:focus-visible{outline:2px solid #005fcc;outline-offset:3px}
+.rebrandCaption{font-size:.85rem;line-height:1.55;color:#536679;margin-top:.65rem}
+@media(max-width:699px){.rebrandGrid{grid-template-columns:1fr;gap:1.25rem}}
