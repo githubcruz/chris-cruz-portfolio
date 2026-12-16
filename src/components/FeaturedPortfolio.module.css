@@ -180,3 +180,13 @@
 @media (max-width:1023px) {
  .cardVideo[data-poster-pending="true"] { visibility:hidden; }
 }
+
+/* Original supplied brand artwork: preserve proportions and colors. */
+.metaLogo { width:clamp(1.9rem,3vw,2.5rem); height:auto; aspect-ratio:1505/1000; object-fit:contain; }
+.instagramLogo { width:clamp(1.45rem,2.6vw,2rem); height:auto; aspect-ratio:1; object-fit:contain; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .projectLink:hover .metaLogo,.projectLink:hover .instagramLogo { transform:translateY(-1px) scale(1.06); }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .projectLink:focus-visible .metaLogo,.projectLink:focus-visible .instagramLogo { transform:translateY(-1px) scale(1.06); }
+}
