@@ -1,6 +1,8 @@
 import MotionHeadline from "@/components/MotionHeadline";
 import BlueprintMetaMark from "./BlueprintMetaMark";
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
 import styles from "./BlueprintCaseStudy.module.css";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
@@ -9,6 +11,11 @@ import ProjectCardVideo from "./ProjectCardVideo";
 import { ProjectMotionProvider, ProjectPreviewAction } from "./ProjectMotionControls";
 
 const media = "/portfolio-media";
+const rebrandArtwork = [
+ {file:"blueprint-rebrand-before.webp",label:"Before / Facebook Blueprint",alt:"Original Facebook Blueprint learning design before the rebrand"},
+ {file:"blueprint-rebrand-after.webp",label:"After / Meta Blueprint",alt:"Meta Blueprint learning design after the rebrand"}
+];
+const hasRebrandArtwork = () => rebrandArtwork.every(({file}) => existsSync(join(process.cwd(),"public","portfolio-media",file)));
 const heroVideo = `${media}/meta-blueprint-card.mp4?v=16bfc8f`;
 const heroPoster = `${media}/meta-blueprint-mobile-poster.webp?v=e231252`;
 const chapters = [
@@ -110,6 +117,18 @@ export default function BlueprintCaseStudy() {
      ["03","Bring consistency into production","Work with instructional design, brand and legal partners to review and adapt the assets for publication."]
     ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
    </ol>
+   {hasRebrandArtwork() && <div className={styles.rebrandComparison}>
+    <p className={styles.kicker}>Visual comparison</p>
+    <div className={styles.rebrandGrid}>
+     {rebrandArtwork.map(({file,label,alt})=><figure key={file} className={styles.rebrandFrame}>
+      <figcaption>{label}</figcaption>
+      <a href={`${media}/${file}`} className={styles.rebrandImage} aria-label={`View ${label} artwork at full size`}>
+       <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 699px) 90vw, (max-width: 1300px) 43vw, 560px"/>
+      </a>
+     </figure>)}
+    </div>
+    <p className={styles.rebrandCaption}>Selected original learning-design examples from the brand transition. Select either image to inspect the full-size artwork.</p>
+   </div>}
    <Figure file="meta-blueprint-gallery.webp" alt="Gallery of Meta Blueprint instructional illustrations and product visuals with consistent color, composition and imagery across multiple topics" caption="Selected Blueprint visuals demonstrate a consistent visual language across different advertising and business-product topics."/>
    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>View the visual collection at full size ↗</a>
    <div className={styles.designResponse}>
