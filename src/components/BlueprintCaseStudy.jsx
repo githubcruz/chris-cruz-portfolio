@@ -34,14 +34,22 @@ export default function BlueprintCaseStudy() {
   <Link href="/projects" className={styles.link}>← All case studies</Link>
   <header className={styles.header}>
    <p className={styles.kicker}>Meta / Published work</p>
-   <h1 className="portfolio-page-title font-semibold"><MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/></h1>
-   <p className={styles.deck}>A reusable design system for global advertiser education</p>
-   <p className={styles.body}>I helped redesign 16 Meta Blueprint courses by building reusable Figma components and carrying those patterns into published web and learning experiences. The goal was to make complex advertising concepts easier to learn without starting each lesson from scratch.</p>
+   <h1 className={`portfolio-page-title font-semibold ${styles.brandHeading}`}>
+    <Image src={`${media}/meta.svg`} alt="" width={1505} height={1000} unoptimized className={styles.brandLogo}/>
+    <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
+   </h1>
+   <p className={styles.deck}>Designing a scalable learning system for global advertiser education</p>
+   <p className={styles.body}>As Meta’s advertising products evolved, its global course library needed clearer, more consistent learning experiences. I built reusable Figma components, translated them into responsive web lessons using HTML/CSS and Evolve, and designed localization-ready visuals. These patterns helped teams reuse layouts, simplify complex concepts and streamline production.</p>
   </header>
   <dl className={styles.facts}>
-   <div><dt>My role</dt><dd>Creative Designer</dd></div>
-   <div><dt>What I did</dt><dd>Visual design, Figma components, HTML/CSS, Evolve, motion</dd></div>
-   <div><dt>Scope</dt><dd>16 course redesigns; content localized into 20+ languages</dd></div>
+   <div><dt>My role</dt><dd>Creative Designer · Visual design, design systems and front-end implementation</dd></div>
+   <div><dt>Challenge</dt><dd>Make complex advertising concepts easier to learn while keeping a growing course library consistent and easy to update.</dd></div>
+   <div><dt>Impact</dt><dd>Reusable course patterns, less repeated production work and published learning experiences for global audiences.</dd></div>
+  </dl>
+  <dl className={styles.heroMetrics} aria-label="Project scale and reach">
+   <div><dt>Courses created across my Meta Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
+   <div><dt>Course redesigns supported in the focused redesign initiative</dt><dd><MetricCountUp value="16"/></dd></div>
+   <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
   <Figure lead file="blueprint-cms-course-spotlight.webp" alt="Published course screens showing the Instagram lesson introduction, instructional visuals, modules, and course recap" caption="Selected screens from a published Meta Blueprint CMS course."/>
   <nav className={styles.jumps} aria-label="On this page">
