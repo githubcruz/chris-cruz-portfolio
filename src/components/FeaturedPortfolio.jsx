@@ -34,6 +34,8 @@ const projects = [
     href: "/projects/meta-image-privacy",
     image: "/portfolio-media/safeshare-hero-final.webp",
     video: "/portfolio-media/safeshare-card.mp4",
+    videoVersion: "4e1ed73",
+    mobilePoster: "/portfolio-media/safeshare-mobile-poster.webp",
     alt: "Mobile screens from the Safeshare screenshot protection concept",
   },
 ];
