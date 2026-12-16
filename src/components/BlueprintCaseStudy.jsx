@@ -57,7 +57,7 @@ export default function BlueprintCaseStudy() {
    <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
   <ProjectMotionProvider>
-   <figure className={styles.heroShowcase}>
+   <figure id="blueprint-motion-showcase" className={styles.heroShowcase}>
     <div className={styles.heroMedia} data-project-preview="">
      <Image src={heroPoster} alt="Meta Blueprint motion showcase with advertising examples, product interfaces and visual teaching assets" fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
      <ProjectCardVideo src={heroVideo} poster={heroPoster} className={styles.heroVideo}/>
@@ -73,6 +73,7 @@ export default function BlueprintCaseStudy() {
    <a href="#blueprint-challenge" className={styles.link}>The challenge</a>
    <a href="#blueprint-rebrand" className={styles.link}>The rebrand</a>
    {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
+   <a href="#blueprint-motion" className={styles.link}>Motion design</a>
    <a href="#outcome" className={styles.link}>What changed</a>
   </nav>
   <section className={styles.chapter} aria-labelledby="blueprint-challenge">
@@ -185,9 +186,36 @@ export default function BlueprintCaseStudy() {
    </>}
    {c.extra && <a className={styles.link} href={`${media}/${c.extra}`}>{c.extraLabel}</a>}
   </section>)}
+  <section className={styles.chapter} aria-labelledby="blueprint-motion">
+   <div className={styles.chapterIntro}>
+    <div><p className={styles.kicker}>06 / Motion and visual storytelling</p><h2 id="blueprint-motion" className="portfolio-section-heading font-semibold"><MotionHeadline text="Show how it works." variant="section" onScroll/></h2></div>
+    <p className={styles.body}>Some advertising workflows are easier to explain through movement than through a static screenshot. I produced motion graphics and instructional video assets to illustrate product interactions and technical concepts, connecting visual storytelling with the learning experience.</p>
+   </div>
+   <ol className={styles.brandProcess} aria-label="My approach to instructional motion">
+    {[
+     ["01","Define the story","Identify the action or concept the learner needs to understand, then organize the explanation into a clear visual sequence."],
+     ["02","Animate with purpose","Use timing, transitions and visual emphasis to guide attention through product interfaces and processes."],
+     ["03","Prepare for production","Keep assets editable and adaptable for product updates, instructional review and localization."]
+    ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
+   </ol>
+   <div className={styles.productionDecisions}>
+    <p className={styles.kicker}>Design decisions in practice</p>
+    <h3>Use motion when it adds meaning.</h3>
+    <dl className={styles.decisionList}>
+     <div><dt>Product walkthroughs</dt><dd>Show the order of actions and where to focus when explaining a workflow.</dd></div>
+     <div><dt>Abstract concepts</dt><dd>Reveal relationships over time when a single diagram would be too dense.</dd></div>
+     <div><dt>Static alternatives</dt><dd>Keep diagrams and illustrations when learners need time to inspect details at their own pace.</dd></div>
+    </dl>
+   </div>
+   <div className={styles.designResponse}>
+    <p className={styles.kicker}>What this enabled</p>
+    <p>Instructional teams could communicate product behavior through a combination of still visuals and video, with assets designed to support adaptation across languages.</p>
+   </div>
+   <a className={styles.link} href="#blueprint-motion-showcase">Revisit the portfolio motion showcase ↑</a>
+  </section>
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
-   <p className={styles.kicker}>06 / Outcome</p>
+   <p className={styles.kicker}>07 / Outcome</p>
    <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text={"What changed"} variant="section" onScroll/></h2>
    <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
    <dl className={styles.metrics}>
