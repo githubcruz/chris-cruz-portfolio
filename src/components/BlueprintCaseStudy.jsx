@@ -18,9 +18,9 @@ const chapters = [
  { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"04 / Web implementation", title:"From Figma to production.",
    body:"A design system is only valuable if it works in the final experience. For How to create and plan for engaging Instagram posts, I designed instructional visuals and translated the Figma assets into a working CMS course using HTML and CSS. I adapted reusable patterns to the platform and organized content for responsive learning experiences.",
    file:"blueprint-cms-figma-to-cms.webp", alt:"Meta Blueprint Instagram lesson design paired with its CMS implementation", caption:"Actual Figma source assets, CMS markup and rendered course preview — evidence of the design-to-production workflow.", extra:"blueprint-cms-full-course.webp", extraLabel:"Explore the complete published course screenshot" },
- { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"05 / Interactive learning", title:"Making AI advertising easier to follow",
-   body:"For Advertising solutions and AI, I designed layouts and visuals for three lessons in Evolve. Diagrams broke down campaign structure and ad delivery. Interactive tabs let learners explore related ideas, and knowledge checks gave them a chance to apply what they learned.",
-   file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three lessons from the Evolve course.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"See the campaign structure diagram" },
+ { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"05 / Interactive learning", title:"Making AI advertising easier to understand.",
+   body:"Advertisers needed to understand how AI-powered tools fit into familiar campaign decisions. For Advertising solutions and AI, I designed instructional visuals, layouts and interactive learning experiences across three lessons in Evolve. My focus was making campaign automation, strategy and machine learning concepts approachable through structured content and visual explanations.",
+   file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three Evolve lessons covering AI-based advertising, campaign strategies and machine learning.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"View the campaign structure artwork at full size ↗" },
 ];
 
 function Figure({file,alt,caption,lead=false,portrait=false,wide=false}) {
@@ -127,6 +127,13 @@ export default function BlueprintCaseStudy() {
      ["04","Review and publish","Refine responsive layouts, visual consistency and content with cross-functional partners before publication."]
     ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
    </ol>}
+   {c.id === "ai-learning" && <ol className={styles.brandProcess} aria-label="Three-part AI learning journey">
+    {[
+     ["01","AI-based advertising","Introduce AI and machine learning through familiar advertising examples and Meta Advantage+ automation."],
+     ["02","Campaign strategies","Connect the concepts to campaign objectives, budgets, audiences, placements and creative decisions."],
+     ["03","Machine learning","Explain how the ad delivery system uses machine learning, with diagrams that make abstract processes visible."]
+    ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
+   </ol>}
    {c.id === "system" ? <div className={styles.systemLayout}>
     <div className={styles.systemNotes}>
      {[
@@ -137,7 +144,7 @@ export default function BlueprintCaseStudy() {
      <a className={styles.link} href={`${media}/${c.file}`}>View component reference at full size ↗</a>
     </div>
     <Figure file={c.file} alt={c.alt} caption={c.caption} portrait/>
-   </div> : <Figure file={c.file} alt={c.alt} caption={c.caption} wide={c.id === "implementation"}/>}
+   </div> : <Figure file={c.file} alt={c.alt} caption={c.caption} wide={c.id === "implementation" || c.id === "ai-learning"}/>}
    {c.id === "system" && <div className={styles.designResponse}>
     <p className={styles.kicker}>What this enabled</p>
     <p>A shared starting point for designers and production partners, less repetitive layout work, and a more consistent learning experience across the course library.</p>
@@ -157,6 +164,23 @@ export default function BlueprintCaseStudy() {
     <div className={styles.designResponse}>
      <p className={styles.kicker}>What this enabled</p>
      <p>Design patterns became published experiences rather than remaining static mockups. Reusable assets and implementation patterns gave the team a more consistent foundation for future lessons and updates.</p>
+    </div>
+   </>}
+   {c.id === "ai-learning" && <>
+    <a className={styles.link} href={`${media}/${c.file}`}>Explore the three lesson screens at full size ↗</a>
+    <div className={styles.productionDecisions}>
+     <p className={styles.kicker}>Design decisions in practice</p>
+     <h3>Explain the system, not just the interface.</h3>
+     <dl className={styles.decisionList}>
+      <div><dt>Visual hierarchy</dt><dd>Map campaign, ad set and ad levels into a diagram so learners can see how decisions relate rather than read a long list of settings.</dd></div>
+      <div><dt>Progressive disclosure</dt><dd>Use tabs and expandable interactions to present related concepts in manageable sections and let learners explore details.</dd></div>
+      <div><dt>Learning feedback</dt><dd>Use knowledge checks to give learners opportunities to apply concepts and reinforce understanding.</dd></div>
+     </dl>
+    </div>
+    <Figure wide file="blueprint-lms-figma-campaign-structure.webp" alt="Figma asset request and diagram iterations beside the rendered campaign structure infographic in the learning experience" caption="From asset request and visual exploration to the course infographic: campaign, ad set and ad levels are mapped to their respective decisions."/>
+    <div className={styles.designResponse}>
+     <p className={styles.kicker}>What this enabled</p>
+     <p>A structured, interactive learning journey that connected AI advertising concepts to practical campaign decisions. My work translated technical product information into usable instructional experiences, rather than designing the underlying AI models.</p>
     </div>
    </>}
    {c.extra && <a className={styles.link} href={`${media}/${c.extra}`}>{c.extraLabel}</a>}
