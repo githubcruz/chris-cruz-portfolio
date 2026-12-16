@@ -118,3 +118,16 @@
 .outcome .productionDecisions{margin-bottom:2rem}
 .outcome .metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.65rem}
 @media(max-width:639px){.outcome .metrics{grid-template-columns:1fr}.outcome .metrics>div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:center;gap:.75rem}.outcome .metrics dd{grid-column:1;grid-row:1}.outcome .metrics dt{grid-column:2;grid-row:1}}
+
+
+/* Close the case study with a clear path to the next featured product project. */
+.projectEnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.5rem 2rem;align-items:center;padding-top:2rem}
+.projectEnd>div{display:flex;flex-direction:column;align-items:flex-start}
+.nextProject{display:grid;gap:.5rem;padding:1.25rem 1.4rem;border:1px solid #dbe4ed;border-radius:.7rem;color:#111827;text-decoration:none;min-width:0}
+.nextProjectTitle{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:650;letter-spacing:-.04em;line-height:1.2}
+.nextProjectTitle>span{color:#005fcc}
+.nextProjectDetail{font-size:.9rem;line-height:1.5;color:#43566b}
+.nextProject:hover,.nextProject:focus-visible{border-color:#0072ff}
+.nextProject:hover .nextProjectTitle,.nextProject:focus-visible .nextProjectTitle{color:#005fcc}
+.nextProject:focus-visible{outline:2px solid #005fcc;outline-offset:3px}
+@media(max-width:639px){.projectEnd{grid-template-columns:1fr;gap:1rem}}
