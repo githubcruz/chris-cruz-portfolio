@@ -32,10 +32,11 @@ const projects = [
     status: "Hackathon project",
     description: "I designed mobile flows and made a video to help leadership evaluate a proposed screenshot protection feature.",
     href: "/projects/meta-image-privacy",
-    image: "/portfolio-media/safeshare-hero-final.webp",
+    // The same frame from the current animation is the fallback and video poster at every viewport.
+    image: "/portfolio-media/safeshare-mobile-poster.webp?v=398b884",
+    unoptimizedImage: true,
     video: "/portfolio-media/safeshare-card.mp4",
-    videoVersion: "4e1ed73",
-    mobilePoster: "/portfolio-media/safeshare-mobile-poster.webp",
+    videoVersion: "71e1f3a",
     alt: "Mobile screens from the Safeshare screenshot protection concept",
   },
 ];
@@ -85,7 +86,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
                 <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} interactive contain={index === 0 || project.hasVideo}>
                   <picture>
                   {project.mobilePoster && <source media="(max-width: 1023px)" srcSet={project.mobilePoster}/>}
-                  <Image fill src={project.image} alt={project.alt}
+                  <Image fill src={project.image} alt={project.alt} unoptimized={project.unoptimizedImage}
                     sizes={!indexPage ? "(min-width: 1560px) 708px, (min-width: 1280px) 46vw, (min-width: 1024px) 75vw, 88vw" : index === 0 ? "(min-width: 1340px) 730px, (min-width: 960px) 58vw, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
                   </picture>
                   {project.hasVideo && <ProjectCardVideo src={videoSrc(project)} poster={project.image} mobilePoster={project.mobilePoster} className={styles.cardVideo}/> }
