@@ -75,6 +75,7 @@ export default function BlueprintCaseStudy() {
    {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
    <a href="#blueprint-motion" className={styles.link}>Motion design</a>
    <a href="#blueprint-localization" className={styles.link}>Localization</a>
+   <a href="#blueprint-collaboration" className={styles.link}>Collaboration</a>
    <a href="#outcome" className={styles.link}>What changed</a>
   </nav>
   <section className={styles.chapter} aria-labelledby="blueprint-challenge">
@@ -240,9 +241,32 @@ export default function BlueprintCaseStudy() {
     <p>Localization partners could adapt instructional assets for international audiences using a shared visual foundation. The 20+ languages reflect the reach of the localized content I supported, rather than a claim that I personally translated it.</p>
    </div>
   </section>
+  <section className={styles.chapter} aria-labelledby="blueprint-collaboration">
+   <div className={styles.chapterIntro}>
+    <div><p className={styles.kicker}>08 / Cross-functional collaboration</p><h2 id="blueprint-collaboration" className="portfolio-section-heading font-semibold"><MotionHeadline text="Connecting teams, from concept to launch." variant="section" onScroll/></h2></div>
+    <p className={styles.body}>My role connected product knowledge, instructional design, visual systems and production. I worked with stakeholders throughout the course development process to keep technical information accurate, learning experiences clear and published assets aligned with Meta’s brand.</p>
+   </div>
+   <ol className={styles.productionFlow} aria-label="Cross-functional production workflow">
+    {[
+     ["01","Product and technical teams","Clarify evolving features, product behavior and accurate UI examples."],
+     ["02","Instructional designers","Align visual explanations with learning objectives, storyboards and lesson structure."],
+     ["03","Brand and legal","Review visual consistency, product representation and required approvals."],
+     ["04","Localization and production","Prepare adaptable assets, implement course patterns and address feedback before publication."]
+    ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
+   </ol>
+   <div className={styles.productionDecisions}>
+    <p className={styles.kicker}>Collaboration in practice</p>
+    <h3>Explaining evolving WhatsApp Business features.</h3>
+    <p className={styles.body}>When WhatsApp Business introduced or updated features for small businesses, I worked with product and technical partners to clarify how the features operated and which interface states needed to be represented. I translated that information into clear product visuals and learning flows, coordinating with instructional designers so the published material reflected the intended workflow.</p>
+   </div>
+   <div className={styles.designResponse}>
+    <p className={styles.kicker}>What this enabled</p>
+    <p>Earlier alignment on product behavior, shared visual standards and review requirements helped reduce repetitive revisions and supported accurate, consistent course publication.</p>
+   </div>
+  </section>
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
-   <p className={styles.kicker}>08 / Outcome</p>
+   <p className={styles.kicker}>09 / Outcome</p>
    <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text={"What changed"} variant="section" onScroll/></h2>
    <p className={styles.body}>The team had reusable starting points instead of recreating common layouts and graphics.</p>
    <dl className={styles.metrics}>
