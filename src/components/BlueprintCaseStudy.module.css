@@ -168,3 +168,24 @@
 .heroViewLink:focus-visible{outline:3px solid #0072ff;outline-offset:-4px}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(prefers-reduced-motion:reduce){.backPill,.backArrow{transition:none}.backPill:hover{transform:none}.backPill:hover .backArrow{transform:none}}
+
+/* Blueprint: chapter index with restrained editorial navigation. */
+.chapterNav{margin:2.5rem 0 .5rem;padding:1.4rem 0 1.6rem;border-top:1px solid #dbe4ed;border-bottom:1px solid #dbe4ed}
+.chapterNavHeading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.15rem}
+.chapterNavHeading>div{display:flex;flex-direction:column;gap:.18rem}
+.chapterNavEyebrow{color:#64748b;font-size:.7rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.chapterNavHeading strong{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.2;letter-spacing:-.035em;color:#17283b}
+.chapterNavDot{color:#0072ff}
+.chapterNavHint{font-size:.79rem;color:#64748b;white-space:nowrap}
+.chapterNavHint span{color:#0072ff}
+.chapterNavList{display:flex;flex-wrap:wrap;gap:.55rem;padding:0;margin:0;list-style:none}
+.chapterNavList li{min-width:0}
+.chapterNavLink{display:inline-flex;align-items:center;gap:.55rem;min-height:42px;padding:.57rem .82rem;border:1px solid #e1e8f0;border-radius:10px;background:#f8fafc;text-decoration:none;color:#26394d;font-size:.84rem;font-weight:600;line-height:1.3;white-space:nowrap;transition:background-color 200ms ease,border-color 200ms ease,transform 200ms ease,box-shadow 200ms ease,color 200ms ease}
+.chapterNavNumber{font-size:.69rem;font-variant-numeric:tabular-nums;color:#73859b;font-weight:750;letter-spacing:.02em}
+.chapterNavArrow{display:inline-block;margin-left:.12rem;color:#0072ff;opacity:0;transform:translate(-3px,3px);transition:opacity 200ms ease,transform 200ms ease}
+.chapterNavLink:hover{background:#eff6ff;border-color:#bfdcff;color:#005fcc;transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,114,255,.07)}
+.chapterNavLink:hover .chapterNavNumber{color:#0066cc}
+.chapterNavLink:hover .chapterNavArrow,.chapterNavLink:focus-visible .chapterNavArrow{opacity:1;transform:translate(0,0)}
+.chapterNavLink:focus-visible{outline:2px solid #0072ff;outline-offset:2px}
+@media(max-width:639px){.chapterNav{margin-top:1.75rem;padding-block:1.1rem}.chapterNavHeading{align-items:start;flex-direction:column;gap:.35rem}.chapterNavHint{white-space:normal}.chapterNavList{gap:.5rem}.chapterNavLink{font-size:.8rem;padding:.55rem .72rem;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.chapterNavLink,.chapterNavArrow{transition:none}.chapterNavLink:hover{transform:none}}
