@@ -76,16 +76,25 @@ export default function BlueprintCaseStudy() {
     </figcaption>
    </figure>
   </ProjectMotionProvider>
-  <nav className={styles.jumps} aria-label="On this page">
-   <strong>On this page</strong>
-   <a href="#blueprint-challenge" className={styles.link}>The challenge</a>
-   <a href="#blueprint-rebrand" className={styles.link}>The rebrand</a>
-   {chapters.map((c,i)=><a key={c.id} href={`#${c.id}`} className={styles.link}>{["Figma system","Web implementation","AI learning"][i]}</a>)}
-   <a href="#blueprint-motion" className={styles.link}>Motion design</a>
-   <a href="#blueprint-localization" className={styles.link}>Localization</a>
-   <a href="#blueprint-collaboration" className={styles.link}>Collaboration</a>
-   <a href="#outcome" className={styles.link}>What changed</a>
-   <a href="#blueprint-reflection" className={styles.link}>Reflection</a>
+  <nav className={styles.chapterNav} aria-label="Jump to a section of this case study">
+   <div className={styles.chapterNavHeading}>
+    <div><span className={styles.chapterNavEyebrow}>Explore the story</span><strong>On this page<span className={styles.chapterNavDot} aria-hidden="true">.</span></strong></div>
+    <span className={styles.chapterNavHint}>Select a chapter to jump ahead <span aria-hidden="true">↗</span></span>
+   </div>
+   <ol className={styles.chapterNavList}>
+    {[
+     ["blueprint-challenge","The challenge"],
+     ["blueprint-rebrand","The rebrand"],
+     ["system","Figma system"],
+     ["implementation","Web implementation"],
+     ["ai-learning","AI learning"],
+     ["blueprint-motion","Motion design"],
+     ["blueprint-localization","Localization"],
+     ["blueprint-collaboration","Collaboration"],
+     ["outcome","What changed"],
+     ["blueprint-reflection","Reflection"]
+    ].map(([id,label],index)=><li key={id}><a href={`#${id}`} className={styles.chapterNavLink}><span className={styles.chapterNavNumber}>{String(index+1).padStart(2,"0")}</span><span>{label}</span><span className={styles.chapterNavArrow} aria-hidden="true">↗</span></a></li>)}
+   </ol>
   </nav>
   <section className={styles.chapter} aria-labelledby="blueprint-challenge">
    <div className={styles.chapterIntro}>
