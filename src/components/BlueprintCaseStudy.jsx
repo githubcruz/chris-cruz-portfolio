@@ -43,9 +43,9 @@ function Figure({file,alt,caption,lead=false,portrait=false,wide=false}) {
 
 export default function BlueprintCaseStudy() {
  return <article className={styles.case}>
-  <Link href="/projects" className={styles.link}>← All case studies</Link>
+  <Link href="/projects" className={styles.backPill}><span className={styles.backArrow} aria-hidden="true">←</span><span>All case studies</span></Link>
   <header className={styles.header}>
-   <p className={styles.kicker}>Meta / Published work</p>
+   <p className={`${styles.kicker} ${styles.heroKicker}`}>Meta / Published work</p>
    <h1 className={`portfolio-page-title font-semibold ${styles.brandHeading}`}>
     <BlueprintMetaMark className={styles.brandLogo}/>
     <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
@@ -68,6 +68,7 @@ export default function BlueprintCaseStudy() {
     <div className={styles.heroMedia} data-project-preview="">
      <Image src={heroPoster} alt="Meta Blueprint motion showcase with advertising examples, product interfaces and visual teaching assets" fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
      <ProjectCardVideo src={heroVideo} poster={heroPoster} className={styles.heroVideo}/>
+     <a href="#blueprint-challenge" className={styles.heroViewLink} aria-label="View Meta Blueprint case study details"><span className={styles.srOnly}>View Meta Blueprint case study details</span></a>
     </div>
     <figcaption className={styles.heroCaption}>
      <div><strong>Selected work across the Blueprint course library.</strong><p>Motion showcase of instructional visuals and product concepts. Any figures shown inside the artwork are illustrative, not measured project outcomes.</p></div>
