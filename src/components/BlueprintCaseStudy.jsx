@@ -60,7 +60,7 @@ export default function BlueprintCaseStudy() {
   </dl>
   <dl className={styles.heroMetrics} aria-label="Project scale and reach">
    <div><dt>Courses created across my Meta Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
-   <div><dt>Course redesigns supported in the focused redesign initiative</dt><dd><MetricCountUp value="16"/></dd></div>
+   <div><dt>Increase in learning adoption (pending source verification)</dt><dd><MetricCountUp value="40%"/></dd></div>
    <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
   <ProjectMotionProvider>

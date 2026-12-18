@@ -154,10 +154,12 @@
 @media (max-width:639px) {
  .homeSection .header { gap:.65rem; padding-bottom:1rem; }
  .homeSection .headerActions { width:100%; justify-content:space-between; gap:.25rem .75rem; }
- .homeSection .editorial { gap:2.75rem; padding-top:1.5rem; }
- .homeSection .editorial .projectLink { gap:1rem; }
- .homeSection .editorial .title { font-size:clamp(1.625rem,7vw,1.875rem); line-height:1.15; }
- .homeSection .editorial .copy { gap:.65rem; }
+ .homeSection .editorial { gap:4rem; padding-top:2rem; }
+ .homeSection .editorial .projectLink { gap:1.5rem; }
+ .homeSection .editorial .title { font-size:clamp(1.625rem,7vw,1.875rem); line-height:1.18; }
+ .homeSection .editorial .copy { gap:1rem; }
+ .homeSection .editorial .meta { margin-bottom:.15rem; }
+ .homeSection .editorial .description { margin-top:.1rem; }
  .homeSection .editorial .action { min-height:44px; display:flex; align-items:center; }
  .homeSection .editorial .title > span { overflow-wrap:anywhere; }
 }
