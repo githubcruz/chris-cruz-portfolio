@@ -144,3 +144,15 @@
 .rebrandImage:focus-visible{outline:2px solid #005fcc;outline-offset:3px}
 .rebrandCaption{font-size:.85rem;line-height:1.55;color:#536679;margin-top:.65rem}
 @media(max-width:699px){.rebrandGrid{grid-template-columns:1fr;gap:1.25rem}}
+
+/* Match the Blueprint headline gradient in the project-scale metrics. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+ .heroMetrics dd,.metrics dd {
+  background-image:linear-gradient(110deg,#0054c7 0%,#0072ff 45%,#308bff 75%,#0072ff 100%);
+  background-clip:text;-webkit-background-clip:text;
+  color:#0054c7;-webkit-text-fill-color:transparent;
+ }
+}
+@media(forced-colors:active),print {
+ .heroMetrics dd,.metrics dd {background:none;color:currentColor;-webkit-text-fill-color:currentColor}
+}
