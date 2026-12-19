@@ -3,10 +3,10 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
-import CreativeArtwork from "@/components/CreativeArtwork";
+import Image from "next/image";
 import ProjectReveal from "@/components/ProjectReveal";
 import {creativeProjects} from "@/data/creativeProjects";
-import {creativeMedia, creativeHighlights} from "@/data/creativeMedia";
+import {getCreativeCover, selectedCreativeSlugs} from "@/data/creativeEditorial";
 
 export const metadata = {
   title: "Creative Work",
@@ -14,51 +14,28 @@ export const metadata = {
   alternates: {canonical:"/creative"},
 };
 
-function ArtworkPreview({project}) {
-  const artwork=creativeMedia[project.slug] ?? [];
-  const featuredIndex=(creativeHighlights[project.slug] ?? [])[0];
-  const featured=artwork.find(piece=>piece.index===featuredIndex) ?? artwork[0];
-  if(!featured)return null;
-  return <CreativeArtwork glare media={featured} aspect="wide" whiteBackground={project.slug!=="raices-real-estate"} darkBackground={project.slug==="raices-real-estate"} coverInset={project.slug==="elite-barbershop"}/>;
-}
-
-function FeaturedProject({project}) {
-  return (
-    <ProjectReveal className="grid gap-9 border-b border-[#DFE5EA] py-14 lg:grid-cols-[minmax(240px,.52fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
-      <div className="lg:pt-5">
-        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.15em] text-[#0072FF]">{project.category}</p>
-        <h2 className="max-w-[520px] text-[clamp(2.45rem,4.7vw,4.8rem)] font-bold leading-[1.05] tracking-[-.055em]">{project.title}</h2>
-        <p className="mt-6 max-w-[450px] text-base leading-[1.8] text-[#576775]">{project.intro}</p>
-        <p className="mt-6 text-[11px] font-medium uppercase leading-6 tracking-[.12em] text-[#8995A0]">{project.tags.join("  /  ")}</p>
-        <Link href={`/creative/${project.slug}`} className="mt-8 inline-flex border-b border-[#111] pb-2 text-sm font-semibold transition-colors hover:border-[#0072FF] hover:text-[#0072FF]">Explore project ↗</Link>
-      </div>
-      <Link href={`/creative/${project.slug}`} aria-label={`Explore all ${project.title} visual work`} className="block transition-transform duration-300 hover:-translate-y-1">
-        <ArtworkPreview project={project}/>
-      </Link>
-    </ProjectReveal>
-  );
-}
 function ProjectCard({project,index=0}) {
-  return (
-    <ProjectReveal className="group min-w-0" delay={(index % 3) * 65}>
-      <Link href={`/creative/${project.slug}`} className="block">
-        <ArtworkPreview project={project}/>
-        <div className="mt-5 flex items-start justify-between gap-3">
-          <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[.13em] text-[#0072FF]">{project.category}</p>
-            <h3 className="text-[clamp(1.4rem,2vw,1.9rem)] font-semibold leading-[1.16] tracking-[-.04em] transition-colors group-hover:text-[#4B5563]">{project.title}</h3>
-          </div>
-          <span className="pt-2 text-[#0072FF]" aria-hidden="true">↗</span>
+  const cover=getCreativeCover(project.slug);
+  return <ProjectReveal className="group min-w-0" delay={(index % 2) * 65}>
+    <Link href={`/creative/${project.slug}`} className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072FF]">
+      {cover && <div className={`relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E1E6EA] transition-colors duration-300 group-hover:border-[#0072FF] ${project.slug==="raices-real-estate"?"bg-[#021839]":"bg-white"}`}>
+        <Image src={cover.src} alt={cover.alt} fill unoptimized sizes="(max-width: 767px) 95vw, (max-width: 1200px) 48vw, 560px" className="object-contain"/>
+      </div>}
+      <div className="mt-5 flex items-start justify-between gap-4">
+        <div>
+          <p className="mb-2 text-xs font-medium text-[#536273]">{project.category}</p>
+          <h3 className="text-[clamp(1.5rem,2.5vw,2.15rem)] font-semibold leading-tight tracking-[-.045em] transition-colors group-hover:text-[#0072FF]">{project.title}</h3>
         </div>
-        <p className="mt-3 text-sm leading-[1.8] text-[#596875]">{project.intro}</p>
-        <p className="mt-3 text-xs font-medium text-[#8B98A2]">{(creativeMedia[project.slug]??[]).length} artwork images & concept applications</p>
-      </Link>
-    </ProjectReveal>
-  );
+        <span aria-hidden="true" className="mt-1 text-xl text-[#0072FF] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+      </div>
+      <p className="mt-2 max-w-[540px] text-sm leading-relaxed text-[#536273]">{project.intro}</p>
+      {cover?.type==="Conceptual application" && <p className="mt-2 text-xs text-[#536273]">Cover: concept mockup</p>}
+    </Link>
+  </ProjectReveal>;
 }
 
 export default function CreativePage() {
-  const featured = ["raices-real-estate","elite-barbershop","pekaboo","the-mexican-museum"].map(slug=>creativeProjects.find(project=>project.slug===slug)).filter(Boolean);
+  const featured = selectedCreativeSlugs.map(slug=>creativeProjects.find(project=>project.slug===slug)).filter(Boolean);
   const archive = creativeProjects.filter(project=>!featured.includes(project));
   return (
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
@@ -72,23 +49,18 @@ export default function CreativePage() {
             <Link href="/projects" className="shrink-0 text-xs font-semibold uppercase tracking-[.12em] text-[#0072FF] hover:underline underline-offset-4">Product case studies ↗</Link>
           </div>
         </header>
-        <section aria-label="Featured creative work">
-          {featured.slice(0,2).map(project=><FeaturedProject key={project.slug} project={project}/>)}
-        </section>
-        <section aria-label="Additional creative projects" className="pt-14 md:pt-20">
-          <div className="mb-11 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]"><MotionHeadline text="Selected identity studies" variant="section" onScroll/></h2>
-          </div>
-          <div className="grid grid-cols-1 gap-x-7 gap-y-16 sm:grid-cols-2 xl:grid-cols-3">
-            {featured.slice(2).map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
+        <section aria-label="Selected creative work" className="pt-12 md:pt-16">
+          <h2 className="mb-8 text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]"><MotionHeadline text="Selected creative work" variant="section" onScroll/></h2>
+          <div className="grid grid-cols-1 gap-x-9 gap-y-14 md:grid-cols-2 md:gap-y-16">
+            {featured.map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
           </div>
         </section>
-        <details className="mt-14 border-t border-[#DFE5EA] pt-6">
-          <summary className="w-fit cursor-pointer text-base font-semibold text-[#005FCC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">More creative projects ({archive.length})</summary>
-          <div className="mt-9 grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+        <section aria-label="More creative work" className="mt-16 border-t border-[#DFE5EA] pt-10 md:mt-24">
+          <h2 className="mb-8 text-[clamp(1.7rem,3vw,2.5rem)] font-bold tracking-[-.045em]"><MotionHeadline text="More creative work" variant="section" onScroll/></h2>
+          <div className="grid grid-cols-1 gap-x-9 gap-y-12 md:grid-cols-2">
             {archive.map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
           </div>
-        </details>
+        </section>
         <div className="mt-24 border-t border-[#DFE5EA] pt-10">
           <p className="max-w-[840px] text-sm leading-[1.9] text-[#65717D]">Original project artwork is shown at its available source resolution. Concepts and unproduced applications are explicitly labeled on the individual project pages. Client assignments are distinguished from academic and independent explorations.</p>
           <Link href="/contact" className="group relative mt-8 inline-flex overflow-hidden rounded-full bg-[#0072FF] px-7 py-3 text-sm font-semibold !text-white hover:!text-white focus-visible:!text-white"><span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-[#111111] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"/><span className="relative z-10 !text-white">Get in touch ↗</span></Link>
