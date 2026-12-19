@@ -2,7 +2,6 @@
 import MotionHeadline from "@/components/MotionHeadline";
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import ContactForm from "./ContactForm";
 
 import { LuFileText, LuCopy, LuCheck } from "react-icons/lu";
@@ -29,7 +28,6 @@ export default function Contact({ standalone = false }) {
   >
    <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-16">
     <div className="relative z-10">
-     <Image src="/icons/icon-email.svg" width={64} height={64} alt="" aria-hidden="true" className="mb-5 h-16 w-16 motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1"/>
      <Heading id="contact-heading" className="portfolio-page-title max-w-[790px] font-bold text-[#111] hero-geist-title">
       <MotionHeadline text="Let’s" accent="connect." variant="section" onScroll={!standalone}/>
      </Heading>
