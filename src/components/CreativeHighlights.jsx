@@ -31,7 +31,7 @@ export default function CreativeHighlights() {
             <p className="portfolio-eyebrow mb-3 text-[#005FCC]">VISUAL DESIGN / CLIENT WORK</p>
             <h2 id="creative-highlights-heading" className="text-[clamp(2rem,4.4vw,3.3rem)] font-semibold leading-[1.1] tracking-[-.055em] text-[#111827]">Visual craft beyond the interface<span className="text-[#0072FF]">.</span></h2>
           </div>
-          <p className="max-w-[390px] text-sm leading-[1.7] text-[#526273]">Brand identities, web experiences, and thoughtful details that make products and businesses recognizable.</p>
+          <p className="max-w-[390px] text-base leading-[1.65] text-[#465568]">Brand identities, web experiences, and thoughtful details that make products and businesses recognizable.</p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map(project => (
@@ -40,18 +40,18 @@ export default function CreativeHighlights() {
                 <Image src={project.image} alt={project.alt} fill sizes="(max-width: 767px) 92vw, 46vw" className="object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"/>
               </div>
               <div className="px-2 pb-2 pt-5">
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-[.09em] text-[#5C7084]">{project.type}</p>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[.08em] text-[#64748B]">{project.type}</p>
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-[clamp(1.4rem,2vw,1.8rem)] font-semibold tracking-[-.04em] text-[#17212B]">{project.title}</h3>
+                  <h3 className="text-[clamp(1.375rem,2.35vw,2rem)] font-semibold leading-[1.17] tracking-[-.04em] text-[#17212B]">{project.title}</h3>
                   <span className="text-xl font-medium text-[#0072FF] transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" aria-hidden="true">↗</span>
                 </div>
-                <p className="mt-2 max-w-[50ch] text-sm leading-[1.7] text-[#526273]">{project.copy}</p>
+                <p className="mt-2 max-w-[50ch] text-base leading-[1.65] text-[#465568]">{project.copy}</p>
               </div>
             </Link>
           ))}
         </div>
         <div className="mt-7">
-          <Link href="/creative" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#005FCC] underline-offset-4 hover:underline focus-visible:underline">Explore all creative work ↗</Link>
+          <Link href="/creative" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#005FCC] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0072FF]">Explore all creative work ↗</Link>
         </div>
       </div>
     </section>
