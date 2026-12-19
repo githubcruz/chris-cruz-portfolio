@@ -193,3 +193,6 @@
 /* Flagship stats: minimal charcoal text gradient, without accent rules. */
 .heroMetrics dd{color:#17212B!important;background:linear-gradient(180deg,#111827 0%,#1F2937 50%,#475569 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
 @media(forced-colors:active),print{.heroMetrics dd{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}}
+
+/* Slightly quieter flagship numbers on desktop; mobile stays unchanged. */
+@media(min-width:1024px){.heroMetrics dd{font-size:clamp(2.25rem,3.5vw,2.875rem)}}
