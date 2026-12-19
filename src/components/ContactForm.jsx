@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { LuMail, LuSend, LuCheck } from "react-icons/lu";
+import Image from "next/image";
+import { LuSend, LuCheck } from "react-icons/lu";
 import styles from "./ContactForm.module.css";
 
 const FORM_ENDPOINT = "https://formspree.io/f/moewjkla";
@@ -61,7 +62,7 @@ export default function ContactForm({ email, compact = false, headingLevel }) {
  return (
   <form action={FORM_ENDPOINT} method="POST" aria-labelledby={id+"-title"} aria-busy={sending} onSubmit={submit} className={`portfolio-enter-item w-full min-w-0 border border-[#E1E7EE] ${compact ? "rounded-2xl bg-white p-5 sm:p-6" : "rounded-[24px] bg-[#FAFCFE] p-5 sm:p-7 lg:p-8"}`} style={{"--enter-delay":"220ms"}}>
    <div className="mb-6 flex items-center gap-3">
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F2FF] text-[#005FCC]"><LuMail size={19} aria-hidden="true"/></span>
+    <Image src="/icons/icon-email.svg" width={48} height={48} alt="" aria-hidden="true" className="h-12 w-12 shrink-0 object-contain"/>
     <div>
      <Heading id={id+"-title"} className="text-xl font-bold tracking-tight text-[#111]">Send me a message.</Heading>
      {!compact && <p className="mt-1 text-sm text-[#596575]">Tell me a little about your opportunity.</p>}
