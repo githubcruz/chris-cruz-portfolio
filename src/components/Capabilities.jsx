@@ -7,7 +7,7 @@ const capabilities = [
   { image: "/icons/icon-product-design.svg", title: "Product & visual design", description: "User flows, interaction design, prototyping and visual storytelling for intuitive digital experiences." },
   { image: "/icons/icon-design-systems.svg", title: "Design systems", description: "Reusable components, flexible templates and visual standards that keep experiences consistent at scale." },
   { image: "/icons/icon-creative-development.svg", title: "Creative development", description: "Bringing design into the browser through HTML, CSS, responsive interfaces and interactive prototypes." },
-  { image: "/icons/icon-motion-technology.svg", title: "Motion & creative technology", description: "Motion graphics, cinematic interfaces and exploration of AI-assisted creative workflows." },
+  { image: "/icons/icon-motion-technology.svg", title: "Motion & visual storytelling", description: "Instructional animations, product demos and motion studies that show how an interaction works." },
 ];
 
 export default function Capabilities() {

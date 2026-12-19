@@ -72,7 +72,7 @@ export default function SafeShareCaseStudy(){
   </header>
 
   <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5 border-y border-[#DDD] py-7">
-   {[["MY ROLE","UI design · Concept video"],["FOCUS","Child safety · Privacy interaction design"],["VISIBILITY","Executive-level discussion · Project-reported"],["STATUS","Exploratory concept · Not launched"]].map(([k,v])=><div key={k}><p className="text-[#0072FF] text-[10px] font-bold tracking-[.16em]">{k}</p><p className="mt-2 text-sm leading-relaxed text-[#343434]">{v}</p></div>)}
+   {[["MY ROLE","UI design · Concept video"],["FOCUS","Child safety · Privacy interaction design"],["VISIBILITY","Executive-level discussion · Project-reported"],["STATUS","Unshipped concept"]].map(([k,v])=><div key={k}><p className="text-[#0072FF] text-[10px] font-bold tracking-[.16em]">{k}</p><p className="mt-2 text-sm leading-relaxed text-[#343434]">{v}</p></div>)}
   </div>
 
   <ProjectMotionProvider>
@@ -82,7 +82,7 @@ export default function SafeShareCaseStudy(){
      <ProjectCardVideo src={preview} poster={poster} className={styles.video}/>
     </div>
     <figcaption className={styles.caption}>
-     <div><strong>SafeShare in motion</strong><p>Portfolio motion preview of the conceptual UI, not a production demonstration. <a href={poster} target="_blank" rel="noopener noreferrer">View static cover ↗</a></p></div>
+     <div><strong>SafeShare in motion</strong><p>Motion walkthrough of the concept. <a href={poster} target="_blank" rel="noopener noreferrer">View static cover ↗</a></p></div>
      <ProjectPreviewAction src={preview} name="SafeShare" className={styles.playback}/>
     </figcaption>
    </figure>
@@ -108,7 +108,7 @@ export default function SafeShareCaseStudy(){
   <section id="safeshare-user" className="mt-20 md:mt-24">
    <SectionHeading index="02" label="Primary user" title="Designing around a parent's privacy concerns." description="Alex Ruiz is a design persona representing parents who want to share family milestones while retaining greater awareness of how their photos are handled."/>
    <div className="mt-9">
-    <Asset src="/safeshare/persona-final.webp" title="Alex Ruiz — concise design persona" alt="Alex Ruiz design persona with a family photograph, key goals, pain points and needs, and a design opportunity: help parents protect family photos without complicating sharing." caption="Illustrative design persona used to frame the problem, not a validated interview participant." height={1194}/>
+    <Asset src="/safeshare/persona-final.webp" title="Alex Ruiz — concise design persona" alt="Alex Ruiz design persona with a family photograph, key goals, pain points and needs, and a design opportunity: help parents protect family photos without complicating sharing." caption="Illustrative persona for framing the design problem." height={1194}/>
    </div>
    <div className="mt-6 grid md:grid-cols-3 gap-4">
     <MiniCard title="Goal" body="Share family milestones with the people who matter."/>
@@ -120,7 +120,7 @@ export default function SafeShareCaseStudy(){
   <section id="safeshare-exploration" className="mt-20 md:mt-24">
    <SectionHeading index="03" label="Design exploration" title="Where should screenshot protection live?" description="I compared a separate settings entry point with an inline toggle on the posting screen. Both offered a way to introduce protection, but placed different demands on the sharing experience."/>
    <div className="mt-10">
-    <Asset src="/safeshare/design-exploration.webp" title="Side-by-side screenshot protection design explorations" alt="Two proposed new-post screens compare a separate settings entry point with a selected inline screenshot-protection toggle, with annotated advantages, trade-offs, and final design decision." height={1564} caption="Exploratory UI directions and design rationale. No completed usability test or platform implementation is implied."/>
+    <Asset src="/safeshare/design-exploration.webp" title="Side-by-side screenshot protection design explorations" alt="Two proposed new-post screens compare a separate settings entry point with a selected inline screenshot-protection toggle, with annotated advantages, trade-offs, and final design decision." height={1564} caption="Two placements for the same control: separate settings or an inline toggle."/>
    </div>
    <div className="mt-8 grid md:grid-cols-[.9fr_1.1fr] gap-6 items-start">
     <div className="rounded-[18px] border border-[#DDE6F4] p-6">
@@ -167,18 +167,17 @@ export default function SafeShareCaseStudy(){
    <div className="grid md:grid-cols-3 gap-5 mt-9">
     <MiniCard title="Interaction design" body="Explored the control placement, selected an inline direction and designed the proposed author and viewer states."/>
     <MiniCard title="Motion storytelling" body="Created a concept video to explain the interaction and make the privacy idea tangible."/>
-    <MiniCard title="Project visibility" body="The concept reached executive-level discussion, as reported by the project team. No launch or measured outcome is claimed."/>
+    <MiniCard title="Project visibility" body="The concept reached executive-level discussion, as reported by the project team."/>
    </div>
   </section>
 
   <section id="safeshare-reflection" className="mt-20 md:mt-24">
-   <SectionHeading index="08" label="Reflection" title="What I'd carry forward." description="The value of this exploration was making privacy decisions visible and understandable—not proving screenshot protection had been solved."/>
+   <SectionHeading index="08" label="Reflection" title="What I'd carry forward." description="The exploration helped me see how much the placement and wording of a privacy control shape what people expect it to do."/>
    <div className="grid md:grid-cols-3 gap-5 mt-9">
     <MiniCard title="Make the choice visible" body="People should encounter privacy controls at the moment the decision matters."/>
     <MiniCard title="Avoid false reassurance" body="Clear limits matter as much as confident messaging; no interface alone can promise universal capture prevention."/>
     <MiniCard title="Think beyond one platform" body="Children's image safety also requires broader approaches to consent, AI-enabled reuse, and abuse reporting—not just an in-app screenshot toggle."/>
    </div>
-   <p className="mt-7 text-[#6D6D6D] text-sm">Status: explorations only. These visuals do not represent a released Meta feature, validated technical capability, or measured outcome.</p>
   </section>
 
   <div className="mt-24 pt-8 border-t border-[#DDD] flex flex-wrap items-center justify-between gap-6">
