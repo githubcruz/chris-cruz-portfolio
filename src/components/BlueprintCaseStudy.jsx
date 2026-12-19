@@ -39,7 +39,7 @@ const chapters = [
    extra:"blueprint-cms-full-course.webp", extraLabel:"Explore the complete published course screenshot" },
  { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"05 / Interactive learning", title:"Making AI advertising easier to understand.",
    body:"Advertisers needed to understand how AI-powered tools fit into familiar campaign decisions. For Advertising solutions and AI, I designed instructional visuals, layouts and interactive learning experiences across three lessons in Evolve. My focus was making campaign automation, strategy and machine learning concepts approachable through structured content and visual explanations.",
-   file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three Evolve lessons covering AI-based advertising, campaign strategies and machine learning.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"View the campaign structure artwork at full size ↗" },
+   file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three Evolve lessons covering AI-based advertising, campaign strategies and machine learning." },
 ];
 
 function Figure({file,alt,caption,lead=false,portrait=false,wide=false,unoptimized=false}) {
@@ -205,13 +205,6 @@ export default function BlueprintCaseStudy() {
      ["04","Review and publish","Refine responsive layouts, visual consistency and content with cross-functional partners before publication."]
     ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
    </ol>}
-   {c.id === "ai-learning" && <ol className={styles.brandProcess} aria-label="Three-part AI learning journey">
-    {[
-     ["01","AI-based advertising","Introduce AI and machine learning through familiar advertising examples and Meta Advantage+ automation."],
-     ["02","Campaign strategies","Connect the concepts to campaign objectives, budgets, audiences, placements and creative decisions."],
-     ["03","Machine learning","Explain how the ad delivery system uses machine learning, with diagrams that make abstract processes visible."]
-    ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
-   </ol>}
    {c.id === "system" ? <>
     <div className={styles.systemArtworkCollection}>
      {systemArtwork.map(artwork=><SystemArtworkFigure key={artwork.file} {...artwork}/>)}
@@ -222,7 +215,7 @@ export default function BlueprintCaseStudy() {
       {supportingSystemArtwork.map(artwork=><SystemArtworkFigure key={artwork.file} {...artwork}/>)}
      </div>
     </details>
-   </> : c.id === "implementation" ? <ImplementationEvidence/> : <Figure file={c.file} alt={c.alt} caption={c.caption} wide={c.id === "ai-learning"}/>}
+   </> : c.id === "implementation" ? <ImplementationEvidence/> : null}
    {c.id === "system" && <div className={styles.designResponse}>
     <p className={styles.kicker}>What this enabled</p>
     <p>A shared starting point for designers and production partners, less repetitive layout work, and a more consistent learning experience across the course library.</p>
@@ -244,21 +237,29 @@ export default function BlueprintCaseStudy() {
     </div>
    </>}
    {c.id === "ai-learning" && <>
-    <a className={styles.link} href={`${media}/${c.file}`}>Explore the three lesson screens at full size ↗</a>
-    <div className={styles.productionDecisions}>
-     <p className={styles.kicker}>Design decisions in practice</p>
-     <h3>Explain the system, not just the interface.</h3>
-     <dl className={styles.decisionList}>
-      <div><dt>Visual hierarchy</dt><dd>Map campaign, ad set and ad levels into a diagram so learners can see how decisions relate rather than read a long list of settings.</dd></div>
-      <div><dt>Progressive disclosure</dt><dd>Use tabs and expandable interactions to present related concepts in manageable sections and let learners explore details.</dd></div>
-      <div><dt>Learning feedback</dt><dd>Use knowledge checks to give learners opportunities to apply concepts and reinforce understanding.</dd></div>
-     </dl>
-    </div>
-    <Figure wide file="blueprint-lms-figma-campaign-structure.webp" alt="Figma asset request and diagram iterations beside the rendered campaign structure infographic in the learning experience" caption="From asset request and visual exploration to the course infographic: campaign, ad set and ad levels are mapped to their respective decisions."/>
-    <div className={styles.designResponse}>
-     <p className={styles.kicker}>What this enabled</p>
-     <p>A structured, interactive learning journey that connected AI advertising concepts to practical campaign decisions. My work translated technical product information into usable instructional experiences, rather than designing the underlying AI models.</p>
-    </div>
+    <figure className={styles.evolveDiagram}>
+     <a href={`${media}/blueprint-evolve-campaign-diagram.webp`} aria-label="Open the published campaign diagram at full size">
+      <Image src={`${media}/blueprint-evolve-campaign-diagram.webp`} alt="Published Evolve diagram linking campaign, ad set, and ad levels to settings in Ads Manager" width={812} height={464} sizes="(max-width: 767px) 90vw, 812px" unoptimized/>
+     </a>
+     <figcaption><strong>Campaign structure in Meta Ads Manager</strong><p>I mapped campaign, ad set, and ad levels to the decisions advertisers make at each step.</p></figcaption>
+    </figure>
+    <dl className={styles.decisionList} aria-label="Decisions at each level">
+     <div><dt>Campaign</dt><dd>Choose the buying type and objective.</dd></div>
+     <div><dt>Ad set</dt><dd>Set the budget, audience, and placements.</dd></div>
+     <div><dt>Ad</dt><dd>Choose the format, creative, and copy.</dd></div>
+    </dl>
+    <details className={styles.systemArtworkDetails}>
+     <summary><span><strong>View all three lessons</strong><span className={styles.systemArtworkHint}>Full Evolve screens from the course</span></span><span className={styles.systemArtworkToggle} aria-hidden="true"></span></summary>
+     <ol className={styles.brandProcess} aria-label="Three-part AI learning journey">
+    {[
+     ["01","AI-based advertising","Introduce AI and machine learning through familiar advertising examples and Meta Advantage+ automation."],
+     ["02","Campaign strategies","Connect the concepts to campaign objectives, budgets, audiences, placements and creative decisions."],
+     ["03","Machine learning","Explain how the ad delivery system uses machine learning, with diagrams that make abstract processes visible."]
+    ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
+   </ol>
+     <Figure file={c.file} alt={c.alt} caption={c.caption} wide/>
+     <a className={`${styles.link} ${styles.evolveArchiveLink}`} href={`${media}/${c.file}`}>Open the lesson screenshots at full size ↗</a>
+    </details>
    </>}
    {c.extra && <a className={styles.link} href={`${media}/${c.extra}`}>{c.extraLabel}</a>}
   </section>)}
