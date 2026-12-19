@@ -192,3 +192,9 @@
 @media (prefers-reduced-motion:no-preference) {
  .projectLink:focus-visible .metaLogo,.projectLink:focus-visible .instagramLogo { transform:translateY(-1px) scale(1.06); }
 }
+
+/* Recruiter scan layer: what I owned, and what happened, on every work card. */
+.proof{display:grid;gap:.55rem;margin-top:.55rem;padding-top:.9rem;border-top:1px solid #E7EDF3}
+.proof p{display:grid;grid-template-columns:minmax(6.9rem,.31fr) minmax(0,1fr);gap:.7rem;margin:0;color:#475569;font-size:clamp(.8rem,1.05vw,.875rem);line-height:1.5}
+.proof span{font-size:.67rem;line-height:1.7;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:#6D7C8F}
+@media(max-width:560px){.proof p{grid-template-columns:1fr;gap:.1rem}}
