@@ -1,0 +1,639 @@
+import { creativeMedia, creativeHighlights } from "./creativeMedia";
+
+export const editorialProjects = {
+  "elite-barbershop": {
+    "cover": 8,
+    "heading": "Classic barbering, a modern identity.",
+    "palette": [
+      [
+        "Black",
+        "#000000"
+      ],
+      [
+        "White",
+        "#FFFFFF"
+      ],
+      [
+        "Barber red",
+        "#EE2C28"
+      ],
+      [
+        "Barber blue",
+        "#0E3282"
+      ]
+    ],
+    "groups": [
+      {
+        "title": "Identity & lettering",
+        "rows": [
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      },
+      {
+        "title": "Signage, print & merchandise",
+        "rows": [
+          [
+            10
+          ],
+          [
+            9,
+            61
+          ],
+          [
+            60,
+            11
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Related lettering study",
+    "exclude": [
+      12
+    ]
+  },
+  "raices-real-estate": {
+    "cover": 13,
+    "heading": "An identity rooted in family legacy.",
+    "palette": [
+      [
+        "Navy",
+        "#021839"
+      ],
+      [
+        "Gold",
+        "#C9A84C"
+      ],
+      [
+        "White",
+        "#FFFFFF"
+      ],
+      [
+        "Black",
+        "#000000"
+      ]
+    ],
+    "groups": [
+      {
+        "title": "The shield monogram",
+        "rows": [
+          [
+            14
+          ]
+        ]
+      },
+      {
+        "title": "Property marketing",
+        "rows": [
+          [
+            17,
+            18
+          ],
+          [
+            19,
+            20
+          ],
+          [
+            21,
+            22
+          ]
+        ]
+      }
+    ],
+    "website": true,
+    "archiveTitle": "More property campaigns"
+  },
+  "pekaboo": {
+    "cover": 45,
+    "heading": "One character. Multiple expressions.",
+    "palette": [
+      [
+        "Hot pink",
+        "#FF1D79"
+      ],
+      [
+        "Soft pink",
+        "#FFC2E1"
+      ],
+      [
+        "Black",
+        "#000000"
+      ],
+      [
+        "White",
+        "#FFFFFF"
+      ]
+    ],
+    "groups": [
+      {
+        "title": "Character & logo",
+        "rows": [
+          [
+            43
+          ],
+          [
+            44
+          ]
+        ]
+      },
+      {
+        "title": "Beauty packaging & campaigns",
+        "rows": [
+          [
+            65
+          ],
+          [
+            62,
+            63
+          ],
+          [
+            64
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Additional explorations"
+  },
+  "the-mexican-museum": {
+    "cover": 69,
+    "heading": "A visual identity inspired by movement and heritage.",
+    "groups": [
+      {
+        "title": "Emblem & identity system",
+        "rows": [
+          [
+            66
+          ],
+          [
+            67
+          ]
+        ]
+      },
+      {
+        "title": "Exhibitions & cultural campaigns",
+        "rows": [
+          [
+            68,
+            71
+          ],
+          [
+            70,
+            72
+          ],
+          [
+            73
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Additional explorations"
+  },
+  "optik": {
+    "cover": 79,
+    "heading": "Making vision instantly recognizable.",
+    "groups": [
+      {
+        "title": "The eye-inspired identity",
+        "rows": [
+          [
+            29
+          ],
+          [
+            74
+          ],
+          [
+            75
+          ],
+          [
+            76,
+            77
+          ]
+        ]
+      },
+      {
+        "title": "Campaigns & brand applications",
+        "rows": [
+          [
+            78
+          ],
+          [
+            80
+          ]
+        ]
+      },
+      {
+        "title": "Original UI exploration",
+        "rows": [
+          [
+            30
+          ],
+          [
+            31,
+            32
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Earlier campaign and packaging explorations"
+  },
+  "steamboat": {
+    "cover": 93,
+    "heading": "Two flavors, one expressive mark.",
+    "groups": [
+      {
+        "title": "The bowl & identity system",
+        "rows": [
+          [
+            35
+          ],
+          [
+            89
+          ],
+          [
+            90
+          ]
+        ]
+      },
+      {
+        "title": "Restaurant experience",
+        "rows": [
+          [
+            91,
+            92
+          ],
+          [
+            94,
+            95
+          ],
+          [
+            96
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Original logo, menu and UI explorations"
+  },
+  "foodpoint": {
+    "cover": 100,
+    "heading": "Food meets location.",
+    "groups": [
+      {
+        "title": "Fork-and-pin identity",
+        "rows": [
+          [
+            50
+          ],
+          [
+            97
+          ],
+          [
+            98
+          ],
+          [
+            99,
+            101
+          ]
+        ]
+      },
+      {
+        "title": "Original UX and UI studies",
+        "rows": [
+          [
+            49,
+            51
+          ],
+          [
+            52
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Additional concept explorations"
+  },
+  "litter-free-foundation": {
+    "cover": 103,
+    "heading": "A cleaner community, one action at a time.",
+    "groups": [
+      {
+        "title": "Original illustrated identity",
+        "rows": [
+          [
+            53
+          ]
+        ]
+      },
+      {
+        "title": "Community cleanup applications",
+        "rows": [
+          [
+            102,
+            104
+          ],
+          [
+            54,
+            55
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Additional explorations"
+  },
+  "green-and-clean": {
+    "cover": 107,
+    "heading": "A cleaner space, a greener planet.",
+    "groups": [
+      {
+        "title": "Identity & visual language",
+        "rows": [
+          [
+            56
+          ],
+          [
+            105
+          ],
+          [
+            106
+          ]
+        ]
+      },
+      {
+        "title": "Campaign & community applications",
+        "rows": [
+          [
+            108,
+            109
+          ],
+          [
+            57,
+            58
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Additional explorations"
+  },
+  "drone-emblem": {
+    "cover": 112,
+    "heading": "A visual identity for aerial filmmaking.",
+    "groups": [
+      {
+        "title": "Original aviation emblem",
+        "rows": [
+          [
+            59
+          ],
+          [
+            110
+          ]
+        ]
+      },
+      {
+        "title": "Field equipment & crew applications",
+        "rows": [
+          [
+            111
+          ]
+        ]
+      }
+    ],
+    "archiveTitle": "Additional explorations"
+  }
+};
+
+const artworkDimensions = {
+  "/creative-media/portfolio/008_elite-storefront.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/009_elite-apparel.webp": [
+    1086,
+    1448
+  ],
+  "/creative-media/portfolio/010_elite-business-cards.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/011_elite-alternate-storefront.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/012_elite-barber-cape.webp": [
+    1536,
+    1024
+  ],
+  "/creative-media/portfolio/013_elite-poster.webp": [
+    1199,
+    1312
+  ],
+  "/creative-media/portfolio/raices-wordmark.webp": [
+    1765,
+    1765
+  ],
+  "/creative-media/portfolio/045_pekaboo-product-collection.webp": [
+    1536,
+    1024
+  ],
+  "/creative-media/portfolio/069_museum-signage.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/079_optik-digital-experience.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/093_steamboat-storefront-signage.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/094_steamboat-takeaway-packaging.webp": [
+    1450,
+    1086
+  ],
+  "/creative-media/portfolio/066_museum-refined-ollin-logo.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/074_optik-primary-logo.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/076_optik-color-typography.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/raices-shield.webp": [
+    1765,
+    1765
+  ],
+  "/creative-media/portfolio/070_museum-admission-passes.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/062_pekaboo-shopping-bag.webp": [
+    1536,
+    1024
+  ],
+  "/creative-media/portfolio/073_museum-heritage-banner.webp": [
+    1672,
+    941
+  ],
+  "/creative-media/portfolio/068_museum-exhibition-poster.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/064_pekaboo-brand-applications.webp": [
+    1536,
+    1024
+  ],
+  "/creative-media/portfolio/089_steamboat-original-refined-logo.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/043_pekaboo-main-logo.webp": [
+    1416,
+    1420
+  ],
+  "/creative-media/portfolio/095_steamboat-apron-and-merchandise.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/063_pekaboo-poster.webp": [
+    1086,
+    1448
+  ],
+  "/creative-media/portfolio/077_optik-logo-variations.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/044_pekaboo-logo-explorations.webp": [
+    2048,
+    1399
+  ],
+  "/creative-media/portfolio/075_optik-design-rationale.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/065_pekaboo-nail-polish-packaging.webp": [
+    1536,
+    1024
+  ],
+  "/creative-media/portfolio/078_optik-campaign-posters.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/080_optik-brand-applications.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/091_steamboat-restaurant-menu.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/072_museum-heritage-catalog.webp": [
+    1122,
+    1402
+  ],
+  "/creative-media/portfolio/092_steamboat-promotional-poster.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/096_steamboat-brand-touchpoints.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/071_museum-heritage-portrait-poster.webp": [
+    1122,
+    1402
+  ],
+  "/creative-media/portfolio/090_steamboat-brand-identity-board.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/067_museum-branding-kit.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/105_green-clean-brand-guidelines.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/098_foodpoint-brand-guidelines.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/100_foodpoint-mobile-app-concepts.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/107_green-clean-packaging-concept.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/097_foodpoint-primary-logo.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/102_litter-free-cleanup-poster.webp": [
+    1122,
+    1402
+  ],
+  "/creative-media/portfolio/099_foodpoint-logo-explorations.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/101_foodpoint-design-rationale.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/103_litter-free-collection-bin.webp": [
+    1122,
+    1402
+  ],
+  "/creative-media/portfolio/109_green-clean-volunteer-outreach.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/104_litter-free-volunteer-shirt.webp": [
+    1122,
+    1402
+  ],
+  "/creative-media/portfolio/106_green-clean-design-rationale.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/108_green-clean-campaign-poster.webp": [
+    1448,
+    1086
+  ],
+  "/creative-media/portfolio/110_air-drone-brand-guidelines.webp": [
+    1536,
+    1024
+  ],
+  "/creative-media/portfolio/111_air-drone-cones-hat-studio.webp": [
+    1536,
+    1024
+  ],
+  "/creative-media/portfolio/112_air-drone-cones-hat-field.webp": [
+    1536,
+    1024
+  ]
+};
+
+export const selectedCreativeSlugs = ["elite-barbershop","raices-real-estate","pekaboo","the-mexican-museum","optik","steamboat"];
+export function getEditorialArtwork(slug,index) {
+  const media = (creativeMedia[slug] ?? []).find(item=>item.index===index);
+  if (!media) return null;
+  const dimensions = artworkDimensions[media.src];
+  return dimensions ? {...media,width:dimensions[0],height:dimensions[1]} : media;
+}
+export function getCreativeCover(slug) {
+  return getEditorialArtwork(slug,editorialProjects[slug]?.cover ?? creativeHighlights[slug]?.[0]) ?? creativeMedia[slug]?.[0] ?? null;
+}
