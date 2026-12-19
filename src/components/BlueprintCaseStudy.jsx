@@ -29,7 +29,7 @@ const supportingSystemArtwork = [
  {file:"blueprint-sizing-assets.webp",label:"Product asset sizing",alt:"Reference formats for video and image ratios, product interface sizing, and iOS and Android visual specifications",caption:"Production references for image crops, video aspect ratios and device-specific product visuals."}
 ];
 const heroVideo = `${media}/meta-blueprint-card.mp4?v=16bfc8f`;
-const heroPoster = `${media}/meta-blueprint-mobile-poster.webp?v=e231252`;
+const heroPoster = `${media}/meta-blueprint-gallery.webp?v=5cee8c7`;
 const chapters = [
  { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"03 / Design system", title:"Build once. Adapt across courses.",
    body:"I used Meta’s existing design guidelines and Figma library as the foundation for reusable learning components. I developed layouts and templates around recurring content needs, so the structure could stay consistent while product imagery, instructional copy and examples changed from course to course."
@@ -42,12 +42,12 @@ const chapters = [
    file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three Evolve lessons covering AI-based advertising, campaign strategies and machine learning.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"View the campaign structure artwork at full size ↗" },
 ];
 
-function Figure({file,alt,caption,lead=false,portrait=false,wide=false}) {
+function Figure({file,alt,caption,lead=false,portrait=false,wide=false,unoptimized=false}) {
  return <figure className={`${styles.figure}${portrait ? ` ${styles.systemFigure}` : ""}`}>
   {lead ? <CaseStudyScrollExpand className={`${styles.image}${wide ? ` ${styles.wideImage}` : ""}`}>
-   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
+   <Image src={`${media}/${file}`} alt={alt} fill unoptimized={unoptimized} sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
   </CaseStudyScrollExpand> : <div className={`${styles.image}${portrait ? ` ${styles.portraitImage}` : ""}${wide ? ` ${styles.wideImage}` : ""}`}>
-   <Image src={`${media}/${file}`} alt={alt} fill sizes={portrait ? "(max-width: 849px) 90vw, 520px" : "(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"}/>
+   <Image src={`${media}/${file}`} alt={alt} fill unoptimized={unoptimized} sizes={portrait ? "(max-width: 849px) 90vw, 520px" : "(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"}/>
   </div>}
   <figcaption>{caption}</figcaption>
  </figure>;
@@ -160,8 +160,8 @@ export default function BlueprintCaseStudy() {
     </div>
     <p className={styles.rebrandCaption}>Selected original learning-design examples from the brand transition. Select either image to inspect the full-size artwork.</p>
    </div>}
-   <Figure file="meta-blueprint-gallery.webp" alt="Gallery of Meta Blueprint instructional illustrations and product visuals with consistent color, composition and imagery across multiple topics" caption="Selected Blueprint visuals demonstrate a consistent visual language across different advertising and business-product topics."/>
-   <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>View the visual collection at full size ↗</a>
+   <Figure wide unoptimized file="meta-blueprint-gallery.webp?v=5cee8c7" alt="Gallery of Meta Blueprint instructional illustrations and product visuals with consistent color, composition and imagery across multiple topics" caption="Selected Blueprint visuals demonstrate a consistent visual language across different advertising and business-product topics."/>
+   <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp?v=5cee8c7`}>View the visual collection at full size ↗</a>
    <div className={styles.designResponse}>
     <p className={styles.kicker}>The design decision</p>
     <p>Keep the visual structure familiar while letting the product story change. Reusable patterns gave the team a common foundation for new courses and future updates.</p>
@@ -358,7 +358,7 @@ export default function BlueprintCaseStudy() {
   <nav className={styles.projectEnd} aria-label="Continue exploring projects">
    <div>
     <p className={styles.kicker}>Explore more</p>
-    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp`}>See more Blueprint design work ↗</a>
+    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp?v=5cee8c7`}>See more Blueprint design work ↗</a>
     <Link className={styles.link} href="/projects">All case studies</Link>
    </div>
    <Link href="/projects/meta-image-privacy" className={styles.nextProject}>

@@ -237,3 +237,8 @@
  .homeSection .editorial .copy{gap:.7rem}
  .homeSection .editorial .proof{gap:.65rem}
 }
+
+/* Blueprint gallery: native 16:10 still, with the original video contained when playing. */
+.galleryMedia,.homeSection .editorial .galleryMedia{aspect-ratio:8/5;background:#fff}
+.galleryMedia img,.galleryMedia .cardVideo{object-fit:contain}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.projectLink:hover .galleryMedia img{transform:none}}
