@@ -34,7 +34,7 @@ export default function Hero() {
             <HeroMotionHeadline text="Designing at the intersection of technology and" accent="human experience."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
-            Senior Product & Visual Designer with 6+ years of experience at Meta, turning complex ideas into intuitive learning experiences. I build scalable Figma design systems, production-ready web interfaces, and motion that makes products easier to understand.
+            With 6+ years at Meta, I turn complex products into clear, scalable digital experiences—combining design systems, visual storytelling, front-end development, and motion.
           </p>
           <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#work-section" className={`portfolio-hero-primary hero-entrance-cta inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-semibold ${styles.primary}`}>

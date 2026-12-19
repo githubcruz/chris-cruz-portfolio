@@ -7,7 +7,6 @@ import Link from "next/link";
 import { SiMeta, SiInstagram } from "react-icons/si";
 import styles from "./FeaturedPortfolio.module.css";
 import MotionHeadline from "@/components/MotionHeadline";
-import PortfolioMagnet from "./PortfolioMagnet";
 import ProjectReveal from "./ProjectReveal";
 import ProjectParallax from "./ProjectParallax";
 
@@ -101,7 +100,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
           </div>
           <div className={styles.headerActions}>
             {entries.some(project => project.hasVideo) && <ProjectMotionToggle className={styles.motionToggle}/>}
-            {!indexPage && <PortfolioMagnet><Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link></PortfolioMagnet>}
+            {!indexPage && <Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link>}
           </div>
         </header>
         <div className={`${styles.grid}${indexPage ? "" : " "+styles.editorial}`}>
@@ -124,16 +123,16 @@ export default function FeaturedPortfolio({indexPage=false}) {
                     <p><span>My contribution</span>{project.contribution}</p>
                     <p><span>Project result</span>{project.outcome}</p>
                   </div>
-                  <div className={styles.action} aria-hidden="true"><PortfolioMagnet><span className={styles.actionLabel}>View case study <Arrow/></span></PortfolioMagnet></div>
+                  <div className={styles.action} aria-hidden="true"><span className={styles.actionLabel}>View case study <Arrow/></span></div>
                 </div>
               </Link>
               {project.hasVideo && <ProjectPreviewAction src={videoSrc(project)} name={project.name} className={styles.previewAction}/>}
             </ProjectReveal>
           ))}
         </div>
-        <div className={styles.more}>
-          <PortfolioMagnet><Link className={styles.textLink} href="/creative">Explore more brand work <Arrow/></Link></PortfolioMagnet>
-        </div>
+        {indexPage && <div className={styles.more}>
+          <Link className={styles.textLink} href="/creative">Explore more brand work <Arrow/></Link>
+        </div>}
       </div>
     </section>
     </ProjectMotionProvider>

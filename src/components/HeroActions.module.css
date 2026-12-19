@@ -1,11 +1,43 @@
-/* Homepage CTAs stay in place; motion is limited to a small, refined hover. */
-.primary,.secondary{position:relative;transform:translateY(0);transition:transform 200ms ease,box-shadow 200ms ease,background-color 200ms ease,border-color 200ms ease,color 200ms ease}
-.primary{box-shadow:0 3px 9px rgba(0,95,204,.08)}
-.primary:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(0,95,204,.16)}
-.secondary{background:#F0F6FF;border:1px solid #DFEBFA;color:#005FCC;text-decoration:none}
-.secondary:hover,.secondary:focus-visible{background:#DBEAFE;border-color:#BFDBFE;color:#0054C7;text-decoration:none}
-.downArrow,.outArrow{display:inline-block;transition:transform 200ms ease}
-.primary:hover .downArrow{transform:translateY(3px)}
-.secondary:hover .outArrow{transform:translate(2px,-2px)}
+/* Homepage action hierarchy: stable hit targets, no magnetic or button lift. */
+.primary,.secondary{
+ position:relative;
+ min-height:48px;
+ border-radius:999px;
+ font-size:.875rem;
+ font-weight:600;
+ line-height:1.3;
+ transition:background-color 200ms ease,border-color 200ms ease,box-shadow 200ms ease,color 200ms ease;
+}
+.primary{
+ background:#005FCC;
+ color:#fff;
+ box-shadow:0 2px 8px rgba(0,95,204,.08);
+}
+.primary:hover,.primary:focus-visible{
+ background:#0054C7;
+ color:#fff;
+ box-shadow:0 5px 16px rgba(0,95,204,.15);
+}
+.secondary{
+ background:#fff;
+ border:1px solid #D8E3ED;
+ color:#17212B;
+ text-decoration:none;
+}
+.secondary:hover,.secondary:focus-visible{
+ background:#F0F6FF;
+ border-color:#BED3E8;
+ color:#17212B;
+ text-decoration:none;
+}
+.downArrow,.outArrow{
+ display:inline-block;
+ transition:transform 200ms ease;
+}
+.primary:hover .downArrow,.primary:focus-visible .downArrow{transform:translateY(2px)}
+.secondary:hover .outArrow,.secondary:focus-visible .outArrow{transform:translate(2px,-2px)}
 .primary:focus-visible,.secondary:focus-visible{outline:2px solid #0072FF;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.primary,.secondary,.downArrow,.outArrow{transition:none}.primary:hover{transform:none}.primary:hover .downArrow,.secondary:hover .outArrow{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .primary,.secondary,.downArrow,.outArrow{transition:none}
+ .primary:hover .downArrow,.primary:focus-visible .downArrow,.secondary:hover .outArrow,.secondary:focus-visible .outArrow{transform:none}
+}

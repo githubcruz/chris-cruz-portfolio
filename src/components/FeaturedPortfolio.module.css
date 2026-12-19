@@ -198,3 +198,42 @@
 .proof p{display:grid;grid-template-columns:minmax(6.9rem,.31fr) minmax(0,1fr);gap:.7rem;margin:0;color:#475569;font-size:clamp(.8rem,1.05vw,.875rem);line-height:1.5}
 .proof span{font-size:.67rem;line-height:1.7;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:#6D7C8F}
 @media(max-width:560px){.proof p{grid-template-columns:1fr;gap:.1rem}}
+
+/* Homepage-only recruiter scan refinement. Case-study index remains unchanged. */
+.homeSection .editorial .title{
+ font-size:clamp(1.5rem,2.35vw,2rem);
+ font-weight:600;
+ line-height:1.17;
+ color:#17212B;
+}
+.homeSection .editorial .copy{gap:.55rem}
+.homeSection .editorial .meta{
+ color:#64748B;
+ font-size:.75rem;
+ font-weight:700;
+ letter-spacing:.065em;
+}
+.homeSection .editorial .description{
+ font-size:1rem;
+ line-height:1.6;
+ max-width:49ch;
+ color:#465568;
+}
+.homeSection .editorial .proof{gap:.6rem;margin-top:.3rem;padding-top:.85rem}
+.homeSection .editorial .proof p{
+ font-size:.9rem;
+ line-height:1.55;
+ color:#465568;
+}
+.homeSection .editorial .proof span{
+ font-size:.75rem;
+ letter-spacing:.06em;
+ line-height:1.55;
+ color:#64748B;
+}
+.homeSection .editorial .action{font-size:.875rem;margin-top:0}
+@media(max-width:767px){
+ .homeSection .editorial .title{font-size:clamp(1.375rem,6.25vw,1.625rem)}
+ .homeSection .editorial .copy{gap:.7rem}
+ .homeSection .editorial .proof{gap:.65rem}
+}
