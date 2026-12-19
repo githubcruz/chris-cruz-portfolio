@@ -3,7 +3,7 @@ import { join } from "node:path";
 import HeroMotionHeadline from "./HeroMotionHeadline";
 import motionStyles from "./HeroMotionHeadline.module.css";
 import HeroCircularGallery from "./HeroCircularGallery";
-import PortfolioMagnet from "./PortfolioMagnet";
+import styles from "./HeroActions.module.css";
 
 const galleryLabels = [
   "Markt — advertising creative",
@@ -37,10 +37,10 @@ export default function Hero() {
             Multidisciplinary designer with 6+ years of experience at Meta, simplifying complex problems through product design, scalable systems, and creative technology.
           </p>
           <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <PortfolioMagnet><a href="#work-section" className="portfolio-hero-primary inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-semibold hero-entrance-cta">
-              Explore my work <span aria-hidden="true" className="hero-cta-arrow">↓</span>
-            </a></PortfolioMagnet>
-            <PortfolioMagnet><a href="/resume" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#005FCC] hover:underline focus-visible:underline underline-offset-4">View résumé <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a></PortfolioMagnet>
+            <a href="#work-section" className={`portfolio-hero-primary hero-entrance-cta inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-semibold ${styles.primary}`}>
+              Explore my work <span aria-hidden="true" className={styles.downArrow}>↓</span>
+            </a>
+            <a href="/resume" className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${styles.secondary}`}>View résumé <svg aria-hidden="true" className={styles.outArrow} viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
           </div>
         </div>
         <HeroCircularGallery uploadedItems={uploadedItems} />
