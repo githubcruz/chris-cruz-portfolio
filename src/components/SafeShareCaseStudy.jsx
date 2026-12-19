@@ -4,6 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
+import ProjectCardVideo from "./ProjectCardVideo";
+import { ProjectMotionProvider, ProjectPreviewAction } from "./ProjectMotionControls";
+import styles from "./SafeShareCaseStudy.module.css";
+
+const chapters = [["The challenge","safeshare-challenge"],["Primary user","safeshare-user"],["Design exploration","safeshare-exploration"],["The solution","safeshare-solution"],["Final UI","safeshare-final-ui"],["Validation","safeshare-validation"],["My contribution","safeshare-contribution"],["Reflection","safeshare-reflection"]];
+const preview = "/portfolio-media/safeshare-card.mp4?v=71e1f3a";
+const poster = "/portfolio-media/safeshare-hero-final.webp";
 
 function Eyebrow({children}) {
   return <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.24em]">{children}</p>;
@@ -40,24 +47,37 @@ function MiniCard({num,title,body}) {
  </div>;
 }
 export default function SafeShareCaseStudy(){
- return <article className="mx-auto max-w-[1320px] px-7 md:px-20 pt-10 lg:pt-40 pb-28 text-[#111]">
-  <Link href="/projects" className="text-[#0072FF] uppercase tracking-[.2em] text-xs font-bold hover:underline underline-offset-4">← All projects</Link>
+ return <article className={styles.case+" mx-auto max-w-[1320px] px-7 md:px-20 pt-10 lg:pt-40 pb-28 text-[#111]"}>
+  <Link href="/projects" className={styles.back}>← All projects</Link>
   <header className="mt-6 lg:mt-14 max-w-6xl">
-   <Eyebrow>Safeshare / Product concept · Not shipped</Eyebrow>
-   <h1 className="portfolio-page-title mt-5 font-bold"><MotionHeadline text="Safeshare:" accent="screenshot protection." variant="caseStudy"/></h1>
+   <Eyebrow>SafeShare / Product concept · Not shipped</Eyebrow>
+   <h1 className="portfolio-page-title mt-5 font-bold"><MotionHeadline text="SafeShare:" accent="screenshot protection." variant="caseStudy"/></h1>
    <p className="portfolio-page-lead mt-7 max-w-4xl font-medium">Putting privacy controls where parents decide what to share.</p>
-   <p className="mt-6 max-w-3xl text-[#636363] text-lg leading-relaxed">I designed the mobile flows and made the concept video so leadership could evaluate how screenshot protection might work. I compared a separate settings entry with a toggle on the posting screen, where people were already deciding what to share. This was a proposal, not a launched feature.</p>
+   <p className="mt-6 max-w-3xl text-[#636363] text-lg leading-relaxed">I designed mobile UI concepts and created a concept video to communicate how screenshot protection could fit into everyday social sharing. The exploration focused on making privacy controls discoverable without interrupting the posting flow.</p>
   </header>
 
   <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5 border-y border-[#DDD] py-7">
-   {[["MY ROLE","UI design · Concept video"],["PROJECT","SafeShare / Screenshot Protection"],["VISIBILITY","Executive-level discussion · Project-reported"],["STATUS","Exploratory concept · Not launched"]].map(([k,v])=><div key={k}><p className="text-[#0072FF] text-[10px] font-bold tracking-[.16em]">{k}</p><p className="mt-2 text-sm leading-relaxed text-[#343434]">{v}</p></div>)}
+   {[["MY ROLE","UI design · Concept video"],["FOCUS","Child safety · Privacy interaction design"],["VISIBILITY","Executive-level discussion · Project-reported"],["STATUS","Exploratory concept · Not launched"]].map(([k,v])=><div key={k}><p className="text-[#0072FF] text-[10px] font-bold tracking-[.16em]">{k}</p><p className="mt-2 text-sm leading-relaxed text-[#343434]">{v}</p></div>)}
   </div>
 
-  <section className="mt-14 md:mt-20">
-    <Asset expand src="/portfolio-media/safeshare-hero-final.webp" title="Screenshot Protection — final concept hero" alt="Two overlapping mobile new-post concept screens: an inline screenshot-protection toggle in front and a confirmation sheet behind, against a soft pastel gradient." caption="UI concept: a visible screenshot-protection toggle and supporting explanation sheet, not a launched feature." aspect="aspect-[8/5]"/>
-  </section>
+  <ProjectMotionProvider>
+   <figure className={styles.showcase}>
+    <div className={styles.media} data-project-preview>
+     <Image src={poster} alt="SafeShare concept: screenshot protection toggle and explanation sheet on mobile screens" fill sizes="(max-width: 768px) 94vw, (max-width: 1200px) 84vw, 1160px" unoptimized className={styles.poster}/>
+     <ProjectCardVideo src={preview} poster={poster} className={styles.video}/>
+    </div>
+    <figcaption className={styles.caption}>
+     <div><strong>SafeShare in motion</strong><p>Portfolio motion preview of the conceptual UI, not a production demonstration. <a href={poster} target="_blank" rel="noopener noreferrer">View static cover ↗</a></p></div>
+     <ProjectPreviewAction src={preview} name="SafeShare" className={styles.playback}/>
+    </figcaption>
+   </figure>
+  </ProjectMotionProvider>
+  <nav className={styles.chapterNav} aria-label="SafeShare case study chapters">
+   <h2>Explore the case study</h2>
+   <ol>{chapters.map(([label,id],i)=><li key={id}><a href={"#"+id}><span>{String(i+1).padStart(2,"0")}</span>{label}</a></li>)}</ol>
+  </nav>
 
-  <section className="mt-20 md:mt-24">
+  <section id="safeshare-challenge" className="mt-20 md:mt-24">
    <SectionHeading index="01" label="The challenge" title="Sharing a photo shouldn't mean losing control." description="Parents want to share family milestones without losing control of where their children's images go or how they are used."/>
    <div className="mt-8 border-l-[3px] border-[#0072FF] pl-5 md:pl-7 max-w-[930px]">
     <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.17em]">Why child safety matters beyond one app</p>
@@ -72,22 +92,15 @@ export default function SafeShareCaseStudy(){
    <p className="text-[#888] text-xs mt-2">Concept tagline — not a user-research quotation or proven outcome.</p>
   </section>
 
-  <section className="mt-20 md:mt-24">
+  <section id="safeshare-user" className="mt-20 md:mt-24">
    <SectionHeading index="02" label="Primary user" title="Designing around a parent's privacy concerns." description="Alex Ruiz is a design persona representing parents who want to share family milestones while retaining greater awareness of how their photos are handled."/>
    <div className="mt-9">
     <Asset src="/safeshare/persona-final.webp" title="Alex Ruiz — concise design persona" alt="Alex Ruiz design persona with a family photograph, key goals, pain points and needs, and a design opportunity: help parents protect family photos without complicating sharing." caption="Design persona created to frame user needs and product decisions; not presented as a validated interview participant." aspect="aspect-[2048/1194]" maxWidth="w-full max-w-[1060px] mx-auto"/>
    </div>
   </section>
 
-  <section className="mt-20 md:mt-24">
-   <SectionHeading index="03" label="The solution" title="Make protection part of the posting flow." description="The proposed experience introduces a screenshot-protection decision where the user is already preparing to share. A viewer-facing state explains that the image has protections, instead of silently changing familiar actions."/>
-   <div className="mt-9">
-    <Asset src="/safeshare/ui-flow-final.webp" title="Proposed screenshot-protection interaction flow" alt="Annotated concept sequence describing the screenshot-protection toggle, possible smart detection, and proposed protected-image viewer state." caption="Exploratory flow, not shipped functionality. Automatic detection, capture blocking, and real-time notifications shown in the artwork would require technical validation and may not be feasible across all platforms." aspect="aspect-[8/5]"/>
-   </div>
-  </section>
-
-  <section className="mt-20 md:mt-24">
-   <SectionHeading index="04" label="Design exploration" title="Where should screenshot protection live?" description="I compared a separate settings entry point with an inline toggle on the posting screen. Both offered a way to introduce protection, but placed different demands on the sharing experience."/>
+  <section id="safeshare-exploration" className="mt-20 md:mt-24">
+   <SectionHeading index="03" label="Design exploration" title="Where should screenshot protection live?" description="I compared a separate settings entry point with an inline toggle on the posting screen. Both offered a way to introduce protection, but placed different demands on the sharing experience."/>
    <div className="mt-10">
     <Asset src="/safeshare/design-exploration.webp" title="Side-by-side screenshot protection design explorations" alt="Two proposed new-post screens compare a separate settings entry point with a selected inline screenshot-protection toggle, with annotated advantages, trade-offs, and final design decision." aspect="aspect-[2048/1564]" caption="Exploratory UI directions and design rationale. No completed usability test or platform implementation is implied."/>
    </div>
@@ -104,24 +117,18 @@ export default function SafeShareCaseStudy(){
    </div>
   </section>
 
-  <section className="mt-20 md:mt-24">
-   <SectionHeading index="05" label="Design decision" title="A faster path to an informed choice." description="I favored the inline toggle because it keeps a privacy decision within the familiar posting flow. A short “Learn more” entry provides context without forcing every person through a new screen."/>
-   <div className="mt-8 grid md:grid-cols-2 gap-5">
-    <div className="rounded-[18px] border border-[#C7DDFC] bg-[#F3F8FF] p-6">
-     <p className="text-[#0072FF] text-xs uppercase font-bold tracking-widest">Selected direction</p>
-     <p className="mt-3 text-[#172B4A] text-lg font-semibold">Inline toggle + optional explanation</p>
-     <p className="mt-2 text-[#58667A] text-sm leading-relaxed">A design hypothesis that prioritizes discoverability and continuity.</p>
-    </div>
-    <div className="rounded-[18px] border border-[#E0E5EC] p-6">
-     <p className="text-[#687788] text-xs uppercase font-bold tracking-widest">Still to validate</p>
-     <p className="mt-3 text-[#172B4A] text-lg font-semibold">Expectations, feasibility, and trust</p>
-     <p className="mt-2 text-[#58667A] text-sm leading-relaxed">People need to understand what protection does and does not guarantee.</p>
-    </div>
+  <section id="safeshare-solution" className="mt-20 md:mt-24">
+   <SectionHeading index="04" label="The solution" title="Make protection part of the posting flow." description="The proposed experience introduces a screenshot-protection decision where the user is already preparing to share. A viewer-facing state explains that the image has protections, instead of silently changing familiar actions."/>
+   <div className="mt-9">
+    <Asset expand src={poster} title="Screenshot Protection — final concept hero" alt="Two overlapping mobile new-post concept screens: an inline screenshot-protection toggle and explanation sheet against a pastel gradient." caption="Selected UI direction: an inline protection control with optional explanation." aspect="aspect-[8/5]"/>
+   </div>
+   <div className="mt-9">
+    <Asset src="/safeshare/ui-flow-final.webp" title="Proposed screenshot-protection interaction flow" alt="Annotated concept sequence describing the screenshot-protection toggle, possible smart detection, and proposed protected-image viewer state." caption="Exploratory flow, not shipped functionality. Automatic detection, capture blocking, and real-time notifications shown in the artwork would require technical validation and may not be feasible across all platforms." aspect="aspect-[8/5]"/>
    </div>
   </section>
 
-  <section className="mt-20 md:mt-24">
-   <SectionHeading index="06" label="Final UI explorations" title="From selecting a photo to seeing feedback." description="Five screens illustrate the proposed experience, from the author’s decision to the viewer-facing protection state and activity concepts."/>
+  <section id="safeshare-final-ui" className="mt-20 md:mt-24">
+   <SectionHeading index="05" label="Final UI explorations" title="From selecting a photo to seeing feedback." description="Five screens illustrate the proposed experience, from the author’s decision to the viewer-facing protection state and activity concepts."/>
    <div className="mt-9 overflow-x-auto rounded-[20px]" role="region" aria-label="Five SafeShare mobile interface concepts; scroll sideways on small screens" tabIndex={0}>
     <div className="min-w-[1024px] md:min-w-0">
      <Asset src="/safeshare/final-uis.webp" title="Five final SafeShare UI concept screens" alt="Five mobile concept screens: selecting family photos, adding screenshot protection during posting, a protected Instagram-style feed, a viewer warning dialog, and a proposed activity screen." aspect="aspect-[2048/727]" maxWidth="w-full max-w-[1200px] mx-auto" caption="Final UI concept compositions, not production screenshots. Capture counts, attempted screenshot tracking, and related notifications are illustrative, not implemented or validated product behavior."/>
@@ -133,17 +140,25 @@ export default function SafeShareCaseStudy(){
    </div>
   </section>
 
-  <section className="mt-20 md:mt-24 grid lg:grid-cols-2 gap-10 md:gap-16 pt-12 border-t border-[#E2E2E2]">
+  <section id="safeshare-validation" className="mt-20 md:mt-24">
+   <SectionHeading index="06" label="Validation" title="Designing for informed expectations." description="Before a protection feature could move beyond exploration, these questions would need to be investigated with research, engineering and safety partners."/>
+   <div className="grid md:grid-cols-3 gap-5 mt-9">
+    <MiniCard num="01" title="User comprehension" body="Can people find the setting, understand its scope, and explain what it cannot protect against?"/>
+    <MiniCard num="02" title="Platform feasibility" body="Which capture and notification behaviors are technically possible across devices and operating systems?"/>
+    <MiniCard num="03" title="Safety and trust" body="Could the wording create false reassurance? How should the experience communicate limitations and respond to misuse?"/>
+   </div>
+  </section>
+
+  <section id="safeshare-contribution" className="mt-20 md:mt-24 grid lg:grid-cols-2 gap-10 md:gap-16 pt-12 border-t border-[#E2E2E2]">
    <div><SectionHeading index="07" label="My contribution" title="Bringing a concept to life."/></div>
    <div className="space-y-5 text-[#5C5C5C] leading-relaxed text-lg">
     <p>I designed the UI concepts and created the video presentation used to illustrate how screenshot protection might work within familiar social-sharing experiences.</p>
     <p>The broader project, including its problem framing and technical considerations, was a collaborative exploration. The designs communicated potential behavior; they were not evidence of a launched feature.</p>
     <p>According to the project account, SafeShare advanced beyond the immediate design team to executive-level discussion. That level of visibility made the concept an opportunity to communicate the problem and proposed interaction clearly. It does not establish that the work was approved for development, that its technical behavior was validated, or that it is scheduled to launch.</p>
-    <p className="text-sm text-[#888]">This case study focuses on the approved UI concepts; a motion walkthrough may be added separately.</p>
    </div>
   </section>
 
-  <section className="mt-20 md:mt-24">
+  <section id="safeshare-reflection" className="mt-20 md:mt-24">
    <SectionHeading index="08" label="Reflection" title="What I'd carry forward." description="The value of this exploration was making privacy decisions visible and understandable—not proving screenshot protection had been solved."/>
    <div className="grid md:grid-cols-3 gap-5 mt-9">
     <MiniCard num="01" title="Make the choice visible" body="People should encounter privacy controls at the moment the decision matters."/>
@@ -155,7 +170,7 @@ export default function SafeShareCaseStudy(){
 
   <div className="mt-24 pt-8 border-t border-[#DDD] flex flex-wrap items-center justify-between gap-6">
     <Link href="/projects" className="text-[#0072FF] font-semibold hover:underline">← All projects</Link>
-    <Link href="/projects/meta-blueprint" className="text-[#0072FF] font-semibold hover:underline">Next: Meta Blueprint ↗</Link>
+    <Link href="/projects/bart-fare-gates" className="text-[#0072FF] font-semibold hover:underline">Next: BART Fare Gates ↗</Link>
   </div>
  </article>;
 }
