@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { LuLayers, LuComponent, LuCode, LuSparkles } from "react-icons/lu";
+import { capabilityIcons } from "./CapabilityIllustrations";
 import MotionHeadline from "./MotionHeadline";
 import styles from "./Capabilities.module.css";
 
 const capabilities = [
-  { Icon: LuLayers, title: "Product & visual design", description: "User flows, interaction design, prototyping and visual storytelling for intuitive digital experiences." },
-  { Icon: LuComponent, title: "Design systems", description: "Reusable components, flexible templates and visual standards that keep experiences consistent at scale." },
-  { Icon: LuCode, title: "Creative development", description: "Bringing design into the browser through HTML, CSS, responsive interfaces and interactive prototypes." },
-  { Icon: LuSparkles, title: "Motion & creative technology", description: "Motion graphics, cinematic interfaces and exploration of AI-assisted creative workflows." },
+  { Icon: capabilityIcons[0], title: "Product & visual design", description: "User flows, interaction design, prototyping and visual storytelling for intuitive digital experiences." },
+  { Icon: capabilityIcons[1], title: "Design systems", description: "Reusable components, flexible templates and visual standards that keep experiences consistent at scale." },
+  { Icon: capabilityIcons[2], title: "Creative development", description: "Bringing design into the browser through HTML, CSS, responsive interfaces and interactive prototypes." },
+  { Icon: capabilityIcons[3], title: "Motion & creative technology", description: "Motion graphics, cinematic interfaces and exploration of AI-assisted creative workflows." },
 ];
 
 export default function Capabilities() {
@@ -26,7 +26,7 @@ export default function Capabilities() {
         <ul className={styles.grid}>
           {capabilities.map(({Icon, title, description}) => (
             <li key={title} className={styles.item}>
-              <Icon className={styles.icon} size={26} strokeWidth={1.65} aria-hidden="true"/>
+              <Icon className={styles.icon} aria-hidden="true"/>
               <div>
                 <h3 className={styles.title}>{title}</h3>
                 <p className={styles.description}>{description}</p>
