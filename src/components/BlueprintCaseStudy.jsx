@@ -38,7 +38,7 @@ const chapters = [
    body:"A design system is only valuable if it works in the final experience. For How to create and plan for engaging Instagram posts, I designed instructional visuals and translated the Figma assets into a working CMS course using HTML and CSS. I adapted reusable patterns to the platform and organized content for responsive learning experiences.",
    extra:"blueprint-cms-full-course.webp", extraLabel:"Explore the complete published course screenshot" },
  { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"05 / Interactive learning", title:"Making AI advertising easier to understand.",
-   body:"Advertisers needed to understand how AI-powered tools fit into familiar campaign decisions. For Advertising solutions and AI, I designed instructional visuals, layouts and interactive learning experiences across three lessons in Evolve. My focus was making campaign automation, strategy and machine learning concepts approachable through structured content and visual explanations.",
+   body:"For Advertising solutions and AI, I designed instructional visuals and interactive layouts across three Evolve lessons. I connected AI and automation to the campaign decisions advertisers already make, using diagrams and familiar product examples to explain complex concepts.",
    file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three Evolve lessons covering AI-based advertising, campaign strategies and machine learning." },
 ];
 
@@ -237,17 +237,33 @@ export default function BlueprintCaseStudy() {
     </div>
    </>}
    {c.id === "ai-learning" && <>
-    <figure className={styles.evolveDiagram}>
-     <a href={`${media}/blueprint-evolve-campaign-diagram.webp`} aria-label="Open the published campaign diagram at full size">
-      <Image src={`${media}/blueprint-evolve-campaign-diagram.webp`} alt="Published Evolve diagram linking campaign, ad set, and ad levels to settings in Ads Manager" width={812} height={464} sizes="(max-width: 767px) 90vw, 812px" unoptimized/>
-     </a>
-     <figcaption><strong>Campaign structure in Meta Ads Manager</strong><p>I mapped campaign, ad set, and ad levels to the decisions advertisers make at each step.</p></figcaption>
+    <figure className={styles.campaignMap}>
+     <figcaption className={styles.campaignHeader}>
+      <h3>Campaign structure in Meta Ads Manager</h3>
+      <p>Three levels of decisions, from the campaign objective to the ad creative.</p>
+     </figcaption>
+     <ol className={styles.campaignLevels} aria-label="Campaign hierarchy">
+      {[
+       {level:"Campaign",decisions:["Buying type","Objective"],description:"Define the campaign goal and choose a manual or automated setup where available."},
+       {level:"Ad set",decisions:["Budget","Audience","Placements"],description:"Set the delivery parameters, with opportunities to use automation."},
+       {level:"Ad",decisions:["Format","Creative","Copy"],description:"Build the ad and choose creative options, including Advantage+ creative where available."}
+      ].map(({level,decisions,description})=><li key={level} className={styles.campaignLevel}>
+       <h4>{level}</h4>
+       <ul className={styles.campaignDecisions} aria-label={level+" settings"}>{decisions.map(decision=><li key={decision}>{decision}</li>)}</ul>
+       <p>{description}</p>
+      </li>)}
+     </ol>
+     <p className={styles.campaignSourceNote}>Responsive presentation adapted from the published instructional diagram below.</p>
     </figure>
-    <dl className={styles.decisionList} aria-label="Decisions at each level">
-     <div><dt>Campaign</dt><dd>Choose the buying type and objective.</dd></div>
-     <div><dt>Ad set</dt><dd>Set the budget, audience, and placements.</dd></div>
-     <div><dt>Ad</dt><dd>Choose the format, creative, and copy.</dd></div>
-    </dl>
+    <details className={styles.systemArtworkDetails}>
+     <summary><span><strong>View original published diagram</strong><span className={styles.systemArtworkHint}>Original Evolve course artwork</span></span><span className={styles.systemArtworkToggle} aria-hidden="true"></span></summary>
+     <figure className={styles.evolveDiagram}>
+      <a href={`${media}/blueprint-evolve-campaign-diagram.webp`} target="_blank" rel="noopener noreferrer" aria-label="Open the published campaign diagram at full size">
+       <Image src={`${media}/blueprint-evolve-campaign-diagram.webp`} alt="Original Evolve diagram linking campaign, ad set, and ad levels to Ads Manager settings" width={812} height={464} unoptimized/>
+      </a>
+      <figcaption><a className={styles.link} href={`${media}/blueprint-evolve-campaign-diagram.webp`} target="_blank" rel="noopener noreferrer">Open original artwork at full size ↗</a></figcaption>
+     </figure>
+    </details>
     <details className={styles.systemArtworkDetails}>
      <summary><span><strong>View all three lessons</strong><span className={styles.systemArtworkHint}>Full Evolve screens from the course</span></span><span className={styles.systemArtworkToggle} aria-hidden="true"></span></summary>
      <ol className={styles.brandProcess} aria-label="Three-part AI learning journey">
