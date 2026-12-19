@@ -64,16 +64,16 @@ function Arrow() {
 }
 
 const bart = {
-  name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "Transit concept",
+  name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "School project for BART",
   description: "Exploring fare-gate security without compromising the rider experience.",
-  contribution: "Team rider research, affinity mapping, physical prototyping, and preference testing.",
-  outcome: "Academic concept; no verified connection to a later BART deployment.",
+  contribution: "Conducted rider research for BART with my school team, synthesized findings, and tested physical gate prototypes.",
+  outcome: "Our team submitted the research and gate concept to BART, which used the work; this was not a verified installed gate design.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
   video: "/portfolio-media/bart-card.mp4",
   videoVersion: "5be9e65",
   coverPoster: "/portfolio-media/bart-mobile-poster.webp",
   posterVersion: "af1a758",
-  alt: "Visual reconstruction of the team’s 2019 academic fare-gate concept",
+  alt: "Visual reconstruction of the team’s 2019 fare-gate proposal submitted to BART",
 };
 
 export default function FeaturedPortfolio({indexPage=false}) {
