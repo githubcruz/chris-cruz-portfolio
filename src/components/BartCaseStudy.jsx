@@ -56,8 +56,9 @@ export default function BartCaseStudy(){
   </header>
 
   <div className="mt-12 grid grid-cols-2 gap-5 border-y border-[#E1E5EA] py-7 text-sm lg:grid-cols-4">
-    {[["Project type","School research for BART · Fall 2019"],["My role","Collaborative research & product design"],["Methods","Research · Prototyping · A/B tests"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FF]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
+    {[["Project type","School research for BART · Fall 2019"],["My role","End-to-end UX research & concept design"],["Methods","Interviews · UX testing · A/B comparisons"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FF]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
   </div>
+  <p className="mt-6 max-w-4xl text-sm leading-relaxed text-[#536273]"><strong className="text-[#243443]">My contribution:</strong> As one of three team members, I collaborated throughout the project: developing ideas and concepts, drafting research and usability-test questions, conducting rider interviews and UX tests, and analyzing research data together.</p>
   <ProjectMotionProvider>
    <figure className="mt-12">
     <div className="relative aspect-video overflow-hidden rounded-[24px] border border-[#DFE6EE] bg-white" data-project-preview>
@@ -76,7 +77,7 @@ export default function BartCaseStudy(){
     <div>
      <Eyebrow>Project at a glance</Eyebrow>
      <h2 id="bart-at-a-glance" className="mt-3 text-[clamp(1.5rem,3vw,2.25rem)] font-bold leading-tight tracking-[-.04em] text-[#152A3D]">Bargate: a proof of concept informed by riders.</h2>
-     <p className="mt-3 text-sm leading-relaxed text-[#536273]">Two of the strongest reported preferences informed the proposed reader placement and barrier material.</p>
+     <p className="mt-3 text-sm leading-relaxed text-[#536273]">Our research informed our proposed reader placement and barrier material. BART also used the team's research data to inform fare-evasion prevention decisions, according to my firsthand project account.</p>
      <a href="#bart-results" className="mt-4 inline-block text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">Explore the concept tests ↓</a>
     </div>
     <div className="grid grid-cols-2 gap-4">
@@ -271,12 +272,12 @@ export default function BartCaseStudy(){
   </section>
 
   <section id="bart-real-world-parallel" className="scroll-mt-32 mt-24 md:mt-28">
-   <SectionHeading number="09 / What happened afterward" title="Research submitted to BART.">Our team shared its rider research and 2019 gate proposal with BART. According to my project account, BART used work from the team; the available archive does not establish exactly how it informed the agency’s later work. Bargate was a student proposal, not the installed fare-gate design.</SectionHeading>
+   <SectionHeading number="09 / What happened afterward" title="Research that informed fare-evasion prevention.">Our team submitted its rider research, testing results and 2019 gate proposal to BART. Based on my firsthand experience with the project, BART used our research data to inform decisions about fare gates intended to deter fare evasion. Bargate was a student design proposal, not the installed gate design. The available project archive does not independently document BART’s decision process or establish the impact of our research on the final implementation.</SectionHeading>
    <a href="https://www.bart.gov/about/projects/fare-gate" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex text-sm font-semibold text-[#0072FF] underline-offset-4 hover:underline">Explore BART’s separate Next Generation Fare Gates project ↗</a>
   </section>
 
   <section id="bart-reflection" className="scroll-mt-32 mt-24 md:mt-28">
-   <SectionHeading number="10 / Reflection" title="Design is a series of decisions made with evidence.">As one of three designers, I worked collaboratively across research, ideation, prototype development and concept testing. This project taught me how to use research to make a physical and digital interaction more understandable.</SectionHeading>
+   <SectionHeading number="10 / Reflection" title="Design is a series of decisions made with evidence.">Collaborating from research questions and interviews through ideation, concept testing and data analysis taught me how to use evidence to make a physical and digital interaction more understandable.</SectionHeading>
    <div className="mt-10 grid gap-5 md:grid-cols-3">
     {[["What worked","Research, sketches, and increasingly concrete prototypes prevented an early concept from becoming the automatic answer."],["What I would improve","Define behavioral success measures earlier and test accessibility, error states, and rider throughput in addition to preference."],["What comes next","Evaluate a functioning prototype in a real station, observe entry and exit, and measure actual behavior before claiming impact."]].map(([a,b])=><div key={a} className="border-t-2 border-[#0072FF] pt-5"><h3 className="text-lg font-bold text-[#223849]">{a}</h3><p className="mt-3 text-sm leading-[1.8] text-[#667887]">{b}</p></div>)}
    </div>
