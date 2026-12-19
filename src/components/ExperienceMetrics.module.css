@@ -31,7 +31,11 @@
   font-weight: 650;
   line-height: 1.05;
   letter-spacing: -.055em;
-  color: #0072ff;
+  color: #17212B;
+  background: linear-gradient(180deg,#111827 0%,#1F2937 50%,#475569 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .label {
   font-size: clamp(.8125rem,1.15vw,.9375rem);
@@ -44,4 +48,8 @@
   .metrics { grid-template-columns: 1fr; padding: 0; }
   .metric { padding: 1rem 0; }
   .metric + .metric { border-inline-start: 0; border-block-start: 1px solid #e5eaf0; }
+}
+
+@media(forced-colors:active),print {
+ .value {background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
 }
