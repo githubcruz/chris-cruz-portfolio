@@ -17,15 +17,23 @@ const rebrandArtwork = [
 ];
 const hasRebrandArtwork = () => rebrandArtwork.every(({file}) => existsSync(join(process.cwd(),"public","portfolio-media",file)));
 const systemArtwork = [
- {file:"blueprint-design-system.webp",alt:"Meta Blueprint design foundations showing primary and secondary palettes, typography, button colors, photography and digital asset specifications",caption:"Design foundations and production standards: the established Meta visual language and asset specifications used for Blueprint learning content."},
- {file:"blueprint-fictional-brand-library.webp",alt:"Library of 20 fictional brands representing businesses and organizations across industries, with photography and brand marks",caption:"Fictional brand library: reusable scenario assets illustrating a range of industries and business contexts in learning content."}
+ {file:"blueprint-design-system.webp",label:"Design foundations",alt:"Meta Blueprint primary and secondary palettes, typography, button colors, photography and digital asset specifications",caption:"Established Meta color, typography and asset standards used as the foundation for Blueprint learning content."},
+ {file:"blueprint-evolve-components.webp",label:"Reusable learning components",alt:"Evolve component references for product overviews, grids, cards, tables, accordions, carousels and text alongside product UI",caption:"Reusable Evolve patterns for presenting concepts, comparing information and revealing details. Template copy and imagery demonstrate component flexibility."},
+ {file:"blueprint-sizing-web.webp",label:"Responsive course grids",alt:"Course layout references with desktop and mobile column grids, breakpoints, gutters, margins and spacing scales",caption:"Responsive course layout standards: common column grids, spacing and breakpoints for desktop and mobile learning experiences."},
+ {file:"blueprint-fictional-brand-library.webp",label:"Fictional brand library",alt:"Twenty fictional brands from diverse industries, pictured with photography and brand marks",caption:"Reusable fictional business scenarios help connect abstract learning concepts to recognizable industries and contexts."}
+];
+const supportingSystemArtwork = [
+ {file:"blueprint-cover-art.webp",label:"Course and lesson cover art",alt:"Cover and brand imagery adapted across LMS course covers, desktop and mobile hero crops, Evolve lessons and CMS navigation",caption:"One visual direction adapted to different cover, hero and navigation formats across the LMS, CMS and Evolve."},
+ {file:"blueprint-hero-images.webp",label:"Hero layout templates",alt:"Wireframe hero layouts with image placement variations, gradient treatments and completed example visuals",caption:"Hero layout patterns showing placeholder structures alongside populated visual examples."},
+ {file:"blueprint-data-visuals.webp",label:"Data visualization templates",alt:"Illustrative bar, line, pie, donut, bubble and map chart templates",caption:"Reusable chart and map styles for instructional content. All sample data and values are illustrative, not measured project results."},
+ {file:"blueprint-sizing-assets.webp",label:"Product asset sizing",alt:"Reference formats for video and image ratios, product interface sizing, and iOS and Android visual specifications",caption:"Production references for image crops, video aspect ratios and device-specific product visuals."}
 ];
 const heroVideo = `${media}/meta-blueprint-card.mp4?v=16bfc8f`;
 const heroPoster = `${media}/meta-blueprint-mobile-poster.webp?v=e231252`;
 const chapters = [
  { id:"system", aliases:["blueprint-design-guidelines","blueprint-guidelines-heading"], n:"03 / Design system", title:"Build once. Adapt across courses.",
-   body:"I used Meta’s existing design guidelines and Figma library as the foundation for reusable learning components. I developed layouts and templates around recurring content needs, so the structure could stay consistent while product imagery, instructional copy and examples changed from course to course.",
-   file:"blueprint-design-component-modules.webp", alt:"Blueprint component reference sheet showing a product-platform carousel and iOS and Android interface dimensions", caption:"Component reference: a product-platform carousel and device-specific visual specifications." },
+   body:"I used Meta’s existing design guidelines and Figma library as the foundation for reusable learning components. I developed layouts and templates around recurring content needs, so the structure could stay consistent while product imagery, instructional copy and examples changed from course to course."
+ },
  { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"04 / Web implementation", title:"From Figma to production.",
    body:"A design system is only valuable if it works in the final experience. For How to create and plan for engaging Instagram posts, I designed instructional visuals and translated the Figma assets into a working CMS course using HTML and CSS. I adapted reusable patterns to the platform and organized content for responsive learning experiences.",
    file:"blueprint-cms-figma-to-cms.webp", alt:"Meta Blueprint Instagram lesson design paired with its CMS implementation", caption:"Actual Figma source assets, CMS markup and rendered course preview — evidence of the design-to-production workflow.", extra:"blueprint-cms-full-course.webp", extraLabel:"Explore the complete published course screenshot" },
@@ -42,6 +50,15 @@ function Figure({file,alt,caption,lead=false,portrait=false,wide=false}) {
    <Image src={`${media}/${file}`} alt={alt} fill sizes={portrait ? "(max-width: 849px) 90vw, 520px" : "(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"}/>
   </div>}
   <figcaption>{caption}</figcaption>
+ </figure>;
+}
+
+function SystemArtworkFigure({file,label,alt,caption}) {
+ return <figure className={styles.systemArtworkFigure}>
+  <a href={`${media}/${file}`} className={styles.rebrandImage} aria-label={`View ${label.toLowerCase()} at full size`}>
+   <Image src={`${media}/${file}`} alt={alt} fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
+  </a>
+  <figcaption><strong>{label}</strong><span>{caption}</span><a href={`${media}/${file}`} className={styles.systemArtworkLink} aria-label={`Open ${label.toLowerCase()} at full size`}>Full size <span aria-hidden="true">↗</span></a></figcaption>
  </figure>;
 }
 
@@ -171,23 +188,17 @@ export default function BlueprintCaseStudy() {
      ["03","Machine learning","Explain how the ad delivery system uses machine learning, with diagrams that make abstract processes visible."]
     ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
    </ol>}
-   {c.id === "system" && systemArtwork.map(({file,alt,caption})=><figure key={file} className={styles.figure}>
-    <a href={`${media}/${file}`} className={styles.rebrandImage} aria-label={`View ${file === "blueprint-design-system.webp" ? "design foundations" : "fictional brand library"} at full size`}>
-     <Image src={`${media}/${file}`} alt={alt} fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
-    </a>
-    <figcaption>{caption}</figcaption>
-   </figure>)}
-   {c.id === "system" ? <div className={styles.systemLayout}>
-    <div className={styles.systemNotes}>
-     {[
-      ["Reusable learning layouts","Repeatable modules such as the product-platform carousel organize related information while letting the content change."],
-      ["Device-specific visual standards","Defined iOS and Android reference dimensions help keep product illustrations consistent across learning materials."],
-      ["Built for updates and localization","Editable source files and flexible layouts give teams room to adapt imagery and longer translations without starting from scratch."]
-     ].map(([title,body])=><div key={title}><h3>{title}</h3><p>{body}</p></div>)}
-     <a className={styles.link} href={`${media}/${c.file}`}>View component reference at full size ↗</a>
+   {c.id === "system" ? <>
+    <div className={styles.systemArtworkCollection}>
+     {systemArtwork.map(artwork=><SystemArtworkFigure key={artwork.file} {...artwork}/>)}
     </div>
-    <Figure file={c.file} alt={c.alt} caption={c.caption} portrait/>
-   </div> : <Figure file={c.file} alt={c.alt} caption={c.caption} wide={c.id === "implementation" || c.id === "ai-learning"}/>}
+    <details className={styles.systemArtworkDetails}>
+     <summary><span><strong>More visual &amp; production templates</strong><span className={styles.systemArtworkHint}>Cover art, hero layouts, data visualizations and asset sizing</span></span><span className={styles.systemArtworkToggle} aria-hidden="true"></span></summary>
+     <div className={styles.systemArtworkCollection}>
+      {supportingSystemArtwork.map(artwork=><SystemArtworkFigure key={artwork.file} {...artwork}/>)}
+     </div>
+    </details>
+   </> : <Figure file={c.file} alt={c.alt} caption={c.caption} wide={c.id === "implementation" || c.id === "ai-learning"}/>}
    {c.id === "system" && <div className={styles.designResponse}>
     <p className={styles.kicker}>What this enabled</p>
     <p>A shared starting point for designers and production partners, less repetitive layout work, and a more consistent learning experience across the course library.</p>
