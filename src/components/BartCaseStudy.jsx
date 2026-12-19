@@ -55,11 +55,11 @@ export default function BartCaseStudy(){
    <Eyebrow>03 / HUMAN-CENTERED PRODUCT DESIGN · 2019 TEAM PROJECT</Eyebrow>
    <h1 className="portfolio-page-title mt-5 font-bold text-[#111]"><MotionHeadline text="BART" accent="fare gates." variant="caseStudy"/></h1>
    <p className="portfolio-page-lead mt-7 max-w-4xl font-semibold text-[#263443]">What makes a fare gate intuitive for riders?</p>
-   <p className="mt-6 max-w-3xl text-base md:text-lg leading-[1.75] text-[#61707C]">In a Fall 2019 human-centered design course, our three-person team explored how to make bypassing transit fare gates more difficult while keeping the entry experience intuitive. We collaborated across research, ideation, physical prototyping, concept testing, and the final design.</p>
+   <p className="mt-6 max-w-3xl text-base md:text-lg leading-[1.75] text-[#61707C]">As part of a Fall 2019 human-centered design course, our three-person team conducted rider research for BART and explored how to discourage fare evasion while keeping station entry intuitive. We collaborated across research, ideation, physical prototyping, and concept testing, then submitted our findings and gate proposal to BART, which used the team’s work.</p>
   </header>
 
   <div className="mt-12 grid grid-cols-2 gap-5 border-y border-[#E1E5EA] py-7 text-sm lg:grid-cols-4">
-    {[["Project type","Academic concept · Fall 2019"],["My role","Collaborative end-to-end design"],["Methods","Research · Prototyping · A/B tests"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FF]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
+    {[["Project type","School research for BART · Fall 2019"],["My role","Collaborative end-to-end design"],["Methods","Research · Prototyping · A/B tests"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FF]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
   </div>
   <figure className="mt-12">
    <CaseStudyScrollExpand className="overflow-hidden rounded-[28px] border border-[#DFE6EE] bg-[#F3F5F7]">
@@ -67,7 +67,7 @@ export default function BartCaseStudy(){
      <Image src="/portfolio-media/bart-final-recreated.webp" alt="Recreated presentation image of the Bargate fare-gate concept, with a BART logo and labels identifying the Clipper reader, glass doors, evasion sensor, fare display, and reversible entry sign" fill sizes="(max-width: 767px) 94vw, 1180px" className="object-cover object-center" priority unoptimized/>
     </div>
    </CaseStudyScrollExpand>
-   <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#71808E]"><span>Visual recreation of the team’s 2019 Bargate concept, using the original presentation as reference.</span><span>Academic concept · Not an official BART design or deployment.</span></figcaption>
+   <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#71808E]"><span>Visual recreation of the team’s 2019 Bargate concept, using the original presentation as reference.</span><span>Student proposal shared with BART · Not the installed gate design.</span></figcaption>
   </figure>
 
   <section aria-labelledby="bart-at-a-glance" className="mt-12 border-y border-[#E0E8F0] py-10 md:py-12">
@@ -82,7 +82,7 @@ export default function BartCaseStudy(){
       {[
         {number:"01",label:"Challenge",heading:"Security without confusion",body:"Explore a more secure fare-gate entrance without making everyday station access harder to understand."},
         {number:"02",label:"Approach",heading:"Research → prototype → test",body:"A three-person team synthesized rider concerns, sketched alternatives, built physical mockups, and compared key design choices."},
-        {number:"03",label:"Outcome",heading:"Bargate proof of concept",body:"The team combined preferred gate features into an academic design proposal. Real-world effectiveness was not validated."}
+        {number:"03",label:"Outcome",heading:"Bargate proof of concept",body:"The team submitted its research and fare-gate proposal to BART, which used the work. The specific gate design was not validated in service."}
       ].map(item=><div key={item.number} className="rounded-[18px] border border-[#E0E8F0] bg-white p-6 md:p-7">
         <div className="flex items-center gap-3"><span className="text-xs font-bold text-[#0072FF]">{item.number}</span><span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#82909E]">{item.label}</span></div>
         <h3 className="mt-4 text-lg font-bold tracking-tight text-[#233647]">{item.heading}</h3>
@@ -318,7 +318,7 @@ export default function BartCaseStudy(){
      <p className="mt-3 text-sm leading-[1.8] text-[#607385]">Taller transparent swing barriers, mechanical locks, sensor-assisted passage, and modern Clipper-compatible payment. BART reports systemwide installation completed in August 2025.</p>
     </div>
    </div>
-   <p className="mt-6 max-w-5xl text-sm leading-[1.85] text-[#627484]">The similarities matter to our team's design story, but the installed system is not the same design: BART uses swing doors and polycarbonate-based barriers, rather than our proposed sliding tempered-glass doors. The team believes elements of its idea were reflected in later gates; public records reviewed here do not establish that BART received, licensed, or directly derived its implementation from our 2019 project. No BART performance metrics are attributed to our concept.</p>
+   <p className="mt-6 max-w-5xl text-sm leading-[1.85] text-[#627484]">Our team submitted the 2019 research findings and fare-gate proposal to BART, and BART used that school-project work. Years later, BART installed gates addressing some of the same problems. However, the installed system is not our exact design: it uses swing doors and polycarbonate-based barriers rather than our proposed sliding tempered-glass doors. Submission and use of our research do not establish that BART directly implemented our concept; we do not attribute the agency’s operational performance to it.</p>
    <a href="https://www.bart.gov/about/projects/fare-gate" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex text-sm font-semibold text-[#0072FF] underline-offset-4 hover:underline">Source: BART's Next Generation Fare Gates project ↗</a>
   </section>
 
@@ -328,7 +328,7 @@ export default function BartCaseStudy(){
     {[["What worked","Research, sketches, and increasingly concrete prototypes prevented an early concept from becoming the automatic answer."],["What I would improve","Define behavioral success measures earlier and test accessibility, error states, and rider throughput in addition to preference."],["What comes next","Evaluate a functioning prototype in a real station, observe entry and exit, and measure actual behavior before claiming impact."]].map(([a,b])=><div key={a} className="border-t-2 border-[#0072FF] pt-5"><h3 className="text-lg font-bold text-[#223849]">{a}</h3><p className="mt-3 text-sm leading-[1.8] text-[#667887]">{b}</p></div>)}
    </div>
    <p className="mt-11 max-w-4xl text-lg md:text-xl font-semibold leading-[1.55] tracking-tight text-[#243B4B]">What I carry into product design today is the process: identify the real constraint, make alternatives visible, test assumptions, and use feedback to reduce uncertainty before implementation.</p>
-   <p className="mt-7 text-xs leading-relaxed text-[#82909A]">Team Pathfinders: Chris Cruz, Yuki Zhang, and Swathi Ayyagari · WNM 700: Human Centered Design, Fall 2019. Research, ideation, physical prototyping, testing, and the design direction were collaborative. An academic proof of concept, not a BART-commissioned or deployed system.</p>
+   <p className="mt-7 text-xs leading-relaxed text-[#82909A]">Team Pathfinders: Chris Cruz, Yuki Zhang, and Swathi Ayyagari · WNM 700: Human Centered Design, Fall 2019. The research, ideation, physical prototypes, tests, and final proposal were collaborative school work conducted for and submitted to BART. BART used the team’s work; the prototype was not a verified deployed system.</p>
   </section>
 
   <div className="mt-20 flex flex-col gap-6 border-t border-[#DCE3EA] pt-10 sm:flex-row sm:items-center sm:justify-between">
