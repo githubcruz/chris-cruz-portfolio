@@ -20,11 +20,12 @@ const projects = [
     contribution: "Reusable Figma components, responsive HTML/CSS lessons, Evolve experiences, and localization-ready visuals.",
     outcome: "60+ courses created across my Meta Blueprint work; reusable patterns supported production at scale.",
     href: "/projects/meta-blueprint",
-    image: "/portfolio-media/meta-blueprint-featured.webp",
+    image: "/portfolio-media/meta-blueprint-gallery.webp?v=5cee8c7",
+    unoptimizedImage: true,
+    galleryCover: true,
     video: "/portfolio-media/meta-blueprint-card.mp4",
     videoVersion: "16bfc8f",
-    mobilePoster: "/portfolio-media/meta-blueprint-mobile-poster.webp",
-    alt: "Desktop and mobile layouts from published Meta Blueprint courses",
+    alt: "Collection of Meta Blueprint instructional graphics and product visuals",
   },
   {
     name: "Safeshare",
@@ -107,7 +108,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
           {entries.map((project, index) => (
             <ProjectReveal key={project.href} className={index === 0 ? styles.featured : styles.card} delay={index === 2 ? 90 : 0} animate={!project.hasVideo}>
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
-                <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} interactive contain={index === 0 || project.hasVideo}>
+                <ProjectParallax className={`${styles.media}${project.hasVideo ? ` ${styles.videoMedia}` : ""}${project.galleryCover ? ` ${styles.galleryMedia}` : ""}`} enabled={!indexPage && !project.hasVideo} interactive contain={index === 0 || project.hasVideo}>
                   <picture>
                   {project.mobilePoster && <source media="(max-width: 1023px)" srcSet={project.mobilePoster}/>}
                   <Image fill src={project.image} alt={project.alt} unoptimized={project.unoptimizedImage}
