@@ -29,10 +29,13 @@ function getSections(main, path) {
   return items;
  }
  if (path === "/") {
+  // Homepage dots represent content sections, not the short footer.
+  // Contact remains active through the footer at the bottom of the page.
   for (const [label, selector] of [["Experience","#experience-section"],["Selected work","#work-section"],["Creative work","#creative-highlights-section"],["Capabilities","#capabilities-section"],["Contact","#contact-section"]]) {
    const target = main.querySelector(selector);
    if (target) items.push({label,target});
   }
+  return items;
  } else {
   const headings = Array.from(main.querySelectorAll("h2")).filter(el => !el.closest("nav, footer, [aria-hidden='true']") && el.getClientRects().length);
   // Keep the rail compact on lengthy case studies.
