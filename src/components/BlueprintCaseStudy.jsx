@@ -16,6 +16,10 @@ const rebrandArtwork = [
  {file:"blueprint-rebrand-after.webp",label:"After / Meta Blueprint",alt:"Meta Blueprint learning design after the rebrand"}
 ];
 const hasRebrandArtwork = () => rebrandArtwork.every(({file}) => existsSync(join(process.cwd(),"public","portfolio-media",file)));
+const systemArtwork = [
+ {file:"blueprint-design-system.webp",alt:"Meta Blueprint design foundations showing primary and secondary palettes, typography, button colors, photography and digital asset specifications",caption:"Design foundations and production standards: the established Meta visual language and asset specifications used for Blueprint learning content."},
+ {file:"blueprint-fictional-brand-library.webp",alt:"Library of 20 fictional brands representing businesses and organizations across industries, with photography and brand marks",caption:"Fictional brand library: reusable scenario assets illustrating a range of industries and business contexts in learning content."}
+];
 const heroVideo = `${media}/meta-blueprint-card.mp4?v=16bfc8f`;
 const heroPoster = `${media}/meta-blueprint-mobile-poster.webp?v=e231252`;
 const chapters = [
@@ -167,6 +171,12 @@ export default function BlueprintCaseStudy() {
      ["03","Machine learning","Explain how the ad delivery system uses machine learning, with diagrams that make abstract processes visible."]
     ].map(([number,title,body])=><li key={number}><span className={styles.kicker} aria-hidden="true">{number}</span><h3>{title}</h3><p>{body}</p></li>)}
    </ol>}
+   {c.id === "system" && systemArtwork.map(({file,alt,caption})=><figure key={file} className={styles.figure}>
+    <a href={`${media}/${file}`} className={styles.rebrandImage} aria-label={`View ${file === "blueprint-design-system.webp" ? "design foundations" : "fictional brand library"} at full size`}>
+     <Image src={`${media}/${file}`} alt={alt} fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
+    </a>
+    <figcaption>{caption}</figcaption>
+   </figure>)}
    {c.id === "system" ? <div className={styles.systemLayout}>
     <div className={styles.systemNotes}>
      {[
