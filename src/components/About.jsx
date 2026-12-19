@@ -5,6 +5,7 @@ import AboutPortrait from "./AboutPortrait";
 import AboutLogoLoop from "./AboutLogoLoop";
 import { LuFileText, LuMail } from "react-icons/lu";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SECTION, BIO, EXPERIENCE } from "@/app/about/content";
@@ -24,7 +25,7 @@ export default function About({ standalone = false }) {
   <div className="mx-auto max-w-[1180px]">
    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,.88fr)] gap-12 lg:gap-16 xl:gap-24 items-center">
     <div className="relative z-10">
-     <p className="portfolio-eyebrow portfolio-enter-item mb-6 text-[#0072FF]">{SECTION.label}</p>
+     <div className="portfolio-enter-item mb-6 flex items-center gap-3"><Image src="/icons/icon-about.svg" width={52} height={52} alt="" aria-hidden="true" className="h-[52px] w-[52px] shrink-0"/><p className="portfolio-eyebrow text-[#0072FF]">{SECTION.label}</p></div>
      <Heading className="portfolio-page-title mb-7 font-bold text-[#111111]"><MotionHeadline text="Designing what" accent="matters." variant={standalone?"primary":"section"} onScroll={!standalone}/></Heading>
      <div className="portfolio-enter-item max-w-2xl space-y-5 text-[#595959] text-base md:text-[17px] leading-[1.75]" style={{"--enter-delay":"170ms"}}>
       <p className="text-[#303030] text-lg md:text-xl leading-[1.5]">I’m a senior visual and product designer focused on creating thoughtful digital experiences that feel simple, clear, and human.</p>
@@ -42,7 +43,7 @@ export default function About({ standalone = false }) {
    </div>
    {standalone && <div className="border-t border-[#E4E4E4] mt-16 pt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
     <div className="min-w-0 md:col-span-2"><AboutLogoLoop/></div>
-    <div><p className="text-[#0072FF] uppercase tracking-[.22em] text-xs font-bold mb-5">Experience</p>{EXPERIENCE.map(x=><p key={x.role} className="mb-3 text-sm"><span className="text-[#222] font-semibold">{x.role}</span><span className="block text-[#888] text-xs uppercase tracking-widest mt-1">{x.period}</span></p>)}</div>
+    <div><div className="mb-5 flex items-center gap-2"><Image src="/icons/icon-resume.svg" width={38} height={38} alt="" aria-hidden="true" className="h-[38px] w-[38px] shrink-0"/><p className="text-[#0072FF] uppercase tracking-[.22em] text-xs font-bold">Experience</p></div>{EXPERIENCE.map(x=><p key={x.role} className="mb-3 text-sm"><span className="text-[#222] font-semibold">{x.role}</span><span className="block text-[#888] text-xs uppercase tracking-widest mt-1">{x.period}</span></p>)}</div>
    </div>}
   </div>
  </section>;

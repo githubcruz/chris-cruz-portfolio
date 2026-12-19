@@ -64,7 +64,7 @@ export default function Work() {
    <div className="mx-auto max-w-[1180px]">
     <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-12">
      <div>
-      <p className="portfolio-eyebrow mb-4 text-[#0072FF]">{SECTION.label}</p>
+      <div className="mb-4 flex items-center gap-3"><Image src="/icons/icon-projects.svg" width={52} height={52} alt="" aria-hidden="true" className="h-[52px] w-[52px] shrink-0"/><p className="portfolio-eyebrow text-[#0072FF]">{SECTION.label}</p></div>
       <h2 id="selected-work-heading" className="portfolio-section-heading font-bold text-[#111]">{SECTION.heading}</h2>
      </div>
      <p className="max-w-[330px] text-sm leading-relaxed text-[#62707D]">
