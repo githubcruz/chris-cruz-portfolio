@@ -7,6 +7,27 @@ import styles from "./SectionIndicator.module.css";
 function getSections(main, path) {
  const footer = main.querySelector(":scope > footer");
  const items = [{label:"Overview", target:main}];
+ if (path === "/projects/meta-blueprint") {
+  // Use the same ten anchors and labels as the case study's chapter navigation.
+  // The rail includes Overview at 01, then chapters 01–10 at 02–11.
+  const chapters = [
+   ["The challenge","blueprint-challenge"],
+   ["The rebrand","blueprint-rebrand"],
+   ["Figma system","system"],
+   ["Web implementation","implementation"],
+   ["AI learning","ai-learning"],
+   ["Motion design","blueprint-motion"],
+   ["Localization","blueprint-localization"],
+   ["Collaboration","blueprint-collaboration"],
+   ["What changed","outcome"],
+   ["Reflection","blueprint-reflection"]
+  ];
+  for (const [label,id] of chapters) {
+   const target = Array.from(main.querySelectorAll("[id]")).find(el => el.id === id);
+   if (target) items.push({label,target});
+  }
+  return items;
+ }
  if (path === "/") {
   for (const [label, selector] of [["Experience","#experience-section"],["Selected work","#work-section"],["Capabilities","#capabilities-section"],["Contact","#contact-section"]]) {
    const target = main.querySelector(selector);
