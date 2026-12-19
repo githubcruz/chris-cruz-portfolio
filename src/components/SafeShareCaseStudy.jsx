@@ -41,24 +41,29 @@ function MiniCard({title,body}) {
  </div>;
 }
 const finalSteps=[
- ["Choose a photo","Select the family image to share."],
- ["Set protection","Choose the proposed privacy setting before posting."],
- ["Protected view","Show the viewer a visible protection state."],
- ["Viewer guidance","Explain the intended restriction and its context."],
- ["Activity concept","Explore feedback about attempted captures."]
+ {file:"safeshare-01-selection.webp",width:750,title:"Choose a photo",body:"Select a family moment to share.",alt:"Photo picker displaying the selected family photo."},
+ {file:"safeshare-02-protection.webp",width:750,title:"Set protection",body:"Make the privacy choice before posting.",alt:"New post with proposed screenshot protection toggle and Learn more link."},
+ {file:"safeshare-03-feed.webp",width:750,title:"View the post",body:"Keep the everyday viewing experience familiar.",alt:"Family image displayed in the social feed before the proposed capture warning."},
+ {file:"safeshare-04-warning.webp",width:751,title:"Explain the restriction",body:"Show the proposed warning after a capture attempt.",alt:"Illustrative image protection warning with an explanation link and proposed notification behavior."},
+ {file:"safeshare-05-activity.webp",width:750,title:"Review activity",body:"Explore how the author might see capture feedback.",alt:"Illustrative story activity view with proposed screenshot and viewing information."}
 ];
 function FinalGallery(){
  return <figure className={styles.asset}>
-   <p className={styles.scrollHint}>Explore the five screens in order. Scroll horizontally when needed, or open the original to zoom in.</p>
+   <p className={styles.scrollHint}>Select any screen to see the original at full resolution. Swipe or scroll horizontally to explore the sequence on smaller displays.</p>
    <div className={styles.galleryScroll} role="region" aria-label="Five SafeShare mobile interface concepts" tabIndex={0}>
-     <div className={styles.galleryInner}>
-       <a href="/safeshare/final-uis.webp" target="_blank" rel="noopener noreferrer" className={styles.assetFrame} aria-label="Open five final UI concepts at full size">
-         <Image src="/safeshare/final-uis.webp" alt="Five mobile concepts: photo selection, protection toggle, protected feed, viewer warning, and proposed activity screen." width={2048} height={727} unoptimized className={styles.assetImage}/>
-       </a>
-       <ol className={styles.gallerySteps}>{finalSteps.map(([title,body])=><li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
-     </div>
+     <ol className={styles.screenGrid}>
+       {finalSteps.map(({file,width,title,body,alt})=>{
+         const src="/safeshare/"+file;
+         return <li key={file} className={styles.screenCard}>
+           <a href={src} target="_blank" rel="noopener noreferrer" className={styles.screenFrame} aria-label={title+" — open original at full size in a new tab"}>
+             <Image src={src} alt={alt} width={width} height={1624} unoptimized className={styles.screenImage}/>
+           </a>
+           <div className={styles.screenText}><h3>{title}</h3><p>{body}</p></div>
+         </li>;
+       })}
+     </ol>
    </div>
-   <figcaption><p className={styles.assetCaption}>Concept screens, not production UI. Activity counts, capture tracking and notifications are illustrative and would require validation.</p><OriginalLink src="/safeshare/final-uis.webp" title="five final UI concepts"/></figcaption>
+   <figcaption><p className={styles.assetCaption}>Concept screens, not production UI. The capture restrictions, counts and notifications shown are proposed interactions, not validated capabilities.</p><OriginalLink src="/safeshare/final-uis.webp" title="original five-screen overview"/></figcaption>
  </figure>;
 }
 export default function SafeShareCaseStudy(){
