@@ -1,0 +1,22 @@
+.back{display:inline-flex;align-items:center;min-height:44px;width:max-content;padding:.55rem .9rem;border:1px solid transparent;border-radius:10px;background:#f0f6ff;color:#0066cc;font-size:.88rem;font-weight:650;transition:background-color 200ms,border-color 200ms}
+.back:hover{background:#dbeafe;border-color:#bfdbfe}
+.showcase{margin:clamp(2rem,5vw,3.5rem) 0 2rem}
+.media{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:white;border-radius:20px;border:1px solid #e6eaf0}
+.poster,.video{object-fit:contain}
+.video{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:white}
+.video[data-failed="true"]{display:none}
+.caption{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem 1.5rem;padding-top:.75rem;color:#536273;font-size:.85rem;line-height:1.55}
+.caption strong{color:#26394d;font-weight:650}
+.caption p{margin:.25rem 0 0}
+.caption a{color:#005fcc;text-decoration:underline;text-underline-offset:3px}
+.playback{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem .8rem;border:1px solid #dbe4ed;border-radius:999px;background:white;color:#005fcc;font-size:.85rem;font-weight:650;cursor:pointer}
+.chapterNav{margin:2.5rem 0 .5rem;padding:1.4rem 0 1.6rem;border-block:1px solid #dbe4ed}
+.chapterNav h2{margin:0 0 1rem;font-size:clamp(1.15rem,2vw,1.4rem);font-weight:650;letter-spacing:-.025em;color:#17283b}
+.chapterNav ol{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;margin:0;padding:0}
+.chapterNav a{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem .82rem;border:1px solid #e1e8f0;border-radius:10px;background:#f8fafc;color:#26394d;font-size:.84rem;font-weight:600;line-height:1.3;transition:background-color 200ms,border-color 200ms,color 200ms}
+.chapterNav a span{font-size:.69rem;font-variant-numeric:tabular-nums;color:#52677e;font-weight:750}
+.chapterNav a:hover{background:#eff6ff;border-color:#bfdcff;color:#005fcc}
+.chapterNav a:focus-visible,.back:focus-visible,.playback:focus-visible{outline:2px solid #0072ff;outline-offset:3px}
+.case section[id^="safeshare-"]{scroll-margin-top:6rem}
+@media(max-width:639px){.caption{flex-direction:column;gap:.5rem}.chapterNav{margin-top:1.75rem}.chapterNav a{font-size:.8rem;padding:.55rem .72rem}}
+@media(prefers-reduced-motion:reduce){.back,.chapterNav a{transition:none}}

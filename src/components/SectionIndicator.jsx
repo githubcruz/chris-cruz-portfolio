@@ -28,6 +28,14 @@ function getSections(main, path) {
   }
   return items;
  }
+ if (path === "/projects/meta-image-privacy") {
+  const chapters = [["The challenge","safeshare-challenge"],["Primary user","safeshare-user"],["Design exploration","safeshare-exploration"],["The solution","safeshare-solution"],["Final UI","safeshare-final-ui"],["Validation","safeshare-validation"],["My contribution","safeshare-contribution"],["Reflection","safeshare-reflection"]];
+  for (const [label,id] of chapters) {
+   const target = main.querySelector("#"+id);
+   if (target) items.push({label,target});
+  }
+  return items;
+ }
  if (path === "/") {
   // Homepage dots represent content sections, not the short footer.
   // Contact remains active through the footer at the bottom of the page.
