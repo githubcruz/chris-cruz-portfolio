@@ -7,7 +7,6 @@ const EDITABLE = "input, textarea, select, [contenteditable]:not([contenteditabl
 export default function Cursor() {
   const cursorRef = useRef(null);
   const glassRef = useRef(null);
-  const labelRef = useRef(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -29,17 +28,16 @@ export default function Cursor() {
     const glass = glassRef.current;
     let mx = 0, my = 0, x = 0, y = 0;
     let visible = false, raf = null, last = 0;
-    let hovering = false, pressed = false, preview = false;
+    let hovering = false, pressed = false;
 
     const paint = () => {
-      const size = (preview ? 2 : hovering ? 1.25 : 1) * (pressed ? 0.84 : 1);
-      const filter = preview ? "none" : hovering ? "blur(1.5px) brightness(0.93)" : "blur(4px) brightness(0.82)";
+      const size = (hovering ? 1.25 : 1) * (pressed ? 0.84 : 1);
+      const filter = hovering ? "blur(1.5px) brightness(0.93)" : "blur(4px) brightness(0.82)";
       glass.style.transform = `scale(${size})`;
       glass.style.backdropFilter = filter;
       glass.style.WebkitBackdropFilter = filter;
-      glass.style.backgroundColor = preview ? "#0072FF" : hovering ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.2)";
-      glass.style.borderColor = preview ? "#0072FF" : hovering ? "rgba(0,114,255,0.35)" : "rgba(255,255,255,0.6)";
-      if (labelRef.current) labelRef.current.style.opacity = preview ? "1" : "0";
+      glass.style.backgroundColor = hovering ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.2)";
+      glass.style.borderColor = hovering ? "rgba(0,114,255,0.35)" : "rgba(255,255,255,0.6)";
     };
     const render = () => {
       element.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
@@ -63,7 +61,6 @@ export default function Cursor() {
     const hide = () => {
       visible = false;
       hovering = false;
-      preview = false;
       pressed = false;
       element.style.opacity = "0";
       document.documentElement.removeAttribute("data-portfolio-cursor-active");
@@ -73,10 +70,8 @@ export default function Cursor() {
     };
     const updateHover = (target) => {
       const next = Boolean(target?.closest?.(INTERACTIVE));
-      const nextPreview = Boolean(target?.closest?.("[data-project-preview]"));
-      if (next !== hovering || nextPreview !== preview) {
+      if (next !== hovering) {
         hovering = next;
-        preview = nextPreview;
         paint();
       }
     };
@@ -175,7 +170,6 @@ export default function Cursor() {
           transition: "transform 220ms cubic-bezier(0.22,1,0.36,1), backdrop-filter 180ms ease, -webkit-backdrop-filter 180ms ease, background-color 180ms ease, border-color 180ms ease",
         }}
       />
-      <span ref={labelRef} style={{ position:"absolute", inset:-16, display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontSize:12, fontWeight:650, lineHeight:1, gap:3, opacity:0, transition:"opacity 180ms ease", pointerEvents:"none" }}>View <span>↗</span></span>
     </div>
   );
 }
