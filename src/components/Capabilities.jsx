@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { capabilityIcons } from "./CapabilityIllustrations";
+import Image from "next/image";
 import MotionHeadline from "./MotionHeadline";
 import styles from "./Capabilities.module.css";
 
 const capabilities = [
-  { Icon: capabilityIcons[0], title: "Product & visual design", description: "User flows, interaction design, prototyping and visual storytelling for intuitive digital experiences." },
-  { Icon: capabilityIcons[1], title: "Design systems", description: "Reusable components, flexible templates and visual standards that keep experiences consistent at scale." },
-  { Icon: capabilityIcons[2], title: "Creative development", description: "Bringing design into the browser through HTML, CSS, responsive interfaces and interactive prototypes." },
-  { Icon: capabilityIcons[3], title: "Motion & creative technology", description: "Motion graphics, cinematic interfaces and exploration of AI-assisted creative workflows." },
+  { image: "/icons/icon-product-design.svg", title: "Product & visual design", description: "User flows, interaction design, prototyping and visual storytelling for intuitive digital experiences." },
+  { image: "/icons/icon-design-systems.svg", title: "Design systems", description: "Reusable components, flexible templates and visual standards that keep experiences consistent at scale." },
+  { image: "/icons/icon-creative-development.svg", title: "Creative development", description: "Bringing design into the browser through HTML, CSS, responsive interfaces and interactive prototypes." },
+  { image: "/icons/icon-motion-technology.svg", title: "Motion & creative technology", description: "Motion graphics, cinematic interfaces and exploration of AI-assisted creative workflows." },
 ];
 
 export default function Capabilities() {
@@ -24,9 +24,9 @@ export default function Capabilities() {
           <Link href="/about" className={styles.link}>More about me <span aria-hidden="true">↗</span></Link>
         </header>
         <ul className={styles.grid}>
-          {capabilities.map(({Icon, title, description}) => (
+          {capabilities.map(({image, title, description}) => (
             <li key={title} className={styles.item}>
-              <Icon className={styles.icon} aria-hidden="true"/>
+              <Image src={image} className={styles.icon} width={72} height={72} unoptimized alt="" aria-hidden="true"/>
               <div>
                 <h3 className={styles.title}>{title}</h3>
                 <p className={styles.description}>{description}</p>
