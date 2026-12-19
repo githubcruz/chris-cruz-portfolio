@@ -91,18 +91,23 @@ export default function BlueprintCaseStudy() {
     <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
    </h1>
    <p className={styles.deck}>Designing a scalable learning system for global advertiser education</p>
-   <p className={styles.body}>As Meta’s advertising products evolved, its global course library needed clearer, more consistent learning experiences. I built reusable Figma components, translated them into responsive web lessons using HTML/CSS and Evolve, and designed localization-ready visuals. These patterns helped teams reuse layouts, simplify complex concepts and streamline production.</p>
+   <p className={styles.body}>Meta Blueprint teaches small businesses how to use advertising tools that change often. I designed reusable Figma patterns and brought them into published lessons through responsive HTML/CSS in the CMS and interactive layouts in Evolve.</p>
   </header>
   <dl className={styles.facts}>
-   <div><dt>My role</dt><dd>Creative Designer · Visual design, design systems and front-end implementation</dd></div>
-   <div><dt>Challenge</dt><dd>Make complex advertising concepts easier to learn while keeping a growing course library consistent and easy to update.</dd></div>
-   <div><dt>Impact</dt><dd>Reusable course patterns, less repeated production work and published learning experiences for global audiences.</dd></div>
+   <div><dt>My role</dt><dd>Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson.</dd></div>
+   <div><dt>Team</dt><dd>I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh.</dd></div>
+   <div><dt>What shipped</dt><dd>Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content.</dd></div>
   </dl>
   <dl className={styles.heroMetrics} aria-label="Project scale and reach">
    <div><dt>Courses created across my Meta Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
-   <div><dt>Increase in learning adoption</dt><dd><MetricCountUp value="40%"/></dd></div>
+   <div><dt>Courses redesigned in the team refresh</dt><dd><MetricCountUp value="16"/></dd></div>
    <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
+  <section className={styles.productionDecisions} aria-labelledby="blueprint-owned-decision">
+   <p className={styles.kicker}>One design decision</p>
+   <h2 id="blueprint-owned-decision" className="text-xl font-semibold tracking-tight">Give advertisers one thing to test.</h2>
+   <p className={styles.body}>An advertiser can change several things about an Instagram ad at once and still not know what made the difference. In the published ad-testing lesson, the visual sequence follows one decision at a time: choose a goal, change one variable, then read the result. I owned the layouts, components and art that made those steps visible.</p>
+  </section>
   <ProjectMotionProvider>
    <figure id="blueprint-motion-showcase" className={styles.heroShowcase}>
     <div className={styles.heroMedia} data-project-preview="">
@@ -330,7 +335,7 @@ export default function BlueprintCaseStudy() {
    </div>
    <div className={styles.designResponse}>
     <p className={styles.kicker}>What this enabled</p>
-    <p>Earlier alignment on product behavior, shared visual standards and review requirements helped reduce repetitive revisions and supported accurate, consistent course publication.</p>
+    <p>We checked product behavior, visual standards and approval requirements before publication.</p>
    </div>
   </section>
   <section aria-labelledby="outcome" className={styles.outcome}>
@@ -339,9 +344,9 @@ export default function BlueprintCaseStudy() {
    <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text="A stronger foundation for" accent="learning at scale." variant="section" onScroll/></h2>
    <p className={styles.body}>My work connected reusable design patterns with production-ready learning experiences. Instead of recreating common layouts and graphics for every lesson, teams had a shared foundation they could adapt across products, platforms and languages.</p>
    <div className={styles.impactHighlight}>
-    <p className={styles.kicker}>Production efficiency</p>
-    <h3>Less time rebuilding. More time designing.</h3>
-    <p>Standardizing shared assets and review workflows helped shorten course production and reduce repeated brand revisions. Reusable components made it easier to focus on the learning experience rather than recreate familiar layouts.</p>
+    <p className={styles.kicker}>A pattern that shipped</p>
+    <h3>Teach the workflow with the product on screen.</h3>
+    <p>In the separate Instagram content-planning course, I carried Figma assets into the published CMS lesson. The lesson used product UI examples alongside step-by-step instruction, with responsive HTML/CSS layouts for different screen sizes.</p>
    </div>
    <div className={styles.productionDecisions}>
     <p className={styles.kicker}>What changed</p>

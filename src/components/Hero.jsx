@@ -28,13 +28,13 @@ export default function Hero() {
       <div className="portfolio-home-hero-grid relative z-10 mx-auto w-full max-w-[1180px] grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.9fr)] gap-10 lg:gap-12 xl:gap-16 items-center">
         <div className="min-w-0">
           <p className="portfolio-eyebrow text-[#005FCC] mb-5 sm:mb-6 hero-entrance-label">
-            Chris Cruz <span aria-hidden="true">·</span> Senior Product &amp; Visual Designer
+            Chris Cruz <span aria-hidden="true">·</span> Visual Designer · Design Systems &amp; Web
           </p>
           <h1 id="home-heading" className={`portfolio-page-title text-white mb-5 sm:mb-7 hero-entrance-title hero-geist-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
-            <HeroMotionHeadline text="Designing at the intersection of technology and" accent="human experience."/>
+            <HeroMotionHeadline text="I make complex products" accent="easier to understand."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
-            With 6+ years at Meta, I turn complex products into clear, scalable digital experiences—combining design systems, visual storytelling, front-end development, and motion.
+            At Meta Blueprint, I designed reusable Figma components, responsive web lessons, and motion that helped small businesses learn how to use advertising tools.
           </p>
           <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#work-section" className={`portfolio-hero-primary hero-entrance-cta inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-semibold ${styles.primary}`}>
@@ -43,7 +43,10 @@ export default function Hero() {
             <a href="/resume" className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${styles.secondary}`}>View résumé <svg aria-hidden="true" className={styles.outArrow} viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
           </div>
         </div>
-        <HeroCircularGallery uploadedItems={uploadedItems} />
+        <figure className="min-w-0">
+          <HeroCircularGallery uploadedItems={uploadedItems} />
+          {uploadedItems.length > 0 && <figcaption className="mt-3 text-xs leading-relaxed text-[#465568]">Selected Meta Blueprint course visuals, including fictional businesses used in lessons.</figcaption>}
+        </figure>
       </div>
     </section>
   );

@@ -58,6 +58,8 @@ function ProjectCard({project,index=0}) {
 }
 
 export default function CreativePage() {
+  const featured = ["raices-real-estate","elite-barbershop","pekaboo","the-mexican-museum"].map(slug=>creativeProjects.find(project=>project.slug===slug)).filter(Boolean);
+  const archive = creativeProjects.filter(project=>!featured.includes(project));
   return (
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
@@ -71,17 +73,22 @@ export default function CreativePage() {
           </div>
         </header>
         <section aria-label="Featured creative work">
-          {creativeProjects.slice(0,2).map(project=><FeaturedProject key={project.slug} project={project}/>)}
+          {featured.slice(0,2).map(project=><FeaturedProject key={project.slug} project={project}/>)}
         </section>
         <section aria-label="Additional creative projects" className="pt-14 md:pt-20">
           <div className="mb-11 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]"><MotionHeadline text="More explorations" variant="section" onScroll/></h2>
-            <p className="text-sm text-[#75828D]">{creativeProjects.length} projects · {creativeProjects.reduce((count,project)=>count+(creativeMedia[project.slug]??[]).length,0)} artwork images & concepts</p>
+            <h2 className="text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]"><MotionHeadline text="Selected identity studies" variant="section" onScroll/></h2>
           </div>
           <div className="grid grid-cols-1 gap-x-7 gap-y-16 sm:grid-cols-2 xl:grid-cols-3">
-            {creativeProjects.slice(2).map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
+            {featured.slice(2).map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
           </div>
         </section>
+        <details className="mt-14 border-t border-[#DFE5EA] pt-6">
+          <summary className="w-fit cursor-pointer text-base font-semibold text-[#005FCC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">More creative projects ({archive.length})</summary>
+          <div className="mt-9 grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+            {archive.map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
+          </div>
+        </details>
         <div className="mt-24 border-t border-[#DFE5EA] pt-10">
           <p className="max-w-[840px] text-sm leading-[1.9] text-[#65717D]">Original project artwork is shown at its available source resolution. Concepts and unproduced applications are explicitly labeled on the individual project pages. Client assignments are distinguished from academic and independent explorations.</p>
           <Link href="/contact" className="group relative mt-8 inline-flex overflow-hidden rounded-full bg-[#0072FF] px-7 py-3 text-sm font-semibold !text-white hover:!text-white focus-visible:!text-white"><span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-[#111111] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"/><span className="relative z-10 !text-white">Get in touch ↗</span></Link>
