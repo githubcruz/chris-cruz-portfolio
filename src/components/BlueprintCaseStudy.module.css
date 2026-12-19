@@ -189,3 +189,10 @@
 .chapterNavLink:focus-visible{outline:2px solid #0072ff;outline-offset:2px}
 @media(max-width:639px){.chapterNav{margin-top:1.75rem;padding-block:1.1rem}.chapterNavHeading{align-items:start;flex-direction:column;gap:.35rem}.chapterNavHint{white-space:normal}.chapterNavList{gap:.5rem}.chapterNavLink{font-size:.8rem;padding:.55rem .72rem;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.chapterNavLink,.chapterNavArrow{transition:none}.chapterNavLink:hover{transform:none}}
+
+/* Flagship stats: charcoal values with a restrained brand-gradient accent. */
+.heroMetrics>div{position:relative;padding-top:.85rem}
+.heroMetrics>div::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:999px;background:linear-gradient(90deg,#0072FF 0%,#5EA7FF 55%,#DBEAFE 100%)}
+.heroMetrics dd{background:none!important;background-image:none!important;background-clip:initial!important;-webkit-background-clip:initial!important;color:#17212B!important;-webkit-text-fill-color:#17212B!important}
+@media(min-width:650px){.heroMetrics>div+div::before{left:1.5rem}}
+@media(forced-colors:active){.heroMetrics dd{color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}.heroMetrics>div::before{background:CanvasText}}
