@@ -36,7 +36,7 @@ const chapters = [
  },
  { id:"implementation", aliases:["cms-course-heading","blueprint-web-experiences","blueprint-web-heading"], n:"04 / Web implementation", title:"From Figma to production.",
    body:"A design system is only valuable if it works in the final experience. For How to create and plan for engaging Instagram posts, I designed instructional visuals and translated the Figma assets into a working CMS course using HTML and CSS. I adapted reusable patterns to the platform and organized content for responsive learning experiences.",
-   file:"blueprint-cms-figma-to-cms.webp", alt:"Meta Blueprint Instagram lesson design paired with its CMS implementation", caption:"Actual Figma source assets, CMS markup and rendered course preview — evidence of the design-to-production workflow.", extra:"blueprint-cms-full-course.webp", extraLabel:"Explore the complete published course screenshot" },
+   extra:"blueprint-cms-full-course.webp", extraLabel:"Explore the complete published course screenshot" },
  { id:"ai-learning", aliases:["lms-course-heading","blueprint-lms-figma-explorations"], n:"05 / Interactive learning", title:"Making AI advertising easier to understand.",
    body:"Advertisers needed to understand how AI-powered tools fit into familiar campaign decisions. For Advertising solutions and AI, I designed instructional visuals, layouts and interactive learning experiences across three lessons in Evolve. My focus was making campaign automation, strategy and machine learning concepts approachable through structured content and visual explanations.",
    file:"blueprint-lms-three-lessons.webp", alt:"Screens from the three Meta Blueprint Evolve lessons on advertising and AI", caption:"Three Evolve lessons covering AI-based advertising, campaign strategies and machine learning.", extra:"blueprint-lms-figma-campaign-structure.webp", extraLabel:"View the campaign structure artwork at full size ↗" },
@@ -51,6 +51,25 @@ function Figure({file,alt,caption,lead=false,portrait=false,wide=false,unoptimiz
   </div>}
   <figcaption>{caption}</figcaption>
  </figure>;
+}
+
+const implementationScreens = [
+ {file:"blueprint-cms-figma-original.png",title:"Figma source assets",description:"Reusable Instagram interface assets, visual variants and organized source layers for the course.",alt:"Original Figma workspace with the asset layer list and a continuous canvas of Instagram instructional visuals"},
+ {file:"blueprint-cms-editor-original.png",title:"CMS implementation",description:"The original CMS editor showing course markup alongside its rendered course preview.",alt:"Original CMS editor with markup on the left and the published Instagram course preview on the right"}
+];
+
+function ImplementationEvidence() {
+ return <div className={styles.implementationEvidence}>
+  {implementationScreens.map(({file,title,description,alt})=><figure className={styles.implementationScreenshot} key={file}>
+   <figcaption>
+    <div><h3>{title}</h3><p>{description}</p></div>
+    <a href={`${media}/${file}`} className={styles.systemArtworkLink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} screenshot at full size`}>Full size <span aria-hidden="true">↗</span></a>
+   </figcaption>
+   <a className={styles.implementationImage} href={`${media}/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${title} screenshot`}>
+    <Image src={`${media}/${file}`} alt={alt} width={2048} height={1138} sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px" unoptimized/>
+   </a>
+  </figure>)}
+ </div>;
 }
 
 function SystemArtworkFigure({file,label,alt,caption}) {
@@ -198,13 +217,12 @@ export default function BlueprintCaseStudy() {
       {supportingSystemArtwork.map(artwork=><SystemArtworkFigure key={artwork.file} {...artwork}/>)}
      </div>
     </details>
-   </> : <Figure file={c.file} alt={c.alt} caption={c.caption} wide={c.id === "implementation" || c.id === "ai-learning"}/>}
+   </> : c.id === "implementation" ? <ImplementationEvidence/> : <Figure file={c.file} alt={c.alt} caption={c.caption} wide={c.id === "ai-learning"}/>}
    {c.id === "system" && <div className={styles.designResponse}>
     <p className={styles.kicker}>What this enabled</p>
     <p>A shared starting point for designers and production partners, less repetitive layout work, and a more consistent learning experience across the course library.</p>
    </div>}
    {c.id === "implementation" && <>
-    <a className={styles.link} href={`${media}/${c.file}`}>View Figma and CMS evidence at full size ↗</a>
     <div className={styles.productionDecisions}>
      <p className={styles.kicker}>Design decisions in practice</p>
      <h3>Make long lessons easier to navigate.</h3>
