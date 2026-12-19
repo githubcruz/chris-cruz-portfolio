@@ -228,3 +228,13 @@
 .implementationImage img{display:block;width:100%;height:auto}
 .implementationImage:focus-visible{outline:2px solid #005fcc;outline-offset:3px}
 @media(max-width:639px){.implementationScreenshot figcaption{flex-direction:column;align-items:flex-start;gap:.1rem}.implementationScreenshot figcaption .systemArtworkLink{min-height:44px}}
+
+/* Evolve evidence: a readable published detail first, complete lessons on demand. */
+.evolveDiagram{max-width:52rem;margin:clamp(1.5rem,4vw,2.5rem) 0 1.5rem}
+.evolveDiagram a{display:block;border:1px solid #dbe4ed;border-radius:.7rem;overflow:hidden;background:#fff}
+.evolveDiagram a:focus-visible{outline:2px solid #005fcc;outline-offset:3px}
+.evolveDiagram img{display:block;width:100%;height:auto}
+.evolveDiagram figcaption{margin-top:.75rem;font-size:.9rem;line-height:1.55;color:#536679}
+.evolveDiagram figcaption strong{color:#26394d;font-size:.95rem}
+.evolveDiagram figcaption p{margin:.2rem 0 0}
+.evolveArchiveLink{margin-bottom:1.25rem}
