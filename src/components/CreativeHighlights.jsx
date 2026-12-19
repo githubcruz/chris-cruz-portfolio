@@ -24,7 +24,7 @@ const projects = [
 
 export default function CreativeHighlights() {
   return (
-    <section aria-labelledby="creative-highlights-heading" className="bg-white px-[clamp(1.5rem,6.25vw,5rem)] py-[clamp(3rem,6vw,5.5rem)]">
+    <section id="creative-highlights-section" aria-labelledby="creative-highlights-heading" className="bg-white px-[clamp(1.5rem,6.25vw,5rem)] py-[clamp(3rem,6vw,5.5rem)]">
       <div className="mx-auto max-w-[1180px] border-t border-[#E2E8EF] pt-12 md:pt-16">
         <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
           <div>
