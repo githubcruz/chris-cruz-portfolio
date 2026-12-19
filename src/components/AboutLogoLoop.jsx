@@ -1,10 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { LuPause, LuPlay } from "react-icons/lu";
 import { TECH, CREATIVE } from "@/app/about/content";
 import styles from "./AboutLogoLoop.module.css";
 
+// Native brand artwork, served locally. See docs/toolkit-brand-assets.md for sources.
+const brandLogos = {
+  "Figma": "figma.svg",
+  "Framer": "framer.svg",
+  "Sketch": "sketch.svg",
+  "After Effects": "adobe-after-effects.svg",
+  "Premiere Pro": "adobe-premiere.svg",
+  "Photoshop": "adobe-photoshop.svg",
+  "Illustrator": "adobe-illustrator.svg",
+  "HTML5": "html-5.svg",
+  "CSS": "css3-original.svg",
+  "GitHub": "github-icon.svg"
+};
 const tools = [...CREATIVE, ...TECH];
 
 export default function AboutLogoLoop() {
@@ -21,7 +35,9 @@ export default function AboutLogoLoop() {
    <div className={styles.track}>
     {[0,1].map(copy=><ul key={copy} className={styles.list} aria-hidden={copy===1?true:undefined}>
      {tools.map(tool=><li key={tool.name} className={styles.tool}>
-      <tool.icon className={styles.logo} aria-hidden="true"/>
+      {brandLogos[tool.name] ? (
+        <Image src={`/icons/toolkit/${brandLogos[tool.name]}`} alt="" aria-hidden="true" width={40} height={40} unoptimized className={styles.logo}/>
+      ) : <tool.icon className={styles.logo} aria-hidden="true"/>}
       <span>{tool.name}</span>
      </li>)}
     </ul>)}
