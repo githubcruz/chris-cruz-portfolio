@@ -17,7 +17,9 @@ const projects = [
     brand: "meta",
     type: "Visual design · Design systems",
     status: "Published work",
-    description: "Complex advertising tools needed clearer, more consistent learning experiences. I built reusable Figma components and responsive web lessons, helping standardize design across the Meta Blueprint course library and streamline production.",
+    description: "Making complex advertising products easier to learn across a growing global course library.",
+    contribution: "Reusable Figma components, responsive HTML/CSS lessons, Evolve experiences, and localization-ready visuals.",
+    outcome: "60+ courses created across my Meta Blueprint work; reusable patterns supported production at scale.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-featured.webp",
     video: "/portfolio-media/meta-blueprint-card.mp4",
@@ -30,7 +32,9 @@ const projects = [
     brand: "instagram",
     type: "Interaction design · Product concept",
     status: "Hackathon project",
-    description: "Parents risk losing control of their children’s photos after sharing. I designed an inline screenshot-protection toggle and concept video that helped bring the proposal to executive-level discussion.",
+    description: "Exploring clearer privacy controls for parents sharing their children's photos.",
+    contribution: "Mobile interaction flows, inline protection toggle, and an executive presentation video.",
+    outcome: "Discussed at executive level; exploratory concept, not a launched product.",
     href: "/projects/meta-image-privacy",
     // The same frame from the current animation is the fallback and video poster at every viewport.
     image: "/portfolio-media/safeshare-mobile-poster.webp?v=398b884",
@@ -62,7 +66,9 @@ function Arrow() {
 
 const bart = {
   name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "Transit concept",
-  description: "To address fare evasion without compromising rider access, I helped research, prototype and test a more secure gate with taller sliding barriers. In concept testing, 92.3% preferred tempered glass.",
+  description: "Exploring fare-gate security without compromising the rider experience.",
+  contribution: "Team rider research, affinity mapping, physical prototyping, and preference testing.",
+  outcome: "Academic concept; no verified connection to a later BART deployment.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
   video: "/portfolio-media/bart-card.mp4",
   videoVersion: "5be9e65",
@@ -114,6 +120,10 @@ export default function FeaturedPortfolio({indexPage=false}) {
                   <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
                   <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>
                   <p className={styles.description}>{project.description}</p>
+                  <div className={styles.proof}>
+                    <p><span>My contribution</span>{project.contribution}</p>
+                    <p><span>Project result</span>{project.outcome}</p>
+                  </div>
                   <div className={styles.action} aria-hidden="true"><PortfolioMagnet><span className={styles.actionLabel}>View case study <Arrow/></span></PortfolioMagnet></div>
                 </div>
               </Link>
