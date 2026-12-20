@@ -65,27 +65,33 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 0;
+  border: 1px solid #0072ff;
   border-radius: 50%;
-  background: transparent;
-  color: inherit;
+  background: #0072ff;
+  color: #fff;
+  box-shadow: 0 5px 18px rgba(0, 114, 255, .26);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
 .circular-gallery-close[data-visible] {
-  opacity: 0.8;
+  opacity: 1;
   pointer-events: auto;
 }
 
-.circular-gallery-close:hover {
-  opacity: 1;
+.circular-gallery-close svg { transition: transform .2s ease; }
+@media (hover: hover) {
+  .circular-gallery-close:hover { opacity: 1; background: #005bc9; transform: scale(1.06); }
+  .circular-gallery-close:hover svg { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circular-gallery-close, .circular-gallery-close svg { transition: none; transform: none !important; }
 }
 
 .circular-gallery-close:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid #005bc9;
   outline-offset: 2px;
 }
 
