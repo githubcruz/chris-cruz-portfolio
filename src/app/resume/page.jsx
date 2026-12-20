@@ -27,7 +27,7 @@ const experience = [
 ];
 const projects = [
  {
-  name: "Safeshare — Screenshot Protection",
+  name: "SafeShare — Screenshot Protection",
   type: "Hackathon project · Mobile UX & privacy concept",
   href: "/projects/meta-image-privacy",
   detail: "Designed mobile privacy controls, interaction flows and executive presentation visuals exploring child safety and screenshot protection. The concept reached executive-level discussion and was not launched.",

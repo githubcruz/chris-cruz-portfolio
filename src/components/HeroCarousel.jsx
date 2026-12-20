@@ -21,8 +21,8 @@ const items = [
   },
   {
     "src": "/portfolio-media/safeshare-hero-final.webp",
-    "alt": "Safeshare mobile product design",
-    "title": "Safeshare",
+    "alt": "SafeShare mobile product design",
+    "title": "SafeShare",
     "subtitle": "Product design"
   },
   {

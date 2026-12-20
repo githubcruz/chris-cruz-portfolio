@@ -61,7 +61,9 @@
 .arrow { display:inline-block; flex-shrink:0; margin-left:.22rem; vertical-align:-.1em; }
 .actionLabel { display:inline-flex; align-items:center; gap:.25rem; }
 .projectLink:is(:hover,:focus-visible) .action { background:var(--portfolio-action-blue); color:#fff; }
-.more { display:flex; justify-content:flex-end; margin-top:2rem; border-top:1px solid #e2e8f0; padding-top:1rem; }
+.section:not(.homeSection) { padding-bottom:clamp(1.25rem,2.5vw,2.5rem); }
+.more { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.25rem 1.5rem; margin-top:1.5rem; border-top:1px solid #e2e8f0; padding-top:.75rem; }
+.more .textLink { gap:.45rem; }
 .motionToggle { display:inline-flex; min-height:44px; align-items:center; gap:.4rem; padding:.4rem .15rem; color:#465568; font-size:.8125rem; font-weight:550; background:none; border:0; cursor:pointer; border-radius:4px; }
 .motionToggle:hover { color:var(--portfolio-action-blue); }
 .motionToggle:focus-visible,.previewAction:focus-visible { outline:2px solid var(--portfolio-action-blue); outline-offset:3px; }

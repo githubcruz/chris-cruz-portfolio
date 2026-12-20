@@ -158,7 +158,7 @@
 }
 
 /* Quiet editorial back navigation: soft-blue pill, subtle lift and arrow slide. */
-.backPill{display:inline-flex;align-items:center;gap:.55rem;width:max-content;min-height:42px;padding:.55rem .9rem;border:1px solid transparent;border-radius:10px;background:#f0f6ff;color:#0066cc;font-size:.88rem;font-weight:650;text-decoration:none;transition:background-color 220ms ease,border-color 220ms ease,box-shadow 220ms ease,transform 220ms ease}
+.backPill{display:inline-flex;align-items:center;gap:.55rem;width:max-content;min-height:44px;padding:.55rem .9rem;border:1px solid transparent;border-radius:10px;background:#f0f6ff;color:var(--portfolio-action-blue);font-size:.88rem;font-weight:650;text-decoration:none;transition:background-color 220ms ease,border-color 220ms ease,box-shadow 220ms ease,transform 220ms ease}
 .backArrow{display:inline-block;transition:transform 220ms ease}
 .backPill:hover{background:#dbeafe;border-color:#bfdbfe;box-shadow:0 5px 18px rgba(0,114,255,.10);transform:translateY(-2px)}
 .backPill:hover .backArrow{transform:translateX(-3px)}
@@ -177,16 +177,16 @@
 .chapterNavHeading strong{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.2;letter-spacing:-.035em;color:#17283b}
 .chapterNavDot{color:#0072ff}
 .chapterNavHint{font-size:.79rem;color:#64748b;white-space:nowrap}
-.chapterNavHint span{color:#0072ff}
+.chapterNavHint span{color:var(--portfolio-action-blue)}
 .chapterNavList{display:flex;flex-wrap:wrap;gap:.55rem;padding:0;margin:0;list-style:none}
 .chapterNavList li{min-width:0}
-.chapterNavLink{display:inline-flex;align-items:center;gap:.55rem;min-height:42px;padding:.57rem .82rem;border:1px solid #e1e8f0;border-radius:10px;background:#f8fafc;text-decoration:none;color:#26394d;font-size:.84rem;font-weight:600;line-height:1.3;white-space:nowrap;transition:background-color 200ms ease,border-color 200ms ease,transform 200ms ease,box-shadow 200ms ease,color 200ms ease}
-.chapterNavNumber{font-size:.69rem;font-variant-numeric:tabular-nums;color:#73859b;font-weight:750;letter-spacing:.02em}
-.chapterNavArrow{display:inline-block;margin-left:.12rem;color:#0072ff;opacity:0;transform:translate(-3px,3px);transition:opacity 200ms ease,transform 200ms ease}
+.chapterNavLink{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.57rem .82rem;border:1px solid #e1e8f0;border-radius:10px;background:#f8fafc;text-decoration:none;color:#26394d;font-size:.84rem;font-weight:600;line-height:1.3;white-space:nowrap;transition:background-color 200ms ease,border-color 200ms ease,transform 200ms ease,box-shadow 200ms ease,color 200ms ease}
+.chapterNavNumber{font-size:.69rem;font-variant-numeric:tabular-nums;color:#526174;font-weight:750;letter-spacing:.02em}
+.chapterNavArrow{display:inline-block;margin-left:.12rem;color:var(--portfolio-action-blue);opacity:0;transform:translateY(-3px);transition:opacity 200ms ease,transform 200ms ease}
 .chapterNavLink:hover{background:#eff6ff;border-color:#bfdcff;color:var(--portfolio-action-blue);transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,114,255,.07)}
-.chapterNavLink:hover .chapterNavNumber{color:#0066cc}
+.chapterNavLink:is(:hover,:focus-visible) .chapterNavNumber{color:var(--portfolio-action-blue)}
 .chapterNavLink:hover .chapterNavArrow,.chapterNavLink:focus-visible .chapterNavArrow{opacity:1;transform:translate(0,0)}
-.chapterNavLink:focus-visible{outline:2px solid #0072ff;outline-offset:2px}
+.chapterNavLink:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:2px}
 @media(max-width:639px){.chapterNav{margin-top:1.75rem;padding-block:1.1rem}.chapterNavHeading{align-items:start;flex-direction:column;gap:.35rem}.chapterNavHint{white-space:normal}.chapterNavList{gap:.5rem}.chapterNavLink{font-size:.8rem;padding:.55rem .72rem;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.chapterNavLink,.chapterNavArrow{transition:none}.chapterNavLink:hover{transform:none}}
 
@@ -255,3 +255,11 @@
 .evolveDiagram figcaption a{border:0;border-radius:0;background:transparent}
 @media(max-width:849px){.campaignLevel{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:.6rem 1rem}.campaignLevel p{grid-column:1/-1}}
 @media(max-width:479px){.campaignLevel{grid-template-columns:1fr;gap:.7rem;padding:1rem}.campaignMap{padding:1rem}.campaignSourceNote{font-size:.78rem}}
+
+/* A single high-priority shortcut for skimmers, using the existing outcome anchor. */
+.resultsJump{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;width:fit-content;padding:.625rem 1rem;margin:0 0 1.25rem;border:1px solid transparent;border-radius:999px;background:#EDF0FF;color:var(--portfolio-action-blue);font-size:.875rem;font-weight:650;line-height:1.3;text-decoration:none;transition:background-color 180ms ease,color 180ms ease}
+.case .resultsJump:is(:hover,:focus-visible){background:var(--portfolio-action-blue);color:#fff}
+.resultsJump:focus-visible,.outcomeHeading:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:4px}
+.case h2.outcomeHeading{scroll-margin-top:6rem}
+@media(prefers-reduced-motion:reduce){.resultsJump{transition:none}}
+@media(forced-colors:active){.resultsJump{border-color:LinkText}.case .resultsJump:is(:hover,:focus-visible){color:Highlight;border-color:Highlight}}

@@ -17,7 +17,7 @@ const temporaryItems = [
   },
   {
     "image": "/portfolio-media/safeshare-hero-final.webp",
-    "text": "Safeshare"
+    "text": "SafeShare"
   },
   {
     "image": "/creative-media/portfolio/raices-shield.webp",

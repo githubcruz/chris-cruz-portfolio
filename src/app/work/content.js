@@ -20,7 +20,7 @@ export const FALLBACK_PROJECTS = [
     id: "meta-image-privacy",
     num: "02",
     category: "Product UI · Interaction Design · Concept",
-    title: "Screenshot Protection",
+    title: "SafeShare — Screenshot Protection",
     description: "Exploring safer family-photo sharing through clear privacy controls, mobile interfaces, and interaction prototypes.",
     tech: "UI Design · Interaction Design · Prototyping",
     link: null,
