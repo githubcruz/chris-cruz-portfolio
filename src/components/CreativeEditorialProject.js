@@ -74,7 +74,7 @@ export default function CreativeEditorialProject({project,next}) {
   const archive=(creativeMedia[slug]??[]).filter(media=>!shown.has(media.index)).map(media=>getEditorialArtwork(slug,media.index));
   return <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
     <Cursor light/><Navbar/>
-    <article className="mx-auto max-w-[1340px] px-6 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-40">
+    <article id="portfolio-content-start" tabIndex={-1} className="mx-auto max-w-[1340px] px-6 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-40">
       <Link href="/creative" className="text-xs font-semibold uppercase tracking-[.14em] text-[#0072FF] hover:underline underline-offset-4">← Creative work</Link>
       <header className="mt-6 lg:mt-10">
         <p className="portfolio-eyebrow mb-4 text-[#0072FF]">{project.category}</p>

@@ -673,6 +673,10 @@ const CircularGallery = ({
     };
 
     const close = () => {
+      // Do not strand keyboard focus on a control that becomes unavailable.
+      if (document.activeElement?.hasAttribute("data-gallery-close")) {
+        buttonsRef.current[wrap(state.active, settingsRef.current.items.length)]?.focus({preventScroll:true});
+      }
       state.openTarget = 0;
       setOpen(false);
       wake();
@@ -1079,7 +1083,9 @@ const CircularGallery = ({
         data-gallery-close=""
         data-visible={open ? '' : undefined}
         tabIndex={open ? 0 : -1}
-        aria-label="Close"
+        aria-hidden={!open}
+        disabled={!open}
+        aria-label="Close expanded image"
         onClick={() => engineRef.current?.close()}
       >
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

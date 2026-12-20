@@ -23,6 +23,7 @@ export default function Contact({ standalone = false }) {
  return (
   <section
    id="contact-section"
+   tabIndex={standalone ? -1 : undefined}
    aria-labelledby="contact-heading"
    className={`portfolio-contact-section relative isolate overflow-hidden bg-white px-[clamp(1.5rem,6.25vw,5rem)] py-[clamp(3rem,6vw,5.5rem)]${standalone ? " portfolio-contact-standalone portfolio-page-enter flex flex-col justify-center lg:min-h-[85svh]" : ""}`}
   >

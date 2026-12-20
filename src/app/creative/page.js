@@ -12,6 +12,8 @@ export const metadata = {
   title: "Creative Work",
   description: "Explore original logos, visual identities, property campaigns, illustration and digital product explorations by Chris Cruz.",
   alternates: {canonical:"/creative"},
+  openGraph: { title: "Creative Work | Chris Cruz", description: "Original visual identities, campaigns, illustration and digital design.", url: "/creative", images: [{url: getCreativeCover("raices-real-estate")?.src || "/portfolio-media/meta-blueprint-featured.webp", alt: "Raíces Real Estate brand identity"}] },
+  twitter: {card: "summary_large_image", title: "Creative Work | Chris Cruz", description: "Original visual identities, campaigns, illustration and digital design.", images: [getCreativeCover("raices-real-estate")?.src || "/portfolio-media/meta-blueprint-featured.webp"]},
 };
 
 function ProjectCard({project,index=0}) {
@@ -40,7 +42,7 @@ export default function CreativePage() {
   return (
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
-      <div className="mx-auto max-w-[1300px] px-7 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-44">
+      <div id="portfolio-content-start" tabIndex={-1} className="mx-auto max-w-[1300px] px-7 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-44">
         <header className="border-b border-[#DFE5EB] pb-12 md:pb-16">
           <p className="portfolio-eyebrow mb-5 text-[#0072FF]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
           <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]"><MotionHeadline text="Designing brands that" accent="tell a story."/></h1>

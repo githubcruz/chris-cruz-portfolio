@@ -67,7 +67,7 @@ function FinalGallery(){
  </figure>;
 }
 export default function SafeShareCaseStudy(){
- return <article className={styles.case+" mx-auto max-w-[1320px] px-7 md:px-20 pt-10 lg:pt-40 pb-28 text-[#111]"}>
+ return <article id="portfolio-content-start" tabIndex={-1} className={styles.case+" mx-auto max-w-[1320px] px-7 md:px-20 pt-10 lg:pt-40 pb-28 text-[#111]"}>
   <Link href="/projects" className={styles.back}>← All projects</Link>
   <header className="mt-6 lg:mt-14 max-w-6xl">
    <Eyebrow>SafeShare / Product concept · Not shipped</Eyebrow>
