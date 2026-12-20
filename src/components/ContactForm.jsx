@@ -60,7 +60,7 @@ export default function ContactForm({ email, compact = false, headingLevel }) {
 
  const sending = status === "sending";
  return (
-  <form action={FORM_ENDPOINT} method="POST" aria-labelledby={id+"-title"} aria-busy={sending} onSubmit={submit} className={`portfolio-enter-item w-full min-w-0 border border-[#E1E7EE] ${compact ? "rounded-2xl bg-white p-5 sm:p-6" : "rounded-[24px] bg-[#FAFCFE] p-5 sm:p-7 lg:p-8"}`} style={{"--enter-delay":"220ms"}}>
+  <form action={FORM_ENDPOINT} method="POST" aria-labelledby={id+"-title"} aria-busy={sending} onSubmit={submit} className={`portfolio-enter-item w-full min-w-0 border border-[var(--portfolio-border)] ${compact ? "rounded-2xl bg-white p-5 sm:p-6" : "rounded-[24px] bg-[var(--portfolio-surface)] p-5 sm:p-7 lg:p-8"}`} style={{"--enter-delay":"220ms"}}>
    <div className="mb-6 flex items-center gap-3">
     <Image src="/icons/icon-email.svg" width={48} height={48} alt="" aria-hidden="true" className="h-12 w-12 shrink-0 object-contain"/>
     <div>
@@ -86,7 +86,7 @@ export default function ContactForm({ email, compact = false, headingLevel }) {
    </div>
    <div className={`mt-5 flex flex-wrap items-center justify-between gap-4 ${styles.actions}`}>
     <span className="text-xs text-[#596575]">All fields are required.</span>
-    <button type="submit" disabled={sending} className={`group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#005FCC] px-6 py-3 text-sm font-bold text-[#fff] transition-colors hover:bg-[#004DAA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF] ${styles.sendButton}`} data-state={status} aria-busy={sending}>
+    <button type="submit" disabled={sending} className={`portfolio-action portfolio-action--primary ${styles.sendButton}`} data-state={status} aria-busy={sending}>
      <span>{sending ? "Sending…" : status === "sent" ? "Message sent" : "Send message"}</span>
      <span className={styles.iconSlot} aria-hidden="true">
       {sending ? <span className={styles.spinner}/> : status === "sent" ? <LuCheck size={16} className={styles.check}/> : <LuSend size={16} className={styles.plane}/>}

@@ -82,7 +82,7 @@ export default function ResumePage() {
       {availableDownloads.length > 0 && <>
        <p className="text-sm font-semibold text-[#253849]">Download a tailored résumé</p>
        <div className="mt-3 flex flex-wrap gap-3">
-        {availableDownloads.map(({label,file}) => <a key={file} href={"/"+file} download className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#005FCC] px-5 py-2.5 text-sm font-semibold text-[#005FCC] hover:bg-[#EFF6FF]"><LuDownload size={17} aria-hidden="true"/>{label} <span className="text-xs font-normal">(PDF)</span></a>)}
+        {availableDownloads.map(({label,file}) => <a key={file} href={"/"+file} download className="portfolio-action portfolio-action--secondary"><LuDownload size={17} aria-hidden="true"/>{label} <span className="text-xs font-normal">(PDF)</span></a>)}
        </div>
       </>}
       <ResumePrint/>
