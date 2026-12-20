@@ -14,13 +14,13 @@
 }
 .intro { color:#465568; font-size:1rem; line-height:1.65; max-width:58ch; margin-top:.85rem; }
 .link {
-  color:#005fcc; font-size:.9375rem; font-weight:650; display:inline-flex;
+  color:var(--portfolio-action-blue); font-size:.9375rem; font-weight:650; display:inline-flex;
   align-items:center; gap:.35rem; min-height:44px; width:fit-content;
   text-decoration:none;
 }
 .link span { display:inline-block; transition:transform 240ms ease; }
 .link:hover,.link:focus-visible { text-decoration:underline; text-underline-offset:.25em; }
-.link:focus-visible { outline:2px solid #005fcc; outline-offset:4px; }
+.link:focus-visible { outline:2px solid var(--portfolio-action-blue); outline-offset:4px; }
 .grid {
   display:grid; grid-template-columns:minmax(0,1fr); list-style:none; padding:0; margin:clamp(1.5rem,3vw,2.5rem) 0 0;
   border-top:1px solid #e5eaf0;

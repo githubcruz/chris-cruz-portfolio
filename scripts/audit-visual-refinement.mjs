@@ -68,7 +68,7 @@ try {
       for (const a of result.actions) {
         assert.ok(a.height>=43.5 && a.left>=-1 && a.right<=width+1, "CTA clipped or undersized");
         assert.equal(a.radius,"999px");
-        if (a.primary) {assert.equal(a.color,"rgb(255, 255, 255)");assert.equal(a.background,"rgb(0, 95, 204)");}
+        if (a.primary) {assert.equal(a.color,"rgb(255, 255, 255)");assert.equal(a.background,"rgb(0, 88, 201)");}
       }
       assert.match(result.dot.image,/radial-gradient/);
       assert.match(result.dot.clip,/content-box/);

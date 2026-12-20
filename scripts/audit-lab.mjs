@@ -85,9 +85,9 @@ try {
   const spacing=page.getByLabel("Spacing");
   await spacing.focus(); await spacing.press("End");
   assert.equal(await spacing.inputValue(),"40");
-  assert.equal(await page.getByTestId("dot-pattern").evaluate(el=>getComputedStyle(el).backgroundSize),"40px 40px");
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-testid="dot-pattern"]')).backgroundSize==="40px 40px");
   await page.getByLabel("Fade toward the edges").uncheck();
-  assert.equal(await page.getByTestId("dot-pattern").getAttribute("data-fade"),"false");
+  await page.waitForFunction(()=>document.querySelector('[data-testid="dot-pattern"]').dataset.fade==="false");
   await page.getByRole("button",{name:"Reset",exact:true}).click();
   assert.equal(await spacing.inputValue(),"24");
   await page.emulateMedia({forcedColors:"active",reducedMotion:"reduce"});

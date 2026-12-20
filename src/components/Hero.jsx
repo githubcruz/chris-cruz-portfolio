@@ -44,8 +44,7 @@ export default function Hero() {
           </div>
         </div>
         <figure className="min-w-0">
-          <HeroCircularGallery uploadedItems={uploadedItems} />
-          {uploadedItems.length > 0 && <figcaption className="mt-3 text-xs leading-relaxed text-[#465568]">Selected Meta Blueprint course visuals, including fictional businesses used in lessons.</figcaption>}
+          <HeroCircularGallery uploadedItems={uploadedItems} caption={uploadedItems.length ? "Selected Meta Blueprint course visuals, including fictional businesses used in lessons." : "Selected portfolio artwork."}/>
         </figure>
       </div>
     </section>

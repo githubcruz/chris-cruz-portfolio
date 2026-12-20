@@ -90,14 +90,14 @@ export default function ResumePage() {
     </header>
 
     <section className="mt-10">
-     <h2 className="text-xs font-bold uppercase tracking-[.2em] text-[#005FCC]">Professional summary</h2>
+     <h2 className="text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Professional summary</h2>
      <p className="mt-3 max-w-3xl text-[15px] leading-[1.85] text-[#354554]">
       Product and visual designer with 6+ years of experience at Meta Blueprint creating responsive digital experiences, scalable brand systems and visual storytelling for global audiences and small businesses. Combines UI/UX design, interaction design, reusable Figma components, prototyping, typography, motion and front-end implementation to simplify complex products, improve usability and strengthen brand consistency.
      </p>
     </section>
 
     <section className="mt-10">
-     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[#005FCC]">Professional experience</h2>
+     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Professional experience</h2>
      {experience.map(job=>(
       <article className="mt-6" key={job.name}>
        <h3 className="text-xl font-bold tracking-tight text-[#1A2B3D]">{job.name} <span className="font-semibold text-[#486072]">| {job.role}</span></h3>
@@ -110,7 +110,7 @@ export default function ResumePage() {
     </section>
 
     <section className="mt-12">
-     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[#005FCC]">Selected projects</h2>
+     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Selected projects</h2>
      <div className="mt-5 space-y-6">
       {projects.map(project=>(
        <article key={project.name}>
@@ -125,7 +125,7 @@ export default function ResumePage() {
     </section>
 
     <section className="mt-11">
-     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[#005FCC]">Skills &amp; tools</h2>
+     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Skills &amp; tools</h2>
      <div className="mt-4 space-y-3 text-sm leading-[1.75] text-[#435668]">
       <p><strong className="text-[#213347]">Product design:</strong> UI/UX, interaction design, responsive design, user flows, prototyping, user research, usability evaluation and visual hierarchy.</p>
       <p><strong className="text-[#213347]">Visual &amp; brand design:</strong> Brand identity, digital design, art direction, typography, layout, composition, illustration, motion and visual storytelling.</p>
@@ -135,13 +135,13 @@ export default function ResumePage() {
     </section>
 
     <section className="mt-11">
-     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[#005FCC]">Education</h2>
+     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Education</h2>
      <div className="mt-4 space-y-2 text-sm leading-relaxed text-[#435668]">
       <p><strong className="text-[#24364A]">MA, Web Design &amp; New Media</strong> — Academy of Art University, San Francisco</p>
      </div>
     </section>
     <section className="mt-11">
-     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[#005FCC]">Additional experience</h2>
+     <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Additional experience</h2>
      <p className="mt-4 text-sm leading-relaxed text-[#435668]"><strong className="text-[#24364A]">United States Air Force | Staff Sergeant</strong> — Technical operations, safety and team leadership.</p>
     </section>
     <div className="mt-16 border-t border-[#E2E7EE] pt-6 flex flex-wrap items-center justify-between gap-4">

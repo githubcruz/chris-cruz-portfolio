@@ -27,7 +27,7 @@
   height: 44px;
   border: 1px solid #dce4ee;
   border-radius: 50%;
-  color: #005fcc;
+  color: var(--portfolio-action-blue);
   background: #fff;
   transition: background-color .2s ease, border-color .2s ease;
 }

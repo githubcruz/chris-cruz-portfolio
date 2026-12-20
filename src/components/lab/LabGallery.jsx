@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { LuArrowUpRight } from "react-icons/lu";
-import LabPreview from "./LabPreview";
+import LabExperimentCard from "./LabExperimentCard";
 import styles from "./Lab.module.css";
 
 export default function LabGallery({ experiments, categories }) {
@@ -20,18 +18,7 @@ export default function LabGallery({ experiments, categories }) {
         {choices.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
       </div>
       {visible.length ? <div className={styles.galleryGrid}>
-        {visible.map(experiment => (
-          <article key={experiment.slug} className={styles.experimentCard}>
-            <Link className={styles.cardLink} href={"/lab/" + experiment.slug}>
-              <div className={styles.cardMedia} aria-hidden="true"><LabPreview experiment={experiment}/></div>
-              <div className={styles.cardBody}>
-                <div className={styles.cardMeta}>{experiment.category} <span aria-hidden="true">·</span> {experiment.media.type === "demo" ? "Interactive" : experiment.media.type === "video" ? "Video" : "Visual study"}</div>
-                <div className={styles.cardTitle}><h3>{experiment.title}</h3><LuArrowUpRight aria-hidden="true" size={22}/></div>
-                <p>{experiment.description}</p>
-              </div>
-            </Link>
-          </article>
-        ))}
+        {visible.map(experiment => <LabExperimentCard key={experiment.slug} experiment={experiment}/>)}
       </div> : <p className={styles.empty}>No experiments have been published in this category yet.</p>}
     </section>
   );
