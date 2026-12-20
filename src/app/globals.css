@@ -849,7 +849,7 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-sidebar-status { display: flex; align-items: center; gap: 9px; padding: 12px; margin-top: auto; color: #65707d; font-size: 11px; white-space: nowrap; }
  .portfolio-sidebar-status-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #25a86b; flex-shrink: 0; box-shadow: 0 0 0 3px #e4f4eb; }
  .portfolio-light nav.portfolio-sidebar[aria-label="Main navigation"][data-collapsed="true"], nav.portfolio-sidebar[data-collapsed="true"] { width:72px; padding-inline:8px; }
- .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-brand { justify-content:center; padding:0; }
+ .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-brand { flex-direction:column; justify-content:center; padding:0; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-links { margin-top:62px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-item { justify-content: center; padding: 0; }
  .portfolio-sidebar[data-collapsed="true"] :is(.portfolio-sidebar-label,.portfolio-sidebar-status-label) { display: none; }
@@ -918,13 +918,13 @@ html::-webkit-scrollbar-track { background: transparent; }
   --edge-size:0px;
   position:fixed;
   z-index:54;
-  left:220px; right:0;
+  left:0; right:0;
   height:var(--edge-size);
   display:grid; place-items:center;
   overflow:hidden; pointer-events:none; user-select:none;
-  transition:height .28s cubic-bezier(.2,.75,.25,1),left .32s cubic-bezier(.22,1,.36,1);
+  transition:height .28s cubic-bezier(.2,.75,.25,1);
  }
- /* The content gutter stays fixed when the sidebar collapses. */
+ /* The accent spans the viewport, underneath the solid sidebar. */
  .portfolio-edge-top { top:0; background:linear-gradient(to bottom,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
  .portfolio-edge-bottom { bottom:0; background:linear-gradient(to top,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
 }
@@ -942,7 +942,7 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-time-row { flex-direction:column; gap:2px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-status { padding:0; }
 }
-/* A repeating CSS dot grid reaches the entire content edge at every width.
+/* A repeating CSS dot grid reaches both viewport edges at every width.
    The vertical mask blends it back into the page; no canvas or animation loop. */
 .portfolio-edge-dots {
  position:absolute; inset:0;

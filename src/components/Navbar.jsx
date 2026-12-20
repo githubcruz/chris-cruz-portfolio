@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LuHouse, LuLayers, LuPalette, LuFlaskConical, LuUserRound, LuMail, LuCalendarDays, LuClock3 } from "react-icons/lu";
+import PortfolioSearchTrigger from "./PortfolioSearchTrigger";
 import ReadingProgress from "./ReadingProgress";
 
 const LINKS = [
@@ -138,6 +139,7 @@ export default function Navbar() {
       <Image src="/logo-hover-animated-dark.svg" alt="" width={36} height={36} className="portfolio-nav-mark-hover absolute inset-0 h-full w-full object-contain" priority/>
      </span>
     </Brand>
+    <PortfolioSearchTrigger variant="sidebar"/>
    </div>
    <div id="portfolio-destinations" className="portfolio-sidebar-links">
     {LINKS.map(({ label, short, href, icon: Icon }) => (

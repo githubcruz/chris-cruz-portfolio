@@ -116,7 +116,7 @@ try {
         const rect=el.getBoundingClientRect(), field=dot.getBoundingClientRect(),main=document.querySelector("main");
         return {left:rect.left,right:rect.right,fieldRight:field.right,fieldLeft:field.left,pointer:getComputedStyle(el).pointerEvents,pattern:getComputedStyle(dot).backgroundImage,gutter:parseFloat(getComputedStyle(main).paddingLeft)};
       });
-      assert.equal(result.left,result.gutter);
+      assert.equal(result.left,0);
       assert.ok(result.right>=width-20);
       assert.equal(result.fieldRight,result.right);
       assert.equal(result.fieldLeft,result.left);

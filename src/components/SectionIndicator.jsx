@@ -7,35 +7,6 @@ import styles from "./SectionIndicator.module.css";
 function getSections(main, path) {
  const footer = main.querySelector(":scope > footer");
  const items = [{label:"Overview", target:main}];
- if (path === "/projects/meta-blueprint") {
-  // Use the same ten anchors and labels as the case study's chapter navigation.
-  // The rail includes Overview at 01, then chapters 01–10 at 02–11.
-  const chapters = [
-   ["The challenge","blueprint-challenge"],
-   ["The rebrand","blueprint-rebrand"],
-   ["Figma system","system"],
-   ["Web implementation","implementation"],
-   ["AI learning","ai-learning"],
-   ["Motion design","blueprint-motion"],
-   ["Localization","blueprint-localization"],
-   ["Collaboration","blueprint-collaboration"],
-   ["What changed","outcome"],
-   ["Reflection","blueprint-reflection"]
-  ];
-  for (const [label,id] of chapters) {
-   const target = Array.from(main.querySelectorAll("[id]")).find(el => el.id === id);
-   if (target) items.push({label,target});
-  }
-  return items;
- }
- if (path === "/projects/meta-image-privacy") {
-  const chapters = [["The challenge","safeshare-challenge"],["Primary user","safeshare-user"],["Design exploration","safeshare-exploration"],["The solution","safeshare-solution"],["Final UI","safeshare-final-ui"],["Validation","safeshare-validation"],["My contribution","safeshare-contribution"],["Reflection","safeshare-reflection"]];
-  for (const [label,id] of chapters) {
-   const target = main.querySelector("#"+id);
-   if (target) items.push({label,target});
-  }
-  return items;
- }
  if (path === "/") {
   // Homepage dots represent content sections, not the short footer.
   // Contact remains active through the footer at the bottom of the page.
@@ -60,12 +31,14 @@ function getSections(main, path) {
 
 export default function SectionIndicator() {
  const path = usePathname();
+ const isProductCase = /^\/projects\/[^/]+\/?$/.test(path || "");
  const [items, setItems] = useState([]);
  const [active, setActive] = useState(0);
  const [enabled, setEnabled] = useState(false);
  const sections = useRef([]);
  const [idle, setIdle] = useState(false);
  useEffect(() => {
+  if (isProductCase) { setEnabled(false); return; }
   const main = document.querySelector("main.portfolio-light:has(> nav.portfolio-sidebar)");
   const media = window.matchMedia("(min-width: 1024px) and (pointer: fine) and (forced-colors: none)");
   let frame = 0;
@@ -136,7 +109,7 @@ export default function SectionIndicator() {
    window.removeEventListener("scroll",onScroll);
    window.removeEventListener("resize",schedule);
   };
- },[path]);
+ },[path,isProductCase]);
 
  function jump(index) {
   const target = sections.current[index]?.target;
@@ -148,7 +121,7 @@ export default function SectionIndicator() {
    window.scrollTo({top:Math.max(0,top),behavior});
   }
  }
- if (!enabled || items.length < 2) return null;
+ if (isProductCase || !enabled || items.length < 2) return null;
  return <nav aria-label="On this page" className={styles.rail} data-idle={idle}>
   {items.map((label,index)=><button key={index + ":" + label} type="button" className={styles.step} aria-label={"Jump to " + label} aria-current={active===index?"location":undefined} onClick={()=>jump(index)}>
    <span aria-hidden="true" className={styles.dot}/>

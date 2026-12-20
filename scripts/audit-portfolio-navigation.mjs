@@ -1,0 +1,81 @@
+// Run against a production build or preview. Playwright setup: audit-portfolio.mjs.
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+const base=process.argv[2]||"http://localhost:3000";
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
+const cases=[["meta-blueprint","meta-image-privacy",10],["meta-image-privacy","bart-fare-gates",8],["bart-fare-gates","meta-blueprint",10]];
+async function load(page,path){
+ const r=await page.goto(base+path,{waitUntil:"domcontentloaded"});
+ assert.equal(r?.status(),200);
+ await page.locator("nav.portfolio-sidebar time[datetime]").waitFor({state:"attached"});
+}
+try{
+ for(const width of [320,390,768,1024,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
+  const page=await ctx.newPage();
+  for(const [slug,next,count] of cases){
+   await load(page,"/projects/"+slug);
+   const original=page.locator("[data-case-study-chapters]");
+   const chapters=await original.locator("a[data-chapter-label]").evaluateAll(links=>links.map(a=>({id:a.hash.slice(1),label:a.dataset.chapterLabel})));
+   assert.equal(chapters.length,count);
+   const menu=page.locator("details:has(nav[aria-label='Case study chapter navigation'])");
+   await page.evaluate(id=>{const target=document.getElementById(id);window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-90)},chapters[1].id);
+   await page.waitForFunction(()=>document.querySelector("details:has(nav[aria-label='Case study chapter navigation'])")?.dataset.visible==="true");
+   await menu.locator("summary").click();
+   assert.equal(await menu.locator("nav a").count(),count+1);
+   await page.waitForFunction(id=>document.querySelector("nav[aria-label='Case study chapter navigation'] a[aria-current='location']")?.hash==="#"+id,chapters[1].id);
+   const rect=await menu.locator("nav").boundingBox();
+   assert.ok(rect.x>=0&&rect.x+rect.width<=width+1);
+   await menu.locator("nav a").last().click();
+   await page.waitForURL("**#"+chapters.at(-1).id);
+   assert.equal(await page.evaluate(()=>document.activeElement.id),chapters.at(-1).id);
+   assert.equal(await menu.evaluate(el=>el.open),false);
+   const nextLink=page.locator('nav[aria-label="Continue exploring projects"] a[href="/projects/'+next+'"]');
+   assert.equal(await nextLink.count(),1);
+   await nextLink.scrollIntoViewIfNeeded();
+   const box=await nextLink.boundingBox();
+   assert.ok(box.x>=-1&&box.x+box.width<=width+1);
+   await nextLink.locator("img").evaluate(img=>img.decode());
+   assert.ok(await nextLink.locator("img").evaluate(img=>img.naturalWidth>0));
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2));
+   console.log("PASS",width,slug,"chapter tracking, jump, next preview");
+  }
+  await ctx.close();
+ }
+ const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+ const page=await context.newPage();
+ await load(page,"/");
+ const sidebarSearch=page.locator('nav[aria-label="Main navigation"] button[aria-label="Search portfolio"]');
+ await sidebarSearch.click();
+ const dialog=page.getByRole("dialog",{name:"Search portfolio"});
+ const input=dialog.getByRole("searchbox");
+ await input.fill("safeshare");
+ assert.equal(await dialog.locator("a").count(),1);
+ await input.press("ArrowDown");
+ assert.ok(await page.evaluate(()=>document.activeElement.getAttribute("href")==="/projects/meta-image-privacy"));
+ await page.keyboard.press("Escape");
+ await dialog.waitFor({state:"hidden"});
+ assert.ok(await sidebarSearch.evaluate(el=>el===document.activeElement));
+ await page.keyboard.press("Control+k");
+ await input.fill("zzzz-no-result");
+ assert.equal(await dialog.locator("a").count(),0);
+ await input.fill("resume");
+ assert.equal(await dialog.locator("a").count(),1);
+ await input.press("Enter");
+ await page.waitForURL("**/resume");
+ await dialog.waitFor({state:"hidden"});
+ await page.keyboard.press("Meta+k");
+ await input.fill("binary");
+ await dialog.getByRole("link",{name:"Binary signal"}).click();
+ await page.waitForURL("**/lab/binary-signal");
+ await context.close();
+ const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+ const mp=await mobile.newPage();
+ await load(mp,"/lab");
+ await mp.locator('footer button[aria-label="Search portfolio"]').click();
+ await mp.getByRole("searchbox").fill("BART");
+ await mp.getByRole("link",{name:"BART Fare Gates",exact:true}).click();
+ await mp.waitForURL("**/projects/bart-fare-gates");
+ await mobile.close();
+ console.log("PASS search trigger, keyboard shortcuts, empty results, focus restoration, routing, mobile search");
+} finally {await browser.close()}

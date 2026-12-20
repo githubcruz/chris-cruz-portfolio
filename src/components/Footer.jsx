@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PortfolioSearchTrigger from "./PortfolioSearchTrigger";
 import styles from "./Footer.module.css";
 
 const links = [
@@ -18,6 +19,7 @@ export default function Footer() {
           {links.map(({ label, href }) => (
             <Link key={href} href={href} className={styles.link}>{label}</Link>
           ))}
+          <PortfolioSearchTrigger/>
         </nav>
         <p className={styles.copyright}>Designed &amp; built by <span className="font-semibold">Chris Cruz</span> © {new Date().getFullYear()}</p>
       </div>

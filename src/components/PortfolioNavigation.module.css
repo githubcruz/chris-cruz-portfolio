@@ -1,0 +1,54 @@
+.nextSection{margin-top:clamp(3rem,7vw,6rem);border-top:1px solid #dce3ea;padding-top:clamp(1.3rem,3vw,2.5rem)}
+.allProjects{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#005fcc;font-size:.875rem;font-weight:600}
+.allProjects:hover{text-decoration:underline;text-underline-offset:4px}
+.nextCard{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid #dbe4ed;border-radius:20px;overflow:hidden;background:#fff;min-width:0;margin-top:.75rem;color:#111827;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.nextImage{position:relative;overflow:hidden;aspect-ratio:16/10;background:#eff4fa}
+.nextImage img{object-fit:contain;transition:transform .45s cubic-bezier(.2,.7,.25,1)}
+.nextText{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.75rem;padding:clamp(1.25rem,3vw,2.5rem)}
+.nextLabel{font-size:.75rem;font-weight:600;color:#526174}
+.nextText strong{font-family:var(--font-display),sans-serif;font-size:clamp(1.7rem,3.2vw,2.65rem);line-height:1.1;letter-spacing:-.04em;font-weight:650}
+.nextDescription{font-size:.95rem;line-height:1.6;color:#465568}
+.nextArrow{border:1px solid #dbe4ed;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:#005fcc;transition:background .2s,color .2s,transform .2s}
+.nextCard:is(:hover,:focus-visible){border-color:#91baf0;box-shadow:0 8px 24px #172c460a}
+.nextCard:is(:hover,:focus-visible) .nextImage img{transform:scale(1.035)}
+.nextCard:is(:hover,:focus-visible) .nextArrow{background:#005fcc;color:white;transform:translateX(3px)}
+.nextCard:focus-visible,.allProjects:focus-visible,.chapterMenu summary:focus-visible,.chapterList a:focus-visible{outline:2px solid #0072ff;outline-offset:3px}
+@media(min-width:768px){.nextCard{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.chapterMenu{position:fixed;top:14px;right:20px;z-index:57;max-width:calc(100vw - 32px);font:550 .8rem/1.35 var(--font-geist-sans),sans-serif;color:#263443;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.chapterMenu[data-visible="true"],.chapterMenu:focus-within{visibility:visible;opacity:1;pointer-events:auto}
+.chapterMenu summary{display:flex;align-items:center;gap:.6rem;justify-content:space-between;list-style:none;min-height:44px;padding:.6rem .85rem;background:#fff;border:1px solid #dbe4ed;border-radius:999px;box-shadow:0 3px 14px #172c460b;cursor:pointer}
+.chapterMenu summary::-webkit-details-marker{display:none}
+.chapterMenu summary svg{flex-shrink:0;color:#005fcc}
+.chapterMenu[open] summary svg:last-child{transform:rotate(180deg)}
+.chapterList{position:absolute;top:calc(100% + 8px);right:0;width:min(250px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain;padding:6px;background:#fff;border:1px solid #dbe4ed;border-radius:14px;box-shadow:0 12px 35px #172c461c}
+.chapterList a{display:flex;gap:.7rem;align-items:center;padding:8px;min-height:44px;border-radius:8px;color:#263443;text-decoration:none}
+.chapterList a span{font-variant-numeric:tabular-nums;font-size:.72rem;color:#526174}
+.chapterList a:hover,.chapterList a[aria-current="location"]{background:#eff6ff;color:#005fcc}
+@media(max-width:639px){.chapterMenu{right:12px;top:10px;max-width:calc(100vw - 24px)}.chapterList{max-height:calc(100dvh - 160px)}}
+@media(prefers-reduced-motion:reduce){.nextCard,.nextImage img,.nextArrow,.chapterMenu{transition:none}.nextCard:is(:hover,:focus-visible) .nextImage img,.nextCard:is(:hover,:focus-visible) .nextArrow{transform:none}}
+@media print{.chapterMenu{display:none}}
+.sidebarSearch,.footerSearch{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;background:transparent;color:#465568;font:550 .875rem/1.3 var(--font-geist-sans),sans-serif;border-radius:10px}
+.sidebarSearch{width:44px;flex-shrink:0}
+.footerSearch{padding-inline:5px}
+.sidebarSearch:hover,.footerSearch:hover{background:#eff6ff;color:#005fcc}
+.sidebarSearch:focus-visible,.footerSearch:focus-visible,.commandDialog button:focus-visible,.commandDialog input:focus-visible,.commandLink:focus-visible{outline:2px solid #0072FF;outline-offset:2px}
+.commandDialog{position:fixed;inset:0;margin:min(12vh,90px) auto auto;width:min(560px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - min(12vh,90px) - 20px);padding:0;background:#fff;color:#111827;border:1px solid #dbe4ed;border-radius:20px;box-shadow:0 24px 90px #1b304335;overflow:auto;font-family:var(--font-geist-sans),sans-serif}
+.commandDialog::backdrop{background:rgb(17 24 39 / .26);backdrop-filter:blur(4px)}
+.commandInner{padding:16px}
+.commandHeader{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.commandHeader h2{font-family:var(--font-display),sans-serif;font-size:1.3rem;letter-spacing:-.035em;font-weight:650}
+.closeCommand{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:#465568;border-radius:50%}
+.closeCommand:hover{background:#eff6ff;color:#005fcc}
+.searchInput{display:flex;align-items:center;gap:12px;border:1px solid #b8c5d4;padding:7px 12px;border-radius:12px;margin-top:8px;color:#005fcc}
+.searchInput:focus-within{border-color:#0072ff;outline:2px solid #0072ff;outline-offset:1px}
+.searchInput input{min-width:0;flex:1;min-height:44px;background:transparent;color:#111827;border:0;font-size:16px;outline:none!important}
+.resultCount{font-size:.75rem;color:#526174;margin:12px 6px 2px}
+.commandResults{max-height:min(44vh,380px);min-height:76px;overflow:auto;overscroll-behavior:contain;padding:4px}
+.commandResults h3{font:600 .75rem/1.4 var(--font-geist-sans),sans-serif;color:#526174;padding:8px 9px 3px}
+.commandLink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 10px;color:#263443;font-size:.9rem;text-decoration:none;border-radius:8px}
+.commandLink svg{color:#005fcc;flex-shrink:0}
+.commandLink:hover,.commandLink:focus-visible{background:#eff6ff;color:#005fcc}
+.noResults{font-size:.9rem;color:#526174;padding:14px 8px}
+.commandHint{border-top:1px solid #e5eaf0;font-size:.75rem;color:#526174;margin-top:12px;padding-top:12px}
+@media(max-width:639px){.commandDialog{margin-top:14px;max-height:calc(100dvh - 28px)}.commandResults{max-height:42dvh}.commandHint{display:none}}
+@media(forced-colors:active){.chapterList a[aria-current="location"],.commandLink:focus-visible{outline:2px solid Highlight}}
