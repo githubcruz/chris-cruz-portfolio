@@ -4,7 +4,7 @@ The logos identify tools used by the designer; their respective trademarks remai
 
 - Figma, Framer, Sketch, Adobe After Effects, Premiere Pro, Photoshop, Illustrator, GitHub: [SVG Logos](https://github.com/gilbarbara/logos/tree/main/logos). Original SVG file contents retained.
 - HTML5 and CSS3: [Devicon](https://github.com/devicons/devicon). Original SVG file contents retained; MIT notice below.
-- Procreate: existing neutral brush icon remains until a verified official SVG is available. [Procreate brand use guidelines](https://procreate.com/brand-use).
+- Procreate: User-supplied `logo-procreate-icon.svg`, preserved as `public/icons/toolkit/procreate.svg`. [Procreate brand use guidelines](https://procreate.com/brand-use).
 
 ## Devicon license
 
