@@ -15,6 +15,7 @@ Chris contributed to Meta Blueprint's 16-course redesign, created 60+ courses, a
 - [Homepage](https://www.chriscruz.tech/): Introduction, experience, selected work and capabilities.
 - [All case studies](https://www.chriscruz.tech/projects): Product and visual design work.
 - [Creative work](https://www.chriscruz.tech/creative): Brand identity and visual design projects.
+- [Lab](https://www.chriscruz.tech/lab): Independent interactive design, motion and creative coding experiments; not client case studies.
 - [About Chris](https://www.chriscruz.tech/about): Background and design approach.
 - [Résumé](https://www.chriscruz.tech/resume): Professional experience.
 - [Contact](https://www.chriscruz.tech/contact): Contact details and inquiry form.

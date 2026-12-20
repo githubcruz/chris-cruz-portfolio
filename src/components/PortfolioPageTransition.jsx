@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-const isPortfolio = path => path === "/" || /^\/(?:projects|creative)(?:\/[^/]+)?\/?$/.test(path || "") || /^\/(?:about|contact|resume)\/?$/.test(path || "");
+const isPortfolio = path => path === "/" || /^\/(?:projects|creative|lab)(?:\/[^/]+)?\/?$/.test(path || "") || /^\/(?:about|contact|resume)\/?$/.test(path || "");
 
 export default function PortfolioPageTransition() {
  const path = usePathname();

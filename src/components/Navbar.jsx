@@ -4,13 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LuHouse, LuLayers, LuPalette, LuUserRound, LuMail, LuCalendarDays, LuClock3 } from "react-icons/lu";
+import { LuHouse, LuLayers, LuPalette, LuFlaskConical, LuUserRound, LuMail, LuCalendarDays, LuClock3 } from "react-icons/lu";
 import ReadingProgress from "./ReadingProgress";
 
 const LINKS = [
  { label: "Overview", short: "Home", href: "/", icon: LuHouse },
  { label: "Product design", short: "Work", href: "/projects", icon: LuLayers },
  { label: "Creative work", short: "Creative", href: "/creative", icon: LuPalette },
+ { label: "Lab", short: "Lab", href: "/lab", icon: LuFlaskConical },
  { label: "About me", short: "About", href: "/about", icon: LuUserRound },
  { label: "Get in touch", short: "Contact", href: "/contact", icon: LuMail },
 ];
@@ -113,7 +114,7 @@ export default function Navbar() {
  function handlePointerEnter(event) {
   if (event.pointerType === "mouse" && window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)").matches) setHovered(true);
  }
- const skipTarget = pathname === "/projects" ? "work-section" : pathname === "/about" ? "about-section" : pathname === "/contact" ? "contact-section" : pathname === "/resume" || pathname === "/creative" || /^\/(projects|creative)\/[^/]+\/?$/.test(pathname) ? "portfolio-content-start" : null;
+ const skipTarget = pathname === "/projects" ? "work-section" : pathname === "/about" ? "about-section" : pathname === "/contact" ? "contact-section" : pathname === "/resume" || pathname === "/creative" || pathname === "/lab" || /^\/(projects|creative|lab)\/[^/]+\/?$/.test(pathname) ? "portfolio-content-start" : null;
  const Brand = pathname === "/" ? "span" : Link;
  const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href + "/")) || (href === "/projects" && pathname.startsWith("/project/"));
  return (
@@ -151,7 +152,7 @@ export default function Navbar() {
     <SidebarClock/>
     <div className="portfolio-sidebar-status" title="Always designing" aria-label="Always designing"><span className="portfolio-sidebar-status-icon" aria-hidden="true"><span className="portfolio-sidebar-status-dot"/></span><span className="portfolio-sidebar-status-label">Always designing</span></div>
    </div>
-   {/^\/(?:projects|creative)\/[^/]+\/?$/.test(pathname) && <ReadingProgress key={pathname}/>}
+   {/^\/(?:projects|creative|lab)\/[^/]+\/?$/.test(pathname) && <ReadingProgress key={pathname}/>}
   </nav>
   </>
  );

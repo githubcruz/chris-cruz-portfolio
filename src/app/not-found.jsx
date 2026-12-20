@@ -7,7 +7,7 @@ export default function NotFound() {
  return <main className="portfolio-cursor portfolio-light relative min-h-screen overflow-hidden bg-white text-[#111111]">
   <Cursor light />
   <Navbar />
-  <section className="relative min-h-screen px-7 md:px-20 pt-40 pb-24 flex flex-col justify-center">
+  <section id="portfolio-content-start" tabIndex={-1} className="relative min-h-screen px-7 md:px-20 pt-40 pb-24 flex flex-col justify-center">
    <div aria-hidden="true" className="absolute pointer-events-none right-[-14%] top-[20%] w-[min(70vw,720px)] h-[min(70vw,720px)] rounded-full blur-[100px] bg-[#0072FF]/[.06]" />
    <div className="relative z-10 max-w-5xl">
     <p className="text-xs uppercase font-semibold text-[#0072FF] tracking-[.35em] mb-7">404 · Page not found</p>

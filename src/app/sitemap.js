@@ -1,9 +1,11 @@
+import { labExperiments } from "@/data/labExperiments";
 import { creativeProjects } from "@/data/creativeProjects";
 
 const BASE = "https://www.chriscruz.tech";
 const paths = [
- "/", "/projects", "/creative", "/about", "/contact", "/resume",
+ "/", "/projects", "/creative", "/lab", "/about", "/contact", "/resume",
  "/projects/meta-blueprint", "/projects/meta-image-privacy", "/projects/bart-fare-gates",
+ ...labExperiments.map(experiment => `/lab/${experiment.slug}`),
  ...creativeProjects.map(project => `/creative/${project.slug}`),
 ];
 

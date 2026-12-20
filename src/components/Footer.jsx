@@ -4,6 +4,7 @@ import styles from "./Footer.module.css";
 const links = [
   { label: "Work", href: "/projects" },
   { label: "Creative", href: "/creative" },
+  { label: "Lab", href: "/lab" },
   { label: "About", href: "/about" },
   { label: "Résumé", href: "/resume" },
   { label: "Contact", href: "/contact" }

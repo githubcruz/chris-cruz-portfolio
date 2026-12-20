@@ -1073,6 +1073,11 @@ html::-webkit-scrollbar-track { background: transparent; }
 }
 @media (max-width:1023px) {
  .portfolio-sidebar-item { min-height:56px; }
+ @media (max-width:359px) {
+  .portfolio-light nav.portfolio-sidebar[aria-label="Main navigation"] { width:calc(100% - 24px); padding-inline:4px; }
+  .portfolio-sidebar-links { gap:1px; }
+  .portfolio-dock-label { font-size:10px; }
+ }
  .portfolio-sidebar-item[aria-current="page"] .portfolio-dock-label { font-weight:700; }
 }
 
