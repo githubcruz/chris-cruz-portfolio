@@ -5,7 +5,7 @@ const base=process.argv[2] || "http://127.0.0.1:3000";
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE}: {})});
 const sizes=[[320,800],[390,844],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]];
 const slugs=["meta-blueprint","meta-image-privacy","bart-fare-gates"];
-const names=["Meta Blueprint","Safeshare","BART Fare Gates"];
+const names=["Meta Blueprint","SafeShare","BART Fare Gates"];
 const statuses=["Published work","Hackathon project","School project for BART"];
 const hrefs=slugs.map(slug=>"/projects/"+slug);
 const path=p=>new URL(p,base).href;
@@ -61,6 +61,21 @@ try{
         if(width>=1280) assert.ok(p.media.right<=p.copy.x-8,"desktop media must precede copy");
         else assert.ok(p.media.bottom<=p.copy.y-8,"stacked media must precede copy");
         if(i) assert.ok(Math.abs(p.card.x-layout.projects[0].card.x)<1 && Math.abs(p.card.w-layout.projects[0].card.w)<1, "uneven project card alignment");
+      }
+      if(route==="/projects"){
+        const ending=page.getByRole("navigation",{name:"Explore portfolio"});
+        assert.equal(await ending.count(),1);
+        assert.equal(await ending.getByRole("link",{name:"Back to homepage"}).getAttribute("href"),"/");
+        assert.equal(await ending.getByRole("link",{name:"Explore more brand work"}).getAttribute("href"),"/creative");
+        const navLayout=await ending.evaluate(el=>{
+          const footer=document.querySelector("main > footer").getBoundingClientRect();
+          const nav=el.getBoundingClientRect(),cards=[...document.querySelectorAll("#work-section article")];
+          const last=cards.at(-1).getBoundingClientRect();
+          return {x:nav.x,lastX:last.x,width:nav.width,lastWidth:last.width,gap:footer.top-nav.bottom,cardGap:nav.top-last.bottom,links:[...el.querySelectorAll("a")].map(a=>a.getBoundingClientRect().height)};
+        });
+        assert.ok(Math.abs(navLayout.x-navLayout.lastX)<1&&Math.abs(navLayout.width-navLayout.lastWidth)<1);
+        assert.ok(navLayout.gap>=0&&navLayout.gap<=45&&navLayout.cardGap<=32);
+        assert.ok(navLayout.links.every(height=>height>=43.5));
       }
       if(route==="/"){
         assert.deepEqual(layout.metrics.values,["6+","60+","20+"]);

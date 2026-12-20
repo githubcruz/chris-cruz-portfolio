@@ -5,6 +5,7 @@ import Image from "next/image";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
+import { LuArrowDown } from "react-icons/lu";
 import NextCaseStudy from "./NextCaseStudy";
 import styles from "./BlueprintCaseStudy.module.css";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
@@ -106,6 +107,7 @@ export default function BlueprintCaseStudy() {
    <div><dt>Courses redesigned in the team refresh</dt><dd><MetricCountUp value="16"/></dd></div>
    <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
+  <a href="#outcome" className={styles.resultsJump}>Results &amp; impact <LuArrowDown aria-hidden="true" size={17}/></a>
   <section className={styles.productionDecisions} aria-labelledby="blueprint-owned-decision">
    <p className={styles.kicker}>One design decision</p>
    <h2 id="blueprint-owned-decision" className="text-xl font-semibold tracking-tight">Give advertisers one thing to test.</h2>
@@ -127,7 +129,7 @@ export default function BlueprintCaseStudy() {
   <nav data-case-study-chapters="" className={styles.chapterNav} aria-label="Jump to a section of this case study">
    <div className={styles.chapterNavHeading}>
     <div><span className={styles.chapterNavEyebrow}>Explore the story</span><strong>On this page<span className={styles.chapterNavDot} aria-hidden="true">.</span></strong></div>
-    <span className={styles.chapterNavHint}>Select a chapter to jump ahead <span aria-hidden="true">↗</span></span>
+    <span className={styles.chapterNavHint}>Select a chapter to jump ahead <span aria-hidden="true">↓</span></span>
    </div>
    <ol className={styles.chapterNavList}>
     {[
@@ -139,9 +141,9 @@ export default function BlueprintCaseStudy() {
      ["blueprint-motion","Motion design"],
      ["blueprint-localization","Localization"],
      ["blueprint-collaboration","Collaboration"],
-     ["outcome","What changed"],
+     ["outcome","Results & impact"],
      ["blueprint-reflection","Reflection"]
-    ].map(([id,label],index)=><li key={id}><a data-chapter-label={label} href={`#${id}`} className={styles.chapterNavLink}><span className={styles.chapterNavNumber}>{String(index+1).padStart(2,"0")}</span><span>{label}</span><span className={styles.chapterNavArrow} aria-hidden="true">↗</span></a></li>)}
+    ].map(([id,label],index)=><li key={id}><a data-chapter-label={label} href={`#${id}`} className={styles.chapterNavLink}><span className={styles.chapterNavNumber}>{String(index+1).padStart(2,"0")}</span><span>{label}</span><span className={styles.chapterNavArrow} aria-hidden="true">↓</span></a></li>)}
    </ol>
   </nav>
   <section className={styles.chapter} aria-labelledby="blueprint-challenge">
@@ -361,7 +363,7 @@ export default function BlueprintCaseStudy() {
   <section aria-labelledby="outcome" className={styles.outcome}>
    <span id="blueprint-contributions" aria-hidden="true" className={styles.anchor}/>
    <p className={styles.kicker}>09 / Results and impact</p>
-   <h2 id="outcome" className="portfolio-section-heading font-semibold"><MotionHeadline text="A stronger foundation for" accent="learning at scale." variant="section" onScroll/></h2>
+   <h2 id="outcome" tabIndex={-1} className={`portfolio-section-heading font-semibold ${styles.outcomeHeading}`}><MotionHeadline text="A stronger foundation for" accent="learning at scale." variant="section" onScroll/></h2>
    <p className={styles.body}>My work connected reusable design patterns with production-ready learning experiences. Instead of recreating common layouts and graphics for every lesson, teams had a shared foundation they could adapt across products, platforms and languages.</p>
    <div className={styles.impactHighlight}>
     <p className={styles.kicker}>A pattern that shipped</p>

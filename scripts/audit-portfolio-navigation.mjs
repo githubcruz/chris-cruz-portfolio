@@ -18,6 +18,20 @@ try{
    const original=page.locator("[data-case-study-chapters]");
    const chapters=await original.locator("a[data-chapter-label]").evaluateAll(links=>links.map(a=>({id:a.hash.slice(1),label:a.dataset.chapterLabel})));
    assert.equal(chapters.length,count);
+   if(slug==="meta-blueprint"){
+    assert.deepEqual(chapters.find(chapter=>chapter.id==="outcome"),{id:"outcome",label:"Results & impact"});
+    const shortcut=page.locator('a[href="#outcome"]:not([data-chapter-label])').filter({hasText:"Results & impact"}).first();
+    assert.equal(await shortcut.count(),1);
+    const shortcutStyle=await shortcut.evaluate(el=>({color:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor,height:el.getBoundingClientRect().height}));
+    assert.equal(shortcutStyle.color,"rgb(0, 88, 201)");
+    assert.equal(shortcutStyle.bg,"rgb(237, 240, 255)");
+    assert.ok(shortcutStyle.height>=43.5);
+    await shortcut.focus();
+    await shortcut.press("Enter");
+    await page.waitForURL("**#outcome");
+    await page.waitForFunction(()=>{const r=document.getElementById("outcome").getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2});
+    assert.equal(await page.evaluate(()=>document.activeElement.id),"outcome");
+   }
    const menu=page.locator("details:has(nav[aria-label='Case study chapter navigation'])");
    await page.evaluate(id=>{const target=document.getElementById(id);window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-90)},chapters[1].id);
    await page.waitForFunction(()=>document.querySelector("details:has(nav[aria-label='Case study chapter navigation'])")?.dataset.visible==="true");
@@ -32,6 +46,7 @@ try{
    assert.equal(await menu.evaluate(el=>el.open),false);
    const nextLink=page.locator('nav[aria-label="Continue exploring projects"] a[href="/projects/'+next+'"]');
    assert.equal(await nextLink.count(),1);
+   if(slug==="meta-blueprint") assert.equal(await nextLink.locator("strong").innerText(),"SafeShare — Screenshot Protection");
    await nextLink.scrollIntoViewIfNeeded();
    const box=await nextLink.boundingBox();
    assert.ok(box.x>=-1&&box.x+box.width<=width+1);

@@ -22,8 +22,8 @@ const items = [
   },
   {
     "image": "/portfolio-media/safeshare-hero-final.webp",
-    "label": "Safeshare",
-    "alt": "Safeshare mobile product design"
+    "label": "SafeShare",
+    "alt": "SafeShare mobile product design"
   },
   {
     "image": "/creative-media/portfolio/raices-shield.webp",

@@ -5,7 +5,7 @@ import ProjectCardVideo from "./ProjectCardVideo";
 import { ProjectMotionProvider, ProjectMotionToggle, ProjectPreviewAction } from "./ProjectMotionControls";
 import Link from "next/link";
 import { SiMeta, SiInstagram } from "react-icons/si";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuArrowLeft } from "react-icons/lu";
 import styles from "./FeaturedPortfolio.module.css";
 import MotionHeadline from "@/components/MotionHeadline";
 import ProjectReveal from "./ProjectReveal";
@@ -29,7 +29,7 @@ const projects = [
     alt: "Collection of Meta Blueprint instructional graphics and product visuals",
   },
   {
-    name: "Safeshare",
+    name: "SafeShare",
     brand: "instagram",
     role: "UI design · Concept video",
     type: "Privacy interaction design",
@@ -43,7 +43,7 @@ const projects = [
     unoptimizedImage: true,
     video: "/portfolio-media/safeshare-card.mp4",
     videoVersion: "71e1f3a",
-    alt: "Mobile screens from the Safeshare screenshot protection concept",
+    alt: "Mobile screens from the SafeShare screenshot protection concept",
   },
 ];
 
@@ -142,9 +142,10 @@ export default function FeaturedPortfolio({indexPage=false}) {
             </ProjectReveal>
           ))}
         </div>
-        {indexPage && <div className={styles.more}>
+        {indexPage && <nav className={styles.more} aria-label="Explore portfolio">
+          <Link className={styles.textLink} href="/"><LuArrowLeft aria-hidden="true" size={16}/> Back to homepage</Link>
           <Link className={styles.textLink} href="/creative">Explore more brand work <Arrow/></Link>
-        </div>}
+        </nav>}
       </div>
     </section>
     </ProjectMotionProvider>
