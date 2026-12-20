@@ -1,4 +1,5 @@
 import { LuArrowUpRight, LuLayers, LuScanLine } from "react-icons/lu";
+import BinaryField from "./BinaryField";
 import Image from "next/image";
 import styles from "./Lab.module.css";
 
@@ -46,6 +47,7 @@ export default function LabPreview({ experiment }) {
       </div>
     </div>
   );
+  if (media.key === "binary") return <div className={styles.binaryPreview}><BinaryField/></div>;
   if (media.key === "responsive") return (
     <div className={styles.responsivePreview}>
       <div className={styles.previewBrowser}><div className={styles.browserBar}><i/><i/><i/></div><ResponsiveSample/></div>

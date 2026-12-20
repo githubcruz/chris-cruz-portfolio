@@ -63,6 +63,26 @@ const experiments = [
       "Testing the narrowest supported container exposes problems that a desktop mockup can hide.",
     ],
   },
+  {
+    slug: "binary-signal",
+    title: "Binary signal",
+    category: "Creative coding",
+    tools: ["CSS animation", "React"],
+    published: true,
+    description: "The original portfolio's drifting binary accent, reimagined as an adjustable motion study.",
+    media: { type: "demo", key: "binary" },
+    exploration: "An earlier version of the portfolio revealed this binary texture at the edges of the page during overscroll. Here it has its own space to explore the relationship between atmosphere and readability.",
+    approach: [
+      "Retain the deterministic binary rows and alternating motion of the original effect.",
+      "Allow visitors to compare a still frame with drifting, shimmering rows and adjust the intensity.",
+      "Keep the animation opt-in and disable movement when reduced motion is preferred.",
+    ],
+    takeaways: [
+      "A decorative effect can be expressive in isolation without distracting from professional case studies.",
+      "A repeating motif should cover its container at any screen width.",
+      "Motion controls give visitors a choice while preserving the visual idea.",
+    ],
+  },
 ];
 
 export const labExperiments = experiments.filter(experiment => experiment.published);

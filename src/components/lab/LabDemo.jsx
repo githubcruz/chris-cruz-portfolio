@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { LuRotateCcw } from "react-icons/lu";
+import BinaryField from "./BinaryField";
 import MotionHeadline from "@/components/MotionHeadline";
 import { ResponsiveSample } from "./LabPreview";
 import styles from "./Lab.module.css";
@@ -79,9 +80,28 @@ function ResponsiveDemo() {
   );
 }
 
+function BinaryDemo() {
+  const [playing, setPlaying] = useState(false);
+  const [opacity, setOpacity] = useState(38);
+  return <div className={styles.demoLayout}>
+    <div className={styles.demoSurface + " " + styles.binaryStage}>
+      <BinaryField playing={playing} opacity={opacity}/>
+      <p className={styles.binaryTitle}>Signal / noise</p>
+    </div>
+    <div className={styles.demoControls}>
+      <label className={styles.rangeLabel} htmlFor="binary-opacity">Intensity <output htmlFor="binary-opacity">{opacity}%</output></label>
+      <input type="range" id="binary-opacity" min="10" max="60" value={opacity} onChange={event=>setOpacity(Number(event.target.value))}/>
+      <button type="button" className="portfolio-action portfolio-action--primary" aria-pressed={playing} onClick={()=>setPlaying(value=>!value)}>{playing ? "Pause motion" : "Play motion"}</button>
+      <p className={styles.controlNote}>Animation is optional and remains still when reduced motion is enabled.</p>
+      <Reset onClick={()=>{setPlaying(false);setOpacity(38);}}/>
+    </div>
+  </div>;
+}
+
 export default function LabDemo({ demo }) {
   if (demo === "motion") return <MotionDemo/>;
   if (demo === "dots") return <DotDemo/>;
+  if (demo === "binary") return <BinaryDemo/>;
   if (demo === "responsive") return <ResponsiveDemo/>;
   return <p>This demo is not available.</p>;
 }
