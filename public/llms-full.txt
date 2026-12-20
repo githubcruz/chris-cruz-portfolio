@@ -38,6 +38,7 @@ Tools: Adobe Creative Cloud, Sketch, HTML/CSS, CMS/LMS, AI-assisted workflows.
 - [Résumé](https://www.chriscruz.tech/resume)
 - [Work](https://www.chriscruz.tech/projects)
 - [Creative work](https://www.chriscruz.tech/creative)
+- [Lab](https://www.chriscruz.tech/lab): Independent interactive design, motion and creative coding experiments; not client case studies.
 - [About](https://www.chriscruz.tech/about)
 - [Contact](https://www.chriscruz.tech/contact)
 - [LinkedIn](https://www.linkedin.com/in/cruzchris/)
