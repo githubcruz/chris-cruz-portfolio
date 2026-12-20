@@ -1,0 +1,125 @@
+/* Shared artwork viewer: native modal top layer, no changes to page layout. */
+html:has(.portfolio-image-lightbox[open]) { overflow: hidden; }
+
+.portfolio-image-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #182b40;
+  overflow: hidden;
+}
+.portfolio-image-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  animation: portfolio-lightbox-fade-in 240ms ease both;
+}
+.portfolio-image-lightbox::backdrop {
+  background: rgba(242, 247, 255, .92);
+  backdrop-filter: blur(18px);
+  animation: portfolio-lightbox-fade-in 240ms ease both;
+}
+.portfolio-image-lightbox__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+}
+.portfolio-image-lightbox__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.portfolio-image-lightbox__action,
+.portfolio-image-lightbox__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  border: 1px solid #d6e5fa;
+  border-radius: 999px;
+  background: #fff;
+  color: #005bc9;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.portfolio-image-lightbox__action { padding: 0 13px; }
+.portfolio-image-lightbox__action:hover { background: #e8f2ff; }
+.portfolio-image-lightbox__close {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  padding: 0;
+  border-color: #0072ff;
+  background: #0072ff;
+  color: #fff;
+  box-shadow: 0 5px 18px rgba(0, 114, 255, .26);
+}
+.portfolio-image-lightbox__close svg { transition: transform 200ms ease; }
+@media (hover: hover) {
+  .portfolio-image-lightbox__close:hover { background: #005bc9; transform: scale(1.06); }
+  .portfolio-image-lightbox__close:hover svg { transform: rotate(90deg); }
+}
+.portfolio-image-lightbox__close:focus-visible,
+.portfolio-image-lightbox__action:focus-visible,
+.portfolio-image-lightbox__stage:focus-visible {
+  outline: 2px solid #005bc9;
+  outline-offset: 3px;
+}
+.portfolio-image-lightbox__stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 12px clamp(12px, 5vw, 80px) max(16px, env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.portfolio-image-lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 20px 70px rgba(25, 48, 83, .16);
+  animation: portfolio-lightbox-reveal 380ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.portfolio-image-lightbox__stage[data-zoomed] { display: block; padding: 16px; }
+.portfolio-image-lightbox__stage[data-zoomed] .portfolio-image-lightbox__image {
+  max-width: none;
+  max-height: none;
+  margin-inline: auto;
+}
+.portfolio-image-lightbox__error { padding: 20px; text-align: center; }
+.portfolio-image-lightbox[data-closing],
+.portfolio-image-lightbox[data-closing]::backdrop { animation: portfolio-lightbox-fade-out 180ms ease both; }
+.portfolio-image-lightbox[data-closing] .portfolio-image-lightbox__image { animation: portfolio-lightbox-dismiss 180ms ease both; }
+@keyframes portfolio-lightbox-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes portfolio-lightbox-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes portfolio-lightbox-reveal { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes portfolio-lightbox-dismiss { to { opacity: 0; transform: translateY(8px) scale(.96); } }
+@media (max-width: 480px) {
+  .portfolio-image-lightbox__toolbar { gap: 8px; }
+  .portfolio-image-lightbox__actions { gap: 6px; }
+  .portfolio-image-lightbox__action { padding-inline: 10px; }
+  .portfolio-image-lightbox__close { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-image-lightbox, .portfolio-image-lightbox::backdrop,
+  .portfolio-image-lightbox__image, .portfolio-image-lightbox__close,
+  .portfolio-image-lightbox__close svg, .portfolio-image-lightbox__action { animation: none !important; transition: none !important; transform: none !important; }
+}
