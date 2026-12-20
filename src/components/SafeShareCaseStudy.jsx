@@ -3,6 +3,7 @@ import MotionHeadline from "@/components/MotionHeadline";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import NextCaseStudy from "./NextCaseStudy";
 import ProjectCardVideo from "./ProjectCardVideo";
 import { ProjectMotionProvider, ProjectPreviewAction } from "./ProjectMotionControls";
 import styles from "./SafeShareCaseStudy.module.css";
@@ -92,9 +93,9 @@ export default function SafeShareCaseStudy(){
     </figcaption>
    </figure>
   </ProjectMotionProvider>
-  <nav className={styles.chapterNav} aria-label="SafeShare case study chapters">
+  <nav data-case-study-chapters="" className={styles.chapterNav} aria-label="SafeShare case study chapters">
    <h2>Explore the case study</h2>
-   <ol>{chapters.map(([label,id],i)=><li key={id}><a href={"#"+id}><span>{String(i+1).padStart(2,"0")}</span>{label}</a></li>)}</ol>
+   <ol>{chapters.map(([label,id],i)=><li key={id}><a data-chapter-label={label} href={"#"+id}><span>{String(i+1).padStart(2,"0")}</span>{label}</a></li>)}</ol>
   </nav>
 
   <section id="safeshare-challenge" className="mt-20 md:mt-24">
@@ -185,9 +186,6 @@ export default function SafeShareCaseStudy(){
    </div>
   </section>
 
-  <div className="mt-24 pt-8 border-t border-[#DDD] flex flex-wrap items-center justify-between gap-6">
-    <Link href="/projects" className="text-[#0072FF] font-semibold hover:underline">← All projects</Link>
-    <Link href="/projects/bart-fare-gates" className="text-[#0072FF] font-semibold hover:underline">Next: BART Fare Gates ↗</Link>
-  </div>
+  <NextCaseStudy current="meta-image-privacy"/>
  </article>;
 }

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CaseChapterNavigation from "@/components/CaseChapterNavigation";
 import Cursor from "@/components/Cursor";
 import BlueprintCaseStudy from "@/components/BlueprintCaseStudy";
 import SafeShareCaseStudy from "@/components/SafeShareCaseStudy";
@@ -34,6 +35,6 @@ export default async function ProjectPage({params}) {
  if (!Object.hasOwn(cases,slug)) notFound();
  const [CaseStudy] = cases[slug];
  return <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111111] overflow-x-hidden">
-  <Cursor light/><Navbar/><CaseStudy/><Footer/>
+  <Cursor light/><Navbar/><CaseStudy/><CaseChapterNavigation key={slug}/><Footer/>
  </main>;
 }

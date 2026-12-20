@@ -4,6 +4,7 @@ import Image from "next/image";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
+import NextCaseStudy from "./NextCaseStudy";
 import styles from "./BlueprintCaseStudy.module.css";
 import CaseStudyScrollExpand from "./CaseStudyScrollExpand";
 import MetricCountUp from "./MetricCountUp";
@@ -122,7 +123,7 @@ export default function BlueprintCaseStudy() {
     </figcaption>
    </figure>
   </ProjectMotionProvider>
-  <nav className={styles.chapterNav} aria-label="Jump to a section of this case study">
+  <nav data-case-study-chapters="" className={styles.chapterNav} aria-label="Jump to a section of this case study">
    <div className={styles.chapterNavHeading}>
     <div><span className={styles.chapterNavEyebrow}>Explore the story</span><strong>On this page<span className={styles.chapterNavDot} aria-hidden="true">.</span></strong></div>
     <span className={styles.chapterNavHint}>Select a chapter to jump ahead <span aria-hidden="true">↗</span></span>
@@ -139,7 +140,7 @@ export default function BlueprintCaseStudy() {
      ["blueprint-collaboration","Collaboration"],
      ["outcome","What changed"],
      ["blueprint-reflection","Reflection"]
-    ].map(([id,label],index)=><li key={id}><a href={`#${id}`} className={styles.chapterNavLink}><span className={styles.chapterNavNumber}>{String(index+1).padStart(2,"0")}</span><span>{label}</span><span className={styles.chapterNavArrow} aria-hidden="true">↗</span></a></li>)}
+    ].map(([id,label],index)=><li key={id}><a data-chapter-label={label} href={`#${id}`} className={styles.chapterNavLink}><span className={styles.chapterNavNumber}>{String(index+1).padStart(2,"0")}</span><span>{label}</span><span className={styles.chapterNavArrow} aria-hidden="true">↗</span></a></li>)}
    </ol>
   </nav>
   <section className={styles.chapter} aria-labelledby="blueprint-challenge">
@@ -396,17 +397,7 @@ export default function BlueprintCaseStudy() {
     <p>For future projects, I would connect design-system improvements more directly to learner feedback and production benchmarks, making it easier to evaluate both the user experience and the efficiency of the system.</p>
    </div>
   </section>
-  <nav className={styles.projectEnd} aria-label="Continue exploring projects">
-   <div>
-    <p className={styles.kicker}>Explore more</p>
-    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp?v=5cee8c7`}>See more Blueprint design work ↗</a>
-    <Link className={styles.link} href="/projects">All case studies</Link>
-   </div>
-   <Link href="/projects/meta-image-privacy" className={styles.nextProject}>
-    <span className={styles.kicker}>Next case study</span>
-    <span className={styles.nextProjectTitle}>Safeshare <span aria-hidden="true">↗</span></span>
-    <span className={styles.nextProjectDetail}>Interaction design · Child safety and privacy</span>
-   </Link>
-  </nav>
+  <p className="mt-10"><a className={styles.link} href={`${media}/meta-blueprint-gallery.webp?v=5cee8c7`}>See more Blueprint design work ↗</a></p>
+  <NextCaseStudy current="meta-blueprint"/>
  </article>;
 }

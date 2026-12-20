@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import PortfolioPageTransition from "@/components/PortfolioPageTransition";
 import SectionIndicator from "@/components/SectionIndicator";
+import PortfolioCommandPalette from "@/components/PortfolioCommandPalette";
 import OverscrollReveal from "@/components/OverscrollReveal";
 import PortfolioImageLightbox from "@/components/PortfolioImageLightbox";
 
@@ -44,5 +45,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
- return <html lang="en" className={`${geist.variable} ${displayFont.variable} ${playfair.variable} ${sora.variable}`}><body>{children}<PortfolioImageLightbox/><PortfolioPageTransition/><SectionIndicator/><OverscrollReveal/><Analytics/></body></html>;
+ return <html lang="en" className={`${geist.variable} ${displayFont.variable} ${playfair.variable} ${sora.variable}`}><body>{children}<PortfolioImageLightbox/><PortfolioPageTransition/><SectionIndicator/><OverscrollReveal/><PortfolioCommandPalette/><Analytics/></body></html>;
 }

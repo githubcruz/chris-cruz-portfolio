@@ -1,5 +1,6 @@
 import MotionHeadline from "@/components/MotionHeadline";
 import Link from "next/link";
+import NextCaseStudy from "./NextCaseStudy";
 import Image from "next/image";
 import ProjectCardVideo from "./ProjectCardVideo";
 import { ProjectMotionProvider, ProjectPreviewAction } from "./ProjectMotionControls";
@@ -90,10 +91,10 @@ export default function BartCaseStudy(){
    </div>
   </section>
 
-  <nav aria-label="Case study sections" className="mt-9 border-b border-[#E5EAF0] pb-6">
+  <nav data-case-study-chapters="" aria-label="Case study sections" className="mt-9 border-b border-[#E5EAF0] pb-6">
    <h2 className="text-sm font-semibold text-[#263443]">Explore the case study</h2>
    <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-    {[["Challenge","bart-challenge"],["Research","bart-research"],["Ideation","bart-ideation"],["Prototyping","bart-prototyping"],["Testing","bart-results"],["Iteration","bart-iteration"],["Final concept","bart-final-concept"],["Interaction","bart-features"],["Afterward","bart-real-world-parallel"],["Reflection","bart-reflection"]].map(([label,id],i)=><li key={id}><a href={"#"+id} className="flex min-h-11 items-center gap-2 rounded-lg border border-[#E1E8F0] px-3 py-2 text-sm font-semibold text-[#263443] hover:border-[#0072FF] hover:text-[#0072FF] focus-visible:outline-2 focus-visible:outline-[#0072FF]"><span className="text-xs tabular-nums text-[#0072FF]">{String(i+1).padStart(2,"0")}</span>{label}</a></li>)}
+    {[["Challenge","bart-challenge"],["Research","bart-research"],["Ideation","bart-ideation"],["Prototyping","bart-prototyping"],["Testing","bart-results"],["Iteration","bart-iteration"],["Final concept","bart-final-concept"],["Interaction","bart-features"],["Afterward","bart-real-world-parallel"],["Reflection","bart-reflection"]].map(([label,id],i)=><li key={id}><a data-chapter-label={label} href={"#"+id} className="flex min-h-11 items-center gap-2 rounded-lg border border-[#E1E8F0] px-3 py-2 text-sm font-semibold text-[#263443] hover:border-[#0072FF] hover:text-[#0072FF] focus-visible:outline-2 focus-visible:outline-[#0072FF]"><span className="text-xs tabular-nums text-[#0072FF]">{String(i+1).padStart(2,"0")}</span>{label}</a></li>)}
    </ol>
   </nav>
 
@@ -285,9 +286,6 @@ export default function BartCaseStudy(){
    <p className="mt-7 text-xs leading-relaxed text-[#82909A]">Team Pathfinders: Chris Cruz, Yuki Zhang, and Swathi Ayyagari · WNM 700: Human Centered Design, Fall 2019. Collaborative rider research, physical prototypes and a fare-gate proposal.</p>
   </section>
 
-  <div className="mt-20 flex flex-col gap-6 border-t border-[#DCE3EA] pt-10 sm:flex-row sm:items-center sm:justify-between">
-   <Link href="/projects" className="text-sm font-semibold text-[#0072FF] hover:underline">← All projects</Link>
-   <Link href="/projects/meta-blueprint" className="group text-left sm:text-right"><span className="block text-xs uppercase tracking-[.18em] text-[#8695A2]">Next project</span><span className="mt-2 block text-2xl font-bold text-[#172A3A] transition-colors group-hover:text-[#0072FF]">Meta Blueprint ↗</span></Link>
-  </div>
+  <NextCaseStudy current="bart-fare-gates"/>
  </article>
 }
