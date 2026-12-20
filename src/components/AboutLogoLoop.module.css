@@ -1,7 +1,7 @@
 .section { min-width: 0; }
 .header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1.25rem; }
 .toggle { display:inline-flex; align-items:center; gap:.3rem; min-height:36px; padding:.35rem .6rem; border:1px solid #e2e8f0; border-radius:999px; background:white; color:#465568; font-size:.75rem; cursor:pointer; }
-.toggle:hover { color:#005fcc; border-color:#b9d7ff; }
+.toggle:hover { color:var(--portfolio-action-blue); border-color:#b9d7ff; }
 .toggle:focus-visible { outline:2px solid #0072ff; outline-offset:3px; }
 .viewport { position:relative; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
 .track { display:flex; width:max-content; animation:tools-loop 46s linear infinite; }

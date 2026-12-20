@@ -33,10 +33,7 @@
 }
 
 .pause {
-  position: absolute;
-  right: .75rem;
-  bottom: .75rem;
-  z-index: 2;
+  flex: 0 0 44px;
   width: 44px;
   height: 44px;
   display: grid;
@@ -46,9 +43,20 @@
   background: rgb(255 255 255 / .9);
   color: #526174;
   cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
 }
-.pause:hover, .pause:focus-visible { color: #0072ff; border-color: #0072ff; }
+.pause:hover, .pause:focus-visible { color: var(--portfolio-action-blue); border-color: var(--portfolio-action-blue); }
 
 @media (min-width: 1280px) {
- .gallery { height: clamp(440px, 35vw, 560px); }
+ .gallery { height: clamp(390px, 31vw, 500px); }
 }
+
+/* Keep the control beside its caption in normal document flow. */
+.galleryCaption {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin:8px auto 0; max-width:560px;
+  color:#465568; font-size:.75rem; line-height:1.5;
+}
+.galleryCaption span { max-width:44ch; }
+@media (min-width:1024px) { .galleryCaption { margin-right:0; } }
+@media (prefers-reduced-motion:reduce) { .pause { transition:none; } }

@@ -10,7 +10,7 @@ function getSections(main, path) {
  if (path === "/") {
   // Homepage dots represent content sections, not the short footer.
   // Contact remains active through the footer at the bottom of the page.
-  for (const [label, selector] of [["Experience","#experience-section"],["Selected work","#work-section"],["Creative work","#creative-highlights-section"],["Capabilities","#capabilities-section"],["Contact","#contact-section"]]) {
+  for (const [label, selector] of [["Experience","#experience-section"],["Selected work","#work-section"],["Creative work","#creative-highlights-section"],["Capabilities","#capabilities-section"],["Lab","#lab-preview-section"],["Contact","#contact-section"]]) {
    const target = main.querySelector(selector);
    if (target) items.push({label,target});
   }
@@ -40,7 +40,7 @@ export default function SectionIndicator() {
  useEffect(() => {
   if (isProductCase) { setEnabled(false); return; }
   const main = document.querySelector("main.portfolio-light:has(> nav.portfolio-sidebar)");
-  const media = window.matchMedia("(min-width: 1024px) and (pointer: fine) and (forced-colors: none)");
+  const media = window.matchMedia("(min-width: 1024px) and (min-height: 421px) and (pointer: fine) and (forced-colors: none)");
   let frame = 0;
   let idleTimer = 0;
   const onScroll = () => {

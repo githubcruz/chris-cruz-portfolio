@@ -41,7 +41,7 @@ const temporaryItems = [
   }
 ];
 
-export default function HeroCircularGallery({ uploadedItems = [] }) {
+export default function HeroCircularGallery({ uploadedItems = [], caption }) {
   const items = uploadedItems.length ? uploadedItems : temporaryItems;
   const rootRef = useRef(null);
   const [supported, setSupported] = useState(false);
@@ -88,6 +88,7 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
   }, [supported]);
 
   return (
+    <>
     <div ref={rootRef} className={styles.gallery}>
       {supported ? (
         <CircularGallery
@@ -109,11 +110,15 @@ export default function HeroCircularGallery({ uploadedItems = [] }) {
           ))}
         </div>
       )}
+    </div>
+    <figcaption className={styles.galleryCaption}>
+      <span>{caption}</span>
       {supported && (
         <button type="button" className={styles.pause} onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume gallery autoplay" : "Pause gallery autoplay"}>
           {paused ? <LuPlay size={14} aria-hidden="true" /> : <LuPause size={14} aria-hidden="true" />}
         </button>
       )}
-    </div>
+    </figcaption>
+    </>
   );
 }

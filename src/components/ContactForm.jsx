@@ -94,7 +94,7 @@ export default function ContactForm({ email, compact = false, headingLevel }) {
     </button>
    </div>
    {status === "sent" && <p role="status" className="mt-4 flex items-center gap-2 text-sm font-medium text-[#167044]"><LuCheck size={17} aria-hidden="true"/>Message sent. Thank you for reaching out!</p>}
-   {status === "error" && <div role="alert" className="mt-4 text-sm text-[#9B2C2C]"><p>{error}</p><a href={directEmail} className="mt-2 inline-block font-semibold text-[#005FCC] underline underline-offset-4">Open email app with your message ↗</a></div>}
+   {status === "error" && <div role="alert" className="mt-4 text-sm text-[#9B2C2C]"><p>{error}</p><a href={directEmail} className="mt-2 inline-block font-semibold text-[var(--portfolio-action-blue)] underline underline-offset-4">Open email app with your message ↗</a></div>}
   </form>
  );
 }

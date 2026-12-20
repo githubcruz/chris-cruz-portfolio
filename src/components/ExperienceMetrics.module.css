@@ -29,6 +29,7 @@
   font-family: var(--font-display), var(--font-geist-sans), system-ui, sans-serif;
   font-size: clamp(2rem,4.5vw,3.5rem);
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
   line-height: 1.05;
   letter-spacing: -.055em;
   color: #17212B;

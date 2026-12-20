@@ -57,11 +57,11 @@ function RaicesWebsite({project}) {
   return <section className="border-t border-[#E1E6EA] pt-12 md:pt-16" aria-labelledby="raices-digital">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div><h2 id="raices-digital" className="portfolio-section-heading font-bold tracking-tight"><MotionHeadline text="From identity to website." variant="section" onScroll/></h2><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#536273]">I designed and developed the brand website, extending the navy-and-gold identity into listings, agent storytelling and ways for clients to connect.</p></div>
-      {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#0072FF] hover:underline">Visit live website ↗</a>}
+      {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Visit live website ↗</a>}
     </div>
     <div className="grid gap-7 md:grid-cols-2">
       <figure><a href="/creative-media/portfolio/raices-website-homepage-preview.jpg" target="_blank" rel="noopener noreferrer" className="flex justify-center rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-4 md:p-6"><Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={404} height={742} unoptimized className="h-auto w-full max-w-[404px] object-contain"/></a><figcaption className="mt-3 text-xs text-[#536273]">Homepage · Original website capture</figcaption></figure>
-      <figure><div tabIndex={0} aria-label="Scroll through the original Raíces website capture" className="h-[500px] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-4 focus-visible:outline-2 focus-visible:outline-[#0072FF] md:h-[650px] md:p-6"><Image src="/creative-media/portfolio/raices-website-full.jpg" alt="Full-page Raíces website capture" width={404} height={2048} unoptimized className="mx-auto h-auto w-full max-w-[404px]"/></div><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#536273]"><span>Full website · Scroll to explore</span><a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0072FF] hover:underline">Open original ↗</a></figcaption></figure>
+      <figure><div tabIndex={0} aria-label="Scroll through the original Raíces website capture" className="h-[500px] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-4 focus-visible:outline-2 focus-visible:outline-[#0072FF] md:h-[650px] md:p-6"><Image src="/creative-media/portfolio/raices-website-full.jpg" alt="Full-page Raíces website capture" width={404} height={2048} unoptimized className="mx-auto h-auto w-full max-w-[404px]"/></div><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#536273]"><span>Full website · Scroll to explore</span><a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--portfolio-action-blue)] hover:underline">Open original ↗</a></figcaption></figure>
     </div>
   </section>;
 }
@@ -81,7 +81,7 @@ export default function CreativeEditorialProject({project,next}) {
         <h1 className="portfolio-page-title font-bold tracking-[-.055em]"><MotionHeadline text={project.title} variant="caseStudy"/></h1>
         <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)] md:items-end">
           <p className="max-w-2xl text-[clamp(1rem,2vw,1.2rem)] leading-[1.7] text-[#536273]">{project.intro}</p>
-          <div className="border-l border-[#E0E5EA] pl-5 text-sm leading-relaxed text-[#536273]"><p className="font-semibold text-[#253442]">Project scope</p><p className="mt-1">{project.role}</p><p className="mt-2 text-xs">{project.status}</p>{project.external && !layout.website && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-[#0072FF] hover:underline">{project.external.title} ↗</a>}</div>
+          <div className="border-l border-[#E0E5EA] pl-5 text-sm leading-relaxed text-[#536273]"><p className="font-semibold text-[#253442]">Project scope</p><p className="mt-1">{project.role}</p><p className="mt-2 text-xs">{project.status}</p>{project.external && !layout.website && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-[var(--portfolio-action-blue)] hover:underline">{project.external.title} ↗</a>}</div>
         </div>
       </header>
       <div className="mt-9 md:mt-12">
@@ -100,14 +100,14 @@ export default function CreativeEditorialProject({project,next}) {
       </section>)}
       {layout.website && <RaicesWebsite project={project}/>}
       {!!archive.length && <details className="border-y border-[#E1E6EA] py-7">
-        <summary className="cursor-pointer text-base font-semibold text-[#005FCC] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">{layout.archiveTitle} ({archive.length})</summary>
+        <summary className="cursor-pointer text-base font-semibold text-[var(--portfolio-action-blue)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">{layout.archiveTitle} ({archive.length})</summary>
         <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">{archive.map(media=><EditorialArtwork key={media.index} media={media} pair/>)}</div>
       </details>}
       </div>
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-[#536273]">{project.details[2]}</p>
       <nav aria-label="Creative project navigation" className="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-[#E1E6EA] pt-7">
-        <Link href="/creative" className="text-sm font-semibold text-[#0072FF] hover:underline">← All creative projects</Link>
-        <Link href={"/creative/"+next.slug} className="text-sm font-semibold text-[#0072FF] hover:underline">Next project: {next.title} ↗</Link>
+        <Link href="/creative" className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">← All creative projects</Link>
+        <Link href={"/creative/"+next.slug} className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Next project: {next.title} ↗</Link>
       </nav>
     </article>
     <Footer/>

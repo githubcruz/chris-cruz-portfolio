@@ -10,6 +10,7 @@ import ExperienceMetrics from "../components/ExperienceMetrics";
 import FeaturedPortfolio from "../components/FeaturedPortfolio";
 import CreativeHighlights from "../components/CreativeHighlights";
 import Capabilities from "../components/Capabilities";
+import HomeLabPreview from "../components/lab/HomeLabPreview";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
@@ -24,6 +25,7 @@ export default function Home() {
       <FeaturedPortfolio />
       <CreativeHighlights />
       <Capabilities />
+      <HomeLabPreview />
       <Contact />
       <Footer />
     </main>
