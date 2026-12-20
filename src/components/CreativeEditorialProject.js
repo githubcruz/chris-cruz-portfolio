@@ -107,7 +107,7 @@ export default function CreativeEditorialProject({project,next}) {
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-[#536273]">{project.details[2]}</p>
       <nav aria-label="Creative project navigation" className="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-[#E1E6EA] pt-7">
         <Link href="/creative" className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">← All creative projects</Link>
-        <Link href={"/creative/"+next.slug} className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Next project: {next.title} ↗</Link>
+        <Link href={"/creative/"+next.slug} className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Next project: {next.title} <span aria-hidden="true">→</span></Link>
       </nav>
     </article>
     <Footer/>

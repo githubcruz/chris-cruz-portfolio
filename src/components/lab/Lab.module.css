@@ -104,7 +104,7 @@
 .cardTitle h3 { font-size: clamp(1.35rem,2.2vw,1.6rem); font-weight: 650; line-height: 1.13; letter-spacing: -.04em; color: #111827; }
 .cardTitle svg { flex-shrink: 0; color: var(--portfolio-action-blue); transition: transform 180ms ease; }
 .cardLink:is(:hover,:focus-visible) .cardTitle h3 { color: var(--portfolio-action-blue); }
-.cardLink:is(:hover,:focus-visible) .cardTitle svg { transform: translate(2px,-2px); }
+.cardLink:is(:hover,:focus-visible) .cardTitle svg { transform: translateX(2px); }
 .cardBody p { margin-top: .625rem; color: #465568; font-size: .875rem; line-height: 1.6; }
 .coverImage { object-fit: cover; }
 .motionPreview, .dotPreview, .responsivePreview, .genericPreview {
@@ -343,7 +343,7 @@
 .homePreviewLink { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; color:var(--portfolio-action-blue); font-weight:650; font-size:.9375rem; }
 .homePreviewLink:hover,.homePreviewLink:focus-visible { text-decoration:underline; text-underline-offset:.25em; }
 .homePreviewLink svg { transition:transform 180ms ease; }
-.homePreviewLink:hover svg,.homePreviewLink:focus-visible svg { transform:translate(2px,-2px); }
+.homePreviewLink:hover svg,.homePreviewLink:focus-visible svg { transform:translateX(2px); }
 .homePreviewGrid { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; margin-top:clamp(1.5rem,3vw,2.5rem); }
 .homePreviewGrid .cardMedia { aspect-ratio:16/9; min-height:208px; }
 .homePreviewGrid .cardLink { border-radius:16px; }

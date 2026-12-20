@@ -34,7 +34,7 @@ export default function About({ standalone = false }) {
      <div className="portfolio-enter-item mt-8 flex flex-wrap gap-3" style={{"--enter-delay":"260ms"}}>
       <Link href="/resume" className="portfolio-action portfolio-action--primary"><span className="inline-flex items-center gap-2"><LuFileText size={17} aria-hidden="true"/> View Resume <span aria-hidden="true">↗</span></span></Link>
       <a href="mailto:chrissscruz@gmail.com?subject=Portfolio%20Inquiry" className="portfolio-action portfolio-action--secondary"><span className="inline-flex items-center gap-2"><LuMail size={17} aria-hidden="true"/> Email me <span aria-hidden="true">↗</span></span></a>
-      {!standalone && <Link href="/about" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">More about me ↗</Link>}
+      {!standalone && <Link href="/about" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">More about me <span aria-hidden="true">→</span></Link>}
      </div>
     </div>
     <div className="about-portrait relative isolate w-full max-w-[540px] mx-auto lg:ml-auto">
@@ -43,7 +43,7 @@ export default function About({ standalone = false }) {
    </div>
    {standalone && <div className="border-t border-[#E4E4E4] mt-16 pt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
     <div className="min-w-0 md:col-span-2"><AboutLogoLoop/></div>
-    <div><div className="mb-5 flex items-center gap-2"><Image src="/icons/icon-resume.svg" width={38} height={38} alt="" aria-hidden="true" className="h-[38px] w-[38px] shrink-0"/><p className="text-[#0072FF] uppercase tracking-[.22em] text-xs font-bold">Experience</p></div>{EXPERIENCE.map(x=><p key={x.role} className="mb-3 text-sm"><span className="text-[#222] font-semibold">{x.role}</span><span className="block text-[#64748B] text-xs uppercase tracking-widest mt-1">{x.period}</span></p>)}</div>
+    <div><div className="mb-5 flex items-center gap-2"><Image src="/icons/icon-resume.svg" width={38} height={38} alt="" aria-hidden="true" className="h-[38px] w-[38px] shrink-0"/><p className="text-[var(--portfolio-action-blue)] uppercase tracking-[.22em] text-xs font-bold">Experience</p></div>{EXPERIENCE.map(x=><p key={x.role} className="mb-3 text-sm"><span className="text-[#222] font-semibold">{x.role}</span><span className="block text-[#64748B] text-xs uppercase tracking-widest mt-1">{x.period}</span></p>)}</div>
    </div>}
   </div>
  </section>;

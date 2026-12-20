@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
 import Link from "next/link";
-import {LuSearch,LuX,LuArrowUpRight} from "react-icons/lu";
+import {LuSearch,LuX,LuArrowRight} from "react-icons/lu";
 import {FALLBACK_PROJECTS} from "@/app/work/content";
 import {labExperiments} from "@/data/labExperiments";
 import styles from "./PortfolioNavigation.module.css";
@@ -76,7 +76,7 @@ export default function PortfolioCommandPalette(){
    </div>
    <p className={styles.resultCount} role="status">{results.length} {results.length===1?"result":"results"}</p>
    <div ref={resultsRef} className={styles.commandResults}>
-    {["Pages","Case studies","Lab experiments"].map(group=>{const items=results.filter(item=>item.group===group);return items.length>0&&<section key={group} aria-label={group}><h3>{group}</h3>{items.map(item=><Link key={item.href} href={item.href} onClick={navigate} className={styles.commandLink}>{item.title}<LuArrowUpRight size={16} aria-hidden="true"/></Link>)}</section>})}
+    {["Pages","Case studies","Lab experiments"].map(group=>{const items=results.filter(item=>item.group===group);return items.length>0&&<section key={group} aria-label={group}><h3>{group}</h3>{items.map(item=><Link key={item.href} href={item.href} onClick={navigate} className={styles.commandLink}>{item.title}<LuArrowRight size={16} aria-hidden="true"/></Link>)}</section>})}
     {!results.length&&<p className={styles.noResults}>No matching pages. Try another search.</p>}
    </div>
    <p className={styles.commandHint}>↑ ↓ Navigate · Enter Open · Esc Close</p>

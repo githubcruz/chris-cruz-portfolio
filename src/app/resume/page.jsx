@@ -115,7 +115,7 @@ export default function ResumePage() {
       {projects.map(project=>(
        <article key={project.name}>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-         <h3 className="text-base font-bold text-[#24364A]"><Link href={project.href} className="resume-link text-[#0072FF]">{project.name} ↗</Link></h3>
+         <h3 className="text-base font-bold text-[#24364A]"><Link href={project.href} className="resume-link text-[var(--portfolio-action-blue)]">{project.name} <span aria-hidden="true">→</span></Link></h3>
          <span className="text-xs text-[#526174]">{project.type}</span>
         </div>
         <p className="mt-2 text-sm leading-[1.8] text-[#4A5F71]">{project.detail}</p>
@@ -145,8 +145,8 @@ export default function ResumePage() {
      <p className="mt-4 text-sm leading-relaxed text-[#435668]"><strong className="text-[#24364A]">United States Air Force | Staff Sergeant</strong> — Technical operations, safety and team leadership.</p>
     </section>
     <div className="mt-16 border-t border-[#E2E7EE] pt-6 flex flex-wrap items-center justify-between gap-4">
-     <Link href="/contact" className="text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">Let's connect ↗</Link>
-     <Link href="/projects/meta-blueprint" className="text-sm font-semibold text-[#0072FF] hover:underline underline-offset-4">See my Meta Blueprint work ↗</Link>
+     <Link href="/contact" className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">Let's connect <span aria-hidden="true">→</span></Link>
+     <Link href="/projects/meta-blueprint" className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">See my Meta Blueprint work <span aria-hidden="true">→</span></Link>
     </div>
    </div>
    <Footer/>
