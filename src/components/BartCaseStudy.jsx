@@ -1,3 +1,4 @@
+import CaseStudyFacts from "./CaseStudyFacts";
 import MotionHeadline from "@/components/MotionHeadline";
 import Link from "next/link";
 import NextCaseStudy from "./NextCaseStudy";
@@ -56,9 +57,12 @@ export default function BartCaseStudy(){
    <p className="mt-6 max-w-3xl text-base md:text-lg leading-[1.75] text-[#61707C]">For a Fall 2019 human-centered design course, our three-person team investigated the BART rider experience and explored a fare-gate concept that could discourage fare evasion while keeping entry intuitive. We carried the idea from research and physical prototypes to concept testing, then submitted the findings and proposal to BART.</p>
   </header>
 
-  <div className="mt-12 grid grid-cols-2 gap-5 border-y border-[#E1E5EA] py-7 text-sm lg:grid-cols-4">
-    {[["Project type","School research for BART · Fall 2019"],["My role","End-to-end UX research & concept design"],["Methods","Interviews · UX testing · A/B comparisons"],["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]].map(([k,v])=><div key={k}><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#0072FF]">{k}</p><p className="leading-relaxed text-[#2B3540]">{v}</p></div>)}
-  </div>
+  <CaseStudyFacts facts={[
+    ["Project type","School research for BART · Fall 2019"],
+    ["My role","End-to-end UX research & concept design"],
+    ["Methods","Interviews · UX testing · A/B comparisons"],
+    ["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]
+  ]}/>
   <p className="mt-6 max-w-4xl text-sm leading-relaxed text-[#536273]"><strong className="text-[#243443]">My contribution:</strong> As one of three team members, I collaborated throughout the project: developing ideas and concepts, drafting research and usability-test questions, conducting rider interviews and UX tests, and analyzing research data together.</p>
   <ProjectMotionProvider>
    <figure className="mt-12">

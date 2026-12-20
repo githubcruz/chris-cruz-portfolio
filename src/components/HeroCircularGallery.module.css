@@ -60,3 +60,15 @@
 .galleryCaption span { max-width:44ch; }
 @media (min-width:1024px) { .galleryCaption { margin-right:0; } }
 @media (prefers-reduced-motion:reduce) { .pause { transition:none; } }
+
+/* The portfolio showcase is intentionally compact to keep the proof strip in view. */
+:global(.portfolio-hero-showcase) .gallery { height:clamp(190px,58vw,300px); max-width:none; }
+:global(.portfolio-hero-showcase) .galleryCaption {
+  max-width:none; border-top:1px solid #e2e8f0; margin-top:.5rem; padding-top:.75rem;
+}
+@media(min-width:640px) {
+ :global(.portfolio-hero-showcase) .gallery { height:clamp(250px,38vw,360px); }
+}
+@media(min-width:1024px) {
+ :global(.portfolio-hero-showcase) .gallery { height:clamp(245px,25vw,395px); }
+}
