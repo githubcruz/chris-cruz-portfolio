@@ -22,7 +22,17 @@ try {
     const page = await context.newPage();
     for (const path of routes) {
       await navigate(page,path);
-      const result = await page.evaluate(() => {
+      const result = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const family = value => value.split(",")[0].trim().replace(/^['"]|['"]$/g,"");
+        const root = getComputedStyle(document.documentElement);
+        const display = family(root.getPropertyValue("--font-display"));
+        const reading = family(root.getPropertyValue("--font-geist-sans"));
+        const fontOf = selector => {
+          const el = document.querySelector(selector);
+          return el ? family(getComputedStyle(el).fontFamily) : null;
+        };
+        const displayLoaded = [...document.fonts].some(font => family(font.family) === display && font.status === "loaded");
         const nav = document.querySelector("nav.portfolio-sidebar");
         const navRect = nav.getBoundingClientRect();
         const actions = [...document.querySelectorAll(".portfolio-action")].map(el => {
@@ -35,12 +45,24 @@ try {
         const decoration = hero && getComputedStyle(hero,"::before");
         return {
           overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+          typography:{display,reading,displayLoaded,heading:fontOf("main h1"),nav:fontOf("nav.portfolio-sidebar"),body:fontOf("body"),
+            heroBody:fontOf(".portfolio-home-intro"),metric:fontOf("#experience-section dd"),heroButton:fontOf(".portfolio-hero-primary")},
           nav:{left:navRect.left,right:navRect.right,top:navRect.top,bottom:navRect.bottom,radius:getComputedStyle(nav).borderRadius},
           current:nav.querySelectorAll('[aria-current="page"]').length,
           actions, dot:decoration && {image:decoration.backgroundImage,mask:decoration.maskImage,pointer:decoration.pointerEvents},
         };
       });
       assert.ok(result.overflow<=2, width+" "+path+" overflow");
+      const type = result.typography;
+      assert.ok(type.display && type.display !== type.reading && type.displayLoaded, "Display font did not load");
+      assert.equal(type.heading,type.display,"Page heading must use display font");
+      assert.equal(type.nav,type.reading,"Navigation must use Geist");
+      assert.equal(type.body,type.reading,"Body must use Geist");
+      if (path==="/") {
+        assert.equal(type.heroBody,type.reading,"Hero body must use Geist");
+        assert.equal(type.heroButton,type.reading,"CTA must use Geist");
+        assert.equal(type.metric,type.display,"Metrics must use display font");
+      }
       assert.ok(result.nav.left>=0 && result.nav.right<=width+1 && result.nav.top>=0 && result.nav.bottom<=height+1, "navigation clipped");
       assert.notEqual(result.nav.radius,"0px");
       if (path!=="/resume") assert.equal(result.current,1);

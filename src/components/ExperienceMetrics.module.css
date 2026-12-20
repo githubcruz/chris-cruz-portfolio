@@ -26,7 +26,7 @@
 .value {
   order: -1;
   margin: 0;
-  font-family: var(--font-space-heading), var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-display), var(--font-geist-sans), system-ui, sans-serif;
   font-size: clamp(2rem,4.5vw,3.5rem);
   font-weight: 650;
   line-height: 1.05;
