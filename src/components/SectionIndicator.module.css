@@ -12,7 +12,7 @@
 .rail[data-idle="true"] { opacity:1; }
 .rail:hover,.rail:focus-within { opacity:1; }
 .dot { width:6px; height:6px; border-radius:999px; background:#8793a1; transition:height .32s cubic-bezier(.22,1.25,.36,1), background .2s ease, transform .2s ease, box-shadow .2s ease; }
-.step[aria-current="location"] .dot { height:20px; background:var(--portfolio-brand); }
+.step[aria-current="location"] .dot { height:20px; background:var(--portfolio-action-blue); }
 .step:hover .dot,.step:focus-visible .dot { background:var(--portfolio-brand); transform:scale(1.12); box-shadow:0 0 0 5px #eff6ff; }
 .step:focus-visible { outline:2px solid var(--portfolio-action-blue); outline-offset:1px; border-radius:8px; }
 /* Labels stay below the counter inside the right gutter at ordinary desktop widths.
@@ -33,8 +33,8 @@
  .tooltip { right:calc(100% + 7px); top:50%; max-width:126px; text-align:right; font-size:12px; padding:6px 10px; transform:translate(4px,-50%); }
  .step:hover .tooltip,.step:focus-visible .tooltip { transform:translate(0,-50%); }
 }
-.count { font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:-.025em; margin-top:7px; white-space:nowrap; }
-.currentCount { color:var(--portfolio-action-blue); font-weight:600; }
+.count { font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:0; margin-top:7px; white-space:nowrap; }
+.currentCount { color:var(--portfolio-action-blue); font-weight:650; }
 .totalCount { color:#526174; }
 @media (prefers-reduced-motion:reduce) { .rail,.dot,.tooltip { transition:none; } .rail[data-idle="true"] { opacity:1; } }
 @media (max-width:1023px), (max-height:420px), (pointer:coarse), (forced-colors:active), print { .rail { display:none!important; } }
