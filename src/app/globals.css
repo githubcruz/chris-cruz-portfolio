@@ -1208,3 +1208,21 @@ main.portfolio-light:has(> nav.portfolio-sidebar) > :is(#experience-section,#wor
  .portfolio-light .portfolio-action { border-color: ButtonText; }
  .portfolio-light .portfolio-action:focus-visible { outline-color: Highlight; }
 }
+
+/* Modern Product Designer: put the headline, work and proof strip in one scan. */
+.portfolio-light.portfolio-home .portfolio-home-hero { min-height:0; padding-block:clamp(2.5rem,5vw,5rem) clamp(2rem,3vw,2.75rem); }
+.portfolio-light.portfolio-home .portfolio-home-hero-grid { gap:clamp(1.5rem,3vw,2.75rem); }
+.portfolio-hero-showcase {
+  padding:clamp(.75rem,1.4vw,1.25rem);
+  background:#fff; border:1px solid #e2e8f0; border-radius:16px;
+  min-width:0;
+}
+@media (min-width:1024px) {
+ .portfolio-light.portfolio-home .portfolio-home-hero-grid { grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); }
+ .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(3rem,4.5vw,4rem); line-height:1.065; }
+}
+@media (max-width:639px) {
+ .portfolio-light.portfolio-home .portfolio-home-hero { padding-block:2.5rem 1.5rem; }
+ .portfolio-light.portfolio-home .portfolio-home-hero-grid { gap:1.5rem; }
+}
+@media (forced-colors:active) { .portfolio-hero-showcase { border-color:CanvasText; } }

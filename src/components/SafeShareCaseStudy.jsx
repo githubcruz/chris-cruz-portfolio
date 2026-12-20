@@ -1,4 +1,5 @@
 "use client";
+import CaseStudyFacts from "./CaseStudyFacts";
 import MotionHeadline from "@/components/MotionHeadline";
 import { useState } from "react";
 import Image from "next/image";
@@ -77,9 +78,12 @@ export default function SafeShareCaseStudy(){
    <p className="mt-6 max-w-3xl text-[#636363] text-lg leading-relaxed">I designed mobile UI concepts and created a concept video to communicate how screenshot protection could fit into everyday social sharing. The exploration focused on making privacy controls discoverable without interrupting the posting flow.</p>
   </header>
 
-  <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5 border-y border-[#DDD] py-7">
-   {[["MY ROLE","UI design · Concept video"],["FOCUS","Child safety · Privacy interaction design"],["VISIBILITY","Executive-level discussion · Project-reported"],["STATUS","Unshipped concept"]].map(([k,v])=><div key={k}><p className="text-[#0072FF] text-[10px] font-bold tracking-[.16em]">{k}</p><p className="mt-2 text-sm leading-relaxed text-[#343434]">{v}</p></div>)}
-  </div>
+  <CaseStudyFacts facts={[
+    ["My role","UI design · Concept video"],
+    ["Focus","Child safety · Privacy interaction design"],
+    ["Visibility","Executive-level discussion · Project-reported"],
+    ["Status","Unshipped concept"]
+  ]}/>
 
   <ProjectMotionProvider>
    <figure className={styles.showcase}>

@@ -1,3 +1,4 @@
+import CaseStudyFacts from "./CaseStudyFacts";
 import MotionHeadline from "@/components/MotionHeadline";
 import BlueprintMetaMark from "./BlueprintMetaMark";
 import Image from "next/image";
@@ -95,11 +96,11 @@ export default function BlueprintCaseStudy() {
    <p className={styles.deck}>Designing a scalable learning system for global advertiser education</p>
    <p className={styles.body}>Meta Blueprint teaches small businesses how to use advertising tools that change often. I designed reusable Figma patterns and brought them into published lessons through responsive HTML/CSS in the CMS and interactive layouts in Evolve.</p>
   </header>
-  <dl className={styles.facts}>
-   <div><dt>My role</dt><dd>Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson.</dd></div>
-   <div><dt>Team</dt><dd>I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh.</dd></div>
-   <div><dt>What shipped</dt><dd>Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content.</dd></div>
-  </dl>
+  <CaseStudyFacts facts={[
+    ["My role","Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson."],
+    ["Team","I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh."],
+    ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content."]
+  ]}/>
   <dl className={styles.heroMetrics} aria-label="Project scale and reach">
    <div><dt>Courses created across my Meta Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
    <div><dt>Courses redesigned in the team refresh</dt><dd><MetricCountUp value="16"/></dd></div>

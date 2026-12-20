@@ -34,7 +34,7 @@ export default function Hero() {
             <HeroMotionHeadline text="I make complex products" accent="easier to understand."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
-            With 6+ years of experience at Meta, I’ve designed scalable Figma systems, responsive web experiences and instructional visuals that help businesses navigate complex advertising tools.
+            At Meta, I designed scalable Figma systems, responsive web experiences and instructional visuals that helped businesses navigate complex advertising tools.
           </p>
           <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#work-section" className={`portfolio-hero-primary hero-entrance-cta portfolio-action portfolio-action--primary ${styles.primary}`}>
@@ -43,7 +43,7 @@ export default function Hero() {
             <a href="/resume" className={`portfolio-action portfolio-action--secondary ${styles.secondary}`}>View résumé <svg aria-hidden="true" className={styles.outArrow} viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
           </div>
         </div>
-        <figure className="min-w-0">
+        <figure className="portfolio-hero-showcase min-w-0">
           <HeroCircularGallery uploadedItems={uploadedItems} caption={uploadedItems.length ? "Selected Meta Blueprint course visuals, including fictional businesses used in lessons." : "Selected portfolio artwork."}/>
         </figure>
       </div>
