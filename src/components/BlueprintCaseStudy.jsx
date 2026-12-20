@@ -43,12 +43,13 @@ const chapters = [
 ];
 
 function Figure({file,alt,caption,lead=false,portrait=false,wide=false,unoptimized=false}) {
+ const frameClass = `${styles.image}${portrait ? ` ${styles.portraitImage}` : ""}${wide ? ` ${styles.wideImage}` : ""}`;
+ const artwork = <Image src={`${media}/${file}`} alt={alt} fill unoptimized={unoptimized} sizes={portrait ? "(max-width: 849px) 90vw, 520px" : "(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"}/>;
+ const label = `Enlarge image: ${alt}`;
  return <figure className={`${styles.figure}${portrait ? ` ${styles.systemFigure}` : ""}`}>
-  {lead ? <CaseStudyScrollExpand className={`${styles.image}${wide ? ` ${styles.wideImage}` : ""}`}>
-   <Image src={`${media}/${file}`} alt={alt} fill unoptimized={unoptimized} sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
-  </CaseStudyScrollExpand> : <div className={`${styles.image}${portrait ? ` ${styles.portraitImage}` : ""}${wide ? ` ${styles.wideImage}` : ""}`}>
-   <Image src={`${media}/${file}`} alt={alt} fill unoptimized={unoptimized} sizes={portrait ? "(max-width: 849px) 90vw, 520px" : "(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"}/>
-  </div>}
+  {lead ? <CaseStudyScrollExpand className={frameClass}>
+   <a href={`${media}/${file}`} aria-label={label} aria-haspopup="dialog" className="absolute inset-0 block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#0072FF]">{artwork}</a>
+  </CaseStudyScrollExpand> : <a href={`${media}/${file}`} aria-label={label} aria-haspopup="dialog" className={`${frameClass} block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF]`}>{artwork}</a>}
   <figcaption>{caption}</figcaption>
  </figure>;
 }
