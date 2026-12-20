@@ -15,6 +15,7 @@ const brandLogos = {
   "Premiere Pro": "adobe-premiere.svg",
   "Photoshop": "adobe-photoshop.svg",
   "Illustrator": "adobe-illustrator.svg",
+  "Procreate": "procreate.svg",
   "HTML5": "html-5.svg",
   "CSS": "css3-original.svg",
   "GitHub": "github-icon.svg"
