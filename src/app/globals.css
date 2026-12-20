@@ -31,24 +31,11 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Match the browser's elastic overscroll canvas to the light portfolio.
-   Keep the original dark canvas on admin/access pages and preserve native bounce.
-   Browsers may show only the solid color during native overscroll. */
+/* Keep native elastic overscroll white on the light portfolio at every width.
+   The blue edge dots provide the accent without tinting the canvas.
+   Admin/access pages retain their original dark background. */
 html:has(main.portfolio-light), body:has(main.portfolio-light) {
-  background-color: #F5FAFF;
-}
-html:has(main.portfolio-light) {
-  background-image: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, transparent 68%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-/* Mobile browser chrome and native bounce can expose the root canvas.
-   Match it to the white portfolio rather than the desktop overscroll tint. */
-@media (max-width: 1023px), (pointer: coarse) {
-  html:has(main.portfolio-light), body:has(main.portfolio-light) {
-    background: #fff;
-  }
+  background: #fff;
 }
 
 /* A quiet scrollbar still shows readers where they are on long case studies. */
@@ -924,9 +911,9 @@ html::-webkit-scrollbar-track { background: transparent; }
   overflow:hidden; pointer-events:none; user-select:none;
   transition:height .28s cubic-bezier(.2,.75,.25,1);
  }
- /* The accent spans the viewport, underneath the solid sidebar. */
- .portfolio-edge-top { top:0; background:linear-gradient(to bottom,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
- .portfolio-edge-bottom { bottom:0; background:linear-gradient(to top,rgba(223,238,255,.52) 0%,rgba(248,252,255,.72) 42%,rgba(255,255,255,0) 100%); }
+ /* Only the blue dots are revealed; leave the underlying page untinted. */
+ .portfolio-edge-top { top:0; }
+ .portfolio-edge-bottom { bottom:0; }
 }
 @media print { .portfolio-edge-reveal { display:none!important; } }
 
