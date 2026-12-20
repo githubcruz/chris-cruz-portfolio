@@ -1,5 +1,6 @@
-import { LuArrowUpRight, LuLayers, LuScanLine } from "react-icons/lu";
+import { LuArrowUpRight, LuLayers } from "react-icons/lu";
 import BinaryField from "./BinaryField";
+import {MotionMiniPreview, DotMiniPreview} from "./LabMiniPreviews";
 import Image from "next/image";
 import styles from "./Lab.module.css";
 
@@ -32,21 +33,8 @@ export default function LabPreview({ experiment }) {
   if (media.type === "video" && media.poster) {
     return <Image src={media.poster} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1279px) 44vw, 32vw" className={styles.coverImage}/>;
   }
-  if (media.key === "motion") return (
-    <div className={styles.motionPreview}>
-      <span className={styles.previewKicker}>Motion study</span>
-      <span className={styles.previewMotionText}>Make it <span>move.</span></span>
-      <div className={styles.motionTimeline}><span/><span/><span/><span/></div>
-    </div>
-  );
-  if (media.key === "dots") return (
-    <div className={styles.dotPreview}>
-      <div className={styles.dotPreviewCard}>
-        <LuScanLine size={26} strokeWidth={1.5}/>
-        <span>Less noise.<br/><strong>More focus.</strong></span>
-      </div>
-    </div>
-  );
+  if (media.key === "motion") return <MotionMiniPreview/>;
+  if (media.key === "dots") return <DotMiniPreview/>;
   if (media.key === "binary") return <div className={styles.binaryPreview}><BinaryField/></div>;
   if (media.key === "responsive") return (
     <div className={styles.responsivePreview}>

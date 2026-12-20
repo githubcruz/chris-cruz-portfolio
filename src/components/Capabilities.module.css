@@ -26,7 +26,7 @@
   border-top:1px solid #e5eaf0;
 }
 .item { display:flex; gap:1rem; align-items:flex-start; min-width:0; padding:1.5rem 0; border-bottom:1px solid #e5eaf0; }
-.icon { display:block; width:clamp(54px,6vw,72px); height:clamp(54px,6vw,72px); flex:none; margin-top:-.3rem; overflow:visible; transition:transform 240ms ease,filter 240ms ease; }
+.icon { display:block; width:clamp(52px,5vw,64px); height:clamp(52px,5vw,64px); flex:none; margin-top:0; overflow:visible; transition:transform 180ms ease; }
 .title { font-family:var(--font-display),var(--font-geist-sans),system-ui,sans-serif; font-size:clamp(1.25rem,2vw,1.5rem); font-weight:650; letter-spacing:-.03em; line-height:1.25; margin:0; }
 .description { color:#465568; font-size:1rem; line-height:1.65; margin-top:.5rem; max-width:43ch; }
 @media (min-width:640px) {
@@ -44,7 +44,7 @@
 
 /* Lightweight illustration lift, retaining the restrained portfolio feel. */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .item:hover .icon { transform:translateY(-3px); filter:drop-shadow(0 5px 5px rgba(0,114,255,.08)); }
+ .item:hover .icon { transform:translateY(-2px); }
 }
 @media (max-width:479px){.item{gap:.75rem}.icon{width:52px;height:52px;margin-top:0}}
 @media (prefers-reduced-motion:reduce){.icon{transition:none}}

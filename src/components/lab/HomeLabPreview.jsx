@@ -25,7 +25,7 @@ export default function HomeLabPreview() {
           <Link href="/lab" className={styles.homePreviewLink}>Explore the Lab <LuArrowUpRight aria-hidden="true" size={17}/></Link>
         </header>
         <div className={styles.homePreviewGrid}>
-          {featured.map(experiment => <LabExperimentCard key={experiment.slug} experiment={experiment}/>)}
+          {featured.map(experiment => <LabExperimentCard key={experiment.slug} experiment={experiment} interactive/>)}
         </div>
       </div>
     </section>

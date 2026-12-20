@@ -349,3 +349,53 @@
 .homePreviewGrid .cardLink { border-radius:16px; }
 @media (min-width:640px) { .homePreviewGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } .homePreviewHeader p { font-size:1.0625rem; } }
 @media (prefers-reduced-motion:reduce) { .homePreviewLink svg { transition:none; transform:none!important; } }
+
+/* Home previews: controls are separate from the experiment link. The gallery
+   still uses static thumbnails, and the full interactive routes remain intact. */
+.interactiveCard {
+  display:flex; flex-direction:column; background:#fff;
+  border:1px solid var(--portfolio-border); border-radius:16px;
+  transition:border-color 120ms ease;
+}
+.interactiveCard .cardMedia { border-radius:15px 15px 0 0; }
+.interactiveCardLink {
+  display:block; flex:1; min-width:0; text-decoration:none; color:inherit;
+  border-radius:0 0 15px 15px;
+}
+.interactiveCard:has(.interactiveCardLink:is(:hover,:focus-visible)) { border-color:#91baf0; }
+.interactiveCardLink:is(:hover,:focus-visible) .cardTitle h3 { color:var(--portfolio-action-blue); }
+.interactiveCardLink:focus-visible { outline:2px solid var(--portfolio-action-blue); outline-offset:3px; }
+.interactiveCardLink .cardBody { padding-top:1rem; }
+.miniControlBar {
+  display:flex; justify-content:flex-end;
+  padding:0 .65rem;
+  border-bottom:1px solid var(--portfolio-border);
+}
+.miniControl {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  min-height:44px; padding:.45rem .65rem; color:var(--portfolio-action-blue);
+  font-size:.8125rem; font-weight:650; background:transparent; border:1px solid transparent;
+  border-radius:8px; cursor:pointer; transition:background-color 120ms ease,color 120ms ease;
+}
+.miniControl:not(:disabled):is(:hover,:focus-visible),.miniControl[aria-pressed="true"] { background:#edf5ff; }
+.miniControl:focus-visible { outline:2px solid var(--portfolio-action-blue); outline-offset:-2px; }
+.miniControl:disabled { color:#526174; cursor:default; }
+.previewMotionText .motionWord { display:block; color:#111827; }
+.previewMotionText .motionAccent { color:var(--portfolio-brand); }
+.dotPreview[data-density="sparse"]::before { background-size:25px 25px; }
+.dotPreview[data-density="dense"]::before { background-size:12px 12px; }
+@media (prefers-reduced-motion:no-preference) {
+ .previewMotionText[data-replaying="true"] .motionWord { animation:mini-text-reveal 420ms cubic-bezier(.22,1,.36,1) both; }
+ .previewMotionText[data-replaying="true"] .motionWord:nth-child(2) { animation-delay:115ms; }
+ .motionTimeline[data-replaying="true"] span { animation:mini-timeline-reveal 320ms ease-out both; transform-origin:left; }
+ .motionTimeline[data-replaying="true"] span:nth-child(2) { animation-delay:75ms; }
+ .motionTimeline[data-replaying="true"] span:nth-child(3) { animation-delay:150ms; }
+ .motionTimeline[data-replaying="true"] span:nth-child(4) { animation-delay:225ms; }
+}
+@keyframes mini-text-reveal { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes mini-timeline-reveal { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media (prefers-reduced-motion:reduce) { .interactiveCard,.miniControl { transition:none; } }
+@media (forced-colors:active) {
+ .interactiveCard,.miniControl { border-color:CanvasText; }
+ .miniControl[aria-pressed="true"] { border-color:Highlight; }
+}

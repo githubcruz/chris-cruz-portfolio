@@ -1210,7 +1210,7 @@ main.portfolio-light:has(> nav.portfolio-sidebar) > :is(#experience-section,#wor
 }
 
 /* Modern Product Designer: put the headline, work and proof strip in one scan. */
-.portfolio-light.portfolio-home .portfolio-home-hero { min-height:0; padding-block:clamp(2.5rem,5vw,5rem) clamp(2rem,3vw,2.75rem); }
+.portfolio-light.portfolio-home .portfolio-home-hero { min-height:0; padding-block:clamp(2.5rem,5vw,5rem) clamp(1.5rem,2.2vw,2rem); }
 .portfolio-light.portfolio-home .portfolio-home-hero-grid { gap:clamp(1.5rem,3vw,2.75rem); }
 .portfolio-hero-showcase {
   padding:clamp(.75rem,1.4vw,1.25rem);

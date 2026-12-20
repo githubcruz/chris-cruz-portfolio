@@ -9,7 +9,7 @@
 .card {
   position:relative; min-width:0;
   display:grid; grid-template-columns:minmax(0,1fr); align-items:start;
-  gap:clamp(1rem,2.35vw,2rem); padding:clamp(.75rem,1.6vw,1.5rem);
+  gap:.8rem clamp(1rem,2.2vw,1.75rem); padding:clamp(.75rem,1.6vw,1.5rem);
   border:1px solid #e2e8f0; border-radius:16px; background:#fff;
   transition:border-color 120ms ease;
 }
@@ -21,7 +21,7 @@
 .card:has(.projectLink:is(:hover,:focus-visible)) { border-color:#b8d5fa; }
 .projectLink:is(:hover,:focus-visible) { color:inherit; }
 .mediaColumn { min-width:0; }
-.mediaControls { display:flex; justify-content:flex-end; padding-top:.25rem; }
+.mediaControls { display:flex; justify-content:flex-end; padding:0; }
 .media {
   position:relative; isolation:isolate; background:#fff; aspect-ratio:8/5;
   overflow:hidden; border:1px solid #e2e8f0; border-radius:12px;
@@ -29,7 +29,7 @@
 .media img,.cardVideo { object-fit:contain; }
 .cardVideo { position:absolute; inset:0; width:100%; height:100%; background:#fff; z-index:1; pointer-events:none; }
 .cardVideo[data-failed="true"] { display:none; }
-.copy { display:grid; min-width:0; align-content:center; gap:.875rem; }
+.copy { display:grid; min-width:0; align-content:center; gap:.75rem; }
 .titleRow { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem .75rem; }
 .title { display:flex; align-items:center; gap:.7rem; font-family:var(--font-display),var(--font-geist-sans),sans-serif; font-size:clamp(1.5rem,2.7vw,2rem); line-height:1.15; font-weight:650; letter-spacing:-.04em; color:#111827; }
 .title > span { min-width:0; overflow-wrap:anywhere; transition:color 120ms ease; }
@@ -41,16 +41,16 @@
 .metaLogo { width:2.3rem; height:auto; aspect-ratio:1505/1000; object-fit:contain; }
 .instagramLogo { width:1.65rem; height:auto; aspect-ratio:1; object-fit:contain; }
 .status { color:#34465a; background:#f1f5f9; border:1px solid #e2e8f0; font-size:.75rem; line-height:1.35; font-weight:550; padding:.28rem .55rem; border-radius:6px; }
-.meta,.proof { display:grid; gap:.75rem; margin:0; }
+.summary { container-type:inline-size; display:grid; gap:.75rem; padding:clamp(.75rem,1.25vw,1rem); background:#f8fafc; border-radius:12px; }
+.meta,.proof { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem 1rem; margin:0; }
 .meta { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem 1rem; }
 .meta > div,.proof > div { min-width:0; }
 .meta dt,.proof dt { color:#475569; font-size:.75rem; font-weight:650; line-height:1.5; }
 .meta dd,.proof dd { margin:.25rem 0 0; color:#34465a; font-size:.875rem; line-height:1.5; overflow-wrap:anywhere; }
 .meta dd { font-weight:500; }
 .description { margin:0; max-width:60ch; color:#34465a; font-size:1rem; line-height:1.6; }
-.proof { border-top:1px solid #e2e8f0; padding-top:.9rem; }
-.proof > div { display:grid; grid-template-columns:minmax(6rem,.32fr) minmax(0,1fr); align-items:start; gap:.65rem; }
-.proof dd { margin:0; }
+.proof { border-top:1px solid #e2e8f0; padding-top:.75rem; }
+@container (max-width: 335px) { .proof { grid-template-columns:1fr; } }
 .proof dt { color:#475569; }
 .textLink,.action {
   display:inline-flex; align-items:center; width:fit-content; min-height:44px;
@@ -68,7 +68,7 @@
 .previewAction {
   position:relative; z-index:2;
   display:inline-flex; align-items:center; gap:.35rem; min-height:44px;
-  padding:.4rem .55rem; border:1px solid transparent; border-radius:8px; background:#fff;
+  padding:.25rem .45rem; border:1px solid transparent; border-radius:8px; background:#fff;
   color:var(--portfolio-action-blue); font-size:.8125rem; font-weight:600; cursor:pointer;
 }
 .previewAction:hover { border-color:var(--portfolio-action-blue); background:#f0f6ff; }
@@ -93,7 +93,7 @@
   .header { gap:.75rem; padding-bottom:1rem; }
   .copy { gap:.75rem; padding:.25rem .15rem 0; }
   .title { font-size:clamp(1.35rem,6vw,1.65rem); }
-  .proof > div { grid-template-columns:1fr; gap:.15rem; }
+  .proof { grid-template-columns:1fr; }
   .meta dt,.proof dt { font-size:.8125rem; }
   .meta dd,.proof dd { font-size:.875rem; }
   .action { min-height:44px; }

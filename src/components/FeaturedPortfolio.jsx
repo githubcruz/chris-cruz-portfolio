@@ -124,15 +124,17 @@ export default function FeaturedPortfolio({indexPage=false}) {
                     <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>
                     {project.status && <span className={styles.status}>{project.status}</span>}
                   </div>
-                  <dl className={styles.meta} aria-label="Project details">
-                    <div><dt>Role</dt><dd>{project.role}</dd></div>
-                    <div><dt>Scope</dt><dd>{project.type}</dd></div>
-                  </dl>
                   <p className={styles.description}>{project.description}</p>
-                  <dl className={styles.proof} aria-label="Contribution and outcome">
-                    <div><dt>My contribution</dt><dd>{project.contribution}</dd></div>
-                    <div><dt>Project result</dt><dd>{project.outcome}</dd></div>
-                  </dl>
+                  <div className={styles.summary}>
+                    <dl className={styles.meta} aria-label="Project details">
+                      <div><dt>Role</dt><dd>{project.role}</dd></div>
+                      <div><dt>Scope</dt><dd>{project.type}</dd></div>
+                    </dl>
+                    <dl className={styles.proof} aria-label="Contribution and outcome">
+                      <div><dt>My contribution</dt><dd>{project.contribution}</dd></div>
+                      <div><dt>Project result</dt><dd>{project.outcome}</dd></div>
+                    </dl>
+                  </div>
                   <div className={styles.action} aria-hidden="true"><span className={styles.actionLabel}>View case study <Arrow/></span></div>
                 </div>
               </Link>
