@@ -8,7 +8,8 @@ import OverscrollReveal from "@/components/OverscrollReveal";
 import PortfolioImageLightbox from "@/components/PortfolioImageLightbox";
 
 const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-geist-sans", display: "swap" });
-const spaceGrotesk = localFont({ src: "../components/hero-fonts/SpaceGrotesk-Variable.woff2", weight: "300 700", variable: "--font-space-heading", display: "swap" });
+// Google Sans Flex Latin weight-variable subset, Fontsource v5.3.5 (OFL-1.1).
+const displayFont = localFont({ src: "../components/hero-fonts/GoogleSansFlex-Latin-Variable.woff2", weight: "1 1000", variable: "--font-display", display: "swap" });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
 const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora-wordmark", display: "swap" });
 const title = "Chris Cruz — Senior Product & Visual Designer";
@@ -43,5 +44,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
- return <html lang="en" className={`${geist.variable} ${spaceGrotesk.variable} ${playfair.variable} ${sora.variable}`}><body>{children}<PortfolioImageLightbox/><PortfolioPageTransition/><SectionIndicator/><OverscrollReveal/><Analytics/></body></html>;
+ return <html lang="en" className={`${geist.variable} ${displayFont.variable} ${playfair.variable} ${sora.variable}`}><body>{children}<PortfolioImageLightbox/><PortfolioPageTransition/><SectionIndicator/><OverscrollReveal/><Analytics/></body></html>;
 }
