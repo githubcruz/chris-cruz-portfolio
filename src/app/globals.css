@@ -46,7 +46,6 @@ html:has(main.portfolio-light) {
   html:has(main.portfolio-light), body:has(main.portfolio-light) {
     background: #fff;
   }
-  .portfolio-light .portfolio-home-hero { background-color: #fff; }
 }
 
 /* A quiet scrollbar still shows readers where they are on long case studies. */
@@ -943,23 +942,18 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-time-row { flex-direction:column; gap:2px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-status { padding:0; }
 }
-/* Low-contrast moving blue digit field, visible only during edge reveal. */
-@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
- .portfolio-edge-digits { position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:3px; color:#0072ff; opacity:.17; font:9px/10px ui-monospace,SFMono-Regular,monospace; white-space:nowrap; mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
- .portfolio-edge-digit-row { display:flex; gap:18px; width:max-content; }
- .portfolio-edge-digit-row:nth-child(even) { margin-left:-36px; }
- .portfolio-edge-reveal[data-active] .portfolio-edge-digit-row { animation:portfolio-edge-digit-drift 3.6s linear infinite alternate; animation-delay:var(--digit-delay); }
- .portfolio-edge-reveal[data-active] .portfolio-edge-digit-row:nth-child(even) { animation-direction:alternate-reverse; }
- .portfolio-edge-reveal[data-active] .portfolio-edge-digit-row span { animation:portfolio-edge-digit-shimmer 1.7s ease-in-out infinite alternate; animation-delay:var(--group-delay); }
- @keyframes portfolio-edge-digit-drift { from { transform:translateX(-90px); } to { transform:translateX(0); } }
- @keyframes portfolio-edge-digit-shimmer { 0%,100% {opacity:.52} 30%,65% {opacity:1} 48% {opacity:.72} }
+/* A repeating CSS dot grid reaches the entire content edge at every width.
+   The vertical mask blends it back into the page; no canvas or animation loop. */
+.portfolio-edge-dots {
+ position:absolute; inset:0;
+ background-image:radial-gradient(circle, rgb(0 114 255 / .42) 1px, transparent 1.5px);
+ background-size:24px 24px;
+ opacity:0;
+ transition:opacity .28s ease;
 }
-
-/* Let the binary field dissolve into the white page at either edge. */
-@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
- .portfolio-edge-top .portfolio-edge-digits { mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,#000 0%,#000 28%,transparent 100%); mask-composite:intersect; }
- .portfolio-edge-bottom .portfolio-edge-digits { mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(to top,#000 0%,#000 28%,transparent 100%); mask-composite:intersect; }
-}
+.portfolio-edge-reveal[data-active] .portfolio-edge-dots { opacity:1; }
+.portfolio-edge-top .portfolio-edge-dots { mask-image:linear-gradient(to bottom,#000 0%,#000 22%,transparent 100%); }
+.portfolio-edge-bottom .portfolio-edge-dots { mask-image:linear-gradient(to top,#000 0%,#000 22%,transparent 100%); }
 
 /* Adaptive navigation: stable desktop content, a scroll-aware mobile dock. */
 @media (min-width:1024px) {
@@ -1128,24 +1122,33 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-light.portfolio-home .portfolio-home-intro{font-size:1.125rem}
 }
 
-/* A static, decorative dot field fades away before the experience metrics.
-   No image request, animation, or change to the hero's layout or hit targets. */
-.portfolio-light.portfolio-home .portfolio-home-hero::before {
- content: "";
- position: absolute;
- inset: 0;
- z-index: 0;
- pointer-events: none;
- background-image: radial-gradient(circle, rgb(71 85 105 / .19) .75px, transparent 1.2px);
- background-size: 24px 24px;
- -webkit-mask-image: radial-gradient(ellipse at 68% 28%, #000 0%, rgb(0 0 0 / .7) 32%, transparent 76%);
- mask-image: radial-gradient(ellipse at 68% 28%, #000 0%, rgb(0 0 0 / .7) 32%, transparent 76%);
+/* One continuous, static canvas on public portfolio pages. The content box
+   excludes the reserved sidebar gutter. White gradients soften the grid
+   through reading areas; opaque cards, media and case-study panels stay clean. */
+main.portfolio-light:has(> nav.portfolio-sidebar) {
+ background-color:#fff;
+ background-image:
+  linear-gradient(90deg,rgb(255 255 255 / .60),rgb(255 255 255 / .80) 32%,rgb(255 255 255 / .55) 60%,transparent 100%),
+  repeating-linear-gradient(180deg,transparent 0px,rgb(255 255 255 / .18) 280px,rgb(255 255 255 / .58) 700px,transparent 1200px),
+  radial-gradient(circle,rgb(71 85 105 / .19) .75px,transparent 1.2px),linear-gradient(#fff,#fff);
+ background-size:100% 100%,100% 100%,24px 24px,100% 100%;
+ background-origin:content-box,content-box,content-box,border-box;
+ background-clip:content-box,content-box,content-box,border-box;
 }
-@media (max-width: 639px) {
- .portfolio-light.portfolio-home .portfolio-home-hero::before {
-  background-size: 20px 20px;
-  opacity: .72;
+main.portfolio-light:has(> nav.portfolio-sidebar) > :is(#experience-section,#work-section,#creative-highlights-section,#capabilities-section,#contact-section,#about-section) {
+ background-color:transparent;
+}
+@media (max-width:639px) {
+ main.portfolio-light:has(> nav.portfolio-sidebar) {
+  background-image:
+   linear-gradient(90deg,rgb(255 255 255 / .35),rgb(255 255 255 / .82) 24%,rgb(255 255 255 / .82) 76%,rgb(255 255 255 / .35)),
+   repeating-linear-gradient(180deg,transparent 0px,rgb(255 255 255 / .55) 600px,transparent 1200px),
+   radial-gradient(circle,rgb(71 85 105 / .15) .75px,transparent 1.2px),linear-gradient(#fff,#fff);
+  background-size:100% 100%,100% 100%,20px 20px,100% 100%;
  }
+}
+@media print {
+ main.portfolio-light:has(> nav.portfolio-sidebar) { background-image:none; }
 }
 
 /* Shared portfolio CTAs. Case-study content, gallery controls and admin
@@ -1201,7 +1204,7 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-light .portfolio-action { transition: none !important; }
 }
 @media (forced-colors: active) {
- .portfolio-light.portfolio-home .portfolio-home-hero::before { display: none; }
+ main.portfolio-light:has(> nav.portfolio-sidebar) { background-image:none; }
  .portfolio-light .portfolio-action { border-color: ButtonText; }
  .portfolio-light .portfolio-action:focus-visible { outline-color: Highlight; }
 }

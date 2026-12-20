@@ -11,16 +11,6 @@
   padding-bottom: clamp(2.25rem,5vw,4rem);
   border-bottom: 1px solid var(--portfolio-border);
 }
-.header::before {
-  content: "";
-  z-index: -1;
-  pointer-events: none;
-  position: absolute;
-  inset: -2.5rem -0.5rem 0;
-  background-image: radial-gradient(circle, rgb(71 85 105 / .19) .75px, transparent 1.2px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse at 72% 25%,#000,transparent 76%);
-}
 .eyebrow {
   margin-bottom: 1rem;
   font-size: .875rem;
@@ -316,6 +306,29 @@
 @media (min-width: 1280px) { .galleryGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .cardLink,.cardTitle svg,.filters button,.controlChoices button { transition: none; transform: none !important; } }
 @media (forced-colors: active) {
-  .header::before,.dotPreview::before,.dotPattern { display: none; }
+  .dotPreview::before,.dotPattern,.binaryField { display: none; }
   .filters button[aria-pressed="true"],.controlChoices button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
 }
+
+
+/* The former portfolio overscroll binary artwork, now an opt-in Lab study. */
+.binaryStage { background:linear-gradient(160deg,#fff,#edf5ff); isolation:isolate; }
+.binaryField {
+ position:absolute; inset:0; overflow:hidden; display:flex;
+ flex-direction:column; justify-content:center; gap:5px;
+ color:#0072ff; font:11px/15px ui-monospace,SFMono-Regular,monospace;
+ opacity:var(--binary-opacity,.38); pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+}
+.binaryRow { display:flex; width:max-content; gap:18px; white-space:nowrap; }
+.binaryRow:nth-child(even) { margin-left:-36px; }
+@media (prefers-reduced-motion:no-preference) {
+ .binaryField[data-playing="true"] .binaryRow { animation:binaryDrift 3.6s linear infinite alternate; animation-delay:var(--digit-delay); }
+ .binaryField[data-playing="true"] .binaryRow:nth-child(even) { animation-direction:alternate-reverse; }
+ .binaryField[data-playing="true"] .binaryRow span { animation:binaryShimmer 1.7s ease-in-out infinite alternate; animation-delay:var(--group-delay); }
+}
+@keyframes binaryDrift { from {transform:translateX(-90px)} to {transform:translateX(0)} }
+@keyframes binaryShimmer { 0%,100% {opacity:.52} 30%,65% {opacity:1} 48% {opacity:.72} }
+.binaryPreview { position:relative; height:100%; background:linear-gradient(160deg,#fff,#edf5ff); }
+.binaryTitle { position:relative; z-index:1; background:rgb(255 255 255 / .94); color:#005fcc; padding:.55rem .9rem; border-radius:12px; font-family:var(--font-display),sans-serif; font-weight:650; font-size:clamp(1.15rem,3vw,1.8rem); }
+@media (forced-colors:active) { .binaryField {display:none;} }

@@ -7,8 +7,8 @@ const browser = await chromium.launch({
   headless: true,
   ...(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {}),
 });
-// The three shipped demo routes are permanent regression cases.
-const slugs = ["type-in-motion","dot-field","responsive-patterns"];
+// The four shipped demo routes are permanent regression cases.
+const slugs = ["type-in-motion","dot-field","responsive-patterns","binary-signal"];
 const routes = ["/lab", ...slugs.map(slug => "/lab/" + slug)];
 const sizes = [[320,800],[390,844],[768,1024],[1024,768],[1440,900]];
 const family = value => value.split(",")[0].trim().replace(/^['"]|['"]$/g,"");
@@ -101,9 +101,24 @@ try {
   await page.getByRole("button",{name:"Wide",exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('[data-testid="responsive-preview"]').getBoundingClientRect().width>360);
   assert.equal(await page.getByTestId("responsive-card").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length),2);
+  await page.locator('nav[aria-label="More experiments"] a[href="/lab/binary-signal"]').click();
+  await page.waitForURL("**/lab/binary-signal");
+  await page.getByRole("button",{name:"Play motion"}).click();
+  const binary=page.getByTestId("binary-field");
+  assert.equal(await binary.getAttribute("data-playing"),"true");
+  assert.equal(await binary.locator("div").first().evaluate(el=>getComputedStyle(el).animationName),"none");
+  await page.emulateMedia({reducedMotion:"no-preference",forcedColors:"none"});
+  assert.notEqual(await binary.locator("div").first().evaluate(el=>getComputedStyle(el).animationName),"none");
+  await page.getByLabel("Intensity").focus();
+  await page.getByLabel("Intensity").press("End");
+  assert.equal(await page.getByLabel("Intensity").inputValue(),"60");
+  await page.getByRole("button",{name:"Reset"}).click();
+  assert.equal(await binary.getAttribute("data-playing"),"false");
+  await page.emulateMedia({forcedColors:"active",reducedMotion:"reduce"});
+  assert.equal(await binary.evaluate(el=>getComputedStyle(el).display),"none");
   const missing=await page.goto(new URL("/lab/not-an-experiment",base).href);
   assert.equal(missing.status(),404);
-  console.log("PASS gallery filters, motion replay, dot controls, forced colors, width presets and unknown route");
+  console.log("PASS gallery filters, motion replay, dot controls, forced colors, width presets, binary controls and unknown route");
   await context.close();
 } finally {
   await browser.close();

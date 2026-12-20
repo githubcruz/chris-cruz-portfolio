@@ -41,15 +41,14 @@ try {
           return {height:rect.height,left:rect.left,right:rect.right,radius:style.borderRadius, color:style.color,
             primary:el.classList.contains("portfolio-action--primary"),background:style.backgroundColor};
         });
-        const hero = document.querySelector(".portfolio-home-hero");
-        const decoration = hero && getComputedStyle(hero,"::before");
+        const decoration = getComputedStyle(document.querySelector("main.portfolio-light"));
         return {
           overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
           typography:{display,reading,displayLoaded,heading:fontOf("main h1"),nav:fontOf("nav.portfolio-sidebar"),body:fontOf("body"),
             heroBody:fontOf(".portfolio-home-intro"),metric:fontOf("#experience-section dd"),heroButton:fontOf(".portfolio-hero-primary")},
           nav:{left:navRect.left,right:navRect.right,top:navRect.top,bottom:navRect.bottom,radius:getComputedStyle(nav).borderRadius},
           current:nav.querySelectorAll('[aria-current="page"]').length,
-          actions, dot:decoration && {image:decoration.backgroundImage,mask:decoration.maskImage,pointer:decoration.pointerEvents},
+          actions, dot:{image:decoration.backgroundImage,clip:decoration.backgroundClip,origin:decoration.backgroundOrigin},
         };
       });
       assert.ok(result.overflow<=2, width+" "+path+" overflow");
@@ -71,16 +70,16 @@ try {
         assert.equal(a.radius,"999px");
         if (a.primary) {assert.equal(a.color,"rgb(255, 255, 255)");assert.equal(a.background,"rgb(0, 95, 204)");}
       }
+      assert.match(result.dot.image,/radial-gradient/);
+      assert.match(result.dot.clip,/content-box/);
+      assert.match(result.dot.origin,/content-box/);
       if (path==="/") {
-        assert.match(result.dot.image,/radial-gradient/);
-        assert.match(result.dot.mask,/radial-gradient/);
-        assert.equal(result.dot.pointer,"none");
         await page.keyboard.press("Tab");
         assert.equal(await page.evaluate(()=>document.activeElement.classList.contains("portfolio-skip-link")),true);
         const heroAction=page.locator(".portfolio-hero-primary");
         await heroAction.focus();
         assert.equal(await heroAction.evaluate(el=>getComputedStyle(el).outlineStyle),"solid");
-      } else assert.equal(result.dot,null);
+      }
       console.log("PASS",width,path);
     }
     await context.close();
@@ -102,9 +101,34 @@ try {
   const work=page.locator(".portfolio-hero-primary");
   await work.hover();
   await page.waitForFunction(()=>getComputedStyle(document.querySelector(".portfolio-hero-primary")).backgroundColor==="rgb(0, 84, 199)");
+  // Check both edges across wide viewports, including the former truncated right edge.
+  for (const width of [1440, 2560]) {
+    await page.setViewportSize({width,height:900});
+    for (const [edge,delta] of [["top",-120],["bottom",120]]) {
+      await page.evaluate(edge=>window.scrollTo(0,edge==="top"?0:document.documentElement.scrollHeight),edge);
+      await page.waitForFunction(edge=>edge==="top"?window.scrollY<=2:window.scrollY>=document.documentElement.scrollHeight-innerHeight-2,edge);
+      await page.mouse.move(width-100,450);
+      await page.mouse.wheel(0,delta);
+      const overlay=page.locator(".portfolio-edge-"+edge);
+      await page.waitForFunction(edge=>document.querySelector(".portfolio-edge-"+edge).dataset.active==="true",edge);
+      const result=await overlay.evaluate(el=>{
+        const dot=el.querySelector(".portfolio-edge-dots");
+        const rect=el.getBoundingClientRect(), field=dot.getBoundingClientRect(),main=document.querySelector("main");
+        return {left:rect.left,right:rect.right,fieldRight:field.right,fieldLeft:field.left,pointer:getComputedStyle(el).pointerEvents,pattern:getComputedStyle(dot).backgroundImage,gutter:parseFloat(getComputedStyle(main).paddingLeft)};
+      });
+      assert.equal(result.left,result.gutter);
+      assert.ok(result.right>=width-20);
+      assert.equal(result.fieldRight,result.right);
+      assert.equal(result.fieldLeft,result.left);
+      assert.equal(result.pointer,"none");
+      assert.match(result.pattern,/radial-gradient/);
+      await page.waitForFunction(edge=>!document.querySelector(".portfolio-edge-"+edge).hasAttribute("data-active"),edge);
+    }
+  }
   await page.emulateMedia({forcedColors:"active",reducedMotion:"reduce"});
-  assert.equal(await page.locator(".portfolio-home-hero").evaluate(el=>getComputedStyle(el,"::before").display),"none");
-  console.log("PASS desktop collapse, hover expansion, CTA hover, forced colors");
+  assert.equal(await page.locator("main.portfolio-light").evaluate(el=>getComputedStyle(el).backgroundImage),"none");
+  assert.equal(await page.locator(".portfolio-edge-top").evaluate(el=>getComputedStyle(el).display),"none");
+  console.log("PASS desktop collapse, hover expansion, CTA hover, full-width edge reveal, forced colors");
   await context.close();
 } finally {
   await browser.close();
