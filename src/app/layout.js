@@ -10,8 +10,8 @@ const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", 
 const spaceGrotesk = localFont({ src: "../components/hero-fonts/SpaceGrotesk-Variable.woff2", weight: "300 700", variable: "--font-space-heading", display: "swap" });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
 const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora-wordmark", display: "swap" });
-const title = "Chris Cruz — Senior Visual & Product Designer";
-const description = "Selected work by Chris Cruz, a Bay Area senior visual and product designer focused on web experiences, design systems, UI, and motion.";
+const title = "Chris Cruz — Senior Product & Visual Designer";
+const description = "Selected work by Chris Cruz, a Bay Area senior product and visual designer focused on web experiences, design systems, UI, and motion.";
 
 export const viewport = { themeColor: "#FFFFFF" };
 export const metadata = {

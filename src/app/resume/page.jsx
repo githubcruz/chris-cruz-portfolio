@@ -15,7 +15,7 @@ const experience = [
   location: "Menlo Park, California",
   bullets: [
    "Designed and developed 60+ digital learning courses for global audiences and small businesses across Meta’s product ecosystem.",
-   "Led visual design for a 16-course Meta Blueprint redesign, creating reusable Figma components, templates and responsive design patterns.",
+   "Contributed visual design to a 16-course Meta Blueprint redesign, creating reusable Figma components, templates and responsive design patterns.",
    "Supported the Facebook Blueprint to Meta Blueprint rebrand through consistent visual standards and scalable design systems.",
    "Designed and published landing pages, web and mobile learning interfaces, prototypes, interaction flows, illustrations, icons and instructional assets across hundreds of content updates.",
    "Evaluated usability, visual hierarchy, responsive layouts and brand consistency; implemented responsive experiences using HTML/CSS, CMS and LMS platforms.",
@@ -36,7 +36,7 @@ const projects = [
   name: "BART Fare Gates",
   type: "Collaborative academic UX research · 2019",
   href: "/projects/bart-fare-gates",
-  detail: "Conducted team research, surveys, affinity mapping and physical prototype testing to explore fare-gate security and passenger experience. No verified direct attribution connects the academic proposal to BART’s later deployment.",
+  detail: "Conducted team research, surveys, affinity mapping and physical prototype testing to explore fare-gate security and passenger experience. BART used our team’s research data to inform fare-gate decisions, according to my firsthand account; I do not claim that the team’s prototype was deployed.",
  },
  {
   name: "Raíces Real Estate",
@@ -70,7 +70,7 @@ export default function ResumePage() {
   <main className="portfolio-cursor portfolio-light resume-page min-h-screen bg-white text-[#17232f]">
    <Cursor light/>
    <Navbar/>
-   <div className="resume-content mx-auto max-w-[900px] px-6 pb-24 pt-10 sm:px-7 md:px-12 lg:pt-40">
+   <div id="portfolio-content-start" tabIndex={-1} className="resume-content mx-auto max-w-[900px] px-6 pb-24 pt-10 sm:px-7 md:px-12 lg:pt-40">
     <Link href="/" className="resume-link text-xs font-bold uppercase tracking-[.16em] text-[#0072FF]">← Portfolio</Link>
     <header className="mt-6 lg:mt-12 border-b border-[#E1E7EC] pb-8">
      <h1 className="portfolio-page-title font-bold tracking-[-.07em]">Chris Cruz<span className="text-[#0072FF]">.</span></h1>

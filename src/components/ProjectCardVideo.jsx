@@ -51,6 +51,8 @@ export default function ProjectCardVideo({ src, poster, mobilePoster, className 
       } else if (!visible || pausedRef.current || localPause || (motion.matches && !manualMotion) || blocked) return;
       const token = ++attempt;
       video.muted = true;
+      // Do not request video bytes until playback is needed. The static cover remains visible.
+      if (video.getAttribute("src") !== src) video.src = src;
       video.preload = "auto";
       video.autoplay = !motion.matches && !pausedRef.current;
       video.play().catch(error => {
@@ -100,7 +102,7 @@ export default function ProjectCardVideo({ src, poster, mobilePoster, className 
 
   useEffect(() => { syncRef.current?.(); }, [paused]);
 
-  return <video ref={ref} src={src} poster={resolvedPoster || poster} muted loop playsInline preload="metadata"
+  return <video ref={ref} poster={resolvedPoster || poster} muted loop playsInline preload="none"
     data-poster-pending={mobilePoster && !resolvedPoster ? "true" : undefined}
     aria-hidden="true" tabIndex={-1} className={className}
     data-failed={failed ? "true" : "false"}

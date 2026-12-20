@@ -82,7 +82,7 @@ function SystemArtworkFigure({file,label,alt,caption}) {
 }
 
 export default function BlueprintCaseStudy() {
- return <article className={styles.case}>
+ return <article id="portfolio-content-start" tabIndex={-1} className={styles.case}>
   <Link href="/projects" className={styles.backPill}><span className={styles.backArrow} aria-hidden="true">←</span><span>All case studies</span></Link>
   <header className={styles.header}>
    <p className={`${styles.kicker} ${styles.heroKicker}`}>Meta / Published work</p>

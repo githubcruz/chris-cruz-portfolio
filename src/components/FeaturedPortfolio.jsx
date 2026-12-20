@@ -92,7 +92,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
   const Heading=indexPage ? "h1" : "h2";
   return (
     <ProjectMotionProvider>
-    <section id="work-section" className={`${styles.section}${indexPage ? "" : " "+styles.homeSection}`} aria-labelledby="selected-work-heading">
+    <section id="work-section" tabIndex={indexPage ? -1 : undefined} className={`${styles.section}${indexPage ? "" : " "+styles.homeSection}`} aria-labelledby="selected-work-heading">
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>

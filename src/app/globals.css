@@ -884,10 +884,14 @@ html::-webkit-scrollbar-track { background: transparent; }
  nav.portfolio-sidebar { display: none !important; }
 }
 
-/* Native scroll remains enabled; replace its visible desktop thumb only with an active section rail. */
+/* Preserve the native scrollbar alongside the optional section rail. */
 @media (min-width:1024px) and (pointer:fine) and (forced-colors:none) {
- html[data-section-rail="true"] { scrollbar-width:none; }
- html[data-section-rail="true"]::-webkit-scrollbar { display:none; }
+ html[data-section-rail="true"] { scrollbar-width:auto; }
+}
+
+/* Keep keyboard focus and anchored content clear of the mobile bottom navigation. */
+@media (max-width:1023px) {
+ html { scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom,0px)); }
 }
 
 

@@ -113,9 +113,19 @@ export default function Navbar() {
  function handlePointerEnter(event) {
   if (event.pointerType === "mouse" && window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)").matches) setHovered(true);
  }
+ const skipTarget = pathname === "/projects" ? "work-section" : pathname === "/about" ? "about-section" : pathname === "/contact" ? "contact-section" : pathname === "/resume" || pathname === "/creative" || /^\/(projects|creative)\/[^/]+\/?$/.test(pathname) ? "portfolio-content-start" : null;
  const Brand = pathname === "/" ? "span" : Link;
  const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href + "/")) || (href === "/projects" && pathname.startsWith("/project/"));
  return (
+  <>
+  {skipTarget && <a href={"#" + skipTarget} className="portfolio-skip-link" onClick={event=>{
+    const target = document.getElementById(skipTarget);
+    if (target) {
+     event.preventDefault();
+     target.focus({preventScroll:true});
+     target.scrollIntoView({block:"start",behavior:"instant"});
+    }
+   }}>Skip to content</a>}
   <nav aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed} data-dock-hidden={dockHidden}
    onPointerEnter={handlePointerEnter} onPointerLeave={()=>setHovered(false)}
    onFocusCapture={event=>{ if (event.target.matches(":focus-visible")) setKeyboardFocus(true); }}
@@ -143,5 +153,6 @@ export default function Navbar() {
    </div>
    {/^\/(?:projects|creative)\/[^/]+\/?$/.test(pathname) && <ReadingProgress key={pathname}/>}
   </nav>
+  </>
  );
 }
