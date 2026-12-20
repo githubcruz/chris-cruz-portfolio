@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LuArrowRight } from "react-icons/lu";
 
 const projects = [
   {
@@ -43,7 +44,7 @@ export default function CreativeHighlights() {
                 <p className="mb-2 text-xs font-bold uppercase tracking-[.08em] text-[#64748B]">{project.type}</p>
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-[clamp(1.375rem,2.35vw,2rem)] font-semibold leading-[1.17] tracking-[-.04em] text-[#17212B]">{project.title}</h3>
-                  <span className="text-xl font-medium text-[#0072FF] transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" aria-hidden="true">↗</span>
+                  <LuArrowRight size={22} className="mt-0.5 shrink-0 text-[var(--portfolio-action-blue)] transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"/>
                 </div>
                 <p className="mt-2 max-w-[50ch] text-base leading-[1.65] text-[#465568]">{project.copy}</p>
               </div>
@@ -51,7 +52,7 @@ export default function CreativeHighlights() {
           ))}
         </div>
         <div className="mt-7">
-          <Link href="/creative" className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0072FF]">Explore all creative work ↗</Link>
+          <Link href="/creative" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--portfolio-action-blue)] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0072FF]">Explore all creative work <LuArrowRight aria-hidden="true" size={17}/></Link>
         </div>
       </div>
     </section>

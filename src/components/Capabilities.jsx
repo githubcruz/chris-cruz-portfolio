@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LuArrowRight } from "react-icons/lu";
 import CapabilityIcon from "./CapabilityIcon";
 import MotionHeadline from "./MotionHeadline";
 import styles from "./Capabilities.module.css";
@@ -21,7 +22,7 @@ export default function Capabilities() {
             </h2>
             <p className={styles.intro}>Combining design thinking, scalable systems and hands-on execution to turn ideas into digital experiences.</p>
           </div>
-          <Link href="/about" className={styles.link}>More about me <span aria-hidden="true">↗</span></Link>
+          <Link href="/about" className={styles.link}>More about me <LuArrowRight aria-hidden="true" size={17}/></Link>
         </header>
         <ul className={styles.grid}>
           {capabilities.map(({kind, title, description}) => (

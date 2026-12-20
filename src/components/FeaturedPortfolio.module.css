@@ -57,10 +57,10 @@
   color:var(--portfolio-action-blue); font-size:.875rem; font-weight:650;
 }
 .textLink:hover { text-decoration:underline; text-underline-offset:4px; }
-.action { margin-top:-.1rem; }
-.arrow { display:inline-block; margin-left:.22rem; vertical-align:-.1em; }
-.actionLabel { display:inline-flex; align-items:center; gap:.2rem; }
-.projectLink:is(:hover,:focus-visible) .actionLabel { text-decoration:underline; text-underline-offset:4px; }
+.action { margin-top:-.1rem; padding:.625rem 1rem; border:1px solid transparent; border-radius:999px; background:#EDF0FF; transition:background-color 180ms ease,color 180ms ease; }
+.arrow { display:inline-block; flex-shrink:0; margin-left:.22rem; vertical-align:-.1em; }
+.actionLabel { display:inline-flex; align-items:center; gap:.25rem; }
+.projectLink:is(:hover,:focus-visible) .action { background:var(--portfolio-action-blue); color:#fff; }
 .more { display:flex; justify-content:flex-end; margin-top:2rem; border-top:1px solid #e2e8f0; padding-top:1rem; }
 .motionToggle { display:inline-flex; min-height:44px; align-items:center; gap:.4rem; padding:.4rem .15rem; color:#465568; font-size:.8125rem; font-weight:550; background:none; border:0; cursor:pointer; border-radius:4px; }
 .motionToggle:hover { color:var(--portfolio-action-blue); }
@@ -102,9 +102,10 @@
   .meta { grid-template-columns:1fr; gap:.6rem; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .card,.title > span { transition:none; }
+  .card,.title > span,.action { transition:none; }
   .motionToggle { display:none; }
 }
 @media (forced-colors:active) {
-  .card,.media,.status,.previewAction { border-color:CanvasText; }
+  .card,.media,.status,.previewAction,.action { border-color:CanvasText; }
+  .projectLink:is(:hover,:focus-visible) .action { border-color:Highlight; color:Highlight; }
 }

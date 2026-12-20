@@ -5,6 +5,7 @@ import ProjectCardVideo from "./ProjectCardVideo";
 import { ProjectMotionProvider, ProjectMotionToggle, ProjectPreviewAction } from "./ProjectMotionControls";
 import Link from "next/link";
 import { SiMeta, SiInstagram } from "react-icons/si";
+import { LuArrowRight } from "react-icons/lu";
 import styles from "./FeaturedPortfolio.module.css";
 import MotionHeadline from "@/components/MotionHeadline";
 import ProjectReveal from "./ProjectReveal";
@@ -13,11 +14,11 @@ const projects = [
   {
     name: "Meta Blueprint",
     brand: "meta",
-    role: "Creative designer",
-    type: "Visual design · Design systems",
+    role: "Creative Designer",
+    type: "Product & visual systems design",
     status: "Published work",
     description: "Turning complex advertising workflows into clear, scalable learning experiences.",
-    contribution: "Reusable Figma components, responsive HTML/CSS and Evolve lessons, and localized visuals.",
+    contribution: "Designed reusable Figma component systems, built responsive HTML/CSS and Evolve lessons, and created visual frameworks for global localization.",
     outcome: "60+ courses created across my Meta Blueprint work; reusable patterns supported production at scale.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-gallery.webp?v=5cee8c7",
@@ -62,7 +63,7 @@ function ProjectBrand({ brand }) {
 }
 
 function Arrow() {
-  return <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" className={styles.arrow}><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  return <LuArrowRight aria-hidden="true" size={16} className={styles.arrow}/>;
 }
 
 const bart = {

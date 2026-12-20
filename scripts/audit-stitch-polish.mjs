@@ -18,14 +18,18 @@ try{
       const projects=[...document.querySelectorAll("#work-section article")].map(el=>{
         const meta=el.querySelector('dl[aria-label="Project details"]'),proof=el.querySelector('dl[aria-label="Contribution and outcome"]');
         const summary=meta.parentElement, media=el.querySelector("[data-project-preview]"),control=el.querySelector("button[data-status]");
-        return {meta:meta.children.length,proof:proof.children.length,shared:proof.parentElement===summary,bg:getComputedStyle(summary).backgroundColor,card:rect(el),summary:rect(summary),media:rect(media),control:control?rect(control):null,linkColor:getComputedStyle(el.querySelector('[class*="actionLabel"]')).color};
+        const link=el.querySelector("a[href^='/projects/']"),pill=el.querySelector('[class*="actionLabel"]').parentElement;
+        const pillStyle=getComputedStyle(pill);
+        return {meta:meta.children.length,proof:proof.children.length,shared:proof.parentElement===summary,bg:getComputedStyle(summary).backgroundColor,card:rect(el),summary:rect(summary),media:rect(media),control:control?rect(control):null,linkColor:getComputedStyle(el.querySelector('[class*="actionLabel"]')).color,pill:rect(pill),pillBg:pillStyle.backgroundColor,pillRadius:parseFloat(pillStyle.borderRadius),pillWithinLink:link.contains(pill)&&!pill.querySelector("a,button"),arrowHidden:pill.querySelector("svg").getAttribute("aria-hidden"),details:[...meta.querySelectorAll("dd")].map(x=>x.textContent),outcome:proof.querySelectorAll("dd")[1].textContent};
       });
       const labs=[...document.querySelectorAll("#lab-preview-section article")].map(el=>{const b=el.querySelector("button"),a=el.querySelector("a");return {card:rect(el),button:rect(b),link:rect(a),separate:!a.contains(b),href:a.getAttribute("href")};});
       return {icons,projects,labs,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,metrics:rect(document.querySelector("#experience-section dl")),dotted:getComputedStyle(document.querySelector("main.portfolio-home")).backgroundImage,nav:!!document.querySelector("nav.portfolio-sidebar")};
     });
     assert.ok(result.overflow<=2); assert.equal(result.icons.length,4);
     for(const i of result.icons){assert.equal(i.hidden,"true");assert.equal(i.stroke,"#0058C9");assert.ok(Math.abs(i.size.w-i.size.h)<1);}
-    for(const p of result.projects){assert.equal(p.meta,2);assert.equal(p.proof,2);assert.equal(p.shared,true);assert.equal(p.bg,"rgb(248, 250, 252)");assert.equal(p.linkColor,"rgb(0, 88, 201)");assert.ok(p.summary.x>=p.card.x&&p.summary.right<=p.card.right);if(p.control){assert.ok(p.control.y>=p.media.bottom-1);assert.ok(p.control.h>=43.5);}}
+    for(const p of result.projects){assert.equal(p.meta,2);assert.equal(p.proof,2);assert.equal(p.shared,true);assert.equal(p.bg,"rgb(248, 250, 252)");assert.equal(p.linkColor,"rgb(0, 88, 201)");assert.ok(p.summary.x>=p.card.x&&p.summary.right<=p.card.right);assert.equal(p.pillBg,"rgb(237, 240, 255)");assert.ok(p.pill.h>=43.5&&p.pillRadius>=100);assert.ok(p.pillWithinLink&&p.pill.x>=p.card.x&&p.pill.right<=p.card.right);assert.equal(p.arrowHidden,"true");if(p.control){assert.ok(p.control.y>=p.media.bottom-1);assert.ok(p.control.h>=43.5);}}
+    assert.deepEqual(result.projects[0].details,["Creative Designer","Product & visual systems design"]);
+    assert.match(result.projects[0].outcome,/60\+ courses created/);
     assert.deepEqual(result.labs.map(l=>l.href),["/lab/type-in-motion","/lab/dot-field"]);
     for(const l of result.labs){assert.equal(l.separate,true);assert.ok(l.button.h>=43.5&&l.button.bottom<=l.link.y+1);assert.ok(l.button.x>=l.card.x&&l.button.right<=l.card.right);}
     if(width>=1280&&height>=900) assert.ok(result.metrics.bottom<=height);

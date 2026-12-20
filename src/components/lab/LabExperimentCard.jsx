@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LuArrowUpRight } from "react-icons/lu";
+import { LuArrowRight } from "react-icons/lu";
 import LabPreview from "./LabPreview";
 import HomeLabMedia from "./HomeLabMedia";
 import styles from "./Lab.module.css";
@@ -10,7 +10,7 @@ export default function LabExperimentCard({ experiment, interactive = false }) {
   const interactiveMedia = interactive && !experiment.media.cover && ["motion","dots"].includes(experiment.media.key);
   const body = <div className={styles.cardBody}>
     <div className={styles.cardMeta}>{experiment.category} <span aria-hidden="true">·</span> {format}</div>
-    <div className={styles.cardTitle}><h3>{experiment.title}</h3><LuArrowUpRight aria-hidden="true" size={22}/></div>
+    <div className={styles.cardTitle}><h3>{experiment.title}</h3><LuArrowRight aria-hidden="true" size={22}/></div>
     <p>{experiment.description}</p>
   </div>;
   if (interactiveMedia) return (

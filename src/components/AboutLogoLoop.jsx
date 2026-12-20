@@ -26,7 +26,7 @@ export default function AboutLogoLoop() {
  const [paused,setPaused] = useState(false);
  return <section aria-label="Design and development toolkit" className={styles.section}>
   <div className={styles.header}>
-   <h2 className="text-[#0072FF] uppercase tracking-[.22em] text-xs font-bold">Design &amp; development toolkit</h2>
+   <h2 className="text-[var(--portfolio-action-blue)] uppercase tracking-[.22em] text-xs font-bold">Design &amp; development toolkit</h2>
    <button type="button" className={styles.toggle} onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume scrolling tools":"Pause scrolling and show all tools"}>
     {paused ? <LuPlay size={14} aria-hidden="true"/> : <LuPause size={14} aria-hidden="true"/>}
     {paused?"Resume":"Pause"}

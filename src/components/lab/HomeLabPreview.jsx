@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LuArrowUpRight } from "react-icons/lu";
+import { LuArrowRight } from "react-icons/lu";
 import MotionHeadline from "../MotionHeadline";
 import LabExperimentCard from "./LabExperimentCard";
 import { labExperiments } from "@/data/labExperiments";
@@ -22,7 +22,7 @@ export default function HomeLabPreview() {
             <h2 id="lab-preview-heading"><MotionHeadline text="Design beyond the" accent="expected." variant="section" onScroll/></h2>
             <p>Exploring motion, creative coding and new ways to interact with digital experiences.</p>
           </div>
-          <Link href="/lab" className={styles.homePreviewLink}>Explore the Lab <LuArrowUpRight aria-hidden="true" size={17}/></Link>
+          <Link href="/lab" className={styles.homePreviewLink}>Explore the Lab <LuArrowRight aria-hidden="true" size={17}/></Link>
         </header>
         <div className={styles.homePreviewGrid}>
           {featured.map(experiment => <LabExperimentCard key={experiment.slug} experiment={experiment} interactive/>)}
