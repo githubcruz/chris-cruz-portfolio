@@ -27,7 +27,7 @@ function OriginalLink({src,title}) {
 function Asset({src,alt,title,caption,height=1280}) {
   const [available,setAvailable]=useState(true);
   return <figure className={styles.asset}>
-    <a href={src} target="_blank" rel="noopener noreferrer" className={styles.assetFrame} aria-label={title+" — open full-size image in a new tab"}>
+    <a href={src} target="_blank" rel="noopener noreferrer" className={styles.assetFrame} aria-label={title+" — enlarge full-size image"}>
       {available ? <Image src={src} alt={alt} width={2048} height={height} className={styles.assetImage} unoptimized onError={()=>setAvailable(false)}/> :
         <div className={styles.assetFallback}><strong>{title}</strong><p>Image could not load. Open the original to try again.</p></div>}
     </a>
@@ -55,7 +55,7 @@ function FinalGallery(){
        {finalSteps.map(({file,width,title,body,alt})=>{
          const src="/safeshare/"+file;
          return <li key={file} className={styles.screenCard}>
-           <a href={src} target="_blank" rel="noopener noreferrer" className={styles.screenFrame} aria-label={title+" — open original at full size in a new tab"}>
+           <a href={src} target="_blank" rel="noopener noreferrer" className={styles.screenFrame} aria-label={title+" — enlarge original at full size"}>
              <Image src={src} alt={alt} width={width} height={1624} unoptimized className={styles.screenImage}/>
            </a>
            <div className={styles.screenText}><h3>{title}</h3><p>{body}</p></div>
