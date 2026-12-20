@@ -16,8 +16,8 @@ const projects = [
     brand: "meta",
     type: "Visual design · Design systems",
     status: "Published work",
-    description: "Making complex advertising products easier to learn across a growing global course library.",
-    contribution: "Reusable Figma components, responsive HTML/CSS lessons, Evolve experiences, and localization-ready visuals.",
+    description: "Turning complex advertising workflows into clear, scalable learning experiences.",
+    contribution: "Reusable Figma components, responsive HTML/CSS and Evolve lessons, and localized visuals.",
     outcome: "60+ courses created across my Meta Blueprint work; reusable patterns supported production at scale.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-gallery.webp?v=5cee8c7",
@@ -32,9 +32,9 @@ const projects = [
     brand: "instagram",
     type: "Interaction design · Product concept",
     status: "Hackathon project",
-    description: "Exploring clearer privacy controls for parents sharing their children's photos.",
-    contribution: "Mobile interaction flows, inline protection toggle, and an executive presentation video.",
-    outcome: "Discussed at executive level; exploratory concept, not a launched product.",
+    description: "Exploring how parents could have more control over screenshots of family photos.",
+    contribution: "Protection settings, screenshot feedback, mobile interaction flows, and an executive demo.",
+    outcome: "Discussed at executive level. Exploratory concept, not a launched product.",
     href: "/projects/meta-image-privacy",
     // The same frame from the current animation is the fallback and video poster at every viewport.
     image: "/portfolio-media/safeshare-mobile-poster.webp?v=398b884",
@@ -67,8 +67,8 @@ function Arrow() {
 const bart = {
   name: "BART Fare Gates", brand: "bart", type: "Research · Prototyping", status: "School project for BART",
   description: "Exploring fare-gate security without compromising the rider experience.",
-  contribution: "Conducted rider research for BART with my school team, synthesized findings, and tested physical gate prototypes.",
-  outcome: "Our team submitted the research and gate concept to BART, which used the work; this was not a verified installed gate design.",
+  contribution: "Collaborated in a three-person team on interviews, research synthesis, concepts and prototype testing.",
+  outcome: "BART used our research data to inform fare-gate decisions; our team’s design was a school prototype.",
   href: "/projects/bart-fare-gates", image: "/portfolio-media/bart-final-recreated.webp",
   video: "/portfolio-media/bart-card.mp4",
   videoVersion: "5be9e65",
@@ -97,7 +97,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
         <header className={styles.header}>
           <div>
             {indexPage && <p className={styles.label}>Portfolio / 01–03</p>}
-            <Heading id="selected-work-heading" className={indexPage ? `${styles.heading} portfolio-page-title` : styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Selected" accent="work." variant="section" onScroll/>}</Heading>
+            <Heading id="selected-work-heading" className={indexPage ? `${styles.heading} portfolio-page-title` : styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Selected" accent="case studies." variant="section" onScroll/>}</Heading>
           </div>
           <div className={styles.headerActions}>
             {entries.some(project => project.hasVideo) && <ProjectMotionToggle className={styles.motionToggle}/>}
@@ -117,8 +117,9 @@ export default function FeaturedPortfolio({indexPage=false}) {
                   {project.hasVideo && <ProjectCardVideo src={videoSrc(project)} poster={project.image} mobilePoster={project.mobilePoster} className={styles.cardVideo}/> }
                 </ProjectParallax>
                 <div className={styles.copy}>
-                  <div className={styles.meta}><span>0{index + 1} / {project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
-                  <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>
+                  {!indexPage && <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>}
+                  <div className={styles.meta}><span>{indexPage ? `0${index + 1} / ` : ""}{project.type}</span>{project.status && <span className={styles.status}>{project.status}</span>}</div>
+                  {indexPage && <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>}
                   <p className={styles.description}>{project.description}</p>
                   <div className={styles.proof}>
                     <p><span>My contribution</span>{project.contribution}</p>
