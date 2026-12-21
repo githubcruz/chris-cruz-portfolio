@@ -113,6 +113,27 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.equal(await visual.getByRole("img",{name:"First-quarter year-in-review social graphic"}).count(),1);
   assert.equal(await visual.getByRole("img",{name:"Coming-soon listing photo grid"}).count(),1);
  }
+ if(project.slug==="elite-barbershop"){
+  assert.match(await brief.innerText(),/barbershop is currently under development/i);
+  assert.match(await status.innerText(),/mockups are not photographs of manufactured items/);
+  assert.match(await direction.innerText(),/custom script[\s\S]*condensed uppercase sans-serif[\s\S]*legibility/);
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Identity & lettering","Storefront & signage","Print & merchandise"]);
+  const identity=visual.getByRole("region",{name:"Identity & lettering"});
+  const script=identity.getByRole("img",{name:"Original Elite script logo",exact:true});
+  const badge=identity.getByRole("img",{name:"Original logo exploration board",exact:true});
+  assert.equal(await script.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+  assert.ok(await script.evaluate(el=>parseFloat(getComputedStyle(el).paddingBottom)>=24),"Script logo needs breathing room");
+  const scriptBox=await script.boundingBox(),badgeBox=await badge.boundingBox();
+  if(page.viewportSize().width>=768) assert.ok(Math.abs(scriptBox.y-badgeBox.y)<=1&&badgeBox.x>scriptBox.x);
+  else assert.ok(badgeBox.y>=scriptBox.y+scriptBox.height-1);
+  const mediumLabels=region=>region.locator("figure img").evaluateAll(imgs=>imgs.map(img=>img.alt));
+  assert.deepEqual(await mediumLabels(visual.getByRole("region",{name:"Storefront & signage"})),["Alternate storefront mockup","Shop poster and signage concept"]);
+  assert.deepEqual(await mediumLabels(visual.getByRole("region",{name:"Print & merchandise"})),["Business card mockup","Apparel mockup","Barber cape mockup"]);
+  assert.equal(await direction.locator('[data-palette-swatch="#FFFFFF"]').evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(122, 134, 148)");
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -134,8 +155,8 @@ try {
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
   const page=await context.newPage();
   await auditGallery(page,width);
-  // One content-heavy route at all widths, and the full collection on desktop.
-  const projects=width===1440?ordered:[ordered[0]];
+  // Audit both refined creative projects at all widths, and the full collection on desktop.
+  const projects=width===1440?ordered:ordered.slice(0,2);
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();
