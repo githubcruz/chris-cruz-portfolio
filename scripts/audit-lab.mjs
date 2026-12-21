@@ -40,6 +40,8 @@ try {
           current:nav.querySelector('[aria-current="page"]')?.getAttribute("href"),
           h1s:headings.length,font:headings.length?getComputedStyle(headings[0]).fontFamily:"",
           display,canonical:document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+          ogImage:document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
+          twitterImage:document.querySelector('meta[name="twitter:image"]')?.getAttribute("content"),
           skip:!!document.querySelector(skip?.getAttribute("href") || "#missing"),
           responsiveFit: (() => {
             const preview=document.querySelector('[data-testid="responsive-preview"]');
@@ -57,6 +59,8 @@ try {
       assert.ok(result.skip,"Skip target missing");
       assert.ok(result.responsiveFit,"Responsive demo clips its content");
       assert.equal(new URL(result.canonical).pathname,path);
+      assert.ok(result.ogImage&&result.twitterImage,"Missing social image");
+      assert.equal(new URL(result.ogImage).pathname,path==="/lab"?"/photo/chris-headshot-large.png":(labExperiments.find(item=>path==="/lab/"+item.slug)?.media.cover?.src??"/photo/chris-headshot-large.png"));
       assert.ok(result.navRect.left>=0&&result.navRect.right<=width+1&&result.navRect.top>=0&&result.navRect.bottom<=height+1,"Dock clipped");
       for (const target of result.targets) assert.ok(target.width>=43.5&&target.height>=43.5,"Small navigation hit target");
       assert.equal(await page.getByRole("navigation",{name:"On this page",exact:true}).count(),0);

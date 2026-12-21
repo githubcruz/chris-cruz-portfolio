@@ -3,29 +3,16 @@ import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
 import Link from "next/link";
 import {LuSearch,LuX,LuArrowRight} from "react-icons/lu";
-import {FALLBACK_PROJECTS} from "@/app/work/content";
-import {labExperiments} from "@/data/labExperiments";
+import {searchPortfolio, portfolioSearchGroups} from "@/data/portfolioSearch";
 import styles from "./PortfolioNavigation.module.css";
 
-const entries=[
- {title:"Overview",href:"/",group:"Pages",keywords:"home chris cruz"},
- {title:"Product design",href:"/projects",group:"Pages",keywords:"work projects case studies"},
- {title:"Creative work",href:"/creative",group:"Pages",keywords:"branding visual artwork"},
- {title:"Lab",href:"/lab",group:"Pages",keywords:"experiments motion creative coding"},
- {title:"About me",href:"/about",group:"Pages",keywords:"experience bio"},
- {title:"Get in touch",href:"/contact",group:"Pages",keywords:"email contact"},
- {title:"Résumé",href:"/resume",group:"Pages",keywords:"resume cv career"},
- ...FALLBACK_PROJECTS.map(p=>({title:p.title,href:"/projects/"+p.id,group:"Case studies",keywords:p.category+" "+p.description+" "+(p.id==="meta-image-privacy"?"SafeShare":"")})),
- ...labExperiments.map(p=>({title:p.title,href:"/lab/"+p.slug,group:"Lab experiments",keywords:p.category+" "+p.description})),
-];
 const isPublic=path=>path==="/"||/^\/(?:projects|creative|lab)(?:\/[^/]+)?\/?$/.test(path||"")||/^\/(?:about|contact|resume)\/?$/.test(path||"");
 
 export default function PortfolioCommandPalette(){
  const path=usePathname();
  const dialogRef=useRef(null),inputRef=useRef(null),resultsRef=useRef(null),trigger=useRef(null),navigating=useRef(false);
  const [query,setQuery]=useState("");
- const terms=query.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/\s+/).filter(Boolean);
- const results=entries.filter(item=>terms.every(term=>(item.title+" "+item.keywords+" "+item.group).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(term)));
+ const results=searchPortfolio(query);
  useEffect(()=>{
   if(!isPublic(path))return;
   const open=()=>{
@@ -76,7 +63,7 @@ export default function PortfolioCommandPalette(){
    </div>
    <p className={styles.resultCount} role="status">{results.length} {results.length===1?"result":"results"}</p>
    <div ref={resultsRef} className={styles.commandResults}>
-    {["Pages","Case studies","Lab experiments"].map(group=>{const items=results.filter(item=>item.group===group);return items.length>0&&<section key={group} aria-label={group}><h3>{group}</h3>{items.map(item=><Link key={item.href} href={item.href} onClick={navigate} className={styles.commandLink}>{item.title}<LuArrowRight size={16} aria-hidden="true"/></Link>)}</section>})}
+    {portfolioSearchGroups.map(group=>{const items=results.filter(item=>item.group===group);return items.length>0&&<section key={group} aria-label={group}><h3>{group}</h3>{items.map(item=><Link key={item.href} href={item.href} onClick={navigate} className={styles.commandLink}>{item.title}<LuArrowRight size={16} aria-hidden="true"/></Link>)}</section>})}
     {!results.length&&<p className={styles.noResults}>No matching pages. Try another search.</p>}
    </div>
    <p className={styles.commandHint}>↑ ↓ Navigate · Enter Open · Esc Close</p>

@@ -1,7 +1,12 @@
 // Run against a production build or preview. Playwright setup: audit-portfolio.mjs.
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
+import {portfolioSearchEntries,searchPortfolio} from "../src/data/portfolioSearch.js";
+import {creativeProjects} from "../src/data/creativeProjects.js";
 const base=process.argv[2]||"http://localhost:3000";
+assert.equal(new Set(portfolioSearchEntries.map(item=>item.href)).size,portfolioSearchEntries.length);
+for(const project of creativeProjects)assert.ok(searchPortfolio(project.title).some(item=>item.href==="/creative/"+project.slug));
+assert.ok(searchPortfolio("raices real estate").some(item=>item.href==="/creative/raices-real-estate"));
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
 const cases=[["meta-blueprint","meta-image-privacy",10],["meta-image-privacy","bart-fare-gates",8],["bart-fare-gates","meta-blueprint",10]];
 async function load(page,path){
@@ -146,6 +151,13 @@ try{
  await sidebarSearch.click();
  const dialog=page.getByRole("dialog",{name:"Search portfolio"});
  const input=dialog.getByRole("searchbox");
+ await dialog.waitFor({state:"visible"});
+ assert.equal(await dialog.locator("a").count(),portfolioSearchEntries.length);
+ assert.equal(await dialog.getByRole("region",{name:"Creative projects"}).locator("a").count(),creativeProjects.length);
+ await input.fill("Optik");
+ assert.equal(await dialog.getByRole("link",{name:"Optik",exact:true}).getAttribute("href"),"/creative/optik");
+ await input.fill("raices real estate");
+ assert.equal(await dialog.getByRole("link",{name:"Raíces Real Estate",exact:true}).getAttribute("href"),"/creative/raices-real-estate");
  await input.fill("safeshare");
  assert.equal(await dialog.locator("a").count(),1);
  await input.press("ArrowDown");
@@ -156,6 +168,11 @@ try{
  await page.keyboard.press("Control+k");
  await input.fill("zzzz-no-result");
  assert.equal(await dialog.locator("a").count(),0);
+ await input.fill("Air Drone Visuals");
+ await input.press("Enter");
+ await page.waitForURL("**/creative/drone-emblem");
+ await dialog.waitFor({state:"hidden"});
+ await page.keyboard.press("Control+k");
  await input.fill("resume");
  assert.equal(await dialog.locator("a").count(),1);
  await input.press("Enter");
@@ -191,6 +208,10 @@ try{
  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
  const mp=await mobile.newPage();
  await load(mp,"/lab");
+ await mp.locator('footer button[aria-label="Search portfolio"]').click();
+ await mp.getByRole("searchbox").fill("Pekaboo");
+ await mp.getByRole("link",{name:"Pekaboo",exact:true}).click();
+ await mp.waitForURL("**/creative/pekaboo");
  await mp.locator('footer button[aria-label="Search portfolio"]').click();
  await mp.getByRole("searchbox").fill("BART");
  await mp.getByRole("link",{name:"BART Fare Gates",exact:true}).click();

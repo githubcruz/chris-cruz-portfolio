@@ -376,6 +376,17 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.deepEqual(await apps.locator("[data-artwork-panel]").evaluateAll(panels=>panels.map(panel=>panel.dataset.artworkPanel)),labels);
   assert.match(await apps.locator("figcaption").innerText(),/Equipment, apparel & vehicle concepts[\s\S]*Concept mockup[\s\S]*cropped concept previews/);
   assert.equal(await apps.getByRole("link",{name:/View full-size image: Air Drone Visuals brand guideline/}).getAttribute("href"),getEditorialArtwork(project.slug,110).src);
+  const sourceLink=apps.getByRole("link",{name:/View full-size image: Air Drone Visuals brand guideline/});
+  await sourceLink.focus();
+  await sourceLink.press("Enter");
+  const sourceDialog=page.getByRole("dialog",{name:"Expanded portfolio image"});
+  await sourceDialog.waitFor({state:"visible"});
+  assert.equal(await sourceDialog.locator("img").getAttribute("alt"),getEditorialArtwork(project.slug,110).alt);
+  assert.equal(new URL(await sourceDialog.locator("img").getAttribute("src")).pathname,getEditorialArtwork(project.slug,110).src);
+  await page.keyboard.press("Escape");
+  await sourceDialog.waitFor({state:"hidden"});
+  await page.waitForFunction(el=>el===document.activeElement,await sourceLink.elementHandle());
+
   for(const [i,panel] of (await apps.locator("[data-artwork-panel]").all()).entries()){
    const box=await panel.boundingBox();
    const [,,w,h]=layout.panels[110][i].crop;

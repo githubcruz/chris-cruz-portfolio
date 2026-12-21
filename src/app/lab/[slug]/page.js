@@ -20,9 +20,11 @@ export async function generateMetadata({params}) {
   const title = experiment.title + " | Lab";
   const url = "/lab/" + slug;
   const cover = experiment.media.cover;
+  const socialImage = cover ? {url:cover.src,alt:cover.alt || experiment.title} : {url:"/photo/chris-headshot-large.png",width:1254,height:1254,alt:"Portrait of Chris Cruz"};
   return {
     title, description: experiment.description, alternates: {canonical: url},
-    openGraph: { title: title + " | Chris Cruz", description: experiment.description, url, ...(cover ? {images:[{url:cover.src,alt:cover.alt || experiment.title}]} : {}) },
+    openGraph: { title: title + " | Chris Cruz", description: experiment.description, url, images:[socialImage] },
+    twitter: { card: cover ? "summary_large_image" : "summary", title: title + " | Chris Cruz", description: experiment.description, images:[socialImage.url] },
   };
 }
 
