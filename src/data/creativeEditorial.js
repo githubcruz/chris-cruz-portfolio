@@ -119,52 +119,42 @@ export const editorialProjects = {
     "cover": 45,
     "heading": "One character. Multiple expressions.",
     "palette": [
-      [
-        "Hot pink",
-        "#FF1D79"
-      ],
-      [
-        "Soft pink",
-        "#FFC2E1"
-      ],
-      [
-        "Black",
-        "#000000"
-      ],
-      [
-        "White",
-        "#FFFFFF"
-      ]
+      ["Hot pink", "#FF1D79"],
+      ["Soft pink", "#FFC2E1"],
+      ["Black", "#000000"],
+      ["White", "#FFFFFF"]
     ],
     "groups": [
       {
         "title": "Character & logo",
-        "rows": [
-          [
-            43
-          ],
-          [
-            44
-          ]
-        ]
+        "rows": [[43, 44]]
       },
       {
         "title": "Beauty packaging & campaigns",
-        "rows": [
-          [
-            65
-          ],
-          [
-            62,
-            63
-          ],
-          [
-            64
-          ]
-        ]
+        "rows": [[65, 63], [64]]
       }
     ],
-    "archiveTitle": "Additional explorations"
+    "captions": {
+      "44": "Changing the hairstyle while preserving the lashes, lips, polished nails and pose keeps the mascot recognizable, with room for different product or campaign expressions.",
+      "65": "Four proposed polish colors show how the mascot and label treatment carry across a product range.",
+      "64": "Selected views show the identity across an outdoor poster, shopping bag, business cards, hang tag, stickers, lashes packaging and pouch. Open the full board for the complete original mockup."
+    },
+    "panels": {
+      "65": [
+        {"label": "Four nail polish bottle color concepts", "crop": [785, 0, 751, 535]}
+      ],
+      "64": [
+        {"label": "Outdoor beauty campaign poster concept", "crop": [0, 0, 509, 771]},
+        {"label": "Branded shopping bag concept", "crop": [519, 0, 484, 507]},
+        {"label": "Business card concepts", "crop": [1013, 434, 523, 337]},
+        {"label": "Retail hang tag concept", "crop": [0, 781, 323, 243]},
+        {"label": "Round brand sticker concepts", "crop": [332, 781, 364, 243]},
+        {"label": "Lashes packaging concept", "crop": [707, 781, 398, 243]},
+        {"label": "Cosmetics pouch concept", "crop": [1116, 781, 420, 243]}
+      ]
+    },
+    "archiveTitle": "Additional explorations",
+    "exclude": [62]
   },
   "the-mexican-museum": {
     "cover": 69,
