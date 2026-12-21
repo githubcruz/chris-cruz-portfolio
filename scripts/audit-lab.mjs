@@ -77,6 +77,13 @@ try {
         const firstLink=grid.locator("article a").first();
         assert.equal(await firstLink.locator("svg").last().evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
         assert.equal(await grid.getByText("More focus.",{exact:true}).evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+        // The binary texture is visual-only; its digits must not become link text for assistive technology.
+        const binaryField=grid.getByTestId("binary-field");
+        assert.equal(await binaryField.getAttribute("aria-hidden"),"true");
+        assert.ok(await binaryField.evaluate(el=>Boolean(el.parentElement.closest('[aria-hidden="true"]'))));
+        const binaryLink=grid.locator('a[href="/lab/binary-signal"]');
+        assert.equal(await binaryLink.and(grid.getByRole("link",{name:/Binary signal/})).count(),1);
+        assert.equal(await binaryLink.and(grid.getByRole("link",{name:/(?:[01]\s+){12}[01]/})).count(),0);
         assert.equal(await grid.getByTestId("binary-field").getAttribute("data-playing"),"false");
         assert.equal(await grid.getByTestId("binary-field").locator("div").first().evaluate(el=>getComputedStyle(el).animationName),"none");
         await filters.getByRole("button").last().focus();
@@ -146,6 +153,9 @@ try {
   await page.waitForURL("**/lab/binary-signal");
   await page.getByRole("button",{name:"Play motion"}).click();
   const binary=page.getByTestId("binary-field");
+  assert.equal(await binary.getAttribute("aria-hidden"),"true","Binary digits are decorative, including in the live demo");
+  assert.equal(await page.getByRole("slider",{name:"Intensity"}).count(),1);
+  assert.equal(await page.getByRole("button",{name:"Pause motion"}).count(),1);
   assert.equal(await binary.getAttribute("data-playing"),"true");
   assert.equal(await binary.locator("div").first().evaluate(el=>getComputedStyle(el).animationName),"none");
   await page.emulateMedia({reducedMotion:"no-preference",forcedColors:"none"});
