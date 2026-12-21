@@ -1,7 +1,7 @@
 import {notFound} from "next/navigation";
 import CreativeEditorialProject from "@/components/CreativeEditorialProject";
 import {creativeProjects,getCreativeProject} from "@/data/creativeProjects";
-import {getCreativeCover} from "@/data/creativeEditorial";
+import {getCreativeCover,getCreativeProjectsInEditorialOrder} from "@/data/creativeEditorial";
 
 export function generateStaticParams(){
   return creativeProjects.map(({slug})=>({slug}));
@@ -20,7 +20,8 @@ export default async function CreativeProjectPage({params}){
   const {slug}=await params;
   const project=getCreativeProject(slug);
   if(!project)notFound();
-  const index=creativeProjects.findIndex(p=>p.slug===slug);
-  const next=creativeProjects[(index+1)%creativeProjects.length];
+  const ordered=getCreativeProjectsInEditorialOrder(creativeProjects);
+  const index=ordered.findIndex(p=>p.slug===slug);
+  const next=ordered[(index+1)%ordered.length];
   return <CreativeEditorialProject project={project} next={next}/>;
 }

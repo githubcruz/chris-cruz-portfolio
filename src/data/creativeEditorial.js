@@ -1,4 +1,4 @@
-import { creativeMedia, creativeHighlights } from "./creativeMedia";
+import { creativeMedia, creativeHighlights } from "./creativeMedia.js";
 
 export const editorialProjects = {
   "elite-barbershop": {
@@ -627,7 +627,13 @@ const artworkDimensions = {
   ]
 };
 
-export const selectedCreativeSlugs = ["elite-barbershop","raices-real-estate","pekaboo","the-mexican-museum","optik","steamboat"];
+export const selectedCreativeSlugs = ["raices-real-estate","elite-barbershop","optik","pekaboo"];
+
+// One editorial order for the gallery and the next-project links.
+export function getCreativeProjectsInEditorialOrder(projects) {
+  const selected = selectedCreativeSlugs.map(slug=>projects.find(project=>project.slug===slug)).filter(Boolean);
+  return [...selected,...projects.filter(project=>!selectedCreativeSlugs.includes(project.slug))];
+}
 export function getEditorialArtwork(slug,index) {
   const media = (creativeMedia[slug] ?? []).find(item=>item.index===index);
   if (!media) return null;

@@ -7,7 +7,8 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import ProjectReveal from "@/components/ProjectReveal";
 import {creativeProjects} from "@/data/creativeProjects";
-import {getCreativeCover, selectedCreativeSlugs} from "@/data/creativeEditorial";
+import {getCreativeCover, getCreativeProjectsInEditorialOrder, selectedCreativeSlugs} from "@/data/creativeEditorial";
+import styles from "@/components/CreativeEditorial.module.css";
 
 export const metadata = {
   title: "Creative Work",
@@ -17,45 +18,45 @@ export const metadata = {
   twitter: {card: "summary_large_image", title: "Creative Work | Chris Cruz", description: "Original visual identities, campaigns, illustration and digital design.", images: [getCreativeCover("raices-real-estate")?.src || "/portfolio-media/meta-blueprint-featured.webp"]},
 };
 
-function ProjectCard({project,index=0}) {
+function ProjectCard({project,index=0,eager=false}) {
   const cover=getCreativeCover(project.slug);
-  return <ProjectReveal className="group min-w-0" delay={(index % 2) * 65}>
-    <Link href={`/creative/${project.slug}`} className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072FF]">
-      {cover && <div className={`relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E1E6EA] transition-colors duration-300 group-hover:border-[#0072FF] ${project.slug==="raices-real-estate"?"bg-[#021839]":"bg-white"}`}>
-        <Image src={cover.src} alt={cover.alt} fill unoptimized sizes="(max-width: 767px) 95vw, (max-width: 1200px) 48vw, 560px" className="object-contain"/>
+  return <ProjectReveal className="min-w-0" delay={(index % 2) * 65}>
+    <Link href={`/creative/${project.slug}`} className={`group block rounded-xl ${styles.projectLink}`}>
+      {cover && <div className={`relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E1E6EA] ${project.slug==="raices-real-estate"?"bg-[#021839]":"bg-white"}`}>
+        <Image src={cover.src} alt={cover.alt} fill unoptimized loading={eager?"eager":"lazy"} sizes="(max-width: 767px) 95vw, (max-width: 1200px) 48vw, 560px" className={`object-contain ${styles.imageZoom}`}/>
       </div>}
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <p className="mb-2 text-xs font-medium text-[#536273]">{project.category}</p>
-          <h3 className="text-[clamp(1.5rem,2.5vw,2.15rem)] font-semibold leading-tight tracking-[-.045em] transition-colors group-hover:text-[var(--portfolio-action-blue)]">{project.title}</h3>
+          <h3 className="text-[clamp(1.5rem,2.5vw,2.15rem)] font-semibold leading-tight tracking-[-.045em] motion-safe:transition-colors group-hover:text-[var(--portfolio-action-blue)] group-focus-visible:text-[var(--portfolio-action-blue)]">{project.title}</h3>
         </div>
-        <LuArrowRight aria-hidden="true" size={22} className="mt-1 shrink-0 text-[var(--portfolio-action-blue)] transition-transform motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none"/>
+        <LuArrowRight aria-hidden="true" size={22} className="mt-1 shrink-0 text-[var(--portfolio-action-blue)] transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5 motion-reduce:transition-none"/>
       </div>
       <p className="mt-2 max-w-[540px] text-sm leading-relaxed text-[#536273]">{project.intro}</p>
-      {cover?.type==="Conceptual application" && <p className="mt-2 text-xs text-[#536273]">Cover: concept mockup</p>}
     </Link>
   </ProjectReveal>;
 }
 
 export default function CreativePage() {
-  const featured = selectedCreativeSlugs.map(slug=>creativeProjects.find(project=>project.slug===slug)).filter(Boolean);
-  const archive = creativeProjects.filter(project=>!featured.includes(project));
+  const ordered = getCreativeProjectsInEditorialOrder(creativeProjects);
+  const featured = ordered.filter(project=>selectedCreativeSlugs.includes(project.slug));
+  const archive = ordered.filter(project=>!selectedCreativeSlugs.includes(project.slug));
   return (
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
       <div id="portfolio-content-start" tabIndex={-1} className="mx-auto max-w-[1300px] px-7 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-44">
         <header className="border-b border-[#DFE5EB] pb-12 md:pb-16">
-          <p className="portfolio-eyebrow mb-5 text-[#0072FF]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
+          <p className="portfolio-eyebrow mb-5 text-[var(--portfolio-action-blue)]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
           <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]"><MotionHeadline text="Designing brands that" accent="tell a story."/></h1>
-          <div className="mt-7 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="mt-7 max-w-[720px]">
             <p className="max-w-[720px] text-base leading-[1.85] text-[#576775] md:text-lg">A broader look at my creative work—brand identities, lettering, campaigns, graphics and product explorations. Each project opens to original designs, explorations, and clearly labeled concept applications.</p>
-            <Link href="/projects" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[.12em] text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">Product case studies <LuArrowRight aria-hidden="true" size={16}/></Link>
+            <Link href="/projects" className={`mt-3 inline-flex min-h-11 w-fit items-center gap-1.5 text-xs font-semibold uppercase tracking-[.12em] text-[var(--portfolio-action-blue)] hover:underline underline-offset-4 ${styles.textLink}`}>Product case studies <LuArrowRight aria-hidden="true" size={16}/></Link>
           </div>
         </header>
         <section aria-label="Selected creative work" className="pt-12 md:pt-16">
           <h2 className="mb-8 text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]"><MotionHeadline text="Selected creative work" variant="section" onScroll/></h2>
           <div className="grid grid-cols-1 gap-x-9 gap-y-14 md:grid-cols-2 md:gap-y-16">
-            {featured.map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
+            {featured.map((project,index)=><ProjectCard key={project.slug} project={project} index={index} eager={index<2}/>)}
           </div>
         </section>
         <section aria-label="More creative work" className="mt-16 border-t border-[#DFE5EA] pt-10 md:mt-24">
