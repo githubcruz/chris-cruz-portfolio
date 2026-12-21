@@ -16,7 +16,7 @@ export async function middleware(request) {
  // Admin, legacy routes and private APIs continue to require the existing gate.
  const publicPortfolio = pathname === "/" ||
   pathname === "/Chris_Cruz_Product_Designer_ATS.pdf" || pathname === "/Chris_Cruz_Visual_Designer_ATS.pdf" ||
-  /^\/(?:about|contact|resume|projects|creative|lab)\/?$/.test(pathname) ||
+  /^\/(?:about|contact|resume|visual-design|product-design|projects|creative|lab)\/?$/.test(pathname) ||
   /^\/(?:projects|creative|lab)\/[^/]+\/?$/.test(pathname);
  const requirePassword = process.env.PORTFOLIO_PASSWORD_REQUIRED === "true" || !publicPortfolio;
  if (requirePassword) {
