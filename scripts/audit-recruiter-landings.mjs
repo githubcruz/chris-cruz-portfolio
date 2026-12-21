@@ -23,7 +23,7 @@ try {
    assert.ok(res?.ok(),route);
    await page.locator("main h1").waitFor();
    assert.equal(await page.locator("main h1").count(),1);
-   assert.match(await page.locator("main header").innerText(),new RegExp(expect.role));
+   assert.match(await page.locator("#portfolio-content-start > header").innerText(),new RegExp(expect.role));
    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://www.chriscruz.tech/"+route);
    const selected=page.locator('section[aria-labelledby="selected-recruiter"]');
    assert.deepEqual(await selected.locator('a[href^="/creative/"],a[href^="/projects/"]').evaluateAll(links=>links.map(a=>a.getAttribute("href"))),expect.paths);
@@ -31,7 +31,7 @@ try {
    const cv=page.getByRole("link",{name:"Download résumé"});
    assert.equal(await cv.getAttribute("href"),"/Chris_Cruz_"+expect.resume+"_Designer_ATS.pdf");
    assert.equal((await page.request.get(base+await cv.getAttribute("href"))).status(),200);
-   assert.equal(await page.locator('header a[href="'+expect.other+'"]').count(),1);
+   assert.equal(await page.locator('#portfolio-content-start > header a[href="'+expect.other+'"]').count(),1);
    assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).count(),1);
    assert.equal(await page.locator('main > a.portfolio-skip-link').getAttribute("href"),"#portfolio-content-start");
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
