@@ -36,12 +36,12 @@ function ArtworkPanels({media,panels}) {
   </div>;
 }
 
-function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary, panels }) {
+function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary, panels, compact=false }) {
   if (!media) return null;
   const natural = !hero && !pair && media.width && media.height;
   const portrait = media.width && media.height && media.height >= media.width;
   const nativeLink = media.src.includes("/cleaned/") ? media.src.replace("/cleaned/","/work/") : media.src;
-  return <figure className={`min-w-0 ${!hero && !pair && portrait ? "mx-auto w-full max-w-[700px]" : !hero && !pair && !media.width ? "mx-auto w-full max-w-[900px]" : ""}`}>
+  return <figure className={`min-w-0 ${compact ? "mx-auto w-full max-w-[560px]" : !hero && !pair && portrait ? "mx-auto w-full max-w-[700px]" : !hero && !pair && !media.width ? "mx-auto w-full max-w-[900px]" : ""}`}>
     <a href={nativeLink} target="_blank" rel="noopener noreferrer"
        aria-label={`View full-size image: ${media.alt}`}
        className={`group relative block overflow-hidden rounded-xl border border-[#E4E7EB] ${styles.artworkLink} ${navy ? "bg-[#021839]" : "bg-white"} ${panels?.length>1 || (natural && !panels) ? "" : hero ? (portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3] sm:aspect-[16/10]") : tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
@@ -65,7 +65,7 @@ function GalleryRow({slug,indices}) {
   const pair = items.length > 1;
   const tall = items.every(item=>item.width && item.height && item.height > item.width);
   return <div className={pair ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8" : ""}>
-    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]} panels={editorialProjects[slug]?.panels?.[media.index]}/>)}
+    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]} panels={editorialProjects[slug]?.panels?.[media.index]} compact={editorialProjects[slug]?.compact?.includes(media.index)}/>)}
   </div>;
 }
 
