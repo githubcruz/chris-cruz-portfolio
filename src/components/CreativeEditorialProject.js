@@ -39,12 +39,14 @@ function ArtworkPanels({media,panels}) {
 function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary, panels, compact=false }) {
   if (!media) return null;
   const natural = !hero && !pair && media.width && media.height;
+  const singleNativePanel = panels?.length===1 && !pair;
   const portrait = media.width && media.height && media.height >= media.width;
   const nativeLink = media.src.includes("/cleaned/") ? media.src.replace("/cleaned/","/work/") : media.src;
   return <figure className={`min-w-0 ${compact ? "mx-auto w-full max-w-[560px]" : !hero && !pair && portrait ? "mx-auto w-full max-w-[700px]" : !hero && !pair && !media.width ? "mx-auto w-full max-w-[900px]" : ""}`}>
     <a href={nativeLink} target="_blank" rel="noopener noreferrer"
        aria-label={`View full-size image: ${media.alt}`}
-       className={`group relative block overflow-hidden rounded-xl border border-[#E4E7EB] ${styles.artworkLink} ${navy ? "bg-[#021839]" : "bg-white"} ${panels?.length>1 || (natural && !panels) ? "" : hero ? (portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3] sm:aspect-[16/10]") : tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
+       style={singleNativePanel ? {aspectRatio:`${panels[0].crop[2]} / ${panels[0].crop[3]}`} : undefined}
+       className={`group relative block overflow-hidden rounded-xl border border-[#E4E7EB] ${styles.artworkLink} ${navy ? "bg-[#021839]" : "bg-white"} ${panels?.length>1 || singleNativePanel || (natural && !panels) ? "" : hero ? (portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3] sm:aspect-[16/10]") : tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
       {panels?.length
         ? <ArtworkPanels media={media} panels={panels}/>
         : natural
@@ -79,13 +81,44 @@ function ArtworkReference({slug,reference}) {
   </div>;
 }
 
-function Palette({colors}) {
-  return <div className="mt-8">
-    <h3 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h3>
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+function Palette({colors,compact=false}) {
+  return <div className={compact ? "" : "mt-8"}>
+    {compact ? <h4 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h4> : <h3 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h3>}
+    <div className={`grid grid-cols-2 gap-3 ${compact ? "xl:grid-cols-4" : "sm:grid-cols-4"}`}>
       {colors.map(([name,hex])=><div key={hex}>
-        <div data-palette-swatch={hex} className={`h-20 rounded-lg border sm:h-28 ${hex.toUpperCase()==="#FFFFFF" ? "border-[#7A8694]" : "border-black/10"}`} style={{backgroundColor:hex}}/>
+        <div data-palette-swatch={hex} className={`${compact ? "h-16 sm:h-20" : "h-20 sm:h-28"} rounded-lg border ${hex.toUpperCase()==="#FFFFFF" ? "border-[#7A8694]" : "border-black/10"}`} style={{backgroundColor:hex}}/>
         <p className="mt-2 text-sm font-semibold text-[#283745]">{name}</p><p className="text-xs text-[#536273]">{hex}</p>
+      </div>)}
+    </div>
+  </div>;
+}
+
+function BrandSystem({system}) {
+  return <div className="mt-8 border-t border-[#E1E6EA] pt-6">
+    <h3 className="mb-5 text-base font-semibold text-[#253442]">Color palette &amp; typography</h3>
+    <div className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
+      <Palette colors={system.colors} compact/>
+      <div className="min-w-0">
+        <h4 className="mb-3 text-sm font-semibold text-[#283745]">Typography direction</h4>
+        <div className="rounded-lg border border-[#E1E6EA] bg-white px-4 py-3 sm:px-5">
+          <p className="text-xs text-[#536273]">Display · Bold uppercase sans-serif</p>
+          <p className="mt-1 text-xl font-bold uppercase leading-tight tracking-tight text-[#024100] sm:text-2xl">{system.display}</p>
+          <p className="mt-4 text-xs text-[#536273]">Supporting · Clear sans-serif</p>
+          <p className="mt-1 text-base leading-relaxed text-[#024100]">{system.supporting}</p>
+        </div>
+      </div>
+    </div>
+    <p className="mt-4 max-w-3xl text-xs leading-relaxed text-[#536273]">{system.note}</p>
+  </div>;
+}
+
+function IllustratedIdentity({slug,group}) {
+  return <div className="grid items-center gap-6 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:gap-10">
+    <div className="mx-auto w-full max-w-[360px]"><GalleryRow slug={slug} indices={group.rows[0]}/></div>
+    <div className="space-y-5 text-sm leading-[1.7] text-[#536273]">
+      {group.notes.map((note,i)=><div key={note.title} className={i?"border-t border-[#E1E6EA] pt-4":""}>
+        <h4 className="font-semibold text-[#253442]">{note.title}</h4>
+        <p className="mt-1">{note.body}</p>
       </div>)}
     </div>
   </div>;
@@ -159,6 +192,7 @@ export default function CreativeEditorialProject({project,next}) {
           </div>
         </div>
         {layout.palette && <Palette colors={layout.palette}/>}
+        {layout.brandSystem && <BrandSystem system={layout.brandSystem}/>}
       </section>
       <section className="pt-12 md:pt-16" aria-labelledby="creative-visual-system">
         <h2 id="creative-visual-system" className="portfolio-eyebrow mb-5 text-[var(--portfolio-action-blue)]">Visual system &amp; applications</h2>
@@ -168,6 +202,8 @@ export default function CreativeEditorialProject({project,next}) {
               <h3 id={"editorial-group-"+i} className="portfolio-section-heading mb-7 font-bold tracking-tight"><MotionHeadline text={group.title} variant="section" onScroll/></h3>
               {group.kind==="raices-brand-system"
                 ? <RaicesBrandSystem slug={slug} group={group}/>
+                : group.kind==="identity-with-notes"
+                ? <IllustratedIdentity slug={slug} group={group}/>
                 : <div className="space-y-9 md:space-y-12">{group.rows.map((indices,row)=><GalleryRow key={row} slug={slug} indices={indices}/>)}</div>}
               {group.reference && <ArtworkReference slug={slug} reference={group.reference}/>}
             </section>
