@@ -1,4 +1,4 @@
-.back{display:inline-flex;align-items:center;min-height:44px;width:max-content;padding:.55rem .9rem;border:1px solid transparent;border-radius:10px;background:#f0f6ff;color:#0066cc;font-size:.88rem;font-weight:650;transition:background-color 200ms,border-color 200ms}
+.back{display:inline-flex;align-items:center;min-height:44px;width:max-content;padding:.55rem .9rem;border:1px solid transparent;border-radius:10px;background:#f0f6ff;color:var(--portfolio-action-blue);font-size:.88rem;font-weight:650;transition:background-color 200ms,border-color 200ms}
 .back:hover{background:#dbeafe;border-color:#bfdbfe}
 .showcase{margin:clamp(2rem,5vw,3.5rem) 0 2rem}
 .media{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:white;border-radius:20px;border:1px solid #e6eaf0}
@@ -16,7 +16,7 @@
 .chapterNav a{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem .82rem;border:1px solid #e1e8f0;border-radius:10px;background:#f8fafc;color:#26394d;font-size:.84rem;font-weight:600;line-height:1.3;transition:background-color 200ms,border-color 200ms,color 200ms}
 .chapterNav a span{font-size:.69rem;font-variant-numeric:tabular-nums;color:#52677e;font-weight:750}
 .chapterNav a:hover{background:#eff6ff;border-color:#bfdcff;color:var(--portfolio-action-blue)}
-.chapterNav a:focus-visible,.back:focus-visible,.playback:focus-visible{outline:2px solid #0072ff;outline-offset:3px}
+.chapterNav a:focus-visible,.back:focus-visible,.playback:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:3px}
 .case section[id^="safeshare-"]{scroll-margin-top:6rem}
 @media(max-width:639px){.caption{flex-direction:column;gap:.5rem}.chapterNav{margin-top:1.75rem}.chapterNav a{font-size:.8rem;padding:.55rem .72rem}}
 @media(prefers-reduced-motion:reduce){.back,.chapterNav a{transition:none}}
@@ -24,13 +24,16 @@
 .asset{width:100%;margin:0}
 .assetFrame{display:block;overflow:hidden;border:1px solid #e6eaf0;border-radius:16px;background:#fff}
 .assetImage{display:block;width:100%;height:auto;object-fit:contain}
-.assetFrame:focus-visible,.original:focus-visible,.galleryScroll:focus-visible{outline:2px solid #0072ff;outline-offset:3px}
+.assetFrame:focus-visible,.original:focus-visible,.galleryScroll:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:3px}
 .assetFallback{min-height:180px;display:grid;place-content:center;gap:.5rem;padding:1.25rem;text-align:center;color:#536273}
 .assetCaption{margin:.75rem 0 0;color:#536273;font-size:.875rem;line-height:1.6;max-width:90ch}
 .original{display:inline-flex;align-items:center;min-height:44px;color:var(--portfolio-action-blue);font-size:.875rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .miniCard{border:1px solid #dfe5ed;border-radius:16px;padding:clamp(1rem,2.5vw,1.5rem);background:#fff}
 .notice{margin-top:1.5rem;padding:1rem 1.25rem;border-left:3px solid #0072ff;background:#f3f7fd;color:#45556b;font-size:.95rem;line-height:1.6;border-radius:0 10px 10px 0}
 .notice strong{color:#172b37}
+.notice p{margin:.5rem 0 0}
+.ownership{margin:1rem 0 0;max-width:70ch;color:#536273;font-size:.95rem;line-height:1.65}
+.ownership strong{color:#172b37;font-weight:650}
 .scrollHint{margin:0 0 .75rem;color:#536273;font-size:.875rem;line-height:1.5}
 .galleryScroll{overflow-x:auto;padding:0 0 .8rem;scrollbar-width:thin;scrollbar-color:#9aaec5 #f3f6fa}
 @media(max-width:639px){.assetFrame{border-radius:12px}.assetCaption,.original{font-size:.82rem}}
@@ -39,7 +42,7 @@
 .screenCard{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:.8rem}
 .screenFrame{display:block;overflow:hidden;border:1px solid #dce3eb;border-radius:14px;background:#fff;transition:border-color 160ms ease}
 .screenFrame:hover{border-color:#0072ff}
-.screenFrame:focus-visible{outline:2px solid #0072ff;outline-offset:2px}
+.screenFrame:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:2px}
 .screenImage{display:block;width:100%;height:auto;object-fit:contain}
 .screenText{padding:0 .2rem .25rem}
 .screenText h3{font-size:1rem;color:#172b37;font-weight:650;line-height:1.35}

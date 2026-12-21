@@ -32,6 +32,29 @@ try{
     await page.waitForFunction(()=>{const r=document.getElementById("outcome").getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2});
     assert.equal(await page.evaluate(()=>document.activeElement.id),"outcome");
    }
+   if(slug==="meta-image-privacy"){
+    const persona=page.locator("#safeshare-user");
+    assert.equal(await persona.locator("figure").count(),1);
+    assert.equal(await persona.locator("h3").count(),0);
+    assert.match(await persona.locator("figcaption").innerText(),/Illustrative design persona, not a research participant/);
+    const exploration=page.locator("#safeshare-exploration");
+    assert.match(await exploration.getByText("My contribution:",{exact:true}).locator("..").innerText(),/designed the proposed author and viewer interaction states/);
+    assert.equal(await exploration.getByText("Direction selected",{exact:true}).count(),1);
+    assert.equal(await exploration.getByText("Trade-off",{exact:true}).count(),1);
+    const notice=page.getByRole("complementary",{name:"Context for the original concept artwork"});
+    assert.match(await notice.innerText(),/aspiration, not verified platform behavior/);
+    assert.match(await notice.innerText(),/exploratory concept rather than a requirement/);
+    assert.equal(await page.locator('#safeshare-solution a[href="/safeshare/ui-flow-final.webp"]').count(),2);
+    for(const selector of ["#safeshare-challenge p","#safeshare-exploration p"]){
+     assert.equal(await page.locator(selector).first().evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+    }
+    const collection=page.getByRole("region",{name:"Four SafeShare feed-post interaction screens and a separate Stories activity concept"});
+    assert.equal(await collection.getByRole("listitem").count(),5);
+    assert.deepEqual(await collection.locator("h3").allTextContents(),["Choose a photo","Set protection","View the post","Explain the restriction","Explore Stories feedback"]);
+    assert.match(await collection.getByRole("listitem").last().innerText(),/not a continuation of the feed-post flow/);
+    assert.equal(await collection.getByRole("link").last().getAttribute("href"),"/safeshare/safeshare-05-activity.webp");
+    assert.ok(await collection.evaluate(el=>el.scrollWidth>=el.clientWidth));
+   }
    const menu=page.locator("details:has(nav[aria-label='Case study chapter navigation'])");
    await page.evaluate(id=>{const target=document.getElementById(id);window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-90)},chapters[1].id);
    await page.waitForFunction(()=>document.querySelector("details:has(nav[aria-label='Case study chapter navigation'])")?.dataset.visible==="true");
