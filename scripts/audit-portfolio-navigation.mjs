@@ -55,6 +55,35 @@ try{
     assert.equal(await collection.getByRole("link").last().getAttribute("href"),"/safeshare/safeshare-05-activity.webp");
     assert.ok(await collection.evaluate(el=>el.scrollWidth>=el.clientWidth));
    }
+   if(slug==="bart-fare-gates"){
+    const overview=page.getByRole("group",{name:"2019 concept test preferences"});
+    assert.equal(await overview.getByRole("heading",{name:"2019 concept testing — participant preferences"}).count(),1);
+    const reader=overview.getByText("Preferred top-mounted reader",{exact:true}).locator("..");
+    const gate=overview.getByText("Preferred single gate",{exact:true}).locator("..");
+    assert.match(await reader.innerText(),/96\.2%[\s\S]*26 participants/);
+    assert.match(await gate.innerText(),/63\.6%[\s\S]*22 participants/);
+    assert.match(await overview.innerText(),/not measurements of station performance/);
+    assert.doesNotMatch(await overview.innerText(),/92\.3%/);
+    const discovery=page.locator("#bart-research");
+    assert.match(await discovery.innerText(),/narrowed its design exploration to station entrances/);
+    assert.equal(await discovery.locator("figure").count(),2);
+    const results=page.locator("#bart-results");
+    assert.match(await results.innerText(),/I helped develop the usability-test questions, conduct UX testing, and analyze participant preferences/);
+    const cards=await results.locator("figure figcaption").allTextContents();
+    assert.equal(cards.length,4);
+    assert.match(cards[0],/63\.6%/);
+    assert.match(cards[1],/96\.2%/);
+    assert.match(cards[2],/92\.3%/);
+    assert.match(cards[3],/53\.8%/);
+    assert.match(await results.innerText(),/archived summary does not establish sample sizes/);
+    assert.equal(await page.locator("#bart-iteration h3").count(),1);
+    assert.match(await page.locator("#bart-iteration").innerText(),/sliding doors remained a narrower preference/);
+    for(const locator of [page.locator("#bart-research p").first(),discovery.getByRole("link",{name:"Original source ↗"}).first(),page.getByRole("link",{name:"Explore the concept tests ↓"})]){
+     assert.equal(await locator.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+    }
+    assert.equal(await discovery.getByText("Redrawn from the archived 2019 project materials.").first().evaluate(el=>getComputedStyle(el).color),"rgb(83, 98, 115)");
+    assert.equal(await discovery.getByText("Redrawn from the archived 2019 project materials.").first().evaluate(el=>getComputedStyle(el).fontSize),"14px");
+   }
    const menu=page.locator("details:has(nav[aria-label='Case study chapter navigation'])");
    await page.evaluate(id=>{const target=document.getElementById(id);window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-90)},chapters[1].id);
    await page.waitForFunction(()=>document.querySelector("details:has(nav[aria-label='Case study chapter navigation'])")?.dataset.visible==="true");
