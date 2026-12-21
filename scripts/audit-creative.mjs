@@ -1,0 +1,130 @@
+// Run against a production build or preview. Playwright setup matches audit-portfolio.mjs.
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { creativeProjects } from "../src/data/creativeProjects.js";
+import { creativeMedia } from "../src/data/creativeMedia.js";
+import { editorialProjects, selectedCreativeSlugs, getCreativeProjectsInEditorialOrder, getCreativeCover, getEditorialArtwork } from "../src/data/creativeEditorial.js";
+
+const base=process.argv[2]||"http://localhost:3000";
+const ordered=getCreativeProjectsInEditorialOrder(creativeProjects);
+assert.deepEqual(selectedCreativeSlugs,["raices-real-estate","elite-barbershop","optik","pekaboo"]);
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
+const artworkCredit=media=>media.type==="Conceptual application"?"Concept mockup":media.type==="Independent redesign"?"Independent redesign":"Original artwork";
+const originalPath=media=>media.src.includes("/cleaned/")?media.src.replace("/cleaned/","/work/"):media.src;
+
+async function navigate(page,path){
+ const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded"});
+ assert.equal(response?.status(),200,path);
+ await page.locator("nav.portfolio-sidebar time[datetime]").waitFor({state:"attached"});
+ await page.evaluate(()=>document.fonts.ready);
+}
+async function assertFits(page){
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2),"Horizontal overflow");
+}
+async function auditGallery(page,width) {
+ await navigate(page,"/creative");
+ const selected=page.getByRole("region",{name:"Selected creative work"});
+ const more=page.getByRole("region",{name:"More creative work"});
+ assert.deepEqual(await selected.locator("article a").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),selectedCreativeSlugs.map(slug=>"/creative/"+slug));
+ assert.deepEqual(await more.locator("article a").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),ordered.slice(selectedCreativeSlugs.length).map(p=>"/creative/"+p.slug));
+ assert.equal(await selected.locator("article").count(),4);
+ assert.equal(await more.locator("article").count(),6);
+ assert.equal(await page.getByText("Cover: concept mockup",{exact:true}).count(),0);
+ assert.match(await page.locator("#portfolio-content-start").innerText(),/Client assignments are distinguished from academic and independent explorations/);
+ const intro=page.locator("#portfolio-content-start header p").last();
+ const crossLink=page.locator('#portfolio-content-start header a[href="/projects"]');
+ assert.equal(await crossLink.count(),1);
+ const paragraphBox=await intro.boundingBox(),linkBox=await crossLink.boundingBox();
+ assert.ok(linkBox.y>=paragraphBox.y+paragraphBox.height-1);
+ assert.ok(Math.abs(linkBox.x-paragraphBox.x)<=1);
+ assert.ok(linkBox.height>=43.5);
+ assert.equal(await crossLink.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+ const first=selected.locator("article a").first();
+ const second=selected.locator("article a").nth(1);
+ assert.equal(await first.locator("img").getAttribute("loading"),"eager");
+ assert.equal(await selected.locator("article img").nth(2).getAttribute("loading"),"lazy");
+ assert.ok(await more.locator("article img").evaluateAll(imgs=>imgs.every(img=>img.loading==="lazy")));
+ assert.equal(await first.locator("img").getAttribute("src"),getCreativeCover(selectedCreativeSlugs[0]).src);
+ const firstRect=await first.boundingBox(),secondRect=await second.boundingBox();
+ if(width>=768) assert.ok(Math.abs(firstRect.y-secondRect.y)<=1&&secondRect.x>firstRect.x);
+ else assert.ok(secondRect.y>=firstRect.y+firstRect.height-1);
+ await first.focus();
+ assert.equal(await first.evaluate(el=>getComputedStyle(el).outlineColor),"rgb(0, 88, 201)");
+ assert.equal(await first.locator("img").evaluate(el=>getComputedStyle(el).transform),"none");
+ await assertFits(page);
+}
+
+async function auditDetail(page,project,checkLightbox=false){
+ await navigate(page,"/creative/"+project.slug);
+ const content=page.locator("article#portfolio-content-start");
+ assert.deepEqual(await content.locator("h2").allTextContents(),["Brief & role","Creative direction","Visual system & applications","Status & next project"]);
+ const brief=content.locator('section[aria-labelledby="creative-brief-role"]');
+ const direction=content.locator('section[aria-labelledby="design-direction"]');
+ const status=content.locator('section[aria-labelledby="creative-status-next"]');
+ assert.ok((await brief.innerText()).includes(project.concept?.brief??project.details[0]));
+ assert.ok((await brief.innerText()).includes(project.role));
+ assert.ok((await brief.innerText()).includes(project.status));
+ assert.ok((await direction.innerText()).includes(project.concept?.solution??project.details[1]));
+ assert.ok((await status.innerText()).includes(project.details[2]));
+ assert.equal(await content.locator("#creative-brief-role").evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+ const layout=editorialProjects[project.slug];
+ const cover=getCreativeCover(project.slug);
+ const shown=new Set([layout.cover,...layout.groups.flatMap(group=>group.rows.flat()),...(layout.exclude??[])]);
+ const mainMedia=[cover,...layout.groups.flatMap(group=>group.rows.flat().map(index=>getEditorialArtwork(project.slug,index)))].filter(Boolean);
+ const archivalMedia=creativeMedia[project.slug].filter(media=>!shown.has(media.index)).map(media=>getEditorialArtwork(project.slug,media.index));
+ const expected=mainMedia.concat(archivalMedia);
+ const links=content.locator('a[aria-label^="View full-size image: "]').filter({hasNot:page.locator('img[src="/creative-media/portfolio/raices-website-homepage-preview.jpg"]')});
+ const actual=await links.evaluateAll(elements=>elements.map(el=>({
+   src:el.querySelector("img")?.getAttribute("src"),
+   href:el.getAttribute("href"),
+   credit:el.closest("figure")?.querySelector("figcaption")?.textContent,
+ })));
+ assert.equal(actual.length,expected.length,project.slug);
+ for(let i=0;i<expected.length;i++){
+  assert.equal(actual[i].src,expected[i].src);
+  assert.equal(actual[i].href,originalPath(expected[i]));
+  assert.ok(actual[i].credit.includes(artworkCredit(expected[i])),project.slug+" artwork credit missing");
+ }
+ const next=ordered[(ordered.findIndex(item=>item.slug===project.slug)+1)%ordered.length];
+ assert.equal(await content.getByRole("navigation",{name:"Creative project navigation"}).getByRole("link",{name:/Next project:/}).getAttribute("href"),"/creative/"+next.slug);
+ assert.ok(await content.locator('section[aria-labelledby="creative-visual-system"] img').evaluateAll(imgs=>imgs.every(img=>img.loading==="lazy")));
+ if(layout.website) assert.equal(await content.getByLabel("Scroll through the original Raíces website capture").count(),1);
+ if(checkLightbox){
+  const hero=links.first();
+  await hero.focus();
+  assert.equal(await hero.evaluate(el=>getComputedStyle(el).outlineColor),"rgb(0, 88, 201)");
+  await hero.press("Enter");
+  const dialog=page.getByRole("dialog",{name:"Expanded portfolio image"});
+  await dialog.waitFor({state:"visible"});
+  assert.equal(new URL(await dialog.locator("img").getAttribute("src")).pathname,originalPath(cover));
+  assert.equal(await dialog.getByRole("button",{name:"Close expanded image"}).count(),1);
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({state:"hidden"});
+  await page.waitForFunction(el=>el===document.activeElement,await hero.elementHandle());
+ }
+ await assertFits(page);
+}
+
+try {
+ for(const width of [320,390,768,1024,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
+  const page=await context.newPage();
+  await auditGallery(page,width);
+  // One content-heavy route at all widths, and the full collection on desktop.
+  const projects=width===1440?ordered:[ordered[0]];
+  for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
+  console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
+  await context.close();
+ }
+ const motion=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+ const page=await motion.newPage();
+ await navigate(page,"/creative");
+ const first=page.getByRole("region",{name:"Selected creative work"}).locator("article a").first();
+ await first.hover();
+ await page.waitForFunction(()=>{const img=document.querySelector('a[href="/creative/raices-real-estate"] img');const transform=img&&getComputedStyle(img).transform;return transform&&transform!=="none"&&Math.abs(new DOMMatrix(transform).a-1.025)<0.001});
+ assert.equal(await first.locator("img").evaluate(el=>getComputedStyle(el).transitionProperty),"transform");
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('a[href="/creative/raices-real-estate"] img')).transform==="none");
+ await motion.close();
+ console.log("PASS subtle transform-only hover and reduced-motion suppression");
+} finally {await browser.close();}
