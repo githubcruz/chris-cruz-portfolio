@@ -61,7 +61,8 @@ export const metadata = {
  title: "Resume",
  description: "Chris Cruz — senior product and visual designer with 6+ years at Meta Blueprint, 60+ courses created, experience in design systems, brand design, motion and front-end implementation.",
  alternates: { canonical: "/resume" },
- openGraph: { title: "Chris Cruz | Resume", url: "/resume" },
+ openGraph: { title: "Chris Cruz | Résumé", url: "/resume", images: [{url:"/photo/chris-headshot-large.png",width:1254,height:1254,alt:"Portrait of Chris Cruz"}] },
+ twitter: { card: "summary", title: "Chris Cruz | Résumé", images: ["/photo/chris-headshot-large.png"] },
 };
 
 export default function ResumePage() {
