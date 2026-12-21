@@ -159,6 +159,35 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="pekaboo"){
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Character & logo","Beauty packaging & campaigns"]);
+  assert.match(await direction.innerText(),/Broadacre[\s\S]*rounded geometry[\s\S]*Hot pink[\s\S]*separate visual interpretations/);
+  const character=visual.getByRole("region",{name:"Character & logo"});
+  assert.match(await character.innerText(),/Changing the hairstyle[\s\S]*keeps the mascot recognizable/);
+  const logo=character.getByRole("img",{name:"Main Pekaboo logo",exact:true});
+  const explorations=character.getByRole("img",{name:"Original character logo explorations",exact:true});
+  const logoBox=await logo.boundingBox(),explorationsBox=await explorations.boundingBox();
+  if(page.viewportSize().width>=768) assert.ok(Math.abs(logoBox.y-explorationsBox.y)<=1&&explorationsBox.x>logoBox.x);
+  else assert.ok(explorationsBox.y>=logoBox.y+logoBox.height-1);
+  const beauty=visual.getByRole("region",{name:"Beauty packaging & campaigns"});
+  const packaging=beauty.getByRole("link",{name:"View full-size image: Nail polish and beauty packaging concepts"});
+  assert.equal(await packaging.locator("[data-artwork-panel]").count(),1);
+  assert.equal(await packaging.getAttribute("href"),"/creative-media/portfolio/065_pekaboo-nail-polish-packaging.webp");
+  const retail=beauty.getByRole("link",{name:"View full-size image: Brand applications and retail collateral"});
+  assert.deepEqual(await retail.locator("[data-artwork-panel]").evaluateAll(panels=>panels.map(p=>p.dataset.artworkPanel)),layout.panels[64].map(panel=>panel.label));
+  assert.equal(await retail.getAttribute("href"),"/creative-media/portfolio/064_pekaboo-brand-applications.webp");
+  assert.equal(await beauty.getByRole("img",{name:"Branded shopping bag concept",exact:true}).count(),1);
+  assert.equal(await beauty.locator('img[src="/creative-media/portfolio/062_pekaboo-shopping-bag.webp"]').count(),0);
+  for(const panel of await beauty.locator("[data-artwork-panel]").all()){
+   assert.equal(await panel.evaluate(el=>getComputedStyle(el).overflow),"hidden");
+   assert.ok(await panel.evaluate(el=>el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0));
+  }
+  assert.match(await status.innerText(),/concept applications rather than verified manufactured or launched products/);
+  assert.equal(await direction.locator('[data-palette-swatch="#FFFFFF"]').evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(122, 134, 148)");
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -180,8 +209,8 @@ try {
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
   const page=await context.newPage();
   await auditGallery(page,width);
-  // Audit the three refined creative projects at all widths, and the full collection on desktop.
-  const projects=width===1440?ordered:ordered.slice(0,3);
+  // Audit selected creative projects at all widths, and the full collection on desktop.
+  const projects=width===1440?ordered:ordered.slice(0,selectedCreativeSlugs.length);
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();
