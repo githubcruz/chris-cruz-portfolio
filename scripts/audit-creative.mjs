@@ -250,6 +250,39 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="foodpoint"){
+  assert.match(await brief.innerText(),/The goal was to make discovering nearby food trucks/);
+  assert.match(await direction.innerText(),/original student project[\s\S]*later identity direction[\s\S]*fork for food and a map pin/);
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Fork-and-pin identity","Original UX and UI studies"]);
+  const identity=visual.getByRole("region",{name:"Fork-and-pin identity"});
+  assert.deepEqual(await identity.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Logo exploration","FoodPoint brand guidelines including palette, typography and logo variations"]);
+  assert.match(await identity.innerText(),/target reticle[\s\S]*geometric sans-serif[\s\S]*#E53935[\s\S]*#F3F3F3/);
+  const rationale=identity.getByRole("link",{name:/View additional brand rationale/});
+  assert.equal(await rationale.getAttribute("href"),getEditorialArtwork(project.slug,101).src);
+  assert.equal(await rationale.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+  assert.ok((await rationale.boundingBox()).height>=43.5);
+  assert.equal(await visual.getByRole("img",{name:"FoodPoint fork location pin primary identity logo and wordmark",exact:true}).count(),0);
+  assert.equal(await visual.getByRole("img",{name:"FoodPoint primary logo, horizontal mark and app icon variations",exact:true}).count(),0);
+  const ui=visual.getByRole("region",{name:"Original UX and UI studies"});
+  assert.deepEqual(await ui.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Wireframe studies","Icon system","High-fidelity mobile UI"]);
+  assert.match(await ui.innerText(),/earlier utensil-and-reticle identity[\s\S]*14 wireframes[\s\S]*Fourteen high-fidelity student UI studies/);
+  const width=(await ui.boundingBox()).width;
+  for(const [label,id] of [["Wireframe studies",49],["High-fidelity mobile UI",52]]){
+   const board=ui.getByRole("img",{name:label,exact:true});
+   assert.equal(await board.getAttribute("width"),"2500");
+   assert.equal(await board.getAttribute("height"),"1406");
+   assert.ok((await board.boundingBox()).width>=width-3,"Original screen boards should use the full available width");
+   const link=ui.getByRole("link",{name:"View full-size image: "+label});
+   assert.equal(await link.getAttribute("href"),getEditorialArtwork(project.slug,id).src);
+   assert.match(await link.locator("xpath=..").locator("figcaption").innerText(),/Original artwork/);
+  }
+  assert.ok((await ui.getByRole("img",{name:"Icon system",exact:true}).boundingBox()).width<=560.5);
+  assert.ok((await identity.getByRole("img",{name:"Logo exploration",exact:true}).boundingBox()).width<=560.5);
+  assert.match(await status.innerText(),/not evidence of a launched app, real vendors or working ordering functionality/);
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -272,7 +305,7 @@ try {
   const page=await context.newPage();
   await auditGallery(page,width);
   // Audit the refined creative projects at all widths and the full collection on desktop.
-  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat"].includes(p.slug))];
+  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat","foodpoint"].includes(p.slug))];
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();
