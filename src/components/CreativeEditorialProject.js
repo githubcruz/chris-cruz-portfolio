@@ -13,7 +13,30 @@ export function ArtworkCredit({ media }) {
   return media.type === "Conceptual application" ? "Concept mockup" : media.type === "Independent redesign" ? "Independent redesign" : "Original artwork";
 }
 
-function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary }) {
+// These views select existing mockup panels without changing the source art or its full-size link.
+function ArtworkPanel({media,panel}) {
+  const [x,y,w,h]=panel.crop;
+  return <div data-artwork-panel={panel.label} className="relative w-full overflow-hidden rounded-md bg-white" style={{aspectRatio:`${w} / ${h}`}}>
+    <Image src={media.src} alt={panel.label} width={media.width} height={media.height} unoptimized loading="lazy"
+      className="absolute max-w-none"
+      style={{width:`${media.width/w*100}%`,height:`${media.height/h*100}%`,left:`${-x/w*100}%`,top:`${-y/h*100}%`}}/>
+  </div>;
+}
+
+function ArtworkPanels({media,panels}) {
+  if(panels.length===1) return <div className="absolute inset-0 flex items-center"><ArtworkPanel media={media} panel={panels[0]}/></div>;
+  return <div className="space-y-2 p-2 sm:space-y-3 sm:p-3">
+    <div className="grid items-start gap-2 sm:grid-cols-[1.12fr_1fr] sm:gap-3">
+      <ArtworkPanel media={media} panel={panels[0]}/>
+      <div className="grid gap-2 sm:gap-3">{panels.slice(1,3).map(panel=><ArtworkPanel key={panel.label} media={media} panel={panel}/>)}</div>
+    </div>
+    <div className="grid grid-cols-2 items-start gap-2 md:grid-cols-4 sm:gap-3">
+      {panels.slice(3).map(panel=><ArtworkPanel key={panel.label} media={media} panel={panel}/>)}
+    </div>
+  </div>;
+}
+
+function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary, panels }) {
   if (!media) return null;
   const natural = !hero && !pair && media.width && media.height;
   const portrait = media.width && media.height && media.height >= media.width;
@@ -21,8 +44,10 @@ function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=
   return <figure className={`min-w-0 ${!hero && !pair && portrait ? "mx-auto w-full max-w-[700px]" : !hero && !pair && !media.width ? "mx-auto w-full max-w-[900px]" : ""}`}>
     <a href={nativeLink} target="_blank" rel="noopener noreferrer"
        aria-label={`View full-size image: ${media.alt}`}
-       className={`group relative block overflow-hidden rounded-xl border border-[#E4E7EB] ${styles.artworkLink} ${navy ? "bg-[#021839]" : "bg-white"} ${natural ? "" : hero ? (portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3] sm:aspect-[16/10]") : tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
-      {natural
+       className={`group relative block overflow-hidden rounded-xl border border-[#E4E7EB] ${styles.artworkLink} ${navy ? "bg-[#021839]" : "bg-white"} ${panels?.length>1 || (natural && !panels) ? "" : hero ? (portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3] sm:aspect-[16/10]") : tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
+      {panels?.length
+        ? <ArtworkPanels media={media} panels={panels}/>
+        : natural
         ? <Image src={media.src} alt={media.alt} width={media.width} height={media.height} unoptimized priority={priority} loading={priority?undefined:"lazy"} className={`block h-auto w-full ${styles.imageZoom}`}/>
         : <Image src={media.src} alt={media.alt} fill unoptimized priority={priority} loading={priority?undefined:"lazy"} sizes={hero ? "(max-width: 767px) 95vw, 1140px" : "(max-width: 767px) 95vw, 560px"} className={`object-contain ${inset ? "p-6 sm:p-8 lg:p-10" : ""} ${styles.imageZoom}`}/>}
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#E3E7EB] bg-white/95 px-3 py-1.5 text-xs text-[var(--portfolio-action-blue)] shadow-sm ${styles.affordance}`}>View full size ↗</span>
@@ -40,7 +65,7 @@ function GalleryRow({slug,indices}) {
   const pair = items.length > 1;
   const tall = items.every(item=>item.width && item.height && item.height > item.width);
   return <div className={pair ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8" : ""}>
-    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]}/>)}
+    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]} panels={editorialProjects[slug]?.panels?.[media.index]}/>)}
   </div>;
 }
 
@@ -120,7 +145,7 @@ export default function CreativeEditorialProject({project,next}) {
           </div>
           <div className="space-y-3 text-sm leading-[1.8] text-[#536273] md:text-base">
             <p>{project.concept?.solution??project.details[1]}</p>
-            {slug==="pekaboo" && <p className="text-sm">The original wordmark uses Broadacre; the supplied artwork preserves its exact letterforms.</p>}
+            {slug==="pekaboo" && <p>The original wordmark uses Broadacre: its rounded geometry complements the playful illustration, and its simple letterforms are intended to support readability at small sizes. Hot pink brings energy, soft pink adds warmth, and black and white anchor the identity with crisp contrast. The original wordmark is shown in the artwork; the packaging mockups are separate visual interpretations.</p>}
           </div>
         </div>
         {layout.palette && <Palette colors={layout.palette}/>}
