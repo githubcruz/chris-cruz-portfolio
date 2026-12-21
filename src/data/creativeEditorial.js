@@ -207,46 +207,36 @@ export const editorialProjects = {
       {
         "title": "The eye-inspired identity",
         "rows": [
-          [
-            29
-          ],
-          [
-            74
-          ],
-          [
-            75
-          ],
-          [
-            76,
-            77
-          ]
+          [29],
+          [76, 77]
+        ]
+      },
+      {
+        "title": "Digital product & UI explorations",
+        "rows": [
+          [30],
+          [31],
+          [32]
         ]
       },
       {
         "title": "Campaigns & brand applications",
         "rows": [
-          [
-            78
-          ],
-          [
-            80
-          ]
-        ]
-      },
-      {
-        "title": "Original UI exploration",
-        "rows": [
-          [
-            30
-          ],
-          [
-            31,
-            32
-          ]
+          [78],
+          [80]
         ]
       }
     ],
-    "archiveTitle": "Earlier campaign and packaging explorations"
+    "captions": {
+      "29": "Original eye-mark construction grid, app icon and 12 monoline UI icons establish a consistent visual language.",
+      "76": "Proposed system: Avenir Next, tabular numbers and a focused palette of Optik Blue (#0072FC), black (#0B0B0B), mist (#F5F7FA) and white (#FFFFFF).",
+      "77": "Horizontal and stacked lockups, a reverse mark, a standalone eye icon and an app icon adapt the identity to different surfaces.",
+      "30": "Early wireframes explore sign-in, the home screen, a photo view and zoom controls before adding visual styling.",
+      "31": "Proposed mobile screens explore sign-in, left and right eye metrics, lens-battery information and zoom controls.",
+      "32": "Lens-camera concepts explore image capture, photo review, sharing and deletion."
+    },
+    "archiveTitle": "Earlier campaign and packaging explorations",
+    "exclude": [74, 75]
   },
   "steamboat": {
     "cover": 93,
@@ -413,6 +403,10 @@ export const editorialProjects = {
 };
 
 const artworkDimensions = {
+  "/creative-media/cleaned/029_optik.webp": [2016, 1134],
+  "/creative-media/cleaned/030_optik.webp": [2016, 1134],
+  "/creative-media/cleaned/031_optik.webp": [2016, 1134],
+  "/creative-media/cleaned/032_optik.webp": [2016, 1134],
   "/creative-media/portfolio/008_elite-storefront.webp": [
     1448,
     1086
