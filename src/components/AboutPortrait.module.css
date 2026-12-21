@@ -1,28 +1,96 @@
 .stage {
  position: relative;
+ isolation: isolate;
  width: 100%;
- aspect-ratio: 32 / 45;
- perspective: 1000px;
+ height: 420px;
+ background: white;
+ --badge-width: 165px;
 }
-.tilt {
+@media (min-width: 640px) {
+ .stage { height: 500px; --badge-width: 196px; }
+}
+@media (min-width: 1024px) {
+ .stage { height: 600px; --badge-width: 235px; }
+}
+.scene, .canvas, .fade {
  position: absolute;
  inset: 0;
- transform-style: preserve-3d;
- transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
- transition: transform 380ms cubic-bezier(.22,.75,.2,1);
 }
-.artwork {
+.scene { overflow: hidden; }
+.staticBadge {
  position: absolute;
- inset: 0;
+ top: 27.5%;
+ left: 50%;
+ width: min(58.5%, var(--badge-width));
+ transform: translateX(-50%);
+}
+.strap {
+ position: absolute;
+ bottom: 100%;
+ left: 50%;
+ width: 15%;
+ height: 360px;
+ transform: translateX(-50%);
+ background: repeating-linear-gradient(0deg, #191919 0 1px, #202020 1px 2px);
+ border-inline: 1px solid #292929;
+}
+.clip {
+ position: absolute;
+ z-index: 1;
+ left: 50%;
+ top: 0;
+ width: 17%;
+ height: 19px;
+ border: 1px solid #8c929a;
+ border-radius: 4px;
+ background: linear-gradient(110deg,#666c72,#d2d6da 46%,#7f848a);
+ transform: translate(-50%, -100%);
+}
+.clip::after {
+ content: "";
+ position: absolute;
+ left: 50%;
+ top: 100%;
+ width: 48%;
+ height: 20px;
+ border: 2px solid #777e86;
+ border-radius: 50%;
+ transform: translateX(-50%);
+ background: transparent;
+}
+.card {
+ position: relative;
  overflow: hidden;
- background: #fff;
- transform: translateZ(var(--lift, 0px));
- transition: transform 380ms cubic-bezier(.22,.75,.2,1);
- pointer-events: none;
+ border: 1px solid #d8dce1;
+ border-radius: 12%;
+ background: white;
+ box-shadow: 0 5px 16px rgb(17 17 17 / .07);
 }
-.stage[data-tilt="active"] { --lift: 25px; }
-.stage[data-tilt="active"] .tilt { transition-duration: 145ms; }
-.image { object-fit: contain; user-select: none; }
-@media (prefers-reduced-motion: reduce), (hover: none), print {
- .tilt, .artwork { transform: none; transition: none; }
+.image {
+ display: block;
+ width: 100%;
+ height: auto;
+ user-select: none;
+}
+.fade {
+ z-index: 2;
+ pointer-events: none;
+ background: linear-gradient(to right, white, transparent 12%, transparent 88%, white), linear-gradient(to bottom, rgb(255 255 255 / .95), transparent 10%, transparent 90%, rgb(255 255 255 / .95));
+}
+.controls {
+ position: absolute;
+ inset-inline: 0;
+ bottom: 0;
+ z-index: 3;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ min-height: 48px;
+ padding-inline: 8px;
+ text-align: center;
+}
+.fallback {
+ max-width: 280px;
+ font-size: .75rem;
+ color: #536273;
 }
