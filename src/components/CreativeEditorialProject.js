@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import MotionHeadline from "@/components/MotionHeadline";
@@ -47,9 +48,27 @@ function Palette({colors}) {
     <h3 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h3>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {colors.map(([name,hex])=><div key={hex}>
-        <div className="h-20 rounded-lg border border-black/10 sm:h-28" style={{backgroundColor:hex}}/>
+        <div data-palette-swatch={hex} className={`h-20 rounded-lg border sm:h-28 ${hex.toUpperCase()==="#FFFFFF" ? "border-[#7A8694]" : "border-black/10"}`} style={{backgroundColor:hex}}/>
         <p className="mt-2 text-sm font-semibold text-[#283745]">{name}</p><p className="text-xs text-[#536273]">{hex}</p>
       </div>)}
+    </div>
+  </div>;
+}
+
+function RaicesBrandSystem({slug,group}) {
+  const shield=getEditorialArtwork(slug,group.rows[0][0]);
+  return <div className="grid items-start gap-6 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-10">
+    <div className="w-full max-w-[220px]"><EditorialArtwork media={shield} navy/></div>
+    <div className="space-y-5 text-sm leading-[1.7] text-[#536273]">
+      <div>
+        <h4 className="font-semibold text-[#253442]">Full wordmark &amp; standalone shield</h4>
+        <p className="mt-1">The full lockup introduces the brand name; the standalone R and roots shield carries the same identity into compact spaces such as listing graphics and social posts.</p>
+      </div>
+      <div className="border-t border-[#E1E6EA] pt-4">
+        <h4 className="font-semibold text-[#253442]">Typography in the original artwork</h4>
+        <p className="mt-1"><strong className="font-semibold text-[#253442]">Display serif:</strong> the wordmark and campaign headlines convey a classic, established character.</p>
+        <p className="mt-2"><strong className="font-semibold text-[#253442]">Sans-serif:</strong> spaced uppercase supporting labels and listing details create contrast and readable hierarchy.</p>
+      </div>
     </div>
   </div>;
 }
@@ -57,12 +76,12 @@ function Palette({colors}) {
 function RaicesWebsite({project}) {
   return <section className="border-t border-[#E1E6EA] pt-12 md:pt-16" aria-labelledby="raices-digital">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div><h3 id="raices-digital" className="portfolio-section-heading font-bold tracking-tight"><MotionHeadline text="From identity to website." variant="section" onScroll/></h3><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#536273]">I designed and developed the brand website, extending the navy-and-gold identity into listings, agent storytelling and ways for clients to connect.</p></div>
-      {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Visit live website ↗</a>}
+      <div><h3 id="raices-digital" className="portfolio-section-heading font-bold tracking-tight"><MotionHeadline text="From identity to website." variant="section" onScroll/></h3><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#536273]">I designed and developed the live website, translating the navy-and-gold brand into a responsive web experience. The homepage prioritizes property search, agent storytelling, and direct contact, with English and Spanish language options.</p></div>
+      {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Visit live website ↗</a>}
     </div>
-    <div className="grid gap-7 md:grid-cols-2">
-      <figure><a href="/creative-media/portfolio/raices-website-homepage-preview.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full-size image: Actual Raíces website homepage" className={`flex justify-center rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-4 md:p-6 ${styles.artworkLink}`}><Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={404} height={742} unoptimized loading="lazy" className="h-auto w-full max-w-[404px] object-contain"/></a><figcaption className="mt-3 text-xs text-[#536273]">Homepage · Original website capture</figcaption></figure>
-      <figure><div tabIndex={0} aria-label="Scroll through the original Raíces website capture" className={`h-[500px] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-4 md:h-[650px] md:p-6 ${styles.scrollFrame}`}><Image src="/creative-media/portfolio/raices-website-full.jpg" alt="Full-page Raíces website capture" width={404} height={2048} unoptimized loading="lazy" className="mx-auto h-auto w-full max-w-[404px]"/></div><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#536273]"><span>Full website · Scroll to explore</span><a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--portfolio-action-blue)] hover:underline">Open original ↗</a></figcaption></figure>
+    <div className="grid items-start gap-7 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+      <figure className="min-w-0"><a href="/creative-media/portfolio/raices-website-homepage-preview.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full-size image: Actual Raíces website homepage" className={`flex justify-center rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-4 md:p-6 ${styles.artworkLink}`}><Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={2048} height={1138} unoptimized loading="lazy" className="block h-auto w-full object-contain"/></a><figcaption className="mt-3 text-xs text-[#536273]">Homepage · Original website capture</figcaption></figure>
+      <figure className="min-w-0"><div tabIndex={0} aria-label="Scroll through the original Raíces website capture" className={`h-[360px] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-3 sm:h-[420px] md:h-[360px] md:p-4 xl:h-[420px] ${styles.scrollFrame}`}><Image src="/creative-media/portfolio/raices-website-full.jpg" alt="Full-page Raíces website capture" width={1538} height={8024} unoptimized loading="lazy" className="block h-auto w-full"/></div><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#536273]"><span>Full website · Scroll to explore</span><a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className={`font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Open original ↗</a></figcaption></figure>
     </div>
   </section>;
 }
@@ -108,11 +127,15 @@ export default function CreativeEditorialProject({project,next}) {
       <section className="pt-12 md:pt-16" aria-labelledby="creative-visual-system">
         <h2 id="creative-visual-system" className="portfolio-eyebrow mb-5 text-[var(--portfolio-action-blue)]">Visual system &amp; applications</h2>
         <div className="space-y-14 md:space-y-20">
-          {layout.groups.map((group,i)=><section key={group.title} aria-labelledby={"editorial-group-"+i} className={i===0?"":"border-t border-[#E1E6EA] pt-12 md:pt-16"}>
-            <h3 id={"editorial-group-"+i} className="portfolio-section-heading mb-7 font-bold tracking-tight"><MotionHeadline text={group.title} variant="section" onScroll/></h3>
-            <div className="space-y-9 md:space-y-12">{group.rows.map((indices,row)=><GalleryRow key={row} slug={slug} indices={indices}/>)}</div>
-          </section>)}
-          {layout.website && <RaicesWebsite project={project}/>}
+          {layout.groups.map((group,i)=><Fragment key={group.title}>
+            <section aria-labelledby={"editorial-group-"+i} className={i===0?"":"border-t border-[#E1E6EA] pt-12 md:pt-16"}>
+              <h3 id={"editorial-group-"+i} className="portfolio-section-heading mb-7 font-bold tracking-tight"><MotionHeadline text={group.title} variant="section" onScroll/></h3>
+              {group.kind==="raices-brand-system"
+                ? <RaicesBrandSystem slug={slug} group={group}/>
+                : <div className="space-y-9 md:space-y-12">{group.rows.map((indices,row)=><GalleryRow key={row} slug={slug} indices={indices}/>)}</div>}
+            </section>
+            {layout.website && i===0 && <RaicesWebsite project={project}/>}
+          </Fragment>)}
           {!!archive.length && <details className="border-y border-[#E1E6EA] py-7">
             <summary className={`cursor-pointer text-base font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>{layout.archiveTitle} ({archive.length})</summary>
             <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">{archive.map(media=><EditorialArtwork key={media.index} media={media} pair/>)}</div>

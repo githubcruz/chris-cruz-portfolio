@@ -83,7 +83,8 @@ export const editorialProjects = {
     ],
     "groups": [
       {
-        "title": "The shield monogram",
+        "title": "Logo & typography system",
+        "kind": "raices-brand-system",
         "rows": [
           [
             14
