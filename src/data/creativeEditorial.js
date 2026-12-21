@@ -162,33 +162,21 @@ export const editorialProjects = {
     "groups": [
       {
         "title": "Emblem & identity system",
-        "rows": [
-          [
-            66
-          ],
-          [
-            67
-          ]
-        ]
+        "rows": [[67]],
+        "reference": {"index": 66, "label": "View standalone emblem & wordmark"}
       },
       {
         "title": "Exhibitions & cultural campaigns",
-        "rows": [
-          [
-            68,
-            71
-          ],
-          [
-            70,
-            72
-          ],
-          [
-            73
-          ]
-        ]
+        "rows": [[68, 70], [73]]
       }
     ],
-    "archiveTitle": "Additional explorations"
+    "captions": {
+      "67": "Proposed system: classic serif display type paired with modern sans-serif supporting type, mirrored Ollin-inspired geometry and five vivid accent colors (green, red, magenta, turquoise and yellow). Neutral black and white grounds give the color bands room to stand out across light and dark applications.",
+      "70": "The light admission ticket and reversed dark member pass explore different visitor touchpoints within the same proposed visual system.",
+      "73": "The wide campaign concept combines the portrait composition with stepped color bands and the museum-inspired identity."
+    },
+    "archiveTitle": "Additional explorations",
+    "exclude": [66, 71, 72]
   },
   "optik": {
     "cover": 79,
