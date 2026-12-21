@@ -13,7 +13,7 @@ export function ArtworkCredit({ media }) {
   return media.type === "Conceptual application" ? "Concept mockup" : media.type === "Independent redesign" ? "Independent redesign" : "Original artwork";
 }
 
-function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false }) {
+function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false }) {
   if (!media) return null;
   const natural = !hero && !pair && media.width && media.height;
   const portrait = media.width && media.height && media.height >= media.width;
@@ -24,7 +24,7 @@ function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=
        className={`group relative block overflow-hidden rounded-xl border border-[#E4E7EB] ${styles.artworkLink} ${navy ? "bg-[#021839]" : "bg-white"} ${natural ? "" : hero ? (portrait ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3] sm:aspect-[16/10]") : tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
       {natural
         ? <Image src={media.src} alt={media.alt} width={media.width} height={media.height} unoptimized priority={priority} loading={priority?undefined:"lazy"} className={`block h-auto w-full ${styles.imageZoom}`}/>
-        : <Image src={media.src} alt={media.alt} fill unoptimized priority={priority} loading={priority?undefined:"lazy"} sizes={hero ? "(max-width: 767px) 95vw, 1140px" : "(max-width: 767px) 95vw, 560px"} className={`object-contain ${styles.imageZoom}`}/>}
+        : <Image src={media.src} alt={media.alt} fill unoptimized priority={priority} loading={priority?undefined:"lazy"} sizes={hero ? "(max-width: 767px) 95vw, 1140px" : "(max-width: 767px) 95vw, 560px"} className={`object-contain ${inset ? "p-6 sm:p-8 lg:p-10" : ""} ${styles.imageZoom}`}/>}
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#E3E7EB] bg-white/95 px-3 py-1.5 text-xs text-[var(--portfolio-action-blue)] shadow-sm ${styles.affordance}`}>View full size ↗</span>
     </a>
     <figcaption className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#526271]">
@@ -39,7 +39,7 @@ function GalleryRow({slug,indices}) {
   const pair = items.length > 1;
   const tall = items.every(item=>item.width && item.height && item.height > item.width);
   return <div className={pair ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8" : ""}>
-    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14}/>)}
+    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1}/>)}
   </div>;
 }
 
