@@ -349,6 +349,45 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow, header p.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="drone-emblem"){
+  assert.match(await brief.innerText(),/The goal was to create an identity for Air Drone Visuals/);
+  assert.ok((await brief.innerText()).includes("Company logo / conceptual brand applications"));
+  assert.match(await direction.innerText(),/original standalone emblem[\s\S]*stacked Air Drone Visuals wordmark[\s\S]*proposed brand applications/);
+  assert.equal(await direction.getByRole("heading",{name:"Proposed color palette & typography"}).count(),1);
+  assert.deepEqual(await direction.locator("[data-palette-swatch]").evaluateAll(swatches=>swatches.map(el=>el.dataset.paletteSwatch)),["#FF8A00","#FFD600","#00C2FF","#00E3D6","#00D64A","#111111","#E6E6E6"]);
+  assert.match(await direction.innerText(),/Exo 2[\s\S]*Bold, SemiBold and Regular[\s\S]*full-color, one-color black and reversed[\s\S]*clear space[\s\S]*transcribed from the concept guidelines/);
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Original aviation emblem","Field equipment & crew applications"]);
+  const identity=visual.getByRole("region",{name:"Original aviation emblem"});
+  assert.deepEqual(await identity.locator("dl dt").allTextContents(),["Aircraft","Horizon","Radial ticks"]);
+  const logo=identity.getByRole("link",{name:"View full-size image: Original aviation emblem"});
+  assert.equal(await logo.getAttribute("href"),getEditorialArtwork(project.slug,59).src);
+  assert.ok((await logo.boundingBox()).width<=360.5);
+  assert.match(await logo.locator("xpath=..").locator("figcaption").innerText(),/Original artwork/);
+  const cropBox=await logo.locator("[data-artwork-panel]").boundingBox();
+  assert.ok(Math.abs(cropBox.width/cropBox.height-800/464)<0.01);
+  const guideline=identity.getByRole("link",{name:/View complete proposed brand guidelines/});
+  assert.equal(await guideline.getAttribute("href"),getEditorialArtwork(project.slug,110).src);
+  assert.equal(await guideline.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+  assert.ok((await guideline.boundingBox()).height>=43.5);
+  const apps=visual.getByRole("region",{name:"Field equipment & crew applications"});
+  const labels=["Rugged equipment case concept","Crew T-shirt concept","Branded field vehicle concept"];
+  assert.deepEqual(await apps.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),labels);
+  assert.deepEqual(await apps.locator("[data-artwork-panel]").evaluateAll(panels=>panels.map(panel=>panel.dataset.artworkPanel)),labels);
+  assert.match(await apps.locator("figcaption").innerText(),/Equipment, apparel & vehicle concepts[\s\S]*Concept mockup[\s\S]*cropped concept previews/);
+  assert.equal(await apps.getByRole("link",{name:/View full-size image: Air Drone Visuals brand guideline/}).getAttribute("href"),getEditorialArtwork(project.slug,110).src);
+  for(const [i,panel] of (await apps.locator("[data-artwork-panel]").all()).entries()){
+   const box=await panel.boundingBox();
+   const [,,w,h]=layout.panels[110][i].crop;
+   assert.ok(box.width<=320.5&&Math.abs(box.width/box.height-w/h)<0.01);
+  }
+  assert.equal(await visual.getByRole("img",{name:"Air Drone Visuals branded safety cone and crew cap studio concept",exact:true}).count(),0);
+  assert.equal(await visual.locator("details").count(),0);
+  assert.match(await status.innerText(),/original company logo[\s\S]*conceptual mockups, not documented produced items/);
+  assert.equal(await status.getByRole("link",{name:/Next project: Raíces Real Estate/}).getAttribute("href"),"/creative/raices-real-estate");
+  assert.ok(await content.locator("h2.portfolio-eyebrow, header p.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -371,7 +410,7 @@ try {
   const page=await context.newPage();
   await auditGallery(page,width);
   // Audit the refined creative projects at all widths and the full collection on desktop.
-  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat","foodpoint","litter-free-foundation","green-and-clean"].includes(p.slug))];
+  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat","foodpoint","litter-free-foundation","green-and-clean","drone-emblem"].includes(p.slug))];
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();
