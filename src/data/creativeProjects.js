@@ -153,15 +153,15 @@ export const creativeProjects = [
     role: "Original logo design, illustration, brand identity exploration, and proposed applications",
     tags: ["Logo design", "Brand identity", "Aerial cinematography", "Visual storytelling"],
     concept: {
-      brief: "Create an identity for Air Drone Visuals that expresses cinematic aerial photography and video, pairing a recognizable drone with a sense of perspective, discovery, and beautiful views from above.",
-      solution: "I placed a bold quadcopter silhouette across a circular, sunset-inspired horizon. The aircraft immediately communicates the company's service, while warm orange and yellow above and cool blue and green below suggest the sky, landscape, and the aerial perspectives the company captures. Light, spacious lettering keeps the Air Drone Visuals name clear while allowing the emblem to lead.",
+      brief: "The goal was to create an identity for Air Drone Visuals that expresses cinematic aerial photography and video, pairing a recognizable drone with the perspective and discovery of seeing the world from above.",
+      solution: "I placed a bold quadcopter silhouette across a circular, sunset-inspired horizon. The aircraft immediately communicates the company's service, while warm orange and yellow above and cool blue and green below suggest the sky, landscape, and the aerial perspectives the company captures. The original standalone emblem is paired with a clean, stacked Air Drone Visuals wordmark in the proposed brand applications.",
     },
     visualLabels: ["Original Air Drone Visuals logo"],
     visualNotes: ["Original company logo retained"],
     details: [
       "The extended quadcopter silhouette communicates drone capture immediately, while the central camera reinforces the connection to filmmaking and photography.",
       "The circular sun and horizon bands evoke aerial viewpoints, sweeping landscapes, and cinematic compositions. The warm-to-cool gradient supplies energy without needing extra visual elements.",
-      "The Air Drone Visuals wordmark is kept separate from the detailed emblem for clarity. Suggested applications to equipment, apparel and collateral are conceptual mockups, not documented produced items."
+      "The standalone emblem is the original company logo. Stacked wordmark variations, supporting graphics and applications to equipment, apparel and vehicles are conceptual mockups, not documented produced items."
     ],
     status: "Company logo / conceptual brand applications",
   }

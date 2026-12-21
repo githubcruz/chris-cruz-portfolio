@@ -371,32 +371,67 @@ export const editorialProjects = {
   "drone-emblem": {
     "cover": 112,
     "heading": "A visual identity for aerial filmmaking.",
+    "brandSystem": {
+      "heading": "Proposed color palette & typography",
+      "colors": [
+        ["Sunset orange", "#FF8A00"],
+        ["Sunrise yellow", "#FFD600"],
+        ["Sky blue", "#00C2FF"],
+        ["Aqua", "#00E3D6"],
+        ["Landscape green", "#00D64A"],
+        ["Charcoal", "#111111"],
+        ["Cloud gray", "#E6E6E6"]
+      ],
+      "guidance": [
+        {
+          "title": "Typography direction",
+          "body": "The proposed system specifies Exo 2 in Bold, SemiBold and Regular. The geometric sans-serif balances the detailed emblem and creates a clear hierarchy in the stacked Air Drone Visuals lockup."
+        },
+        {
+          "title": "Logo variations & usage",
+          "body": "The guide presents full-color, one-color black and reversed dark-background lockups. It proposes clear space equal to the height of the A in the wordmark, plus diagonal color stripes for supporting applications."
+        }
+      ],
+      "note": "Values and type recommendations are transcribed from the concept guidelines. The original emblem is preserved; the proposed wordmark and applications are separate visual studies."
+    },
     "groups": [
       {
         "title": "Original aviation emblem",
-        "rows": [
-          [
-            59
-          ],
-          [
-            110
-          ]
-        ]
+        "kind": "identity-with-notes",
+        "rows": [[59]],
+        "notesHeading": "Symbol breakdown",
+        "notes": [
+          {"title": "Aircraft", "body": "The wide quadcopter silhouette and central camera connect the mark directly to aerial photography and filmmaking."},
+          {"title": "Horizon", "body": "Warm sunset bands above cool sky and landscape colors capture the change in perspective from above."},
+          {"title": "Radial ticks", "body": "The circular markings suggest a compass and camera aperture, connecting navigation with cinematic composition."}
+        ],
+        "reference": {"index": 110, "label": "View complete proposed brand guidelines"}
       },
       {
         "title": "Field equipment & crew applications",
-        "rows": [
-          [
-            111
-          ]
-        ]
+        "rows": [[110]]
       }
     ],
-    "archiveTitle": "Additional explorations"
+    "compact": [59],
+    "panels": {
+      "59": [{"label": "Original aviation emblem — close-up", "crop": [0, 168, 800, 464]}],
+      "110": [
+        {"label": "Rugged equipment case concept", "crop": [392, 832, 260, 178]},
+        {"label": "Crew T-shirt concept", "crop": [944, 832, 264, 178]},
+        {"label": "Branded field vehicle concept", "crop": [1220, 832, 277, 178]}
+      ]
+    },
+    "captionTitles": {"110": "Equipment, apparel & vehicle concepts"},
+    "captions": {
+      "110": "Selected application details from the proposed guidelines board: equipment case, crew apparel and field vehicle. These are cropped concept previews; open the full-size board for context."
+    },
+    "archiveTitle": "Additional explorations",
+    "exclude": [111]
   }
 };
 
 const artworkDimensions = {
+  "/creative-media/work/059_drone-emblem.webp": [800, 800],
   "/creative-media/work/056_green-clean.webp": [1198, 1080],
   "/creative-media/work/057_green-clean.webp": [1448, 1086],
   "/creative-media/work/053_litter-free-foundation.webp": [1080, 1081],
