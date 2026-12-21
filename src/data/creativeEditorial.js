@@ -27,9 +27,7 @@ export const editorialProjects = {
         "title": "Identity & lettering",
         "rows": [
           [
-            1
-          ],
-          [
+            1,
             5
           ],
           [
@@ -39,18 +37,23 @@ export const editorialProjects = {
         ]
       },
       {
-        "title": "Signage, print & merchandise",
+        "title": "Storefront & signage",
+        "rows": [
+          [
+            11,
+            61
+          ]
+        ]
+      },
+      {
+        "title": "Print & merchandise",
         "rows": [
           [
             10
           ],
           [
             9,
-            61
-          ],
-          [
-            60,
-            11
+            60
           ]
         ]
       }

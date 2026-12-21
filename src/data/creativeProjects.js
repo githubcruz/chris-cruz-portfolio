@@ -3,8 +3,8 @@ export const creativeProjects = [
     slug: "elite-barbershop",
     title: "Elite Barbershop",
     concept: {
-      brief: "The client wanted a modern, clean identity that would position the shop as a leading destination for quality barbering in the area.",
-      solution: "I explored elegant script lettering, a recognizable barber pole, and simplified circular marks to balance a premium feel with everyday versatility. Clear uppercase signage concepts help the identity stand out on a storefront.",
+      brief: "The client wanted a modern, clean identity that would position the shop as a leading destination for quality barbering in the area. The barbershop is currently under development, so the physical applications are proposed concepts.",
+      solution: "I explored elegant script lettering, a recognizable barber pole, and simplified circular marks to balance a premium feel with everyday versatility. The custom script gives the brand its personality, while condensed uppercase sans-serif lettering in the alternate direction is intended to improve legibility on distant signage and small applications, such as embroidery.",
     },
     category: "Client work / Brand identity",
     intro: "A bold barbershop identity built around elegant lettering, a classic barber pole, and versatile marks for physical applications.",
@@ -12,8 +12,8 @@ export const creativeProjects = [
     tags: ["Brand identity", "Logo exploration", "Signage", "Merchandise"],
     visualLabels: ["Original circular logo", "Original script wordmark", "Alternative identity explorations"],
     visualNotes: ["Original artwork", "Original artwork", "Original logo explorations"],
-    details: ["Created a script-driven wordmark alongside circular positive and reversed badges.", "Explored a more legible uppercase signage direction for larger storefront applications.", "Proposed branded signage, apparel, and printed collateral as conceptual applications; mockups are not photographs of manufactured items."],
-    status: "Design work and proposed applications",
+    details: ["Created a script-driven wordmark alongside circular positive and reversed badges.", "Explored a more legible uppercase signage direction for larger storefront applications.", "The barbershop is currently under development. I proposed branded signage, apparel, and printed collateral as conceptual applications; mockups are not photographs of manufactured items. The storefront concepts do not represent completed installations."],
+    status: "Client identity work · Barbershop under development",
   },
   {
     slug: "raices-real-estate",
