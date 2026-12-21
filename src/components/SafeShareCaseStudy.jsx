@@ -14,7 +14,7 @@ const preview = "/portfolio-media/safeshare-card.mp4?v=71e1f3a";
 const poster = "/portfolio-media/safeshare-hero-final.webp";
 
 function Eyebrow({children}) {
-  return <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.24em]">{children}</p>;
+  return <p className="text-[var(--portfolio-action-blue)] text-xs font-bold uppercase tracking-[.24em]">{children}</p>;
 }
 function SectionHeading({index,label,title,description}) {
   return <div className="max-w-3xl">
@@ -47,13 +47,13 @@ const finalSteps=[
  {file:"safeshare-02-protection.webp",width:750,title:"Set protection",body:"Make the privacy choice before posting.",alt:"New post with proposed screenshot protection toggle and Learn more link."},
  {file:"safeshare-03-feed.webp",width:750,title:"View the post",body:"Keep the everyday viewing experience familiar.",alt:"Family image displayed in the social feed before the proposed capture warning."},
  {file:"safeshare-04-warning.webp",width:751,title:"Explain the restriction",body:"Show the proposed warning after a capture attempt.",alt:"Illustrative image protection warning with an explanation link and proposed notification behavior."},
- {file:"safeshare-05-activity.webp",width:750,title:"Review activity",body:"Explore how the author might see capture feedback.",alt:"Illustrative story activity view with proposed screenshot and viewing information."}
+ {file:"safeshare-05-activity.webp",width:750,title:"Explore Stories feedback",body:"A parallel Stories activity concept, not a continuation of the feed-post flow. Capture feedback is illustrative.",alt:"Separate Stories activity concept showing proposed screenshot and viewing information."}
 ];
 function FinalGallery(){
  return <figure className={styles.asset}>
-   <p className={styles.scrollHint}>Select any screen to see the original at full resolution. Swipe or scroll horizontally to explore the sequence on smaller displays.</p>
-   <div className={styles.galleryScroll} role="region" aria-label="Five SafeShare mobile interface concepts" tabIndex={0}>
-     <ol className={styles.screenGrid}>
+   <p className={styles.scrollHint}>Select any screen to see the original at full resolution. Swipe or scroll horizontally to view all five concepts on smaller displays.</p>
+   <div className={styles.galleryScroll} role="region" aria-label="Four SafeShare feed-post interaction screens and a separate Stories activity concept" tabIndex={0}>
+     <ul className={styles.screenGrid} role="list">
        {finalSteps.map(({file,width,title,body,alt})=>{
          const src="/safeshare/"+file;
          return <li key={file} className={styles.screenCard}>
@@ -63,9 +63,9 @@ function FinalGallery(){
            <div className={styles.screenText}><h3>{title}</h3><p>{body}</p></div>
          </li>;
        })}
-     </ol>
+     </ul>
    </div>
-   <figcaption><p className={styles.assetCaption}>Concept screens, not production UI. The capture restrictions, counts and notifications shown are proposed interactions, not validated capabilities.</p><OriginalLink src="/safeshare/final-uis.webp" title="original five-screen overview"/></figcaption>
+   <figcaption><p className={styles.assetCaption}>Concept screens, not production UI. The first four form the feed-post flow; the final screen is a separate Stories activity exploration. The restrictions, counts and notifications shown are proposed interactions, not validated capabilities.</p><OriginalLink src="/safeshare/final-uis.webp" title="original five-screen overview"/></figcaption>
  </figure>;
 }
 export default function SafeShareCaseStudy(){
@@ -105,61 +105,61 @@ export default function SafeShareCaseStudy(){
   <section id="safeshare-challenge" className="mt-20 md:mt-24">
    <SectionHeading index="01" label="The challenge" title="Sharing a photo shouldn't mean losing control." description="Parents want to share family milestones without losing control of where their children's images go or how they are used."/>
    <div className="mt-8 border-l-[3px] border-[#0072FF] pl-5 md:pl-7 max-w-[930px]">
-    <p className="text-[#0072FF] text-xs font-bold uppercase tracking-[.17em]">Why child safety matters beyond one app</p>
+    <p className="text-[var(--portfolio-action-blue)] text-xs font-bold uppercase tracking-[.17em]">Why child safety matters beyond one app</p>
     <h3 className="mt-3 text-[clamp(1.35rem,2.6vw,1.85rem)] leading-snug tracking-tight font-bold text-[#172B37]">A child's photo can travel far beyond its intended audience.</h3>
     <p className="mt-3 text-[#536273] leading-relaxed">Once an image is shared, it can be saved, reposted, or altered with AI tools—sometimes without the family's knowledge or consent. That makes protecting children's imagery a challenge far bigger than any single social platform.</p>
     <p className="mt-3 text-[#536273] leading-relaxed">Although these concepts use familiar social-posting interfaces, the larger design opportunity is cross-platform: clearer consent, safer sharing choices, and more transparent responses to misuse. No single setting can guarantee that an image will never be copied or manipulated.</p>
    </div>
    <div className="mt-9">
-    <Asset src="/safeshare/problem-final.webp" title="SafeShare: problem and proposed feedback" alt="Two family-photo states comparing ordinary sharing with an illustrative privacy warning and attempted screenshot notification." caption="Conceptual warning and notification copy. Capture prevention and attempted-screenshot alerts are illustrative; implementation and platform capabilities would require validation." height={853}/>
+    <Asset src="/safeshare/problem-final.webp" title="SafeShare: problem and proposed feedback" alt="Two family-photo states comparing ordinary sharing with an illustrative privacy warning and attempted screenshot notification." caption="The comparison shows a familiar feed post alongside a proposed privacy warning and attempted-capture notification. Capture prevention and alerts are illustrative, not validated platform capabilities." height={853}/>
    </div>
   </section>
 
   <section id="safeshare-user" className="mt-20 md:mt-24">
    <SectionHeading index="02" label="Primary user" title="Designing around a parent's privacy concerns." description="Alex Ruiz is a design persona representing parents who want to share family milestones while retaining greater awareness of how their photos are handled."/>
    <div className="mt-9">
-    <Asset src="/safeshare/persona-final.webp" title="Alex Ruiz — concise design persona" alt="Alex Ruiz design persona with a family photograph, key goals, pain points and needs, and a design opportunity: help parents protect family photos without complicating sharing." caption="Illustrative persona for framing the design problem." height={1194}/>
-   </div>
-   <div className="mt-6 grid md:grid-cols-3 gap-4">
-    <MiniCard title="Goal" body="Share family milestones with the people who matter."/>
-    <MiniCard title="Concern" body="Photos may be saved or reused outside the intended audience."/>
-    <MiniCard title="Design opportunity" body="Offer a clear privacy choice without complicating the act of sharing."/>
+    <Asset src="/safeshare/persona-final.webp" title="Alex Ruiz — concise design persona" alt="Alex Ruiz design persona with a family photograph, key goals, pain points and needs, and a design opportunity: help parents protect family photos without complicating sharing." caption="Illustrative design persona, not a research participant. Alex wants to share family milestones with people who matter, worries photos may be saved or reused outside the intended audience, and needs a clear privacy choice that fits the posting flow." height={1194}/>
    </div>
   </section>
 
   <section id="safeshare-exploration" className="mt-20 md:mt-24">
    <SectionHeading index="03" label="Design exploration" title="Where should screenshot protection live?" description="I compared a separate settings entry point with an inline toggle on the posting screen. Both offered a way to introduce protection, but placed different demands on the sharing experience."/>
+   <p className={styles.ownership}><strong>My contribution:</strong> I explored both control placements, designed the proposed author and viewer interaction states, and created the concept video.</p>
    <div className="mt-10">
-    <Asset src="/safeshare/design-exploration.webp" title="Side-by-side screenshot protection design explorations" alt="Two proposed new-post screens compare a separate settings entry point with a selected inline screenshot-protection toggle, with annotated advantages, trade-offs, and final design decision." height={1564} caption="Two placements for the same control: separate settings or an inline toggle."/>
+    <Asset src="/safeshare/design-exploration.webp" title="Side-by-side screenshot protection design explorations" alt="Two proposed new-post screens compare a separate settings entry point with a selected inline screenshot-protection toggle, with annotated advantages, trade-offs, and final design decision." height={1564} caption="The comparison explores a dedicated settings entry point and an inline toggle. The selected interaction keeps the choice in the posting flow, with a Learn more explanation; usability testing is still needed."/>
    </div>
    <div className="mt-8 grid md:grid-cols-[.9fr_1.1fr] gap-6 items-start">
     <div className="rounded-[18px] border border-[#DDE6F4] p-6">
-     <p className="text-[#0072FF] text-[10px] font-bold uppercase tracking-[.2em]">Direction selected</p>
+     <p className="text-[var(--portfolio-action-blue)] text-xs font-bold uppercase tracking-[.2em]">Direction selected</p>
      <h3 className="mt-3 font-bold text-2xl tracking-tight">Inline toggle + Learn more</h3>
      <p className="mt-3 text-[#666] leading-relaxed">Place the control directly in the posting flow, with an optional explanation for anyone who needs more context.</p>
     </div>
     <div className="rounded-[18px] bg-[#F3F7FD] p-6">
-     <p className="text-[#0072FF] text-[10px] font-bold uppercase tracking-[.2em]">Trade-off</p>
+     <p className="text-[var(--portfolio-action-blue)] text-xs font-bold uppercase tracking-[.2em]">Trade-off</p>
      <p className="mt-3 text-[#45556B] leading-relaxed">A dedicated settings screen offers more room for education, but adds a navigation step. The inline choice still needs usability testing.</p>
     </div>
    </div>
   </section>
 
   <section id="safeshare-solution" className="mt-20 md:mt-24">
-   <SectionHeading index="04" label="The solution" title="Make protection part of the posting flow." description="The proposed experience introduces a screenshot-protection decision where the user is already preparing to share. A viewer-facing state explains that the image has protections, instead of silently changing familiar actions."/>
+   <SectionHeading index="04" label="The solution" title="Make protection part of the posting flow." description="The selected concept puts the manual screenshot-protection choice where the author is already preparing to share. A proposed viewer-facing state would explain the intended restriction rather than silently changing familiar actions."/>
    <div className="mt-8 grid md:grid-cols-3 gap-4">
     <MiniCard title="Before posting" body="Give the author a visible protection choice and a way to learn what it means."/>
     <MiniCard title="While viewing" body="Communicate the intended privacy restriction at the point of interaction."/>
     <MiniCard title="After an attempt" body="Explore whether meaningful feedback can be provided without making unsupported promises."/>
    </div>
-   <aside className={styles.notice}><strong>Protection is a proposal, not a guarantee.</strong> The detection, blocking and notification behavior shown below is conceptual and would need technical and safety validation.</aside>
+   <aside className={styles.notice} aria-label="Context for the original concept artwork">
+    <strong>Original concept artwork — protection is a proposal, not a guarantee.</strong>
+    <p>The board’s absolute claims about blocking capture, preventing copying and sending instant alerts describe an aspiration, not verified platform behavior. The “Smart Detection” idea, which would automatically identify children in photos, was an exploratory concept rather than a requirement of the manual inline toggle presented here.</p>
+    <p>Actual capture restrictions, detection and notifications would require engineering, privacy and safety validation. No interface can promise universal capture prevention.</p>
+   </aside>
    <div className="mt-9">
-    <Asset src="/safeshare/ui-flow-final.webp" title="Proposed screenshot-protection interaction flow" alt="Annotated concept sequence describing the screenshot-protection toggle, possible smart detection, and proposed protected-image viewer state." caption="Proposed author and viewer interactions, including illustrative notification behavior." height={1280}/>
+    <Asset src="/safeshare/ui-flow-final.webp" title="Original screenshot-protection concept board" alt="Original annotated concept board showing the manual screenshot-protection toggle, an exploratory Smart Detection idea, and a proposed viewer warning. Its blocking and notification claims are unvalidated." caption="Selected interaction: make the protection choice before posting, explain the intended restriction to viewers, and explore capture-attempt feedback where feasible. The original board is shown unchanged; it does not establish that screenshots can always be blocked or that alerts can always be delivered." height={1280}/>
    </div>
   </section>
 
   <section id="safeshare-final-ui" className="mt-20 md:mt-24">
-   <SectionHeading index="05" label="Final UI explorations" title="From selecting a photo to seeing feedback." description="Five screens illustrate the proposed experience, from the author’s decision to the viewer-facing protection state and activity concepts."/>
+   <SectionHeading index="05" label="Final UI explorations" title="From selecting a photo to seeing feedback." description="Four screens trace the proposed feed-post experience from choosing a photo to explaining the intended restriction. A fifth, separate Stories exploration considers what capture-attempt activity feedback might look like."/>
    <div className="mt-9"><FinalGallery/></div>
   </section>
 
