@@ -222,36 +222,23 @@ export const editorialProjects = {
     "groups": [
       {
         "title": "The bowl & identity system",
-        "rows": [
-          [
-            35
-          ],
-          [
-            89
-          ],
-          [
-            90
-          ]
-        ]
+        "rows": [[35], [90]]
       },
       {
         "title": "Restaurant experience",
-        "rows": [
-          [
-            91,
-            92
-          ],
-          [
-            94,
-            95
-          ],
-          [
-            96
-          ]
-        ]
+        "rows": [[91, 94], [38, 39], [95], [96]]
       }
     ],
-    "archiveTitle": "Original logo, menu and UI explorations"
+    "compact": [35],
+    "captions": {
+      "35": "Original bowl silhouette, condensed wordmark and the friendly ‘A bowl of fun.’ tagline.",
+      "90": "Proposed system: primary and reverse lockups, a bold condensed display serif, supporting sans-serif and black (#000000), white (#FFFFFF) and accent red (#E60023).",
+      "38": "Original digital menu concept exploring broth and ingredient selection, item quantities, prices and an order action.",
+      "39": "Original website concept exploring the restaurant's visual identity and navigation to the menu, events, location, hours and contact.",
+      "96": "Business cards, a loyalty card, coaster, promotional social tile and table tent extend the proposed identity across the dining experience. The details and offers shown are illustrative."
+    },
+    "archiveTitle": "Earlier menu, icon and application explorations",
+    "exclude": [89, 92]
   },
   "foodpoint": {
     "cover": 100,
@@ -381,6 +368,9 @@ export const editorialProjects = {
 };
 
 const artworkDimensions = {
+  "/creative-media/work/035_steamboat.webp": [2016, 1134],
+  "/creative-media/work/038_steamboat.webp": [2016, 1134],
+  "/creative-media/work/039_steamboat.webp": [2016, 1134],
   "/creative-media/cleaned/029_optik.webp": [2016, 1134],
   "/creative-media/cleaned/030_optik.webp": [2016, 1134],
   "/creative-media/cleaned/031_optik.webp": [2016, 1134],
