@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXEC
 const sizes=[[320,800],[390,844],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]];
 const slugs=["meta-blueprint","meta-image-privacy","bart-fare-gates"];
 const names=["Meta Blueprint","SafeShare","BART Fare Gates"];
-const statuses=["Published work","Hackathon project","School project for BART"];
+const statuses=["Published work","Hackathon · Unshipped concept","School project for BART"];
 const hrefs=slugs.map(slug=>"/projects/"+slug);
 const path=p=>new URL(p,base).href;
 async function navigate(page,p){

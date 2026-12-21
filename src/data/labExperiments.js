@@ -10,7 +10,7 @@ const experiments = [
     category: "Motion",
     tools: ["React", "CSS", "Google Sans Flex"],
     published: true,
-    description: "A closer look at how staggered text reveals change the feeling of a headline.",
+    description: "Exploring expressive typographic pacing for brand headlines and digital experiences.",
     media: { type: "demo", key: "motion" },
     exploration: "How can text feel expressive without slowing down reading? This interactive study isolates the word-by-word reveal used throughout the portfolio.",
     approach: [
@@ -53,7 +53,7 @@ const experiments = [
     category: "Experimental UI",
     tools: ["CSS container queries", "React"],
     published: true,
-    description: "Resize a component to see how its internal layout adapts to available space.",
+    description: "Explore how visual hierarchy and composition adapt as a component changes width.",
     media: { type: "demo", key: "responsive" },
     exploration: "A component can appear in a wide dashboard, a small sidebar or a phone. This prototype explores how the same content can rearrange itself according to the space it receives.",
     approach: [
@@ -74,7 +74,7 @@ const experiments = [
     category: "Creative coding",
     tools: ["CSS animation", "React"],
     published: true,
-    description: "The original portfolio's drifting binary accent, reimagined as an adjustable motion study.",
+    description: "A study in visual atmosphere, rhythm and expressive digital texture.",
     media: { type: "demo", key: "binary" },
     exploration: "An earlier version of the portfolio revealed this binary texture at the edges of the page during overscroll. Here it has its own space to explore the relationship between atmosphere and readability.",
     approach: [

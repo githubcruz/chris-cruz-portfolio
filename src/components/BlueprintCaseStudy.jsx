@@ -23,7 +23,7 @@ const systemArtwork = [
  {file:"blueprint-design-system.webp",label:"Design foundations",alt:"Meta Blueprint primary and secondary palettes, typography, button colors, photography and digital asset specifications",caption:"Established Meta color, typography and asset standards used as the foundation for Blueprint learning content."},
  {file:"blueprint-evolve-components.webp",label:"Reusable learning components",alt:"Evolve component references for product overviews, grids, cards, tables, accordions, carousels and text alongside product UI",caption:"Reusable Evolve patterns for presenting concepts, comparing information and revealing details. Template copy and imagery demonstrate component flexibility."},
  {file:"blueprint-sizing-web.webp",label:"Responsive course grids",alt:"Course layout references with desktop and mobile column grids, breakpoints, gutters, margins and spacing scales",caption:"Responsive course layout standards: common column grids, spacing and breakpoints for desktop and mobile learning experiences."},
- {file:"blueprint-fictional-brand-library.webp",label:"Fictional brand library",alt:"Twenty fictional brands from diverse industries, pictured with photography and brand marks",caption:"Reusable fictional business scenarios help connect abstract learning concepts to recognizable industries and contexts."}
+ {file:"blueprint-fictional-brand-library.webp",label:"Fictional brand library",alt:"Twenty fictional brands from diverse industries, pictured with photography and brand marks",caption:"A library of fictional business identities, photography and campaign scenarios helped turn abstract advertising workflows into recognizable examples."}
 ];
 const supportingSystemArtwork = [
  {file:"blueprint-cover-art.webp",label:"Course and lesson cover art",alt:"Cover and brand imagery adapted across LMS course covers, desktop and mobile hero crops, Evolve lessons and CMS navigation",caption:"One visual direction adapted to different cover, hero and navigation formats across the LMS, CMS and Evolve."},
@@ -94,11 +94,11 @@ export default function BlueprintCaseStudy() {
     <BlueprintMetaMark className={styles.brandLogo}/>
     <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
    </h1>
-   <p className={styles.deck}>Designing a scalable learning system for global advertiser education</p>
-   <p className={styles.body}>Meta Blueprint teaches small businesses how to use advertising tools that change often. I designed reusable Figma patterns and brought them into published lessons through responsive HTML/CSS in the CMS and interactive layouts in Evolve.</p>
+   <p className={styles.deck}>Visual systems for global advertiser education</p>
+   <p className={styles.body}>Meta Blueprint helps businesses understand evolving advertising tools. I translated Meta’s visual standards into reusable typography, layouts, product illustrations and motion, then brought those patterns into published responsive lessons using Figma, HTML/CSS and Evolve.</p>
   </header>
   <CaseStudyFacts facts={[
-    ["My role","Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson."],
+    ["My role","Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson, and contributed to the broader visual system."],
     ["Team","I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh."],
     ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content."]
   ]}/>
@@ -213,6 +213,22 @@ export default function BlueprintCaseStudy() {
    {c.id === "system" ? <>
     <div className={styles.systemArtworkCollection}>
      {systemArtwork.map(artwork=><SystemArtworkFigure key={artwork.file} {...artwork}/>)}
+    </div>
+    <div className="mt-8">
+     <h3 className="text-xl font-semibold tracking-tight">Brand storytelling in practice</h3>
+     <p className={styles.body}>Fictional brands gave instructional content recognizable visual contexts: Markt for advertising creative, Lucky Shrub for Instagram shopping, and Little Lemon for WhatsApp Business. These examples show how product UI, photography, layout and typography work together across different business stories.</p>
+     <div className="mt-5 grid gap-4 sm:grid-cols-3">
+      {[
+       ["carousel1.webp","Markt — advertising creative"],
+       ["carousel2.webp","Lucky Shrub — Instagram shopping"],
+       ["carousel5.webp","Little Lemon — WhatsApp Business"]
+      ].map(([file,label])=><figure key={file} className="min-w-0">
+       <a href={`${media}/${file}`} className="relative block aspect-[4/3] overflow-hidden rounded-xl border border-[#DFE5EB] bg-white" aria-label={`View ${label} at full size`}>
+        <Image src={`${media}/${file}`} alt={label+" instructional artwork"} fill unoptimized sizes="(max-width: 639px) 90vw, 30vw" className="object-contain"/>
+       </a>
+       <figcaption className="mt-2 text-sm font-semibold text-[#536273]">{label}</figcaption>
+      </figure>)}
+     </div>
     </div>
     <details className={styles.systemArtworkDetails}>
      <summary><span><strong>More visual &amp; production templates</strong><span className={styles.systemArtworkHint}>Cover art, hero layouts, data visualizations and asset sizing</span></span><span className={styles.systemArtworkToggle} aria-hidden="true"></span></summary>

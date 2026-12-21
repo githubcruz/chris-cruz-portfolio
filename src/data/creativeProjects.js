@@ -12,8 +12,8 @@ export const creativeProjects = [
     tags: ["Brand identity", "Logo exploration", "Signage", "Merchandise"],
     visualLabels: ["Original circular logo", "Original script wordmark", "Alternative identity explorations"],
     visualNotes: ["Original artwork", "Original artwork", "Original logo explorations"],
-    details: ["Created a script-driven wordmark alongside circular positive and reversed badges.", "Explored a more legible uppercase signage direction for larger storefront applications.", "The barbershop is currently under development. I proposed branded signage, apparel, and printed collateral as conceptual applications; mockups are not photographs of manufactured items. The storefront concepts do not represent completed installations."],
-    status: "Client identity work · Barbershop under development",
+    details: ["Created a script-driven wordmark alongside circular positive and reversed badges.", "Explored a more legible uppercase signage direction for larger storefront applications.", "Shop under development; signage, apparel and collateral are concept applications."],
+    status: "Client identity · Shop under development",
   },
   {
     slug: "raices-real-estate",
@@ -28,9 +28,9 @@ export const creativeProjects = [
     tags: ["Brand identity", "Website", "Real estate", "Marketing design"],
     visualLabels: ["Shield mark and listing flyer", "Property marketing post", "Quarterly recap campaign"],
     visualNotes: ["Original client designs", "Original client design", "Original client design"],
-    details: ["Created the full brand identity, from the R, shield, and roots logo system to the overall visual direction and website.", "Designed and built the brand website, then carried the identity across listing flyers, just-sold announcements, coming-soon promotions, recap posts, and agent-facing graphics.", "Property photographs and sales figures appear as part of supplied campaign artwork, not as measured outcomes of this design project."],
+    details: ["Created the full brand identity, from the R, shield, and roots logo system to the overall visual direction and website.", "Designed and built the brand website, then carried the identity across listing flyers, just-sold announcements, coming-soon promotions, recap posts, and agent-facing graphics.", "Property imagery and sales figures belong to client campaign artwork, not measured design outcomes."],
     external: {title: "Visit brand website",url: "https://www.jordanruiz.com/"},
-    status: "Client work",
+    status: "Client brand · Live website",
   },
   {
     slug: "pekaboo",
@@ -45,8 +45,8 @@ export const creativeProjects = [
     tags: ["Beauty branding", "Nails & cosmetics", "Logo design", "Illustration"],
     visualLabels: ["Original character mark", "Alternate hairstyle exploration", "Cosmetics presentation study"],
     visualNotes: ["Original artwork", "Original exploration", "Conceptual presentation"],
-    details: ["Designed a distinctive character-led identity for a nails and cosmetics brand, exploring logo variations and expressive hairstyle silhouettes.", "Preserved a recognizable illustration style across the character explorations, with pink accents and a minimal supporting wordmark.", "Packaging visuals are concept applications rather than verified manufactured or launched products."],
-    status: "Client identity design and concept applications",
+    details: ["Designed a distinctive character-led identity for a nails and cosmetics brand, exploring logo variations and expressive hairstyle silhouettes.", "Preserved a recognizable illustration style across the character explorations, with pink accents and a minimal supporting wordmark.", "Packaging shown as concept applications."],
+    status: "Client identity · Concept applications",
   },
   {
     slug: "the-mexican-museum",
@@ -61,7 +61,7 @@ export const creativeProjects = [
     tags: ["Brand redesign", "Cultural identity", "Logo design", "Design system"],
     visualLabels: ["Geometric emblem and museum wordmark"],
     visualNotes: ["Independent logo redesign"],
-    details: ["Reimagined an Ollin-inspired geometric motif with closed, symmetrical contours, vibrant color bands, and a classic museum wordmark.", "Used brighter colors to celebrate Mexico’s varied cultural identities and rich heritage, applying a modern visual twist across exhibition posters, signage, tickets, and campaign materials.", "An independent redesign exercise inspired by The Mexican Museum, not an official museum identity, commission, or affiliation."],
+    details: ["Reimagined an Ollin-inspired geometric motif with closed, symmetrical contours, vibrant color bands, and a classic museum wordmark.", "Used brighter colors to celebrate Mexico’s varied cultural identities and rich heritage, applying a modern visual twist across exhibition posters, signage, tickets, and campaign materials.", "Independent redesign; not commissioned by or affiliated with the museum."],
     external: {title: "Visit The Mexican Museum",url: "https://www.mexicanmuseum.org/"},
     status: "Independent redesign — not commissioned or affiliated",
   },
@@ -78,7 +78,7 @@ export const creativeProjects = [
     tags: ["Identity system", "Logo exploration", "Digital product", "Campaigns & packaging"],
     visualLabels: ["Eye-inspired logo and icon system", "UX wireframes and mobile explorations", "Packaging and advertising concepts"],
     visualNotes: ["Original design exploration", "Original concept work", "Concept applications"],
-    details: ["Designed a simple eye-inspired mark and thin lowercase wordmark to connect the brand immediately to eye care, visual clarity, and technology.", "Expanded the blue, black, and white visual language across responsive screen concepts, promotional campaigns, and eyewear packaging applications.", "Student identity exploration, original UI studies, and newly visualized application concepts; these are not released products, live services, or real retail locations."],
+    details: ["Designed a simple eye-inspired mark and thin lowercase wordmark to connect the brand immediately to eye care, visual clarity, and technology.", "Expanded the blue, black, and white visual language across responsive screen concepts, promotional campaigns, and eyewear packaging applications.", "Original student UI studies and later brand application concepts; no live product or retail service."],
     status: "Student concept",
   },
   {
@@ -94,7 +94,7 @@ export const creativeProjects = [
     },
     visualLabels: ["Original bowl logo refined", "Brand system and variations", "Restaurant applications"],
     visualNotes: ["Original design direction, refined", "Identity study", "Concept visualizations"],
-    details: ["The simplest shape communicates the idea best: the bowl directly references hotpot, while the flowing S-curve suggests two flavors coming together without literally drawing the yin-yang dots.", "I retained the character of the original STEAMBOAT lettering and friendly tagline, ‘A bowl of fun.’ Black and white create a bold, versatile foundation, with red reserved for small emphasis.", "The restaurant menus, storefront, apparel, packaging, and promotional materials are conceptual applications and not evidence of manufactured products, commissioned installations, or confirmed restaurant offers. The ordering interface and website are original design concepts, not a live ordering system or published website."],
+    details: ["The simplest shape communicates the idea best: the bowl directly references hotpot, while the flowing S-curve suggests two flavors coming together without literally drawing the yin-yang dots.", "I retained the character of the original STEAMBOAT lettering and friendly tagline, ‘A bowl of fun.’ Black and white create a bold, versatile foundation, with red reserved for small emphasis.", "Brand applications and original digital ordering studies are concepts, not live installations or services."],
     status: "Independent brand concept / proposed applications",
   },
     {
@@ -110,7 +110,7 @@ export const creativeProjects = [
     },
     visualLabels: ["Refined fork-and-location-pin logo", "Color and logo guidelines", "Original UX and UI studies"],
     visualNotes: ["Proposed identity direction", "Concept guideline board", "Student project artwork"],
-    details: ["A fork and location pin merge into one clear symbol, communicating the core product idea without additional illustration or detail.", "The proposed palette uses red for energy and discovery, black for contrast, white for clarity and light gray for neutral surfaces; simple geometric sans-serif typography supports fast scanning.", "Original wireframes, icon studies and mobile app artwork remain preserved. Newly developed maps, vendor listings, brand mockups and interface screens are illustrative concepts—not evidence of a launched app, real vendors or working ordering functionality."],
+    details: ["A fork and location pin merge into one clear symbol, communicating the core product idea without additional illustration or detail.", "The proposed palette uses red for energy and discovery, black for contrast, white for clarity and light gray for neutral surfaces; simple geometric sans-serif typography supports fast scanning.", "Original student UX/UI and later identity concepts; vendor listings and ordering flows are illustrative, not a launched app."],
     status: "Student project / expanded design concept",
   },
     {
@@ -126,7 +126,7 @@ export const creativeProjects = [
     },
     visualLabels: ["Original environmental logo", "Cleanup-bin application", "Community campaign concept"],
     visualNotes: ["Original artwork unchanged", "Original concept application", "Additional environmental concept"],
-    details: ["The original hand-and-litter illustration makes the behavior behind the foundation immediately understandable: pick up waste and care for shared spaces.", "Green suggests healthier surroundings, while blue adds clarity and trust. A restrained supporting system keeps the original expressive mark visible rather than covering it with new decoration.", "Environmental applications are proposals and visual studies, not documented installations, events, or an operating foundation."],
+    details: ["The original hand-and-litter illustration makes the behavior behind the foundation immediately understandable: pick up waste and care for shared spaces.", "Green suggests healthier surroundings, while blue adds clarity and trust. A restrained supporting system keeps the original expressive mark visible rather than covering it with new decoration.", "Independent civic identity concept; applications are proposed, not documented installations or events."],
     status: "Independent design concept",
   },
     {
@@ -142,7 +142,7 @@ export const creativeProjects = [
     },
     visualLabels: ["Original illustrated logo", "Brand guidelines", "Mockup applications"],
     visualNotes: ["Original logo remains unchanged", "Proposed color and type system", "Illustrative, unproduced concepts"],
-    details: ["The illustrated gloved hand and spray bottle communicate the everyday act of cleaning at a glance. The globe motif turns that simple action into a broader statement about environmental care.", "I kept the original approachable visual style, including its blue bottle, green and blue sparkles, and shield-like framing. Proposed typography and supporting colors bring consistency to the visual system without replacing the original mark.", "Packaging, refill products, marketing posters, volunteer merchandise and outreach materials are conceptual examples. They are not manufactured items, verified environmental claims, or evidence of a launched product line."],
+    details: ["The illustrated gloved hand and spray bottle communicate the everyday act of cleaning at a glance. The globe motif turns that simple action into a broader statement about environmental care.", "I kept the original approachable visual style, including its blue bottle, green and blue sparkles, and shield-like framing. Proposed typography and supporting colors bring consistency to the visual system without replacing the original mark.", "Packaging and outreach visuals are concepts, not manufactured products or verified environmental claims."],
     status: "Independent identity concept / proposed brand applications",
   },
     {
@@ -161,7 +161,7 @@ export const creativeProjects = [
     details: [
       "The extended quadcopter silhouette communicates drone capture immediately, while the central camera reinforces the connection to filmmaking and photography.",
       "The circular sun and horizon bands evoke aerial viewpoints, sweeping landscapes, and cinematic compositions. The warm-to-cool gradient supplies energy without needing extra visual elements.",
-      "The standalone emblem is the original company logo. Stacked wordmark variations, supporting graphics and applications to equipment, apparel and vehicles are conceptual mockups, not documented produced items."
+      "Original company emblem; proposed wordmark, equipment and apparel applications are concept mockups."
     ],
     status: "Company logo / conceptual brand applications",
   }

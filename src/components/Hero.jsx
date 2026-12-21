@@ -1,5 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
+import { LuArrowRight } from "react-icons/lu";
 import HeroMotionHeadline from "./HeroMotionHeadline";
 import motionStyles from "./HeroMotionHeadline.module.css";
 import HeroCircularGallery from "./HeroCircularGallery";
@@ -31,10 +33,10 @@ export default function Hero() {
             Chris Cruz <span aria-hidden="true">·</span> <span className="text-[#17212B]">Senior Product &amp; Visual Designer</span>
           </p>
           <h1 id="home-heading" className={`portfolio-page-title text-[#111827] mb-5 sm:mb-7 hero-entrance-title hero-geist-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
-            <HeroMotionHeadline text="I make complex products" accent="easier to understand."/>
+            <HeroMotionHeadline text="I make complex ideas" accent="easier to understand."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
-            At Meta, I designed scalable Figma systems, responsive web experiences and instructional visuals that helped businesses navigate complex advertising tools.
+            I design visual systems, brands and digital experiences. At Meta Blueprint, I brought scalable Figma patterns, responsive web layouts and visual storytelling into published learning experiences.
           </p>
           <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#work-section" className={`portfolio-hero-primary hero-entrance-cta portfolio-action portfolio-action--primary ${styles.primary}`}>
@@ -42,6 +44,10 @@ export default function Hero() {
             </a>
             <a href="/resume" className={`portfolio-action portfolio-action--secondary ${styles.secondary}`}>View résumé <svg aria-hidden="true" className={styles.outArrow} viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M3.5 12.5 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
           </div>
+          <nav aria-label="Explore by design discipline" className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/visual-design" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Visual design portfolio <LuArrowRight aria-hidden="true" size={16}/></Link>
+            <Link href="/product-design" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Product design portfolio <LuArrowRight aria-hidden="true" size={16}/></Link>
+          </nav>
         </div>
         <figure className="portfolio-hero-showcase min-w-0">
           <HeroCircularGallery uploadedItems={uploadedItems} caption={uploadedItems.length ? "Selected Meta Blueprint course visuals, including fictional businesses used in lessons." : "Selected portfolio artwork."}/>

@@ -115,7 +115,7 @@ async function auditDetail(page,project,checkLightbox=false){
  }
  if(project.slug==="elite-barbershop"){
   assert.match(await brief.innerText(),/barbershop is currently under development/i);
-  assert.match(await status.innerText(),/mockups are not photographs of manufactured items/);
+  assert.match(await status.innerText(),/signage, apparel and collateral are concept applications/);
   assert.match(await direction.innerText(),/custom script[\s\S]*condensed uppercase sans-serif[\s\S]*legibility/);
   const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
   assert.deepEqual(await visual.locator("h3").allTextContents(),["Identity & lettering","Storefront & signage","Print & merchandise"]);
@@ -155,7 +155,7 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.equal(await visual.getByRole("img",{name:"Optik primary eye logo and wordmark",exact:true}).count(),0);
   assert.equal(await visual.getByRole("img",{name:"Eye-inspired logo design rationale",exact:true}).count(),0);
   assert.equal(await visual.locator("details summary").innerText(),"Earlier campaign and packaging explorations (2)");
-  assert.match(await status.innerText(),/not released products, live services, or real retail locations/);
+  assert.match(await status.innerText(),/no live product or retail service/);
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
@@ -183,7 +183,7 @@ async function auditDetail(page,project,checkLightbox=false){
    assert.equal(await panel.evaluate(el=>getComputedStyle(el).overflow),"hidden");
    assert.ok(await panel.evaluate(el=>el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0));
   }
-  assert.match(await status.innerText(),/concept applications rather than verified manufactured or launched products/);
+  assert.match(await status.innerText(),/Packaging shown as concept applications/);
   assert.equal(await direction.locator('[data-palette-swatch="#FFFFFF"]').evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(122, 134, 148)");
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
@@ -207,7 +207,7 @@ async function auditDetail(page,project,checkLightbox=false){
   const bannerBox=await applications.locator("img").nth(2).boundingBox();
   assert.ok(bannerBox.width>=(await applications.boundingBox()).width-3);
   assert.match(await brief.innerText(),/Independent redesign — not commissioned or affiliated/);
-  assert.match(await status.innerText(),/not an official museum identity, commission, or affiliation/);
+  assert.match(await status.innerText(),/not commissioned by or affiliated with the museum/);
   const museumLink=brief.getByRole("link",{name:/Visit The Mexican Museum/});
   assert.equal(await museumLink.getAttribute("href"),project.external.url);
   assert.equal(await museumLink.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
@@ -246,7 +246,7 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.equal(await visual.getByRole("img",{name:"Refined original Steamboat bowl logo with flowing S-curve, wordmark and tagline",exact:true}).count(),0);
   assert.equal(await visual.getByRole("img",{name:"Steamboat promotional poster featuring the bowl icon and tagline",exact:true}).count(),0);
   assert.equal(await visual.locator("details summary").innerText(),"Earlier menu, icon and application explorations (5)");
-  assert.match(await status.innerText(),/not a live ordering system or published website/);
+  assert.match(await status.innerText(),/not live installations or services/);
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
@@ -279,7 +279,7 @@ async function auditDetail(page,project,checkLightbox=false){
   }
   assert.ok((await ui.getByRole("img",{name:"Icon system",exact:true}).boundingBox()).width<=560.5);
   assert.ok((await identity.getByRole("img",{name:"Logo exploration",exact:true}).boundingBox()).width<=560.5);
-  assert.match(await status.innerText(),/not evidence of a launched app, real vendors or working ordering functionality/);
+  assert.match(await status.innerText(),/vendor listings and ordering flows are illustrative, not a launched app/);
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
@@ -311,7 +311,7 @@ async function auditDetail(page,project,checkLightbox=false){
    assert.ok(Math.abs(cropBounds.width/cropBounds.height-w/h)<0.01);
    assert.ok(Math.abs(cropBounds.height-(bounds.height-2))<2,"Native crop should fit the frame");
   }
-  assert.match(await status.innerText(),/not documented installations, events, or an operating foundation/);
+  assert.match(await status.innerText(),/not documented installations or events/);
   assert.equal(await status.getByRole("link",{name:/Next project: Green & Clean/}).getAttribute("href"),"/creative/green-and-clean");
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
@@ -344,7 +344,7 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.equal(await visual.getByRole("img",{name:"Extended identity presentation concept",exact:true}).count(),0);
   assert.equal(await visual.getByRole("img",{name:"Green & Clean visual design reasoning and symbol breakdown",exact:true}).count(),0);
   assert.equal(await visual.locator("details").count(),0);
-  assert.match(await status.innerText(),/not manufactured items, verified environmental claims, or evidence of a launched product line/);
+  assert.match(await status.innerText(),/not manufactured products or verified environmental claims/);
   assert.equal(await status.getByRole("link",{name:/Next project: Air Drone Visuals/}).getAttribute("href"),"/creative/drone-emblem");
   assert.ok(await content.locator("h2.portfolio-eyebrow, header p.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
@@ -394,7 +394,7 @@ async function auditDetail(page,project,checkLightbox=false){
   }
   assert.equal(await visual.getByRole("img",{name:"Air Drone Visuals branded safety cone and crew cap studio concept",exact:true}).count(),0);
   assert.equal(await visual.locator("details").count(),0);
-  assert.match(await status.innerText(),/original company logo[\s\S]*conceptual mockups, not documented produced items/);
+  assert.match(await status.innerText(),/Original company emblem[\s\S]*concept mockups/);
   assert.equal(await status.getByRole("link",{name:/Next project: Raíces Real Estate/}).getAttribute("href"),"/creative/raices-real-estate");
   assert.ok(await content.locator("h2.portfolio-eyebrow, header p.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));

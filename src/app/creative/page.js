@@ -66,7 +66,7 @@ export default function CreativePage() {
           </div>
         </section>
         <div className="mt-24 border-t border-[#DFE5EA] pt-10">
-          <p className="max-w-[840px] text-sm leading-[1.9] text-[#65717D]">Original project artwork is shown at its available source resolution. Concepts and unproduced applications are explicitly labeled on the individual project pages. Client assignments are distinguished from academic and independent explorations.</p>
+          <p className="max-w-[840px] text-sm leading-[1.9] text-[#65717D]">Client work, student projects and independent concepts are labeled throughout the gallery.</p>
           <Link href="/contact" className="group relative mt-8 inline-flex overflow-hidden rounded-full bg-[var(--portfolio-action-blue)] px-7 py-3 text-sm font-semibold !text-white hover:!text-white focus-visible:!text-white"><span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-[#111111] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"/><span className="relative z-10 inline-flex items-center gap-1.5 !text-white">Get in touch <LuArrowRight aria-hidden="true" size={16}/></span></Link>
         </div>
       </div>

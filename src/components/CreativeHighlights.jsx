@@ -4,22 +4,22 @@ import { LuArrowRight } from "react-icons/lu";
 
 const projects = [
   {
-    title: "Elite Barbershop",
-    type: "Client identity · proposed application",
-    copy: "A distinctive lettering and identity system, explored across signage and branded touchpoints.",
-    href: "/creative/elite-barbershop",
-    image: "/creative-media/portfolio/008_elite-storefront.webp",
-    alt: "Concept rendering of Elite Barbershop storefront signage",
-    background: "bg-[#F7F8FA]"
-  },
-  {
     title: "Raíces Real Estate",
-    type: "Client brand identity · website",
+    type: "Client brand · live website",
     copy: "An original R-and-roots identity carried through a website, property graphics, and campaigns.",
     href: "/creative/raices-real-estate",
     image: "/creative-media/portfolio/raices-wordmark.webp",
     alt: "Raíces Real Estate original shield and wordmark artwork",
     background: "bg-[#021839]"
+  },
+  {
+    title: "Elite Barbershop",
+    type: "Client identity · concept applications",
+    copy: "A distinctive lettering and identity system, explored across signage and branded touchpoints.",
+    href: "/creative/elite-barbershop",
+    image: "/creative-media/portfolio/008_elite-storefront.webp",
+    alt: "Concept rendering of Elite Barbershop storefront signage",
+    background: "bg-[#F7F8FA]"
   }
 ];
 
