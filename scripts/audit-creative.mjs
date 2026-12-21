@@ -134,6 +134,31 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="optik"){
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["The eye-inspired identity","Digital product & UI explorations","Campaigns & brand applications"]);
+  const identity=visual.getByRole("region",{name:"The eye-inspired identity"});
+  assert.deepEqual(await identity.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Logo and icon explorations","Optik color palette and typography direction","Optik primary, stacked, reverse and app-icon variations"]);
+  assert.match(await identity.innerText(),/Avenir Next[\s\S]*#0072FC[\s\S]*reverse mark[\s\S]*app icon/);
+  const ui=visual.getByRole("region",{name:"Digital product & UI explorations"});
+  assert.deepEqual(await ui.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["UX wireframes","Mobile interface concepts","Mobile screen explorations"]);
+  assert.match(await ui.innerText(),/sign-in[\s\S]*left and right eye metrics[\s\S]*image capture[\s\S]*photo review/);
+  const boards=ui.locator("figure img");
+  const width=(await ui.boundingBox()).width;
+  for(let i=0;i<3;i++){
+   const board=boards.nth(i);
+   assert.equal(await board.getAttribute("width"),"2016");
+   assert.equal(await board.getAttribute("height"),"1134");
+   assert.ok((await board.boundingBox()).width>=width-3,"Original UI boards should fill the available width");
+   assert.match(await ui.locator("figure").nth(i).locator("figcaption").innerText(),/Original artwork/);
+  }
+  assert.equal(await visual.getByRole("img",{name:"Optik primary eye logo and wordmark",exact:true}).count(),0);
+  assert.equal(await visual.getByRole("img",{name:"Eye-inspired logo design rationale",exact:true}).count(),0);
+  assert.equal(await visual.locator("details summary").innerText(),"Earlier campaign and packaging explorations (2)");
+  assert.match(await status.innerText(),/not released products, live services, or real retail locations/);
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -155,8 +180,8 @@ try {
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
   const page=await context.newPage();
   await auditGallery(page,width);
-  // Audit both refined creative projects at all widths, and the full collection on desktop.
-  const projects=width===1440?ordered:ordered.slice(0,2);
+  // Audit the three refined creative projects at all widths, and the full collection on desktop.
+  const projects=width===1440?ordered:ordered.slice(0,3);
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();

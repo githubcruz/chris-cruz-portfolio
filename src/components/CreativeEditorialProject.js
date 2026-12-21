@@ -13,7 +13,7 @@ export function ArtworkCredit({ media }) {
   return media.type === "Conceptual application" ? "Concept mockup" : media.type === "Independent redesign" ? "Independent redesign" : "Original artwork";
 }
 
-function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false }) {
+function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary }) {
   if (!media) return null;
   const natural = !hero && !pair && media.width && media.height;
   const portrait = media.width && media.height && media.height >= media.width;
@@ -29,6 +29,7 @@ function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=
     </a>
     <figcaption className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#526271]">
       <span className="font-semibold text-[#253442]">{media.alt}</span><span><ArtworkCredit media={media}/></span>
+      {summary && <p className="basis-full text-sm leading-relaxed text-[#536273]">{summary}</p>}
     </figcaption>
   </figure>;
 }
@@ -39,7 +40,7 @@ function GalleryRow({slug,indices}) {
   const pair = items.length > 1;
   const tall = items.every(item=>item.width && item.height && item.height > item.width);
   return <div className={pair ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8" : ""}>
-    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1}/>)}
+    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]}/>)}
   </div>;
 }
 
