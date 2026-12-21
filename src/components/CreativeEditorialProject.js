@@ -69,6 +69,16 @@ function GalleryRow({slug,indices}) {
   </div>;
 }
 
+function ArtworkReference({slug,reference}) {
+  const media=getEditorialArtwork(slug,reference.index);
+  if(!media)return null;
+  const href=media.src.includes("/cleaned/")?media.src.replace("/cleaned/","/work/"):media.src;
+  return <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#536273]">
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>{reference.label} ↗</a>
+    <span className="text-xs"><ArtworkCredit media={media}/></span>
+  </div>;
+}
+
 function Palette({colors}) {
   return <div className="mt-8">
     <h3 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h3>
@@ -159,6 +169,7 @@ export default function CreativeEditorialProject({project,next}) {
               {group.kind==="raices-brand-system"
                 ? <RaicesBrandSystem slug={slug} group={group}/>
                 : <div className="space-y-9 md:space-y-12">{group.rows.map((indices,row)=><GalleryRow key={row} slug={slug} indices={indices}/>)}</div>}
+              {group.reference && <ArtworkReference slug={slug} reference={group.reference}/>}
             </section>
             {layout.website && i===0 && <RaicesWebsite project={project}/>}
           </Fragment>)}
