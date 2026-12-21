@@ -86,15 +86,15 @@ export const creativeProjects = [
     title: "Steamboat",
     category: "Independent concept / Chinese hotpot identity",
     intro: "A minimal Chinese hotpot identity built around an expressive bowl silhouette, a flowing yin-yang-inspired S-curve, and the friendly tagline, ‘A bowl of fun.’",
-    role: "Logo refinement, brand identity, menu direction, packaging, signage, and collateral concepts",
+    role: "Logo refinement, brand identity, menu direction, digital ordering and website explorations, packaging, signage, and collateral concepts",
     tags: ["Brand identity", "Logo refinement", "Restaurant identity", "Brand applications"],
     concept: {
-      brief: "Create a simple, recognizable hotpot identity that combines the idea of two complementary flavors with a nod to Chinese yin-yang symbolism. Keep the original bowl logo, distinctive wordmark, and ‘A bowl of fun.’ tagline.",
+      brief: "Create a simple, recognizable hotpot identity that combines the idea of two complementary flavors with a nod to Chinese yin-yang symbolism. The goal was to preserve the original bowl mark, distinctive wordmark, and ‘A bowl of fun.’ tagline while refining the identity for the broader restaurant experience.",
       solution: "I refined the original bowl silhouette and its sweeping S-shaped negative space rather than adding extra details. The white and black forms suggest contrasting broths and balance, while the bold condensed wordmark gives the restaurant a distinctive character. A small red underline adds warmth without overpowering the primarily black-and-white identity.",
     },
     visualLabels: ["Original bowl logo refined", "Brand system and variations", "Restaurant applications"],
     visualNotes: ["Original design direction, refined", "Identity study", "Concept visualizations"],
-    details: ["The simplest shape communicates the idea best: the bowl directly references hotpot, while the flowing S-curve suggests two flavors coming together without literally drawing the yin-yang dots.", "I retained the character of the original STEAMBOAT lettering and friendly tagline, ‘A bowl of fun.’ Black and white create a bold, versatile foundation, with red reserved for small emphasis.", "The restaurant menus, storefront, apparel, packaging, and promotional materials are conceptual applications and not evidence of manufactured products, commissioned installations, or confirmed restaurant offers."],
+    details: ["The simplest shape communicates the idea best: the bowl directly references hotpot, while the flowing S-curve suggests two flavors coming together without literally drawing the yin-yang dots.", "I retained the character of the original STEAMBOAT lettering and friendly tagline, ‘A bowl of fun.’ Black and white create a bold, versatile foundation, with red reserved for small emphasis.", "The restaurant menus, storefront, apparel, packaging, and promotional materials are conceptual applications and not evidence of manufactured products, commissioned installations, or confirmed restaurant offers. The ordering interface and website are original design concepts, not a live ordering system or published website."],
     status: "Independent brand concept / proposed applications",
   },
     {

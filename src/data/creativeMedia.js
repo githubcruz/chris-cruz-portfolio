@@ -254,13 +254,13 @@ export const creativeMedia = {
     },
     {
       "src": "/creative-media/work/038_steamboat.webp",
-      "alt": "Early interface designs",
+      "alt": "Original digital menu and ordering interface concept",
       "type": "Original source artwork",
       "index": 38
     },
     {
       "src": "/creative-media/work/039_steamboat.webp",
-      "alt": "Restaurant web and app screens",
+      "alt": "Original restaurant website concept",
       "type": "Original source artwork",
       "index": 39
     },
