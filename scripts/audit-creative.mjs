@@ -88,7 +88,31 @@ async function auditDetail(page,project,checkLightbox=false){
  const next=ordered[(ordered.findIndex(item=>item.slug===project.slug)+1)%ordered.length];
  assert.equal(await content.getByRole("navigation",{name:"Creative project navigation"}).getByRole("link",{name:/Next project:/}).getAttribute("href"),"/creative/"+next.slug);
  assert.ok(await content.locator('section[aria-labelledby="creative-visual-system"] img').evaluateAll(imgs=>imgs.every(img=>img.loading==="lazy")));
- if(layout.website) assert.equal(await content.getByLabel("Scroll through the original Raíces website capture").count(),1);
+ if(layout.website){
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Logo & typography system","From identity to website.","Property marketing"]);
+  assert.match(await visual.getByRole("region",{name:"Logo & typography system"}).innerText(),/Display serif:[\s\S]*Sans-serif:/);
+  const shield=visual.getByRole("img",{name:"Raíces Real Estate — original shield monogram"});
+  assert.ok((await shield.boundingBox()).width<=220.5,"Shield should remain compact");
+  const website=visual.getByRole("region",{name:"From identity to website."});
+  assert.match(await website.innerText(),/designed and developed[\s\S]*property search[\s\S]*direct contact/);
+  const homepage=website.getByRole("img",{name:"Actual Raíces website homepage"});
+  assert.equal(await homepage.getAttribute("width"),"2048");
+  assert.equal(await homepage.getAttribute("height"),"1138");
+  const capture=website.getByRole("img",{name:"Full-page Raíces website capture"});
+  assert.equal(await capture.getAttribute("width"),"1538");
+  assert.equal(await capture.getAttribute("height"),"8024");
+  assert.equal(await website.getByLabel("Scroll through the original Raíces website capture").count(),1);
+  const liveLink=website.getByRole("link",{name:/Visit live website/});
+  assert.equal(await liveLink.getAttribute("href"),project.external.url);
+  assert.ok((await liveLink.boundingBox()).height>=43.5);
+  assert.equal(await liveLink.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+  assert.equal(await direction.locator('[data-palette-swatch="#FFFFFF"]').evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(122, 134, 148)");
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.equal(await visual.locator("details summary").innerText(),"More property campaigns (6)");
+  assert.equal(await visual.getByRole("img",{name:"First-quarter year-in-review social graphic"}).count(),1);
+  assert.equal(await visual.getByRole("img",{name:"Coming-soon listing photo grid"}).count(),1);
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
