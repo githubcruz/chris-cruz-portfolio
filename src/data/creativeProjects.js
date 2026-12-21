@@ -105,8 +105,8 @@ export const creativeProjects = [
     role: "UX research, information architecture, original wireframes and app UI, expanded logo and brand identity concepts",
     tags: ["Visual identity", "Product design", "Mobile UX", "App concepts"],
     concept: {
-      brief: "Make discovering nearby food trucks and local food easier, with a recognizable identity that immediately communicates both food and location.",
-      solution: "I combined two universal visual cues—a fork for food and a map pin for location—into a single, scalable symbol. The minimal silhouette stays readable as a small app icon, while a friendly lowercase wordmark and energetic red accents make the system approachable and easy to recognize.",
+      brief: "The goal was to make discovering nearby food trucks and local food easier, supported by a recognizable identity that immediately communicates both food and location.",
+      solution: "Building on the utensil-and-reticle logo from my original student project, I explored a later identity direction that combines a fork for food and a map pin for location into one simple symbol. The minimal silhouette is intended to remain recognizable at app-icon sizes, while a friendly lowercase wordmark and energetic red accents make the expanded system approachable.",
     },
     visualLabels: ["Refined fork-and-location-pin logo", "Color and logo guidelines", "Original UX and UI studies"],
     visualNotes: ["Proposed identity direction", "Concept guideline board", "Student project artwork"],
