@@ -28,7 +28,9 @@ export default function PortfolioImageLightbox() {
       if (!dialog || typeof dialog.showModal !== "function" || dialog.open) return;
       event.preventDefault();
       triggerRef.current = link;
-      const alt = link.querySelector("img")?.alt || link.closest("figure")?.querySelector("img")?.alt || link.getAttribute("aria-label") || link.textContent.trim() || "Portfolio artwork";
+      // Cropped previews open the complete source, so describe that source rather than its first panel.
+      const sourceLabel = link.querySelector("[data-artwork-panel]") ? link.getAttribute("aria-label")?.replace(/^View full-size image:\s*/i, "") : null;
+      const alt = sourceLabel || link.querySelector("img")?.alt || link.closest("figure")?.querySelector("img")?.alt || link.getAttribute("aria-label") || link.textContent.trim() || "Portfolio artwork";
       setFailed(false);
       setZoomed(false);
       setImage({ src: url.href, alt });
