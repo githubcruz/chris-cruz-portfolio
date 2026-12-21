@@ -106,49 +106,49 @@ export const creativeMedia = {
     },
     {
       "src": "/creative-media/work/021_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design I",
+      "alt": "First-quarter year-in-review social graphic",
       "type": "Original source artwork",
       "index": 21
     },
     {
       "src": "/creative-media/work/022_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design II",
+      "alt": "Coming-soon listing photo grid",
       "type": "Original source artwork",
       "index": 22
     },
     {
       "src": "/creative-media/work/023_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design III",
+      "alt": "First-quarter recap cover",
       "type": "Original source artwork",
       "index": 23
     },
     {
       "src": "/creative-media/work/024_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design IV",
+      "alt": "Giveaway announcement graphic",
       "type": "Original source artwork",
       "index": 24
     },
     {
       "src": "/creative-media/work/025_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design V",
+      "alt": "What I accomplished — recap carousel",
       "type": "Original source artwork",
       "index": 25
     },
     {
       "src": "/creative-media/work/026_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design VI",
+      "alt": "Closed-deals and sales figures — recap graphic",
       "type": "Original source artwork",
       "index": 26
     },
     {
       "src": "/creative-media/work/027_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design VII",
+      "alt": "What I’m proud of — recap carousel",
       "type": "Original source artwork",
       "index": 27
     },
     {
       "src": "/creative-media/work/028_ra-ces-real-estate.webp",
-      "alt": "Recent campaign design VIII",
+      "alt": "What I learned — recap carousel",
       "type": "Original source artwork",
       "index": 28
     }
