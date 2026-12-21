@@ -5,13 +5,14 @@ import HomeLabMedia from "./HomeLabMedia";
 import styles from "./Lab.module.css";
 
 // Shared by the full gallery and the compact homepage selection.
-export default function LabExperimentCard({ experiment, interactive = false }) {
+export default function LabExperimentCard({ experiment, interactive = false, showTools = false }) {
   const format = experiment.media.type === "demo" ? "Interactive" : experiment.media.type === "video" ? "Video" : "Visual study";
   const interactiveMedia = interactive && !experiment.media.cover && ["motion","dots"].includes(experiment.media.key);
   const body = <div className={styles.cardBody}>
     <div className={styles.cardMeta}>{experiment.category} <span aria-hidden="true">·</span> {format}</div>
     <div className={styles.cardTitle}><h3>{experiment.title}</h3><LuArrowRight aria-hidden="true" size={22}/></div>
     <p>{experiment.description}</p>
+    {showTools && experiment.tools?.length > 0 && <ul aria-label="Key technologies" className={styles.cardTools}>{experiment.tools.slice(0,2).map(tool=><li key={tool}>{tool}</li>)}</ul>}
   </div>;
   if (interactiveMedia) return (
     <article className={styles.experimentCard + " " + styles.interactiveCard}>

@@ -12,14 +12,14 @@ export default function LabGallery({ experiments, categories }) {
     <section className={styles.gallery} aria-labelledby="lab-experiments">
       <div className={styles.galleryHeader}>
         <h2 id="lab-experiments">Experiments</h2>
-        <p className={styles.count} role="status" aria-live="polite">{visible.length} {visible.length === 1 ? "experiment" : "experiments"}</p>
+        <p className={styles.count} role="status" aria-live="polite" aria-atomic="true">{visible.length} {visible.length === 1 ? "experiment" : "experiments"}</p>
       </div>
       <div className={styles.filters} role="group" aria-label="Filter experiments">
-        {choices.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
+        {choices.map(item => <button type="button" key={item} aria-pressed={category === item} aria-controls="lab-experiment-results" onClick={() => setCategory(item)}>{item}</button>)}
       </div>
-      {visible.length ? <div className={styles.galleryGrid}>
-        {visible.map(experiment => <LabExperimentCard key={experiment.slug} experiment={experiment}/>)}
-      </div> : <p className={styles.empty}>No experiments have been published in this category yet.</p>}
+      <div id="lab-experiment-results" className={styles.galleryGrid}>
+        {visible.length ? visible.map(experiment => <LabExperimentCard key={experiment.slug} experiment={experiment} showTools/>) : <p className={styles.empty}>No experiments have been published in this category yet.</p>}
+      </div>
     </section>
   );
 }
