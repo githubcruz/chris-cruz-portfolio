@@ -12,6 +12,7 @@ export default function Contact({ standalone = false }) {
  const [copyState, setCopyState] = useState("");
  const Heading=standalone?"h1":"h2";
  async function copyEmail() {
+  setCopyState("");
   try {
    await navigator.clipboard.writeText(EMAIL);
    setCopyState("Copied!");
@@ -35,14 +36,15 @@ export default function Contact({ standalone = false }) {
      <p className="portfolio-enter-item mt-6 max-w-[560px] text-base leading-[1.75] text-[#5E6875] md:text-[17px]" style={{"--enter-delay":"170ms"}}>
       Let’s talk about your next product, design challenge or creative collaboration.
      </p>
+     {standalone && <p className="portfolio-enter-item mt-3 max-w-[560px] text-sm leading-relaxed text-[#536273]" style={{"--enter-delay":"220ms"}}>Based in the Bay Area. Open to senior product design, visual design, and design engineering opportunities.</p>}
      <div className="portfolio-enter-item mt-8 flex flex-wrap items-center gap-x-4 gap-y-3" style={{"--enter-delay":"330ms"}}>
       <span className="w-full text-xs font-semibold uppercase tracking-[.1em] text-[#596575]">Email me directly</span>
-      <a href={`mailto:${EMAIL}`} className="select-text break-all text-base font-semibold text-[#24384C] underline decoration-[#B9C9D9] underline-offset-4 hover:text-[var(--portfolio-action-blue)]">{EMAIL}</a>
-      <button type="button" onClick={copyEmail} className="portfolio-action portfolio-action--secondary portfolio-action--compact" aria-label="Copy email address">
+      <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 min-w-0 max-w-full items-center select-text break-words text-base font-semibold text-[#24384C] underline decoration-[#B9C9D9] underline-offset-4 hover:text-[var(--portfolio-action-blue)] focus-visible:outline-[var(--portfolio-action-blue)] [overflow-wrap:anywhere]">{EMAIL}</a>
+      <button type="button" onClick={copyEmail} className="portfolio-action portfolio-action--secondary portfolio-action--compact" aria-label={copyState === "Copied!" ? "Copied! Copy email address again" : "Copy email address"}>
        {copyState === "Copied!" ? <LuCheck size={14} aria-hidden="true"/> : <LuCopy size={14} aria-hidden="true"/>}
        {copyState === "Copied!" ? "Copied!" : "Copy"}
       </button>
-      <span role="status" aria-live="polite" className={copyState === "Copied!" ? "sr-only" : "text-xs text-[#52677B]"}>{copyState === "Copied!" ? "Email address copied." : copyState}</span>
+      <span role="status" aria-live="polite" aria-atomic="true" className={copyState && copyState !== "Copied!" ? "basis-full text-sm text-[#52677B]" : "sr-only"}>{copyState === "Copied!" ? "Email address copied." : copyState}</span>
      </div>
      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E8EDF3] pt-4">
       <a href="https://www.linkedin.com/in/cruzchris/" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 rounded-lg px-2 -mx-2 text-sm font-semibold text-[var(--portfolio-action-blue)] transition-[background-color,transform] duration-200 hover:-translate-y-[2px] hover:bg-[#F0F6FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF] motion-reduce:transform-none motion-reduce:transition-none">

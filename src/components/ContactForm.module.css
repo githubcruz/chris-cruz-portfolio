@@ -2,7 +2,8 @@
   min-width: 174px;
   flex-shrink: 0;
 }
-.sendButton:disabled { cursor: wait; }
+.sendButton[data-state="sending"]:disabled { cursor: wait; }
+:global(.portfolio-light) .sendButton[data-state="sent"]:disabled { cursor: default !important; }
 .iconSlot {
   display: grid;
   flex: 0 0 16px;
