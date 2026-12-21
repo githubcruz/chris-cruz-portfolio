@@ -214,6 +214,42 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="steamboat"){
+  assert.match(await brief.innerText(),/The goal was to preserve the original bowl mark/);
+  assert.ok(!(await brief.innerText()).includes("Keep the original bowl logo"));
+  assert.match(await brief.innerText(),/digital ordering and website explorations/);
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["The bowl & identity system","Restaurant experience"]);
+  const identity=visual.getByRole("region",{name:"The bowl & identity system"});
+  assert.deepEqual(await identity.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Steamboat logo","Steamboat logo variations, black white red palette, and typography"]);
+  const logo=identity.getByRole("img",{name:"Steamboat logo",exact:true});
+  assert.ok((await logo.boundingBox()).width<=560.5,"Original logo should remain compact");
+  assert.match(await identity.innerText(),/bold condensed display serif[\s\S]*supporting sans-serif[\s\S]*#E60023/);
+  const experience=visual.getByRole("region",{name:"Restaurant experience"});
+  const labels=["Steamboat restaurant menu concept with original bowl logo","Steamboat takeout packaging and branded shopping bag concept","Original digital menu and ordering interface concept","Original restaurant website concept","Steamboat staff apron, T-shirt and mug concept","Steamboat business card, loyalty card, coaster and table tent concepts"];
+  assert.deepEqual(await experience.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),labels);
+  assert.match(await experience.innerText(),/broth and ingredient selection[\s\S]*order action[\s\S]*website concept[\s\S]*navigation to the menu/);
+  for(const [label,id] of [[labels[2],38],[labels[3],39]]){
+   const link=experience.getByRole("link",{name:"View full-size image: "+label});
+   assert.equal(await link.getAttribute("href"),getEditorialArtwork(project.slug,id).src);
+   assert.match(await link.locator("xpath=..").locator("figcaption").innerText(),/Original artwork/);
+  }
+  const menuBox=await experience.locator("img").nth(0).boundingBox(),takeoutBox=await experience.locator("img").nth(1).boundingBox();
+  const orderingBox=await experience.locator("img").nth(2).boundingBox(),websiteBox=await experience.locator("img").nth(3).boundingBox();
+  if(page.viewportSize().width>=768){
+   assert.ok(Math.abs(menuBox.y-takeoutBox.y)<=1&&takeoutBox.x>menuBox.x);
+   assert.ok(Math.abs(orderingBox.y-websiteBox.y)<=1&&websiteBox.x>orderingBox.x);
+  }else{
+   assert.ok(takeoutBox.y>=menuBox.y+menuBox.height-1);
+   assert.ok(websiteBox.y>=orderingBox.y+orderingBox.height-1);
+  }
+  assert.equal(await visual.getByRole("img",{name:"Refined original Steamboat bowl logo with flowing S-curve, wordmark and tagline",exact:true}).count(),0);
+  assert.equal(await visual.getByRole("img",{name:"Steamboat promotional poster featuring the bowl icon and tagline",exact:true}).count(),0);
+  assert.equal(await visual.locator("details summary").innerText(),"Earlier menu, icon and application explorations (5)");
+  assert.match(await status.innerText(),/not a live ordering system or published website/);
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -235,8 +271,8 @@ try {
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
   const page=await context.newPage();
   await auditGallery(page,width);
-  // Audit selected and refined museum projects at all widths, and the full collection on desktop.
-  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),ordered.find(p=>p.slug==="the-mexican-museum")];
+  // Audit the refined creative projects at all widths and the full collection on desktop.
+  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat"].includes(p.slug))];
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();
