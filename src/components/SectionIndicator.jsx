@@ -31,14 +31,14 @@ function getSections(main, path) {
 
 export default function SectionIndicator() {
  const path = usePathname();
- const isProductCase = /^\/projects\/[^/]+\/?$/.test(path || "");
+ const hideRail = /^\/projects\/[^/]+\/?$/.test(path || "") || /^\/about\/?$/.test(path || "");
  const [items, setItems] = useState([]);
  const [active, setActive] = useState(0);
  const [enabled, setEnabled] = useState(false);
  const sections = useRef([]);
  const [idle, setIdle] = useState(false);
  useEffect(() => {
-  if (isProductCase) { setEnabled(false); return; }
+  if (hideRail) { document.documentElement.removeAttribute("data-section-rail"); setEnabled(false); return; }
   const main = document.querySelector("main.portfolio-light:has(> nav.portfolio-sidebar)");
   const media = window.matchMedia("(min-width: 1024px) and (min-height: 421px) and (pointer: fine) and (forced-colors: none)");
   let frame = 0;
@@ -109,7 +109,7 @@ export default function SectionIndicator() {
    window.removeEventListener("scroll",onScroll);
    window.removeEventListener("resize",schedule);
   };
- },[path,isProductCase]);
+ },[path,hideRail]);
 
  function jump(index) {
   const target = sections.current[index]?.target;
@@ -121,7 +121,7 @@ export default function SectionIndicator() {
    window.scrollTo({top:Math.max(0,top),behavior});
   }
  }
- if (isProductCase || !enabled || items.length < 2) return null;
+ if (hideRail || !enabled || items.length < 2) return null;
  return <nav aria-label="On this page" className={styles.rail} data-idle={idle}>
   {items.map((label,index)=><button key={index + ":" + label} type="button" className={styles.step} aria-label={"Jump to " + label} aria-current={active===index?"location":undefined} onClick={()=>jump(index)}>
    <span aria-hidden="true" className={styles.dot}/>

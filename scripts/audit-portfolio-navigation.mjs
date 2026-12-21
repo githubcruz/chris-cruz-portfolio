@@ -107,6 +107,36 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2));
    console.log("PASS",width,slug,"chapter tracking, jump, next preview");
   }
+  await load(page,"/about");
+  const about=page.locator("#about-section");
+  assert.match(await about.innerText(),/I served in the U\.S\. Air Force/);
+  assert.match(await about.innerText(),/responsive HTML\/CSS/);
+  assert.match(await about.innerText(),/running or exploring somewhere new with my family/);
+  assert.equal(await about.getByRole("link",{name:"View Résumé",exact:true}).getAttribute("href"),"/resume");
+  assert.equal(await about.getByRole("link",{name:"Explore case studies",exact:true}).getAttribute("href"),"/projects");
+  assert.equal(await about.getByRole("img",{name:"Illustrated Chris Cruz designer badge"}).count(),1);
+  const toolkit=about.getByRole("region",{name:"Design & development toolkit"});
+  const core=toolkit.getByRole("list",{name:"Core tools"});
+  assert.deepEqual(await core.locator("li").allTextContents(),["Figma","HTML5","CSS","GitHub","Framer","After Effects"]);
+  const remaining=toolkit.getByRole("list",{name:"Additional tools"});
+  assert.deepEqual(await remaining.locator("li").allTextContents(),["Sketch","Premiere Pro","Photoshop","Illustrator","Procreate"]);
+  assert.equal(await toolkit.getByRole("link",{name:"Explore the Lab",exact:true}).getAttribute("href"),"/lab");
+  assert.match(await toolkit.innerText(),/Figma AI and Google Stitch/);
+  assert.equal(await toolkit.getByRole("button",{name:"Pause scrolling and show all tools"}).count(),0);
+  for(const list of [core,remaining]){
+   assert.ok(await list.evaluate(el=>[...el.querySelectorAll("li")].every(li=>{const r=li.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.width>0})));
+  }
+  const experience=about.getByRole("region",{name:"Experience"});
+  assert.deepEqual(await experience.locator("ol li p:first-of-type").allTextContents(),["Creative Designer","Content Developer","Production Assistant"]);
+  assert.match(await experience.innerText(),/6\+ years of professional growth/);
+  assert.match(await experience.innerText(),/Staff Sergeant/);
+  for(const el of [about.getByText("About Me",{exact:true}),toolkit.getByRole("heading",{name:"Design & development toolkit"}),experience.getByRole("heading",{name:"Experience"}),about.getByRole("link",{name:"Explore case studies",exact:true})]){
+   assert.equal(await el.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+  }
+  assert.equal(await page.getByRole("navigation",{name:"On this page",exact:true}).count(),0);
+  assert.equal(await page.locator("html").getAttribute("data-section-rail"),null);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2));
+  console.log("PASS",width,"About narrative, CTAs, toolkit, experience, contrast and rail");
   await ctx.close();
  }
  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
@@ -136,6 +166,28 @@ try{
  await dialog.getByRole("link",{name:"Binary signal"}).click();
  await page.waitForURL("**/lab/binary-signal");
  await context.close();
+ const motionContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+ const motionPage=await motionContext.newPage();
+ await load(motionPage,"/");
+ await motionPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor();
+ await motionPage.locator('nav.portfolio-sidebar a[href="/about"]').click();
+ await motionPage.waitForURL("**/about");
+ await motionPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor({state:"detached"});
+ await motionPage.waitForFunction(()=>!document.documentElement.hasAttribute("data-section-rail"));
+ const toolsRegion=motionPage.getByRole("region",{name:"Design & development toolkit"});
+ const coreList=toolsRegion.getByRole("list",{name:"Core tools"});
+ assert.equal(await coreList.locator("li").count(),6);
+ await toolsRegion.getByRole("button",{name:"Pause scrolling and show all tools"}).click();
+ const extraList=toolsRegion.getByRole("list",{name:"Additional tools"});
+ assert.equal(await extraList.locator("..").evaluate(el=>getComputedStyle(el).animationName),"none");
+ assert.ok(await extraList.evaluate(el=>[...el.querySelectorAll("li")].every(li=>{const r=li.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.width>0})));
+ await toolsRegion.getByRole("button",{name:"Resume scrolling tools"}).click();
+ assert.notEqual(await extraList.locator("..").evaluate(el=>getComputedStyle(el).animationName),"none");
+ await motionPage.locator('nav.portfolio-sidebar a[href="/"]').first().click();
+ await motionPage.waitForURL(base+"/");
+ await motionPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor();
+ await motionContext.close();
+ console.log("PASS About motion controls and rail removal/restoration across client navigation");
  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
  const mp=await mobile.newPage();
  await load(mp,"/lab");
