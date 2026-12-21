@@ -3,7 +3,7 @@ import MotionHeadline from "@/components/MotionHeadline";
 import { useEffect, useRef } from "react";
 import AboutPortrait from "./AboutPortrait";
 import AboutLogoLoop from "./AboutLogoLoop";
-import { LuFileText, LuMail } from "react-icons/lu";
+import { LuBriefcase, LuFileText, LuMail } from "react-icons/lu";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
@@ -25,15 +25,16 @@ export default function About({ standalone = false }) {
   <div className="mx-auto max-w-[1180px]">
    <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.12fr)_minmax(320px,.88fr)] gap-12 xl:gap-16 2xl:gap-24 items-center">
     <div className="relative z-10">
-     <div className="portfolio-enter-item mb-6 flex items-center gap-3"><Image src="/icons/icon-about.svg" width={52} height={52} alt="" aria-hidden="true" className="h-[52px] w-[52px] shrink-0"/><p className="portfolio-eyebrow text-[#0072FF]">{SECTION.label}</p></div>
+     <div className="portfolio-enter-item mb-6 flex items-center gap-3"><Image src="/icons/icon-about.svg" width={52} height={52} alt="" aria-hidden="true" className="h-[52px] w-[52px] shrink-0"/><p className="portfolio-eyebrow text-[var(--portfolio-action-blue)]">{SECTION.label}</p></div>
      <Heading className="portfolio-page-title mb-7 font-bold text-[#111111]"><MotionHeadline text="Designing what" accent="matters." variant={standalone?"primary":"section"} onScroll={!standalone}/></Heading>
      <div className="portfolio-enter-item max-w-2xl space-y-5 text-[#595959] text-base md:text-[17px] leading-[1.75]" style={{"--enter-delay":"170ms"}}>
       <p className="text-[#303030] text-lg md:text-xl leading-[1.5]">I’m a senior product and visual designer focused on creating thoughtful digital experiences that feel simple, clear, and human.</p>
       {(standalone ? BIO : BIO.slice(0,1)).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
      </div>
      <div className="portfolio-enter-item mt-8 flex flex-wrap gap-3" style={{"--enter-delay":"260ms"}}>
-      <Link href="/resume" className="portfolio-action portfolio-action--primary"><span className="inline-flex items-center gap-2"><LuFileText size={17} aria-hidden="true"/> View Resume <span aria-hidden="true">↗</span></span></Link>
+      <Link href="/resume" className="portfolio-action portfolio-action--primary"><span className="inline-flex items-center gap-2"><LuFileText size={17} aria-hidden="true"/> View Résumé <span aria-hidden="true">↗</span></span></Link>
       <a href="mailto:chrissscruz@gmail.com?subject=Portfolio%20Inquiry" className="portfolio-action portfolio-action--secondary"><span className="inline-flex items-center gap-2"><LuMail size={17} aria-hidden="true"/> Email me <span aria-hidden="true">↗</span></span></a>
+      {standalone && <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 px-2 py-3 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">Explore case studies <span aria-hidden="true">→</span></Link>}
       {!standalone && <Link href="/about" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">More about me <span aria-hidden="true">→</span></Link>}
      </div>
     </div>
@@ -41,9 +42,23 @@ export default function About({ standalone = false }) {
      <AboutPortrait priority={standalone}/>
     </div>
    </div>
-   {standalone && <div className="border-t border-[#E4E4E4] mt-16 pt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
-    <div className="min-w-0 md:col-span-2"><AboutLogoLoop/></div>
-    <div><div className="mb-5 flex items-center gap-2"><Image src="/icons/icon-resume.svg" width={38} height={38} alt="" aria-hidden="true" className="h-[38px] w-[38px] shrink-0"/><p className="text-[var(--portfolio-action-blue)] uppercase tracking-[.22em] text-xs font-bold">Experience</p></div>{EXPERIENCE.map(x=><p key={x.role} className="mb-3 text-sm"><span className="text-[#222] font-semibold">{x.role}</span><span className="block text-[#64748B] text-xs uppercase tracking-widest mt-1">{x.period}</span></p>)}</div>
+   {standalone && <div className="mt-20 grid grid-cols-1 gap-12 border-t border-[#E4E4E4] pt-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:gap-16 md:pt-12">
+    <div className="min-w-0"><AboutLogoLoop/></div>
+    <section aria-labelledby="about-experience" className="min-w-0">
+     <div className="mb-6 flex items-center gap-3">
+      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#DCE7F3] bg-[#F2F7FF] text-[var(--portfolio-action-blue)]"><LuBriefcase size={20} aria-hidden="true"/></span>
+      <h2 id="about-experience" className="text-[var(--portfolio-action-blue)] uppercase tracking-[.22em] text-xs font-bold">Experience</h2>
+     </div>
+     <h3 className="text-lg font-semibold text-[#222]">Meta Blueprint</h3>
+     <p className="mt-1 text-sm text-[#536273]">6+ years of professional growth</p>
+     <ol className="mt-5 space-y-4 border-l border-[#DCE7F3] pl-5">
+      {EXPERIENCE.map(x=><li key={x.role} className="relative"><span aria-hidden="true" className="absolute -left-[25px] top-[7px] h-[9px] w-[9px] rounded-full border-2 border-white bg-[#0072FF]"/><p className="text-sm font-semibold text-[#222]">{x.title}</p>{x.scope && <p className="mt-1 max-w-sm text-sm leading-relaxed text-[#536273]">{x.scope}</p>}</li>)}
+     </ol>
+     <div className="mt-6 border-t border-[#E4E4E4] pt-5">
+      <h3 className="text-base font-semibold text-[#222]">U.S. Air Force</h3>
+      <p className="mt-1 text-sm leading-relaxed text-[#536273]">Staff Sergeant · Technical operations, safety, and team leadership.</p>
+     </div>
+    </section>
    </div>}
   </div>
  </section>;
