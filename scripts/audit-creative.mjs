@@ -188,6 +188,32 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="the-mexican-museum"){
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Emblem & identity system","Exhibitions & cultural campaigns"]);
+  const identity=visual.getByRole("region",{name:"Emblem & identity system"});
+  assert.deepEqual(await identity.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Museum redesign brand guideline presentation"]);
+  assert.match(await identity.innerText(),/classic serif display type[\s\S]*modern sans-serif[\s\S]*green, red, magenta, turquoise and yellow[\s\S]*black and white grounds/);
+  const emblem=identity.getByRole("link",{name:/View standalone emblem & wordmark/});
+  assert.equal(await emblem.getAttribute("href"),getEditorialArtwork(project.slug,66).src);
+  assert.match(await identity.innerText(),/Independent redesign/);
+  assert.equal(await emblem.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+  assert.ok((await emblem.boundingBox()).height>=43.5);
+  const applications=visual.getByRole("region",{name:"Exhibitions & cultural campaigns"});
+  assert.deepEqual(await applications.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Arte Cultura Herencia exhibition poster concept","Admission ticket and member pass concepts","Mexican heritage cultural campaign banner"]);
+  const posterBox=await applications.locator("img").first().boundingBox(),passBox=await applications.locator("img").nth(1).boundingBox();
+  if(page.viewportSize().width>=768)assert.ok(Math.abs(posterBox.y-passBox.y)<=1&&passBox.x>posterBox.x);
+  else assert.ok(passBox.y>=posterBox.y+posterBox.height-1);
+  const bannerBox=await applications.locator("img").nth(2).boundingBox();
+  assert.ok(bannerBox.width>=(await applications.boundingBox()).width-3);
+  assert.match(await brief.innerText(),/Independent redesign — not commissioned or affiliated/);
+  assert.match(await status.innerText(),/not an official museum identity, commission, or affiliation/);
+  const museumLink=brief.getByRole("link",{name:/Visit The Mexican Museum/});
+  assert.equal(await museumLink.getAttribute("href"),project.external.url);
+  assert.equal(await museumLink.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -209,8 +235,8 @@ try {
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
   const page=await context.newPage();
   await auditGallery(page,width);
-  // Audit selected creative projects at all widths, and the full collection on desktop.
-  const projects=width===1440?ordered:ordered.slice(0,selectedCreativeSlugs.length);
+  // Audit selected and refined museum projects at all widths, and the full collection on desktop.
+  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),ordered.find(p=>p.slug==="the-mexican-museum")];
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();
