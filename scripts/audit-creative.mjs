@@ -283,6 +283,39 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="litter-free-foundation"){
+  assert.match(await brief.innerText(),/The goal was to design an approachable civic identity/);
+  assert.ok((await brief.innerText()).includes("Independent design concept"));
+  assert.equal(await direction.getByRole("heading",{name:"Color palette & typography"}).count(),1);
+  assert.deepEqual(await direction.locator("[data-palette-swatch]").evaluateAll(swatches=>swatches.map(el=>el.dataset.paletteSwatch)),["#87B610","#A7E4FF","#024100","#FFFFFF"]);
+  assert.equal(await direction.locator('[data-palette-swatch="#FFFFFF"]').evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(122, 134, 148)");
+  assert.match(await direction.innerText(),/Typography direction[\s\S]*Bold uppercase sans-serif[\s\S]*Pick it up\. Make a difference\.[\s\S]*sampled from the original illustration[\s\S]*original typeface names are not documented/);
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Original illustrated identity","Community cleanup applications"]);
+  const identity=visual.getByRole("region",{name:"Original illustrated identity"});
+  const logo=identity.getByRole("link",{name:"View full-size image: Original illustrated logo"});
+  assert.equal(await logo.getAttribute("href"),getEditorialArtwork(project.slug,53).src);
+  assert.ok((await logo.boundingBox()).width<=360.5,"Original identity should be compact");
+  assert.match(await identity.innerText(),/Original artwork[\s\S]*hand and litter bag[\s\S]*original wordmark is preserved exactly/);
+  const apps=visual.getByRole("region",{name:"Community cleanup applications"});
+  assert.deepEqual(await apps.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Litter-Free Foundation community cleanup poster mockup","Litter-Free Foundation volunteer T-shirt mockup","Reusable canvas tote bag — artwork detail"]);
+  assert.equal(await apps.locator("figcaption").filter({hasText:"Concept mockup"}).count(),3);
+  assert.equal(await visual.getByRole("img",{name:"Original bin application mockup",exact:true}).count(),0);
+  assert.equal(await visual.locator("details").count(),0);
+  const tote=apps.getByRole("link",{name:"View full-size image: Reusable canvas tote bag — artwork detail"});
+  assert.equal(await tote.getAttribute("href"),getEditorialArtwork(project.slug,55).src);
+  for(const [link,id] of [[logo,53],[tote,55]]){
+   const panel=link.locator("[data-artwork-panel]");
+   const bounds=await link.boundingBox(),cropBounds=await panel.boundingBox();
+   const [, ,w,h]=layout.panels[id][0].crop;
+   assert.ok(Math.abs(cropBounds.width/cropBounds.height-w/h)<0.01);
+   assert.ok(Math.abs(cropBounds.height-(bounds.height-2))<2,"Native crop should fit the frame");
+  }
+  assert.match(await status.innerText(),/not documented installations, events, or an operating foundation/);
+  assert.equal(await status.getByRole("link",{name:/Next project: Green & Clean/}).getAttribute("href"),"/creative/green-and-clean");
+  assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -305,7 +338,7 @@ try {
   const page=await context.newPage();
   await auditGallery(page,width);
   // Audit the refined creative projects at all widths and the full collection on desktop.
-  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat","foodpoint"].includes(p.slug))];
+  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat","foodpoint","litter-free-foundation"].includes(p.slug))];
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();
