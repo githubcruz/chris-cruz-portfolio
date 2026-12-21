@@ -81,10 +81,10 @@ function ArtworkReference({slug,reference}) {
   </div>;
 }
 
-function Palette({colors,compact=false}) {
+function Palette({colors,compact=false,wide=false}) {
   return <div className={compact ? "" : "mt-8"}>
     {compact ? <h4 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h4> : <h3 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h3>}
-    <div className={`grid grid-cols-2 gap-3 ${compact ? "xl:grid-cols-4" : "sm:grid-cols-4"}`}>
+    <div className={`grid grid-cols-2 gap-3 ${wide ? "sm:grid-cols-3 md:grid-cols-5" : compact ? "xl:grid-cols-4" : "sm:grid-cols-4"}`}>
       {colors.map(([name,hex])=><div key={hex}>
         <div data-palette-swatch={hex} className={`${compact ? "h-16 sm:h-20" : "h-20 sm:h-28"} rounded-lg border ${hex.toUpperCase()==="#FFFFFF" ? "border-[#7A8694]" : "border-black/10"}`} style={{backgroundColor:hex}}/>
         <p className="mt-2 text-sm font-semibold text-[#283745]">{name}</p><p className="text-xs text-[#536273]">{hex}</p>
@@ -94,6 +94,17 @@ function Palette({colors,compact=false}) {
 }
 
 function BrandSystem({system}) {
+  if(system.guidance) return <div className="mt-8 border-t border-[#E1E6EA] pt-6">
+    <h3 className="mb-5 text-base font-semibold text-[#253442]">{system.heading}</h3>
+    <Palette colors={system.colors} compact wide/>
+    <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-10">
+      {system.guidance.map(item=><div key={item.title} className="min-w-0">
+        <h4 className="text-sm font-semibold text-[#283745]">{item.title}</h4>
+        <p className="mt-2 text-sm leading-relaxed text-[#536273]">{item.body}</p>
+      </div>)}
+    </div>
+    <p className="mt-4 max-w-3xl text-xs leading-relaxed text-[#536273]">{system.note}</p>
+  </div>;
   return <div className="mt-8 border-t border-[#E1E6EA] pt-6">
     <h3 className="mb-5 text-base font-semibold text-[#253442]">Color palette &amp; typography</h3>
     <div className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
@@ -113,14 +124,27 @@ function BrandSystem({system}) {
 }
 
 function IllustratedIdentity({slug,group}) {
-  return <div className="grid items-center gap-6 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:gap-10">
-    <div className="mx-auto w-full max-w-[360px]"><GalleryRow slug={slug} indices={group.rows[0]}/></div>
-    <div className="space-y-5 text-sm leading-[1.7] text-[#536273]">
-      {group.notes.map((note,i)=><div key={note.title} className={i?"border-t border-[#E1E6EA] pt-4":""}>
-        <h4 className="font-semibold text-[#253442]">{note.title}</h4>
-        <p className="mt-1">{note.body}</p>
-      </div>)}
+  return <div className="space-y-9 md:space-y-12">
+    <div className="grid items-center gap-6 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:gap-10">
+      <div className="mx-auto w-full max-w-[360px]"><GalleryRow slug={slug} indices={group.rows[0]}/></div>
+      {group.notesHeading
+        ? <div className="min-w-0 text-sm leading-[1.7] text-[#536273]">
+          <h4 className="mb-3 text-base font-semibold text-[#253442]">{group.notesHeading}</h4>
+          <dl className="divide-y divide-[#E1E6EA]">
+            {group.notes.map(note=><div key={note.title} className="py-2.5 lg:grid lg:grid-cols-[minmax(0,110px)_1fr] lg:gap-3">
+              <dt className="font-semibold text-[#253442]">{note.title}</dt>
+              <dd>{note.body}</dd>
+            </div>)}
+          </dl>
+        </div>
+        : <div className="space-y-5 text-sm leading-[1.7] text-[#536273]">
+          {group.notes.map((note,i)=><div key={note.title} className={i?"border-t border-[#E1E6EA] pt-4":""}>
+            <h4 className="font-semibold text-[#253442]">{note.title}</h4>
+            <p className="mt-1">{note.body}</p>
+          </div>)}
+        </div>}
     </div>
+    {group.rows.slice(1).map((indices,row)=><GalleryRow key={row} slug={slug} indices={indices}/>)}
   </div>;
 }
 

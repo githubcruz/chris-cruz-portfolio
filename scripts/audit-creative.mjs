@@ -316,6 +316,39 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
   assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
  }
+ if(project.slug==="green-and-clean"){
+  assert.match(await brief.innerText(),/The goal was to build a friendly cleaning identity/);
+  assert.ok((await brief.innerText()).includes("Independent identity concept / proposed brand applications"));
+  assert.equal(await direction.getByRole("heading",{name:"Proposed color palette & graphic language"}).count(),1);
+  assert.deepEqual(await direction.locator("[data-palette-swatch]").evaluateAll(swatches=>swatches.map(el=>el.dataset.paletteSwatch)),["#34D85A","#00B8FF","#EAFBEF","#FFFFFF","#3F4447"]);
+  assert.equal(await direction.locator('[data-palette-swatch="#FFFFFF"]').evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(122, 134, 148)");
+  assert.match(await direction.innerText(),/Nunito[\s\S]*Poppins[\s\S]*not verified fonts[\s\S]*clear space[\s\S]*leaf is a proposed supporting motif[\s\S]*transcribed from the proposed brand guidelines/);
+  const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Identity & visual language","Campaign & community applications"]);
+  const identity=visual.getByRole("region",{name:"Identity & visual language"});
+  assert.deepEqual(await identity.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Original identity artwork — shield close-up","Green & Clean proposed identity guidelines board"]);
+  assert.deepEqual(await identity.locator("dl dt").allTextContents(),["Shield","Gloved hand","Spray bottle","Globe","Sparkles"]);
+  const logo=identity.getByRole("link",{name:"View full-size image: Original identity artwork"});
+  assert.equal(await logo.getAttribute("href"),getEditorialArtwork(project.slug,56).src);
+  assert.ok((await logo.boundingBox()).width<=360.5);
+  assert.match(await logo.locator("xpath=..").locator("figcaption").innerText(),/Original artwork/);
+  const cropBox=await logo.locator("[data-artwork-panel]").boundingBox();
+  assert.ok(Math.abs(cropBox.width/cropBox.height-818/1000)<0.01);
+  const guideline=identity.getByRole("link",{name:"View full-size image: Green & Clean proposed identity guidelines board"});
+  assert.equal(await guideline.getAttribute("href"),getEditorialArtwork(project.slug,105).src);
+  assert.match(await guideline.locator("xpath=..").locator("figcaption").innerText(),/Concept mockup/);
+  const apps=visual.getByRole("region",{name:"Campaign & community applications"});
+  assert.deepEqual(await apps.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Green & Clean Clean Spaces Greener Places awareness poster concept","Green & Clean volunteer and community collateral mockups","Cleaning kit visualization"]);
+  assert.equal(await apps.locator("figcaption").filter({hasText:"Concept mockup"}).count(),3);
+  assert.match(await apps.innerText(),/Packaging claims shown are illustrative, not verified/);
+  assert.equal(await visual.getByRole("img",{name:"Extended identity presentation concept",exact:true}).count(),0);
+  assert.equal(await visual.getByRole("img",{name:"Green & Clean visual design reasoning and symbol breakdown",exact:true}).count(),0);
+  assert.equal(await visual.locator("details").count(),0);
+  assert.match(await status.innerText(),/not manufactured items, verified environmental claims, or evidence of a launched product line/);
+  assert.equal(await status.getByRole("link",{name:/Next project: Air Drone Visuals/}).getAttribute("href"),"/creative/drone-emblem");
+  assert.ok(await content.locator("h2.portfolio-eyebrow, header p.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+  assert.ok(await status.locator("nav a").evaluateAll(links=>links.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
+ }
  if(checkLightbox){
   const hero=links.first();
   await hero.focus();
@@ -338,7 +371,7 @@ try {
   const page=await context.newPage();
   await auditGallery(page,width);
   // Audit the refined creative projects at all widths and the full collection on desktop.
-  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat","foodpoint","litter-free-foundation"].includes(p.slug))];
+  const projects=width===1440?ordered:[...ordered.slice(0,selectedCreativeSlugs.length),...ordered.filter(p=>["the-mexican-museum","steamboat","foodpoint","litter-free-foundation","green-and-clean"].includes(p.slug))];
   for(const project of projects)await auditDetail(page,project,project.slug===ordered[0].slug);
   console.log("PASS",width,"creative gallery, detail hierarchy and artwork provenance");
   await context.close();

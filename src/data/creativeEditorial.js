@@ -315,36 +315,58 @@ export const editorialProjects = {
   "green-and-clean": {
     "cover": 107,
     "heading": "A cleaner space, a greener planet.",
+    "brandSystem": {
+      "heading": "Proposed color palette & graphic language",
+      "colors": [
+        ["Fresh green", "#34D85A"],
+        ["Sky blue", "#00B8FF"],
+        ["Mint", "#EAFBEF"],
+        ["White", "#FFFFFF"],
+        ["Charcoal", "#3F4447"]
+      ],
+      "guidance": [
+        {
+          "title": "Typography direction",
+          "body": "The guidelines propose Nunito for its rounded, friendly character and Poppins as an alternative. These are proposed supporting typefaces, not verified fonts from the original logo."
+        },
+        {
+          "title": "Graphic language & usage",
+          "body": "Use full-color artwork on clean, light surfaces, reserve clear space equal to the height of the G, and avoid distortion or added effects. The leaf is a proposed supporting motif, not part of the original shield."
+        }
+      ],
+      "note": "Palette values and usage recommendations are transcribed from the proposed brand guidelines, not a new specification for the original illustration."
+    },
     "groups": [
       {
         "title": "Identity & visual language",
-        "rows": [
-          [
-            56
-          ],
-          [
-            105
-          ],
-          [
-            106
-          ]
+        "kind": "identity-with-notes",
+        "rows": [[56], [105]],
+        "notesHeading": "Symbol breakdown",
+        "notes": [
+          {"title": "Shield", "body": "A bold outline suggests protection and gives the identity a recognizable badge shape."},
+          {"title": "Gloved hand", "body": "The illustrated gesture conveys care and consideration in everyday cleaning."},
+          {"title": "Spray bottle", "body": "A familiar tool makes the cleaning purpose immediately recognizable."},
+          {"title": "Globe", "body": "The small globe connects cleaning with the idea of environmental stewardship."},
+          {"title": "Sparkles", "body": "Green and blue accents suggest freshness and reinforce the friendly character."}
         ]
       },
       {
         "title": "Campaign & community applications",
-        "rows": [
-          [
-            108,
-            109
-          ],
-          [
-            57,
-            58
-          ]
-        ]
+        "rows": [[108, 109], [57]]
       }
     ],
-    "archiveTitle": "Additional explorations"
+    "compact": [56, 57],
+    "panels": {
+      "56": [{"label": "Original identity artwork — shield close-up", "crop": [190, 40, 818, 1000]}]
+    },
+    "captions": {
+      "105": "The proposed guide extends the original shield with a supporting palette, type recommendations, iconography and usage rules. Open the full-size board for the complete reference.",
+      "108": "Clean spaces, greener places. An awareness campaign concept connecting household care with environmental responsibility.",
+      "109": "Conceptual volunteer materials extend the system to community outreach.",
+      "57": "A proposed cleaning kit applies the identity to a box, bottle and microfiber cloth. Packaging claims shown are illustrative, not verified."
+    },
+    "archiveTitle": "Additional explorations",
+    "exclude": [58, 106]
   },
   "drone-emblem": {
     "cover": 112,
@@ -375,6 +397,8 @@ export const editorialProjects = {
 };
 
 const artworkDimensions = {
+  "/creative-media/work/056_green-clean.webp": [1198, 1080],
+  "/creative-media/work/057_green-clean.webp": [1448, 1086],
   "/creative-media/work/053_litter-free-foundation.webp": [1080, 1081],
   "/creative-media/work/055_litter-free-foundation.webp": [1448, 1086],
   "/creative-media/work/049_foodpoint.webp": [2500, 1406],

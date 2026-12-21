@@ -137,7 +137,7 @@ export const creativeProjects = [
     role: "Original logo illustration, identity design, visual storytelling, and proposed brand applications",
     tags: ["Brand identity", "Illustration", "Logo design", "Packaging concepts"],
     concept: {
-      brief: "Create a friendly cleaning identity with an immediate connection to freshness, responsible care, and environmental awareness, without losing the original illustrated personality.",
+      brief: "The goal was to build a friendly cleaning identity that pairs everyday freshness with environmental responsibility while preserving the original illustrated character.",
       solution: "I combined a gloved hand holding a spray bottle with a globe emblem to link cleaning and environmental care in one understandable image. A surrounding badge provides a recognizable silhouette, while blue suggests freshness and green suggests nature. The small stars reinforce a feeling of cleanliness without changing the original artwork.",
     },
     visualLabels: ["Original illustrated logo", "Brand guidelines", "Mockup applications"],
