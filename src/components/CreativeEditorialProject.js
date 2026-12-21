@@ -25,6 +25,12 @@ function ArtworkPanel({media,panel}) {
 
 function ArtworkPanels({media,panels}) {
   if(panels.length===1) return <div className="absolute inset-0 flex items-center"><ArtworkPanel media={media} panel={panels[0]}/></div>;
+  if(panels.length<=3) return <div className={`grid items-start gap-4 p-3 sm:p-4 ${panels.length===3?"md:grid-cols-3":"sm:grid-cols-2"}`}>
+    {panels.map(panel=><div key={panel.label} className="mx-auto w-full max-w-[320px] min-w-0">
+      <ArtworkPanel media={media} panel={panel}/>
+      <p className="mt-2 text-xs font-semibold leading-relaxed text-[#253442]">{panel.label}</p>
+    </div>)}
+  </div>;
   return <div className="space-y-2 p-2 sm:space-y-3 sm:p-3">
     <div className="grid items-start gap-2 sm:grid-cols-[1.12fr_1fr] sm:gap-3">
       <ArtworkPanel media={media} panel={panels[0]}/>
@@ -36,13 +42,13 @@ function ArtworkPanels({media,panels}) {
   </div>;
 }
 
-function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary, panels, compact=false }) {
+function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=false, navy=false, inset=false, summary, captionTitle, panels, compact=false }) {
   if (!media) return null;
   const natural = !hero && !pair && media.width && media.height;
   const singleNativePanel = panels?.length===1 && !pair;
   const portrait = media.width && media.height && media.height >= media.width;
   const nativeLink = media.src.includes("/cleaned/") ? media.src.replace("/cleaned/","/work/") : media.src;
-  return <figure className={`min-w-0 ${compact ? "mx-auto w-full max-w-[560px]" : !hero && !pair && portrait ? "mx-auto w-full max-w-[700px]" : !hero && !pair && !media.width ? "mx-auto w-full max-w-[900px]" : ""}`}>
+  return <figure className={`min-w-0 ${compact ? "mx-auto w-full max-w-[560px]" : panels?.length===3 ? "mx-auto w-full max-w-[900px]" : !hero && !pair && portrait ? "mx-auto w-full max-w-[700px]" : !hero && !pair && !media.width ? "mx-auto w-full max-w-[900px]" : ""}`}>
     <a href={nativeLink} target="_blank" rel="noopener noreferrer"
        aria-label={`View full-size image: ${media.alt}`}
        style={singleNativePanel ? {aspectRatio:`${panels[0].crop[2]} / ${panels[0].crop[3]}`} : undefined}
@@ -55,7 +61,7 @@ function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#E3E7EB] bg-white/95 px-3 py-1.5 text-xs text-[var(--portfolio-action-blue)] shadow-sm ${styles.affordance}`}>View full size ↗</span>
     </a>
     <figcaption className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#526271]">
-      <span className="font-semibold text-[#253442]">{media.alt}</span><span><ArtworkCredit media={media}/></span>
+      <span className="font-semibold text-[#253442]">{captionTitle??media.alt}</span><span><ArtworkCredit media={media}/></span>
       {summary && <p className="basis-full text-sm leading-relaxed text-[#536273]">{summary}</p>}
     </figcaption>
   </figure>;
@@ -67,7 +73,7 @@ function GalleryRow({slug,indices}) {
   const pair = items.length > 1;
   const tall = items.every(item=>item.width && item.height && item.height > item.width);
   return <div className={pair ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8" : ""}>
-    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]} panels={editorialProjects[slug]?.panels?.[media.index]} compact={editorialProjects[slug]?.compact?.includes(media.index)}/>)}
+    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]} captionTitle={editorialProjects[slug]?.captionTitles?.[media.index]} panels={editorialProjects[slug]?.panels?.[media.index]} compact={editorialProjects[slug]?.compact?.includes(media.index)}/>)}
   </div>;
 }
 
@@ -84,7 +90,7 @@ function ArtworkReference({slug,reference}) {
 function Palette({colors,compact=false,wide=false}) {
   return <div className={compact ? "" : "mt-8"}>
     {compact ? <h4 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h4> : <h3 className="mb-3 text-sm font-semibold text-[#283745]">Brand palette</h3>}
-    <div className={`grid grid-cols-2 gap-3 ${wide ? "sm:grid-cols-3 md:grid-cols-5" : compact ? "xl:grid-cols-4" : "sm:grid-cols-4"}`}>
+    <div className={`grid grid-cols-2 gap-3 ${wide ? (colors.length===7 ? "sm:grid-cols-4 lg:grid-cols-7" : "sm:grid-cols-3 md:grid-cols-5") : compact ? "xl:grid-cols-4" : "sm:grid-cols-4"}`}>
       {colors.map(([name,hex])=><div key={hex}>
         <div data-palette-swatch={hex} className={`${compact ? "h-16 sm:h-20" : "h-20 sm:h-28"} rounded-lg border ${hex.toUpperCase()==="#FFFFFF" ? "border-[#7A8694]" : "border-black/10"}`} style={{backgroundColor:hex}}/>
         <p className="mt-2 text-sm font-semibold text-[#283745]">{name}</p><p className="text-xs text-[#536273]">{hex}</p>
