@@ -121,7 +121,7 @@ export const creativeProjects = [
     role: "Original logo illustration, branding, campaign concepts and environmental applications",
     tags: ["Identity", "Illustration", "Community campaigns", "Environmental design"],
     concept: {
-      brief: "Create a recognizable, approachable visual identity that encourages everyday litter collection and community responsibility.",
+      brief: "The goal was to design an approachable civic identity that encourages everyday litter collection and shared responsibility.",
       solution: "I kept the original illustrated mark: the hand picking up litter gives the identity a direct, human action. The bin and green-and-blue environmental shapes connect that action to a cleaner community. Rather than replacing the illustration, I use clear typography, generous white space and simple color rules to help it work on signs, collection bins, volunteer materials and campaigns.",
     },
     visualLabels: ["Original environmental logo", "Cleanup-bin application", "Community campaign concept"],

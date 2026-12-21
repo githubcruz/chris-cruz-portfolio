@@ -496,7 +496,7 @@ export const creativeMedia = {
     },
     {
       "src": "/creative-media/work/055_litter-free-foundation.webp",
-      "alt": "Additional campaign visualization",
+      "alt": "Reusable canvas tote bag — artwork detail",
       "type": "Conceptual application",
       "index": 55
     },

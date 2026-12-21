@@ -268,30 +268,49 @@ export const editorialProjects = {
   "litter-free-foundation": {
     "cover": 103,
     "heading": "A cleaner community, one action at a time.",
+    "brandSystem": {
+      "colors": [
+        ["Environmental green", "#87B610"],
+        ["Sky blue", "#A7E4FF"],
+        ["Deep green ink", "#024100"],
+        ["White", "#FFFFFF"]
+      ],
+      "display": "Keep it litter-free",
+      "supporting": "Pick it up. Make a difference.",
+      "note": "Colors are sampled from the original illustration. The text specimens demonstrate the typographic hierarchy; the original typeface names are not documented here."
+    },
     "groups": [
       {
         "title": "Original illustrated identity",
-        "rows": [
-          [
-            53
-          ]
+        "kind": "identity-with-notes",
+        "rows": [[53]],
+        "notes": [
+          {
+            "title": "An action, not an abstract symbol",
+            "body": "The hand and litter bag show the everyday action directly. A simple triangular frame and environmental colors give the illustration a recognizable silhouette."
+          },
+          {
+            "title": "From emblem to campaign",
+            "body": "The original wordmark is preserved exactly as drawn. Campaign headlines use bold, uppercase lettering and tighter Litter-Free hyphenation to create a more direct call to action."
+          }
         ]
       },
       {
         "title": "Community cleanup applications",
-        "rows": [
-          [
-            102,
-            104
-          ],
-          [
-            54,
-            55
-          ]
-        ]
+        "rows": [[102, 104], [55]]
       }
     ],
-    "archiveTitle": "Additional explorations"
+    "compact": [53, 55],
+    "panels": {
+      "53": [{"label": "Original illustrated logo — close-up", "crop": [215, 180, 650, 710]}],
+      "55": [{"label": "Reusable canvas tote bag — artwork detail", "crop": [535, 520, 362, 400]}]
+    },
+    "captions": {
+      "102": "Small actions, cleaner streets. The illustrated campaign encourages everyday litter collection and shared responsibility.",
+      "55": "Detail from the existing campaign mockup; open the full-size source to view the complete composition."
+    },
+    "archiveTitle": "Additional explorations",
+    "exclude": [54]
   },
   "green-and-clean": {
     "cover": 107,
@@ -356,6 +375,8 @@ export const editorialProjects = {
 };
 
 const artworkDimensions = {
+  "/creative-media/work/053_litter-free-foundation.webp": [1080, 1081],
+  "/creative-media/work/055_litter-free-foundation.webp": [1448, 1086],
   "/creative-media/work/049_foodpoint.webp": [2500, 1406],
   "/creative-media/work/050_foodpoint.webp": [2500, 1406],
   "/creative-media/work/051_foodpoint.webp": [2500, 1406],
