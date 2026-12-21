@@ -6,11 +6,15 @@ import LabGallery from "@/components/lab/LabGallery";
 import styles from "@/components/lab/Lab.module.css";
 import { labCategories, labExperiments } from "@/data/labExperiments";
 
+const labDescription = "Explore interactive motion studies, creative coding and experimental interfaces in Chris Cruz’s portfolio lab.";
+const socialImage = { url: "/photo/chris-headshot-large.png", width: 1254, height: 1254, alt: "Portrait of Chris Cruz" };
+
 export const metadata = {
   title: "Lab",
-  description: "Explore interactive motion studies, creative coding and experimental interfaces in Chris Cruz's portfolio lab.",
+  description: labDescription,
   alternates: { canonical: "/lab" },
-  openGraph: { title: "Lab | Chris Cruz", description: "Experiments at the intersection of design and technology.", url: "/lab" },
+  openGraph: { title: "Lab | Chris Cruz", description: labDescription, url: "/lab", images: [socialImage] },
+  twitter: { card: "summary", title: "Lab | Chris Cruz", description: labDescription, images: [socialImage.url] },
 };
 
 export default function LabPage() {
