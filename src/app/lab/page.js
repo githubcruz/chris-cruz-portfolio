@@ -21,7 +21,7 @@ export default function LabPage() {
         <header className={styles.header}>
           <p className={styles.eyebrow}>Lab / Design &amp; technology</p>
           <h1><MotionHeadline text="Curiosity meets" accent="creation."/></h1>
-          <p className={styles.intro}>A space to explore AI, creative coding, motion and new ways of designing digital experiences. Small experiments, working prototypes and things I’m curious about.</p>
+          <p className={styles.intro}>A space to explore the intersection of design and technology through creative coding, motion, and interactive experiments. Small ideas, working prototypes, and things I’m curious about.</p>
         </header>
         <LabGallery experiments={labExperiments} categories={labCategories}/>
       </div>

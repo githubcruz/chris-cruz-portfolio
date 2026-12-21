@@ -31,7 +31,7 @@ function getSections(main, path) {
 
 export default function SectionIndicator() {
  const path = usePathname();
- const hideRail = /^\/projects\/[^/]+\/?$/.test(path || "") || /^\/about\/?$/.test(path || "");
+ const hideRail = /^\/projects\/[^/]+\/?$/.test(path || "") || /^\/about\/?$/.test(path || "") || /^\/lab(?:\/[^/]+)?\/?$/.test(path || "");
  const [items, setItems] = useState([]);
  const [active, setActive] = useState(0);
  const [enabled, setEnabled] = useState(false);

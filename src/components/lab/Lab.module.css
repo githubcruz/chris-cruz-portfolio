@@ -71,10 +71,14 @@
   border-color: var(--portfolio-action-blue);
 }
 .filters button[aria-pressed="true"], .controlChoices button[aria-pressed="true"] {
-  color: #0054c7;
+  color: var(--portfolio-action-blue);
   background: #e7f0ff;
   border-color: var(--portfolio-action-blue);
   font-weight: 650;
+}
+.gallery .filters button:focus-visible, .demoControls .controlChoices button:focus-visible {
+  outline: 2px solid var(--portfolio-action-blue);
+  outline-offset: 3px;
 }
 .galleryGrid { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
 .experimentCard { min-width: 0; }
@@ -106,6 +110,16 @@
 .cardLink:is(:hover,:focus-visible) .cardTitle h3 { color: var(--portfolio-action-blue); }
 .cardLink:is(:hover,:focus-visible) .cardTitle svg { transform: translateX(2px); }
 .cardBody p { margin-top: .625rem; color: #465568; font-size: .875rem; line-height: 1.6; }
+/* Only the Lab gallery adds technical labels; keep the compact home cards unchanged. */
+.galleryGrid .cardLink { display:flex; flex-direction:column; transition:border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.galleryGrid .cardMedia { flex-shrink:0; }
+.galleryGrid .cardBody { display:flex; flex:1; flex-direction:column; }
+.galleryGrid .cardLink:is(:hover,:focus-visible) { box-shadow:0 10px 28px rgb(31 57 89 / .09); }
+.galleryGrid .cardLink:focus-visible { outline:2px solid var(--portfolio-action-blue); outline-offset:4px; border-color:var(--portfolio-action-blue); }
+.cardTools { display:flex; flex-wrap:wrap; gap:.375rem; margin: auto 0 0; padding:1rem 0 0; list-style:none; }
+.cardTools li, .detailSection .detailTools li { color:#465568; background:#F7F9FC; border:1px solid #DCE5EF; border-radius:6px; padding:.32rem .55rem; font: .75rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; max-width:100%; }
+@media (hover:hover) and (pointer:fine) { .galleryGrid .cardLink:hover { transform:translateY(-2px); } }
+.detailSection .detailTools { display:flex; flex-wrap:wrap; list-style:none; padding:0; gap:.5rem; }
 .coverImage { object-fit: cover; }
 .motionPreview, .dotPreview, .responsivePreview, .genericPreview {
   position: relative;
@@ -198,8 +212,8 @@
   color: var(--portfolio-action-blue);
 }
 .backLink:hover { text-decoration: underline; text-underline-offset: 4px; }
-.detailMeta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.25rem; }
-.detailMeta span { border-radius: 999px; padding: .38rem .75rem; background: var(--portfolio-surface); border: 1px solid var(--portfolio-border); color: #465568; font-size: .8125rem; }
+.detailMeta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.25rem; padding:0; list-style:none; }
+.detailMeta li { border-radius: 999px; padding: .38rem .75rem; background: var(--portfolio-surface); border: 1px solid var(--portfolio-border); color: #465568; font-size: .8125rem; }
 .detailSection { padding-top: clamp(2.5rem,4.5vw,4rem); }
 .detailSection > p, .detailSection li { color: #465568; font-size: 1rem; line-height: 1.75; }
 .detailSection > p { margin-top: 1rem; max-width: 70ch; }
@@ -303,10 +317,11 @@
 .related a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 640px) { .galleryGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .notesGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (min-width: 1024px) { .demoLayout { grid-template-columns: minmax(0,1.8fr) minmax(240px,1fr); } .demoSurface { border-bottom: 0; border-right: 1px solid var(--portfolio-border); } }
-@media (min-width: 1280px) { .galleryGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-@media (prefers-reduced-motion: reduce) { .cardLink,.cardTitle svg,.filters button,.controlChoices button { transition: none; transform: none !important; } }
+
+@media (prefers-reduced-motion: reduce) { .cardLink,.galleryGrid .cardLink,.cardTitle svg,.filters button,.controlChoices button { transition: none; transform: none !important; } }
 @media (forced-colors: active) {
   .dotPreview::before,.dotPattern,.binaryField { display: none; }
+  .gallery .filters button:focus-visible,.demoControls .controlChoices button:focus-visible,.galleryGrid .cardLink:focus-visible { outline-color: Highlight; }
   .filters button[aria-pressed="true"],.controlChoices button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
 }
 

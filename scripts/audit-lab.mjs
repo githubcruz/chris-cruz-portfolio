@@ -1,6 +1,7 @@
 // Run against a production build or preview. Playwright setup: audit-portfolio.mjs.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { labCategories, labExperiments } from "../src/data/labExperiments.js";
 
 const base = process.argv[2] || "http://localhost:3000";
 const browser = await chromium.launch({
@@ -16,6 +17,7 @@ async function navigate(page, path) {
   const response = await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded"});
   assert.ok(response?.ok(), path + " failed to load");
   await page.locator("main h1").waitFor();
+  await page.locator("nav.portfolio-sidebar time[datetime]").waitFor({state:"attached"});
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -57,6 +59,41 @@ try {
       assert.equal(new URL(result.canonical).pathname,path);
       assert.ok(result.navRect.left>=0&&result.navRect.right<=width+1&&result.navRect.top>=0&&result.navRect.bottom<=height+1,"Dock clipped");
       for (const target of result.targets) assert.ok(target.width>=43.5&&target.height>=43.5,"Small navigation hit target");
+      assert.equal(await page.getByRole("navigation",{name:"On this page",exact:true}).count(),0);
+      assert.equal(await page.locator("html").getAttribute("data-section-rail"),null);
+      if(path==="/lab"){
+        const grid=page.locator("#lab-experiment-results");
+        assert.equal(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length),width<640?1:2);
+        assert.equal(await grid.locator("article").count(),labExperiments.length);
+        assert.equal(await page.getByRole("status").filter({hasText:/experiments?$/}).innerText(),`${labExperiments.length} ${labExperiments.length===1?"experiment":"experiments"}`);
+        const filters=page.getByRole("group",{name:"Filter experiments"});
+        assert.deepEqual(await filters.getByRole("button").allTextContents(),["All",...labCategories.filter(category=>labExperiments.some(experiment=>experiment.category===category))]);
+        assert.equal(await filters.getByRole("button",{name:"All",exact:true}).getAttribute("aria-pressed"),"true");
+        for (const experiment of labExperiments) {
+          const link=grid.locator(`a[href="/lab/${experiment.slug}"]`);
+          assert.equal(await link.count(),1);
+          assert.deepEqual(await link.getByRole("list",{name:"Key technologies"}).locator("li").allTextContents(),experiment.tools.slice(0,2));
+        }
+        const firstLink=grid.locator("article a").first();
+        assert.equal(await firstLink.locator("svg").last().evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+        assert.equal(await grid.getByText("More focus.",{exact:true}).evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
+        assert.equal(await grid.getByTestId("binary-field").getAttribute("data-playing"),"false");
+        assert.equal(await grid.getByTestId("binary-field").locator("div").first().evaluate(el=>getComputedStyle(el).animationName),"none");
+        await filters.getByRole("button").last().focus();
+        assert.equal(await filters.getByRole("button").last().evaluate(el=>getComputedStyle(el).outlineColor),"rgb(0, 88, 201)");
+        await page.keyboard.press("Tab");
+        assert.ok(await firstLink.evaluate(el=>el===document.activeElement));
+        assert.equal(await firstLink.evaluate(el=>getComputedStyle(el).outlineColor),"rgb(0, 88, 201)");
+      } else {
+        const experiment=labExperiments.find(item=>path==="/lab/"+item.slug);
+        const detail=page.locator("article#portfolio-content-start");
+        assert.deepEqual(await detail.locator("h2").allTextContents(),["Try the experiment","What I explored & why","How it works","Tools & constraints","What I learned"]);
+        assert.deepEqual(await detail.getByRole("list",{name:"Key technologies"}).locator("li").allTextContents(),experiment.tools.slice(0,2));
+        assert.deepEqual(await detail.getByRole("list",{name:"Tools used",exact:true}).locator("li").allTextContents(),experiment.tools);
+        assert.match(await detail.locator('section[aria-labelledby="lab-tools"]').innerText(),/constraints/i);
+        assert.equal(await detail.locator('section[aria-labelledby="lab-takeaways"] li').count(),experiment.takeaways.length);
+        assert.match(await detail.locator('nav[aria-label="More experiments"]').innerText(),/Next:/);
+      }
       console.log("PASS",width,path);
     }
     await context.close();
@@ -71,8 +108,12 @@ try {
   assert.ok(await page.locator('main article a[href="/lab/type-in-motion"]').isVisible());
   assert.equal(await page.locator('main article a[href="/lab/dot-field"]').count(),0);
   assert.equal(await page.getByRole("button",{name:"Motion",exact:true}).getAttribute("aria-pressed"),"true");
+  const motionCount=labExperiments.filter(item=>item.category==="Motion").length;
+  assert.equal(await page.getByRole("status").filter({hasText:/experiments?$/}).innerText(),`${motionCount} ${motionCount===1?"experiment":"experiments"}`);
+  assert.equal(await page.getByRole("button",{name:"All",exact:true}).getAttribute("aria-pressed"),"false");
   await page.getByRole("button",{name:"All",exact:true}).click();
   assert.equal(await page.locator('main article a[href^="/lab/"]').count(),allCount);
+  assert.equal(await page.getByRole("status").filter({hasText:/experiments?$/}).innerText(),`${allCount} ${allCount===1?"experiment":"experiments"}`);
   await page.locator('main article a[href="/lab/type-in-motion"]').click();
   await page.waitForURL("**/lab/type-in-motion");
   await page.getByRole("button",{name:"Static",exact:true}).click();
@@ -120,6 +161,19 @@ try {
   assert.equal(missing.status(),404);
   console.log("PASS gallery filters, motion replay, dot controls, forced colors, width presets, binary controls and unknown route");
   await context.close();
+  const railContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+  const railPage=await railContext.newPage();
+  await navigate(railPage,"/");
+  await railPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor();
+  await railPage.locator('nav.portfolio-sidebar a[href="/lab"]').click();
+  await railPage.waitForURL("**/lab");
+  await railPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor({state:"detached"});
+  await railPage.waitForFunction(()=>!document.documentElement.hasAttribute("data-section-rail"));
+  await railPage.locator('nav.portfolio-sidebar a[href="/"]').first().click();
+  await railPage.waitForURL(new URL("/",base).href);
+  await railPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor();
+  await railContext.close();
+  console.log("PASS Lab-only section rail removal and home rail restoration");
 } finally {
   await browser.close();
 }

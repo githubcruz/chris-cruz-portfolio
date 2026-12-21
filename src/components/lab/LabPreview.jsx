@@ -25,13 +25,13 @@ export function ResponsiveSample() {
 export default function LabPreview({ experiment }) {
   const {media} = experiment;
   if (media.cover) {
-    return <Image src={media.cover.src} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1279px) 44vw, 32vw" className={styles.coverImage}/>;
+    return <Image src={media.cover.src} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1440px) 44vw, 580px" className={styles.coverImage}/>;
   }
   if (media.type === "image") {
-    return <Image src={media.src} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1279px) 44vw, 32vw" className={styles.coverImage}/>;
+    return <Image src={media.src} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1440px) 44vw, 580px" className={styles.coverImage}/>;
   }
   if (media.type === "video" && media.poster) {
-    return <Image src={media.poster} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1279px) 44vw, 32vw" className={styles.coverImage}/>;
+    return <Image src={media.poster} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1440px) 44vw, 580px" className={styles.coverImage}/>;
   }
   if (media.key === "motion") return <MotionMiniPreview/>;
   if (media.key === "dots") return <DotMiniPreview/>;
