@@ -246,36 +246,24 @@ export const editorialProjects = {
     "groups": [
       {
         "title": "Fork-and-pin identity",
-        "rows": [
-          [
-            50
-          ],
-          [
-            97
-          ],
-          [
-            98
-          ],
-          [
-            99,
-            101
-          ]
-        ]
+        "rows": [[50], [98]],
+        "reference": {"index": 101, "label": "View additional brand rationale"}
       },
       {
         "title": "Original UX and UI studies",
-        "rows": [
-          [
-            49,
-            51
-          ],
-          [
-            52
-          ]
-        ]
+        "rows": [[49], [51], [52]]
       }
     ],
-    "archiveTitle": "Additional concept explorations"
+    "compact": [50, 51],
+    "captions": {
+      "50": "The original student logo paired utensils with a target reticle; this board explored the wordmark, app icon, clearspace and icon dimensions.",
+      "98": "Expanded identity concept: primary, horizontal, black-only and reversed lockups, geometric sans-serif typography and red (#E53935), black (#111111), white (#FFFFFF) and light gray (#F3F3F3).",
+      "49": "These original student screens use the earlier utensil-and-reticle identity, before the later fork-and-pin direction. The 14 wireframes explore sign-up, map discovery, adding and editing vendors, vendor details and account settings.",
+      "51": "Original food truck, stall, food, map-reticle and navigation icons support the student app's discovery and account interactions.",
+      "52": "Fourteen high-fidelity student UI studies translate the wireframes into proposed onboarding, map discovery, vendor listings and profiles, add/edit vendor and account screens."
+    },
+    "archiveTitle": "Additional concept explorations",
+    "exclude": [97, 99, 101]
   },
   "litter-free-foundation": {
     "cover": 103,
@@ -368,6 +356,10 @@ export const editorialProjects = {
 };
 
 const artworkDimensions = {
+  "/creative-media/work/049_foodpoint.webp": [2500, 1406],
+  "/creative-media/work/050_foodpoint.webp": [2500, 1406],
+  "/creative-media/work/051_foodpoint.webp": [2500, 1406],
+  "/creative-media/work/052_foodpoint.webp": [2500, 1406],
   "/creative-media/work/035_steamboat.webp": [2016, 1134],
   "/creative-media/work/038_steamboat.webp": [2016, 1134],
   "/creative-media/work/039_steamboat.webp": [2016, 1134],
