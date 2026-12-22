@@ -82,6 +82,7 @@ export default function ResumePage() {
      <div className="resume-print-control mt-6">
       {availableDownloads.length > 0 && <>
        <p className="text-sm font-semibold text-[#253849]">Download a tailored résumé</p>
+       <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-[var(--portfolio-action-blue)]"><Link href="/visual-design" className="resume-link">Visual design portfolio →</Link><Link href="/product-design" className="resume-link">Product design portfolio →</Link></div>
        <div className="mt-3 flex flex-wrap gap-3">
         {availableDownloads.map(({label,file}) => <a key={file} href={"/"+file} download className="portfolio-action portfolio-action--secondary"><LuDownload size={17} aria-hidden="true"/>{label} <span className="text-xs font-normal">(PDF)</span></a>)}
        </div>

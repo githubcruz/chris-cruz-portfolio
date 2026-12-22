@@ -1,6 +1,6 @@
 export const metadata = {
  alternates: { canonical: "/" },
- description: "Chris Cruz is a Senior Product & Visual Designer with 6+ years of experience at Meta. Explore published learning design, scalable Figma systems, responsive web experiences, and client brand identities.",
+ description: "Chris Cruz is a Senior Product & Visual Designer with 6+ years of experience at Meta. Explore visual systems, client brand identities, motion, responsive digital experiences and product design case studies.",
 };
 
 import Navbar from "../components/Navbar";
@@ -22,8 +22,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <ExperienceMetrics />
-      <FeaturedPortfolio />
       <CreativeHighlights />
+      <FeaturedPortfolio />
       <Capabilities />
       <HomeLabPreview />
       <Contact />

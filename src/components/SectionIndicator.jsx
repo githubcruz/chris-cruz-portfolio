@@ -10,7 +10,7 @@ function getSections(main, path) {
  if (path === "/") {
   // Homepage dots represent content sections, not the short footer.
   // Contact remains active through the footer at the bottom of the page.
-  for (const [label, selector] of [["Experience","#experience-section"],["Selected work","#work-section"],["Creative work","#creative-highlights-section"],["Capabilities","#capabilities-section"],["Lab","#lab-preview-section"],["Contact","#contact-section"]]) {
+  for (const [label, selector] of [["Experience","#experience-section"],["Creative work","#creative-highlights-section"],["Selected work","#work-section"],["Capabilities","#capabilities-section"],["Lab","#lab-preview-section"],["Contact","#contact-section"]]) {
    const target = main.querySelector(selector);
    if (target) items.push({label,target});
   }

@@ -26,7 +26,7 @@ export const CREATIVE = [
   { name: "Procreate", icon: LuPaintbrush },
 ];
 export const EXPERIENCE = [
-  { role: "Creative Designer — Meta Blueprint", title: "Creative Designer", period: "Current", scope: "Scalable design systems, digital learning experiences, and visual design." },
-  { role: "Content Developer — Meta Blueprint", title: "Content Developer", period: "Previous" },
-  { role: "Production Assistant — Meta Blueprint", title: "Production Assistant", period: "Previous" },
+  { role: "Creative Designer — Meta Blueprint", title: "Creative Designer", period: "Current", scope: "Visual direction, reusable design systems, and published digital learning experiences." },
+  { role: "Content Developer — Meta Blueprint", title: "Content Developer", period: "Previous", scope: "Responsive course development and content production." },
+  { role: "Production Assistant — Meta Blueprint", title: "Production Assistant", period: "Previous", scope: "Supported the production and delivery of digital content." },
 ];
