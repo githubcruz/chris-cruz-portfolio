@@ -15,12 +15,12 @@ const experience = [
   location: "Menlo Park, California",
   bullets: [
    "Designed and developed 60+ digital learning courses for global audiences and small businesses across Meta’s product ecosystem.",
-   "Contributed visual design to a 16-course Meta Blueprint redesign, creating reusable Figma components, templates and responsive design patterns.",
+   "Contributed to a 16-course team refresh, creating reusable Figma components, templates and responsive design patterns.",
    "Supported the Facebook Blueprint to Meta Blueprint rebrand through consistent visual standards and scalable design systems.",
    "Designed and published landing pages, web and mobile learning interfaces, prototypes, interaction flows, illustrations, icons and instructional assets across hundreds of content updates.",
    "Evaluated usability, visual hierarchy, responsive layouts and brand consistency; implemented responsive experiences using HTML/CSS, CMS and LMS platforms.",
    "Produced motion graphics and instructional video assets supporting global localization across 20+ languages.",
-   "Standardized shared assets and review workflows, helping reduce production time by several days per course and repeated brand revisions.",
+   "Owned visual design, Figma components and assets for a published Instagram lesson on ad testing.",
    "Partnered with product, technical, creative, instructional design, brand and legal teams from concept through publication."
   ],
  },
