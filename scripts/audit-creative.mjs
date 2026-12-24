@@ -90,13 +90,21 @@ async function auditDetail(page,project,checkLightbox=false){
  assert.ok(await content.locator('section[aria-labelledby="creative-visual-system"] img').evaluateAll(imgs=>imgs.every(img=>img.loading==="lazy")));
  if(layout.website){
   const visual=content.locator('section[aria-labelledby="creative-visual-system"]');
-  assert.deepEqual(await visual.locator("h3").allTextContents(),["Logo & typography system","From identity to website.","Property marketing"]);
+  assert.deepEqual(await visual.locator("h3").allTextContents(),["Logo & typography system","From identity to website.","One system, three campaign needs"]);
   assert.match(await visual.getByRole("region",{name:"Logo & typography system"}).innerText(),/Display serif:[\s\S]*Sans-serif:/);
   const shield=visual.getByRole("img",{name:"Raíces Real Estate — original shield monogram"});
   assert.ok((await shield.boundingBox()).width<=220.5,"Shield should remain compact");
   const website=visual.getByRole("region",{name:"From identity to website."});
   assert.match(await website.innerText(),/designed and developed[\s\S]*property search[\s\S]*direct contact/);
-  const homepage=website.getByRole("img",{name:"Actual Raíces website homepage"});
+  const opening=content.locator("[data-creative-opening]");
+  const homepage=opening.getByRole("img",{name:"Actual Raíces website homepage"});
+  const mark=opening.getByRole("link",{name:/View full-size image: Raíces Real Estate — full wordmark/});
+  assert.equal(await homepage.count(),1);
+  assert.equal(await content.getByRole("img",{name:"Actual Raíces website homepage"}).count(),1);
+  const markBox=await mark.boundingBox(), homeBox=await homepage.locator("xpath=..").boundingBox();
+  if(page.viewportSize().width>=1100) assert.ok(Math.abs(markBox.y-homeBox.y)<=2&&homeBox.x>markBox.x,"Opening should present mark and website side by side");
+  else assert.ok(homeBox.y>=markBox.y+markBox.height,"Opening should stack at smaller widths");
+  assert.deepEqual(await website.locator("dl dt").allTextContents(),["Property discovery","Agent story & contact","English & Spanish"]);
   assert.equal(await homepage.getAttribute("width"),"2048");
   assert.equal(await homepage.getAttribute("height"),"1138");
   const capture=website.getByRole("img",{name:"Full-page Raíces website capture"});
@@ -109,9 +117,16 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.equal(await liveLink.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
   assert.equal(await direction.locator('[data-palette-swatch="#FFFFFF"]').evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(122, 134, 148)");
   assert.ok(await content.locator("h2.portfolio-eyebrow").evaluateAll(headings=>headings.every(el=>getComputedStyle(el).color==="rgb(0, 88, 201)")));
-  assert.equal(await visual.locator("details summary").innerText(),"More property campaigns (6)");
-  assert.equal(await visual.getByRole("img",{name:"First-quarter year-in-review social graphic"}).count(),1);
-  assert.equal(await visual.getByRole("img",{name:"Coming-soon listing photo grid"}).count(),1);
+  assert.equal(await visual.locator("details summary").innerText(),"More property campaigns (9)");
+  const campaign=visual.getByRole("region",{name:"One system, three campaign needs"});
+  assert.deepEqual(await campaign.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Coming-soon listing photo grid","Property photo carousel graphic","First-quarter year-in-review social graphic"]);
+  assert.deepEqual(await campaign.locator("figcaption > span:first-child").allTextContents(),["01 · Property announcement","02 · Agent & property story","03 · Editorial recap"]);
+  assert.match(await status.innerText(),/Delivered a complete client identity, live website[\s\S]*not measured design outcomes/);
+  for(const img of await campaign.locator("img").all()){
+   await img.scrollIntoViewIfNeeded();
+   await img.evaluate(el=>el.decode());
+   assert.ok(await img.evaluate(el=>el.naturalWidth>0));
+  }
  }
  if(project.slug==="elite-barbershop"){
   assert.match(await brief.innerText(),/barbershop is currently under development/i);

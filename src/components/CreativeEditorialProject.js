@@ -72,8 +72,9 @@ function GalleryRow({slug,indices}) {
   if (!items.length) return null;
   const pair = items.length > 1;
   const tall = items.every(item=>item.width && item.height && item.height > item.width);
-  return <div className={pair ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8" : ""}>
-    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]} captionTitle={editorialProjects[slug]?.captionTitles?.[media.index]} panels={editorialProjects[slug]?.panels?.[media.index]} compact={editorialProjects[slug]?.compact?.includes(media.index)}/>)}
+  const raicesHighlights = slug==="raices-real-estate" && items.length===3;
+  return <div className={raicesHighlights ? "mx-auto grid max-w-[440px] gap-8 min-[1100px]:max-w-none min-[1100px]:grid-cols-3 min-[1100px]:gap-6" : pair ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8" : ""}>
+    {items.map(media=><EditorialArtwork key={media.index} media={media} pair={pair} tall={tall||raicesHighlights} navy={slug==="raices-real-estate"&&media.index===14} inset={slug==="elite-barbershop"&&media.index===1} summary={editorialProjects[slug]?.captions?.[media.index]} captionTitle={editorialProjects[slug]?.captionTitles?.[media.index]} panels={editorialProjects[slug]?.panels?.[media.index]} compact={editorialProjects[slug]?.compact?.includes(media.index)}/>)}
   </div>;
 }
 
@@ -164,12 +165,26 @@ function RaicesBrandSystem({slug,group}) {
         <p className="mt-1">The full lockup introduces the brand name; the standalone R and roots shield carries the same identity into compact spaces such as listing graphics and social posts.</p>
       </div>
       <div className="border-t border-[#E1E6EA] pt-4">
+        <h4 className="font-semibold text-[#253442]">A consistent color language</h4>
+        <p className="mt-1">Navy anchors the identity, white creates clear space for the logo and listing details, and gold adds emphasis without competing with property imagery.</p>
+      </div>
+      <div className="border-t border-[#E1E6EA] pt-4">
         <h4 className="font-semibold text-[#253442]">Typography in the original artwork</h4>
         <p className="mt-1"><strong className="font-semibold text-[#253442]">Display serif:</strong> the wordmark and campaign headlines convey a classic, established character.</p>
         <p className="mt-2"><strong className="font-semibold text-[#253442]">Sans-serif:</strong> spaced uppercase supporting labels and listing details create contrast and readable hierarchy.</p>
       </div>
     </div>
   </div>;
+}
+
+function RaicesOpeningWebsite() {
+  return <figure className="min-w-0" data-raices-homepage>
+    <a href="/creative-media/portfolio/raices-website-homepage-preview.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full-size image: Actual Raíces website homepage" className={`group relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-3 sm:p-4 ${styles.artworkLink}`}>
+      <Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={2048} height={1138} unoptimized priority className={`block h-auto w-full object-contain ${styles.imageZoom}`}/>
+      <span aria-hidden="true" className={`pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#E3E7EB] bg-white/95 px-3 py-1.5 text-xs text-[var(--portfolio-action-blue)] shadow-sm ${styles.affordance}`}>View full size ↗</span>
+    </a>
+    <figcaption className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#536273]"><span className="font-semibold text-[#253442]">Live website homepage</span><span>Original website capture</span></figcaption>
+  </figure>;
 }
 
 function RaicesWebsite({project}) {
@@ -179,7 +194,13 @@ function RaicesWebsite({project}) {
       {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Visit live website ↗</a>}
     </div>
     <div className="grid items-start gap-7 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-      <figure className="min-w-0"><a href="/creative-media/portfolio/raices-website-homepage-preview.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full-size image: Actual Raíces website homepage" className={`flex justify-center rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-4 md:p-6 ${styles.artworkLink}`}><Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={2048} height={1138} unoptimized loading="lazy" className="block h-auto w-full object-contain"/></a><figcaption className="mt-3 text-xs text-[#536273]">Homepage · Original website capture</figcaption></figure>
+      <dl className="min-w-0 divide-y divide-[#E1E6EA] text-sm leading-[1.7] text-[#536273]">
+        {[
+          ["Property discovery","Property search gives buyers a clear starting point rather than treating the homepage as a static brand brochure."],
+          ["Agent story & contact","The agent introduction and direct contact options keep the people behind the brand visible."],
+          ["English & Spanish","The language options support both English- and Spanish-speaking visitors within the same brand experience."]
+        ].map(([title,body])=><div key={title} className="py-4 first:pt-0"><dt className="font-semibold text-[#253442]">{title}</dt><dd className="mt-1">{body}</dd></div>)}
+      </dl>
       <figure className="min-w-0"><div tabIndex={0} aria-label="Scroll through the original Raíces website capture" className={`h-[360px] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-3 sm:h-[420px] md:h-[360px] md:p-4 xl:h-[420px] ${styles.scrollFrame}`}><Image src="/creative-media/portfolio/raices-website-full.jpg" alt="Full-page Raíces website capture" width={1538} height={8024} unoptimized loading="lazy" className="block h-auto w-full"/></div><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#536273]"><span>Full website · Scroll to explore</span><a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className={`font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Open original ↗</a></figcaption></figure>
     </div>
   </section>;
@@ -193,7 +214,7 @@ export default function CreativeEditorialProject({project,next}) {
   const archive=(creativeMedia[slug]??[]).filter(media=>!shown.has(media.index)).map(media=>getEditorialArtwork(slug,media.index));
   return <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
     <Cursor light/><Navbar/>
-    <article id="portfolio-content-start" tabIndex={-1} className="mx-auto max-w-[1340px] px-6 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-40">
+    <article id="portfolio-content-start" tabIndex={-1} className={`mx-auto max-w-[1340px] px-6 pb-24 pt-10 md:px-12 lg:px-20 ${layout.website?"lg:pt-24":"lg:pt-40"}`}>
       <Link href="/creative" className={`inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[.14em] text-[var(--portfolio-action-blue)] hover:underline underline-offset-4 ${styles.textLink}`}>← Creative work</Link>
       <header className="mt-6 lg:mt-10">
         <p className="portfolio-eyebrow mb-4 text-[var(--portfolio-action-blue)]">{project.category}</p>
@@ -207,8 +228,9 @@ export default function CreativeEditorialProject({project,next}) {
           <div className="border-l border-[#E0E5EA] pl-5 text-sm leading-relaxed text-[#536273] md:mt-8"><p className="font-semibold text-[#253442]">My role</p><p className="mt-1">{project.role}</p><p className="mt-3 text-sm font-semibold text-[#536273]">{project.status}</p>{project.external && !layout.website && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-flex min-h-11 items-center font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>{project.external.title} ↗</a>}</div>
         </section>
       </header>
-      <div className="mt-9 md:mt-12">
+      <div data-creative-opening className={`mt-9 ${layout.website?"md:mt-10 grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] min-[1100px]:gap-8":"md:mt-12"}`}>
         <EditorialArtwork media={cover} hero priority navy={slug==="raices-real-estate"}/>
+        {layout.website && <RaicesOpeningWebsite/>}
       </div>
       <section className="mt-10 border-y border-[#E1E6EA] py-9 md:py-12" aria-labelledby="design-direction">
         <div className="grid gap-6 md:grid-cols-[.8fr_1.2fr] md:items-start md:gap-12">
@@ -230,6 +252,7 @@ export default function CreativeEditorialProject({project,next}) {
           {layout.groups.map((group,i)=><Fragment key={group.title}>
             <section aria-labelledby={"editorial-group-"+i} className={i===0?"":"border-t border-[#E1E6EA] pt-12 md:pt-16"}>
               <h3 id={"editorial-group-"+i} className="portfolio-section-heading mb-7 font-bold tracking-tight"><MotionHeadline text={group.title} variant="section" onScroll/></h3>
+              {group.intro && <p className="mb-7 max-w-3xl text-sm leading-relaxed text-[#536273] md:text-base">{group.intro}</p>}
               {group.kind==="raices-brand-system"
                 ? <RaicesBrandSystem slug={slug} group={group}/>
                 : group.kind==="identity-with-notes"
