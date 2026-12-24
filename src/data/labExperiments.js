@@ -5,6 +5,19 @@ export const labCategories = ["AI design", "Creative coding", "Motion", "Experim
 
 const experiments = [
   {
+    slug: "dibs-marketplace",
+    title: "Dibs — The local marketplace, simplified",
+    category: "AI design",
+    tools: ["Google Stitch", "ChatGPT"],
+    published: true,
+    description: "An independent, AI-assisted marketplace concept exploring responsive UI, visual systems and simpler buying and selling journeys.",
+    media: { type: "image", src: "/portfolio-media/dibs/explore-desktop.webp", width: 753, height: 608, alt: "Refined Dibs local marketplace desktop concept", cover: { src: "/portfolio-media/dibs/explore-desktop.webp", alt: "Refined Dibs local marketplace desktop concept", width: 753, height: 608 } },
+    exploration: "Explore a less cluttered local marketplace, using a photo-first layout and original visual identity.",
+    approach: ["Set the product brief and select the identity.", "Direct responsive concept iterations and review buyer and seller paths."],
+    constraints: ["Independent concept, AI-assisted. Prototype interactions and accessibility remain unverified; no real marketplace or backend."],
+    takeaways: ["AI is useful for exploring options; deliberate hierarchy, truthful state and manual verification remain essential."],
+  },
+  {
     slug: "type-in-motion",
     title: "Type in motion",
     category: "Motion",
@@ -93,3 +106,4 @@ const experiments = [
 
 export const labExperiments = experiments.filter(experiment => experiment.published);
 export const getLabExperiment = slug => labExperiments.find(experiment => experiment.slug === slug);
+
