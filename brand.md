@@ -1,0 +1,25 @@
+# Chris Cruz · Personal brand
+
+**Direction A: Precision with personality.** Selected in the December 2026 private Blueprint look test. This is the design guide for portfolio changes; new content and claims still require evidence and review.
+
+## Positioning and voice
+- Past: Air Force Staff Sergeant; precision, teamwork and technical problem-solving.
+- Present: Meta Blueprint; visual systems, published global learning, motion, localization and responsive web production.
+- Future: senior visual and brand design for technology and AI.
+- Homepage promise: **I design how technology explains itself.**
+
+Five brand words: precise, curious, expressive, systematic, approachable. Favor precision over decoration (about 80/20 precision/play as a design heuristic, not a measured score). Polished but human, hands-on and plain-spoken.
+
+## Visual system
+- Signature blue `#0072FF` for large display accents; accessible action blue `#0058C9` for controls and small text; ink `#17212B`, white `#FFFFFF`, neutral surface `#F5F8FA`. Let the original project artwork carry its own palette.
+- Google Sans Flex for headings; Geist for body and navigation. Maintain sans-serif clarity, strong hierarchy and readable responsive type.
+- Keep the existing C monogram, quiet dotted white field, desktop sidebar and mobile dock. "Always designing" is a static signature, not an availability signal.
+- Editorial grids, spacious original artwork, concise role/evidence labels; frame the work rather than repeating dashboard-style cards. Put real work in the opening.
+- Use motion when it supports the story. Provide static defaults, clear user-activated playback, keyboard/focus handling and reduced-motion alternatives where relevant. Keep richer experiments in the Lab.
+
+## Evidence and story
+- Lead with Meta Blueprint and Raíces for visual/brand roles; keep separate product and visual landing routes and their matching ATS downloads.
+- Distinguish 60+ courses across Chris's Blueprint work from the 16-course team refresh and 20+ supported languages. Personal ownership: visual design, components and assets for the published Instagram ad-testing lesson. The separate Instagram content-planning CMS lesson demonstrates responsive Figma-to-HTML/CSS production.
+- Label fictional brands and illustrative sequences; separate shipped work, academic/team research, unshipped concepts and client projects in development.
+- Never invent metrics, testimonials, technical ownership or product outcomes. Do not add or expose internal company materials without confirmed clearance.
+- For future changes, test the first viewport at desktop and phone widths; verify meaningful content, artwork, responsive layout, keyboard controls, links and reduced motion before merging. Avoid cosmetic trend-chasing.

@@ -45,7 +45,7 @@ export default function HeroCircularGallery({ uploadedItems = [], caption }) {
   const items = uploadedItems.length ? uploadedItems : temporaryItems;
   const rootRef = useRef(null);
   const [supported, setSupported] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -57,7 +57,7 @@ export default function HeroCircularGallery({ uploadedItems = [], caption }) {
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
     let disposed = false;
     const sync = () => {
-      if (!available || media.matches) { setSupported(false); return; }
+      if (!available || media.matches) { setSupported(false); setPlaying(false); return; }
       // Keep the initial static art visible until the first gallery images are cached.
       const first = items.slice(0, 3).map(item => {
         const image = new Image();
@@ -76,7 +76,7 @@ export default function HeroCircularGallery({ uploadedItems = [], caption }) {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !supported) return;
+    if (!root || !supported || !playing) return;
     // Do not trap vertical page scrolling when a pointer is over the gallery.
     const onWheel = event => {
       if (Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
@@ -85,26 +85,26 @@ export default function HeroCircularGallery({ uploadedItems = [], caption }) {
     };
     root.addEventListener("wheel", onWheel, { capture: true, passive: true });
     return () => root.removeEventListener("wheel", onWheel, true);
-  }, [supported]);
+  }, [supported, playing]);
 
   return (
     <>
     <div ref={rootRef} className={styles.gallery}>
-      {supported ? (
+      {supported && playing ? (
         <CircularGallery
           items={items}
           bend={3}
           textColor="#111111"
           borderRadius={0.05}
           scrollEase={0.05}
-          autoScroll={paused ? 0 : -0.55}
+          autoScroll={-0.55}
           showTitles={false}
           grayscale={false}
           itemSize={0.82}
           font="bold 30px sans-serif"
         />
       ) : (
-        <div className={styles.fallback} aria-label="Selected portfolio artwork">
+        <div className={styles.fallback} tabIndex={0} role="region" aria-label="Selected portfolio artwork; scroll horizontally to explore more">
           {items.map((item, index) => (
             <img key={item.image} src={item.image} alt={item.text} crossOrigin="anonymous" loading={index < 3 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
           ))}
@@ -112,10 +112,10 @@ export default function HeroCircularGallery({ uploadedItems = [], caption }) {
       )}
     </div>
     <figcaption className={styles.galleryCaption}>
-      <span>{caption}</span>
+      <span>{caption}<span className={styles.galleryHint}>{playing && supported ? " Animated gallery · return to stills anytime." : " Scroll to explore the still artwork."}</span></span>
       {supported && (
-        <button type="button" className={styles.pause} onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume gallery autoplay" : "Pause gallery autoplay"}>
-          {paused ? <LuPlay size={14} aria-hidden="true" /> : <LuPause size={14} aria-hidden="true" />}
+        <button type="button" className={styles.pause} onClick={() => setPlaying(value => !value)} aria-label={playing ? "Return to still artwork" : "Play animated gallery"} aria-pressed={playing}>
+          {playing ? <LuPause size={14} aria-hidden="true" /> : <LuPlay size={14} aria-hidden="true" />}
         </button>
       )}
     </figcaption>

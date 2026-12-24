@@ -33,10 +33,10 @@ export default function Hero() {
             Chris Cruz <span aria-hidden="true">·</span> <span className="text-[#17212B]">Senior Product &amp; Visual Designer</span>
           </p>
           <h1 id="home-heading" className={`portfolio-page-title text-[#111827] mb-5 sm:mb-7 hero-entrance-title hero-geist-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
-            <HeroMotionHeadline text="I make complex ideas" accent="easier to understand."/>
+            <HeroMotionHeadline text="I design how technology" accent="explains itself."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
-            I design visual systems, brands and digital experiences. At Meta Blueprint, I brought scalable Figma patterns, responsive web layouts and visual storytelling into published learning experiences.
+            I design visual systems, brands and motion for technology. At Meta Blueprint, I turned advertising concepts into reusable Figma patterns and published responsive learning experiences.
           </p>
           <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#work-section" className={`portfolio-hero-primary hero-entrance-cta portfolio-action portfolio-action--primary ${styles.primary}`}>

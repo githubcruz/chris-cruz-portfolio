@@ -73,18 +73,25 @@ try {
     console.log("PASS",width,"homepage Lab, alignment, contrast, navigation and card route");
     await context.close();
   }
-  // Live users can pause/resume the gallery with the caption-adjacent control.
+  // Still artwork leads; the optional gallery starts only after a visitor chooses it.
   const context=await browser.newContext({viewport:{width:1366,height:900},reducedMotion:"no-preference"});
   const page=await context.newPage();
   await page.goto(base,{waitUntil:"domcontentloaded"});
-  const pause=page.getByRole("button",{name:"Pause gallery autoplay"});
+  const play=page.getByRole("button",{name:"Play animated gallery"});
+  const stills=page.getByRole("region",{name:/Selected portfolio artwork/});
+  await stills.waitFor({state:"visible"});
+  assert.equal(await page.locator(".portfolio-hero-showcase canvas").count(),0);
   const supported=await page.evaluate(()=>{try{return !!document.createElement("canvas").getContext("webgl2")}catch{return false}});
   if(supported){
-    await pause.waitFor({state:"visible",timeout:15000});
-    assert.equal(await pause.evaluate(el=>el.parentElement.tagName),"FIGCAPTION");
-    await pause.click(); await page.getByRole("button",{name:"Resume gallery autoplay"}).click();
-    assert.ok(await pause.isVisible());
-    console.log("PASS gallery pause/resume beside caption");
+    await play.waitFor({state:"visible",timeout:15000});
+    assert.equal(await play.evaluate(el=>el.parentElement.tagName),"FIGCAPTION");
+    await play.click();
+    await page.getByRole("button",{name:"Return to still artwork"}).waitFor({state:"visible"});
+    await page.getByRole("button",{name:"Return to still artwork"}).click();
+    assert.ok(await play.isVisible());
+    await stills.waitFor({state:"visible"});
+    assert.equal(await page.locator(".portfolio-hero-showcase canvas").count(),0);
+    console.log("PASS gallery starts on demand and returns to static artwork");
   }else{
     assert.ok(await page.locator("figure figcaption").count());
     console.log("WebGL unavailable; static gallery fallback and caption present");

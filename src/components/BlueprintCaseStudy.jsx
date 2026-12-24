@@ -88,32 +88,54 @@ function SystemArtworkFigure({file,label,alt,caption}) {
 export default function BlueprintCaseStudy() {
  return <article id="portfolio-content-start" tabIndex={-1} className={styles.case}>
   <Link href="/projects" className={styles.backPill}><span className={styles.backArrow} aria-hidden="true">←</span><span>All case studies</span></Link>
-  <header className={styles.header}>
-   <p className={`${styles.kicker} ${styles.heroKicker}`}>Meta / Published work</p>
-   <h1 className={`portfolio-page-title font-semibold ${styles.brandHeading}`}>
-    <BlueprintMetaMark className={styles.brandLogo}/>
-    <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
-   </h1>
-   <p className={styles.deck}>Visual systems for global advertiser education</p>
-   <p className={styles.body}>Meta Blueprint helps businesses understand evolving advertising tools. I translated Meta’s visual standards into reusable typography, layouts, product illustrations and motion, then brought those patterns into published responsive lessons using Figma, HTML/CSS and Evolve.</p>
-  </header>
-  <CaseStudyFacts facts={[
-    ["My role","Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson, and contributed to the broader visual system."],
-    ["Team","I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh."],
-    ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content."]
-  ]}/>
+  <div className={styles.opening}>
+   <header className={styles.header}>
+    <p className={`${styles.kicker} ${styles.heroKicker}`}>Meta / Published work</p>
+    <h1 className={`portfolio-page-title font-semibold ${styles.brandHeading}`}>
+     <BlueprintMetaMark className={styles.brandLogo}/>
+     <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
+    </h1>
+    <p className={styles.deck}>Visual systems for global advertiser education</p>
+    <p className={styles.body}>I translated Meta’s visual standards into reusable layouts, typography, product illustrations and motion for published responsive learning experiences.</p>
+    <p className={styles.openingRole}>Creative Designer <span aria-hidden="true">·</span> Figma <span aria-hidden="true">·</span> HTML/CSS <span aria-hidden="true">·</span> Evolve</p>
+   </header>
+   <figure className={styles.openingArtwork} data-blueprint-opening-artwork="">
+    <div className={styles.openingPair}>
+     {[
+      ["carousel1.webp", "Markt — advertising creative", "Fictional Markt business with photography, storefront and Instagram advertising visuals", 936],
+      ["carousel2.webp", "Lucky Shrub — Instagram shopping", "Fictional Lucky Shrub business with product imagery and Instagram shopping visuals", 943]
+     ].map(([file,label,alt,width],index)=><a key={file} href={`${media}/${file}`} aria-label={`Expand ${label}`} aria-haspopup="dialog" className={styles.openingArtLink}>
+      <Image src={`${media}/${file}`} alt={alt} width={width} height={1200} priority={index===0} unoptimized sizes="(max-width: 639px) 40vw, (max-width: 1199px) 35vw, 250px"/>
+     </a>)}
+    </div>
+    <figcaption><strong>Selected Blueprint course visuals.</strong> Fictional businesses used to teach advertising and shopping concepts. Select an image to view it at full size.</figcaption>
+   </figure>
+  </div>
   <dl className={styles.heroMetrics} aria-label="Project scale and reach">
    <div><dt>Courses created across my Meta Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
    <div><dt>Courses redesigned in the team refresh</dt><dd><MetricCountUp value="16"/></dd></div>
    <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
+  <CaseStudyFacts facts={[
+    ["My role","Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson, and contributed to the broader visual system."],
+    ["Team","I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh."],
+    ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content."]
+  ]}/>
   <a href="#outcome" className={styles.resultsJump}>Results &amp; impact <LuArrowDown aria-hidden="true" size={17}/></a>
-  <section className={styles.productionDecisions} aria-labelledby="blueprint-owned-decision">
-   <p className={styles.kicker}>One design decision</p>
-   <h2 id="blueprint-owned-decision" className="text-xl font-semibold tracking-tight">Give advertisers one thing to test.</h2>
-   <p className={styles.body}>An advertiser can change several things about an Instagram ad at once and still not know what made the difference. In the published ad-testing lesson, the visual sequence follows one decision at a time: choose a goal, change one variable, then read the result. I owned the layouts, components and art that made those steps visible.</p>
+  <section className={styles.ownedDecision} aria-labelledby="blueprint-owned-decision">
+   <div>
+    <p className={styles.kicker}>One design decision</p>
+    <h2 id="blueprint-owned-decision" className="portfolio-section-heading font-semibold">Give advertisers one thing to test.</h2>
+    <p className={styles.body}>An advertiser can change several things about an Instagram ad at once and still not know what made the difference. In the published ad-testing lesson, I owned the layouts, components and art that made each decision visible.</p>
+   </div>
+   <figure className={styles.decisionSequence}>
+    <ol aria-label="Illustrative ad-testing sequence">
+     {["Choose a goal","Change one variable","Read the result"].map((label,index)=><li key={label}><span aria-hidden="true">{index+1}</span>{label}</li>)}
+    </ol>
+    <figcaption>Illustrative sequence explaining the design decision, not an original course screenshot.</figcaption>
+   </figure>
   </section>
-  <ProjectMotionProvider>
+  <ProjectMotionProvider initialPaused>
    <figure id="blueprint-motion-showcase" className={styles.heroShowcase}>
     <div className={styles.heroMedia} data-project-preview="">
      <Image src={heroPoster} alt="Meta Blueprint motion showcase with advertising examples, product interfaces and visual teaching assets" fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
