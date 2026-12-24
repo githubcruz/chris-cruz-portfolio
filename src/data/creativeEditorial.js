@@ -95,25 +95,29 @@ export const editorialProjects = {
         ]
       },
       {
-        "title": "Property marketing",
+        "title": "One system, three campaign needs",
+        "intro": "I used the same navy foundation, shield and photo-led layouts across different messages: a property announcement, an agent-focused story and an editorial recap.",
         "rows": [
           [
-            17,
-            18
-          ],
-          [
-            19,
-            20
-          ],
-          [
-            21,
-            22
+            22,
+            20,
+            21
           ]
         ]
       }
     ],
     "website": true,
-    "archiveTitle": "More property campaigns"
+    "archiveTitle": "More property campaigns",
+    "captionTitles": {
+      "20": "02 · Agent & property story",
+      "21": "03 · Editorial recap",
+      "22": "01 · Property announcement"
+    },
+    "captions": {
+      "20": "The same grid language combines an agent portrait with property photography, keeping the agent and brand recognizable.",
+      "21": "An editorial composition uses a gold serif headline, a white panel and staggered photography to distinguish the recap from a listing.",
+      "22": "A four-photo grid makes the property imagery the focus, with a compact coming-soon headline and shield."
+    }
   },
   "pekaboo": {
     "cover": 45,
