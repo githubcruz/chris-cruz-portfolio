@@ -210,11 +210,13 @@ export default function CreativeEditorialProject({project,next}) {
   const slug=project.slug;
   const layout=editorialProjects[slug];
   const cover=getCreativeCover(slug);
-  const shown=new Set([layout.cover,...layout.groups.flatMap(group=>group.rows.flat()),...(layout.exclude??[])]);
+  const openingArt=layout.openingArt ? getEditorialArtwork(slug,layout.openingArt) : null;
+  const splitOpening=Boolean(layout.website||openingArt);
+  const shown=new Set([layout.cover,...(openingArt?[openingArt.index]:[]),...layout.groups.flatMap(group=>group.rows.flat()),...(layout.exclude??[])]);
   const archive=(creativeMedia[slug]??[]).filter(media=>!shown.has(media.index)).map(media=>getEditorialArtwork(slug,media.index));
   return <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
     <Cursor light/><Navbar/>
-    <article id="portfolio-content-start" tabIndex={-1} className={`mx-auto max-w-[1340px] px-6 pb-24 pt-10 md:px-12 lg:px-20 ${layout.website?"lg:pt-24":"lg:pt-40"}`}>
+    <article id="portfolio-content-start" tabIndex={-1} className={`mx-auto max-w-[1340px] px-6 pb-24 pt-10 md:px-12 lg:px-20 ${splitOpening?"lg:pt-24":"lg:pt-40"}`}>
       <Link href="/creative" className={`inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[.14em] text-[var(--portfolio-action-blue)] hover:underline underline-offset-4 ${styles.textLink}`}>← Creative work</Link>
       <header className="mt-6 lg:mt-10">
         <p className="portfolio-eyebrow mb-4 text-[var(--portfolio-action-blue)]">{project.category}</p>
@@ -228,8 +230,9 @@ export default function CreativeEditorialProject({project,next}) {
           <div className="border-l border-[#E0E5EA] pl-5 text-sm leading-relaxed text-[#536273] md:mt-8"><p className="font-semibold text-[#253442]">My role</p><p className="mt-1">{project.role}</p><p className="mt-3 text-sm font-semibold text-[#536273]">{project.status}</p>{project.external && !layout.website && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-flex min-h-11 items-center font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>{project.external.title} ↗</a>}</div>
         </section>
       </header>
-      <div data-creative-opening className={`mt-9 ${layout.website?"md:mt-10 grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] min-[1100px]:gap-8":"md:mt-12"}`}>
-        <EditorialArtwork media={cover} hero priority navy={slug==="raices-real-estate"}/>
+      <div data-creative-opening className={`mt-9 ${splitOpening?"md:mt-10 grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] min-[1100px]:gap-8":"md:mt-12"}`}>
+        {openingArt && <EditorialArtwork media={openingArt} hero priority inset captionTitle={layout.captionTitles?.[openingArt.index]} summary={layout.captions?.[openingArt.index]}/>}
+        <EditorialArtwork media={cover} hero priority navy={slug==="raices-real-estate"} captionTitle={openingArt?layout.captionTitles?.[cover.index]:undefined} summary={openingArt?layout.captions?.[cover.index]:undefined}/>
         {layout.website && <RaicesOpeningWebsite/>}
       </div>
       <section className="mt-10 border-y border-[#E1E6EA] py-9 md:py-12" aria-labelledby="design-direction">
@@ -262,6 +265,19 @@ export default function CreativeEditorialProject({project,next}) {
             </section>
             {layout.website && i===0 && <RaicesWebsite project={project}/>}
           </Fragment>)}
+          {layout.launchPlan && <section aria-labelledby="elite-digital-direction" className="border-t border-[#E1E6EA] pt-12 md:pt-16">
+            <p className="portfolio-eyebrow mb-3 text-[var(--portfolio-action-blue)]">Next phase · proposed, not launched</p>
+            <h3 id="elite-digital-direction" className="portfolio-section-heading mb-3 font-bold tracking-tight"><MotionHeadline text="From storefront to booking." variant="section" onScroll/></h3>
+            <p className="max-w-3xl text-sm leading-[1.8] text-[#536273] md:text-base">The digital direction is a mobile-first website that carries the identity into a straightforward customer journey. These are the proposed priorities, not a live booking flow.</p>
+            <ol aria-label="Proposed customer journey" className="mt-6 grid gap-6 rounded-xl border border-[#E1E6EA] bg-[#F5F8FA] p-5 md:grid-cols-3 md:gap-8 md:p-7">
+              {layout.launchPlan.map((step,i)=><li key={step.title} className="min-w-0 border-t border-[#E1E6EA] pt-4 first:border-0 first:pt-0 md:border-t-0 md:border-l md:pl-5 md:pt-0 md:first:pl-0">
+                <p className="mb-3 text-sm font-semibold text-[var(--portfolio-action-blue)]">{String(i+1).padStart(2,"0")}</p>
+                <h4 className="font-semibold text-[#253442]">{step.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-[#536273]">{step.body}</p>
+              </li>)}
+            </ol>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#536273]">Before launch, use genuine shop photography, confirm the booking destination and service information, and test the page on mobile and with a keyboard.</p>
+          </section>}
           {!!archive.length && <details className="border-y border-[#E1E6EA] py-7">
             <summary className={`cursor-pointer text-base font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>{layout.archiveTitle} ({archive.length})</summary>
             <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">{archive.map(media=><EditorialArtwork key={media.index} media={media} pair/>)}</div>

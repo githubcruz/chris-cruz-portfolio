@@ -3,7 +3,7 @@ import { creativeMedia, creativeHighlights } from "./creativeMedia.js";
 export const editorialProjects = {
   "elite-barbershop": {
     "cover": 8,
-    "heading": "Classic barbering, a modern identity.",
+    "heading": "Distinctive lettering. Flexible applications.",
     "palette": [
       [
         "Black",
@@ -25,9 +25,9 @@ export const editorialProjects = {
     "groups": [
       {
         "title": "Identity & lettering",
+        "intro": "The script-and-pole direction carries personality. The supporting circular badges and horizontal lettering explore more compact and legible formats, without treating alternate directions as installed signage.",
         "rows": [
           [
-            1,
             5
           ],
           [
@@ -43,7 +43,8 @@ export const editorialProjects = {
             11,
             61
           ]
-        ]
+        ],
+        "intro": "The two storefront directions explore a visual trade-off: the script lockup emphasizes character, while condensed lettering aims for faster recognition at a distance. Both are proposals."
       },
       {
         "title": "Print & merchandise",
@@ -55,12 +56,54 @@ export const editorialProjects = {
             9,
             60
           ]
-        ]
+        ],
+        "intro": "Black-and-white foundations with restrained red and blue accents create continuity across print and workwear; the images illustrate intended applications rather than manufactured items."
       }
     ],
     "archiveTitle": "Related lettering study",
     "exclude": [
       12
+    ],
+    "openingArt": 1,
+    "compact": [
+      5,
+      10
+    ],
+    "captionTitles": {
+      "1": "Script-and-pole identity",
+      "5": "Circular badge explorations",
+      "6": "Horizontal signage lettering",
+      "7": "Positive and reversed wordmark directions",
+      "8": "Original identity in a proposed storefront",
+      "9": "Apparel application concept",
+      "10": "Black and white business card directions",
+      "11": "Alternate storefront direction",
+      "60": "Barber cape application concept",
+      "61": "Service poster concept"
+    },
+    "captions": {
+      "1": "The flowing script creates character; the condensed BARBERSHOP line and classic pole keep the type of business clear.",
+      "5": "Positive and reversed circular lockups explore a more compact way to carry the script and pole.",
+      "6": "The condensed uppercase direction is intended for a long sign where quick recognition matters.",
+      "7": "Reversed and light alternatives use the same letterforms and barber-color stripes to keep a consistent visual language.",
+      "8": "The concept places the script lockup on a high-contrast black facade with the recognizable pole and restrained color stripes.",
+      "10": "The print concept retains the same lockup and red-and-blue accents on light and dark backgrounds.",
+      "11": "An alternate storefront concept uses the horizontal uppercase lockup and a separate pole.",
+      "61": "A compact branded poster concept pairs the script mark with service labels and a chair illustration."
+    },
+    "launchPlan": [
+      {
+        "title": "Recognize the brand",
+        "body": "Lead with the script-and-pole identity and a clear shop introduction."
+      },
+      {
+        "title": "Understand the services",
+        "body": "Make the service menu easy to find and scan on a phone, using clear type rather than decorative treatments."
+      },
+      {
+        "title": "Choose how to book",
+        "body": "Use a clear booking action once the shop’s booking destination is confirmed."
+      }
     ]
   },
   "raices-real-estate": {
