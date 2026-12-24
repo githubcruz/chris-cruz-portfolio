@@ -29,7 +29,7 @@ const modes = {
     workHeading: "Selected brand & visual work",
     moreHref: "/creative",
     moreLabel: "All creative work",
-    labIntro: "Exploring the visual side of code: typography in motion, expressive texture and adaptable compositions.",
+    labIntro: "Independent experiments in AI-assisted visual design, typography in motion, expressive texture and adaptable compositions.",
   },
   product: {
     role: "Senior Product Designer",
@@ -43,7 +43,7 @@ const modes = {
     workHeading: "Selected product case studies",
     moreHref: "/projects",
     moreLabel: "All product case studies",
-    labIntro: "Interactive prototypes exploring responsive components, motion, accessibility and front-end implementation.",
+    labIntro: "Independent AI-assisted product concepts and interactive studies of responsive components, motion and accessibility.",
   },
 };
 
@@ -78,7 +78,7 @@ function WorkCard({project, featured=false}) {
 export default function RecruiterLanding({mode}) {
   const config = modes[mode];
   const selected = mode === "visual" ? selectedCreativeSlugs.map(creativeCardData).filter(Boolean) : productProjects;
-  const experiments = (mode === "visual" ? ["type-in-motion","dot-field","binary-signal"] : ["responsive-patterns","type-in-motion"]).map(slug=>labExperiments.find(item=>item.slug===slug)).filter(Boolean);
+  const experiments = (mode === "visual" ? ["dibs-marketplace","type-in-motion","dot-field","binary-signal"] : ["dibs-marketplace","responsive-patterns","type-in-motion"]).map(slug=>labExperiments.find(item=>item.slug===slug)).filter(Boolean);
   return (
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
@@ -130,3 +130,4 @@ export default function RecruiterLanding({mode}) {
     </main>
   );
 }
+

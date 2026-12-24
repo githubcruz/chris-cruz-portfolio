@@ -10,7 +10,7 @@ const browser = await chromium.launch({
 });
 // The four shipped demo routes are permanent regression cases.
 const slugs = ["type-in-motion","dot-field","responsive-patterns","binary-signal"];
-const routes = ["/lab", ...slugs.map(slug => "/lab/" + slug)];
+const routes = ["/lab", ...slugs.map(slug => "/lab/" + slug), "/lab/dibs-marketplace"];
 const sizes = [[320,800],[390,844],[768,1024],[1024,768],[1440,900]];
 const family = value => value.split(",")[0].trim().replace(/^['"]|['"]$/g,"");
 async function navigate(page, path) {
@@ -95,6 +95,21 @@ try {
         await page.keyboard.press("Tab");
         assert.ok(await firstLink.evaluate(el=>el===document.activeElement));
         assert.equal(await firstLink.evaluate(el=>getComputedStyle(el).outlineColor),"rgb(0, 88, 201)");
+      } else if (path==="/lab/dibs-marketplace") {
+        const detail=page.locator("article#portfolio-content-start");
+        assert.deepEqual(await detail.locator("h2").allTextContents(),["Make local discovery feel simpler.","A little more personality, less noise.","Let the photography do the talking.","From a good find to a conversation.","AI should assist, not decide.","A concept is a starting point, not a result."]);
+        assert.match(await detail.innerText(),/AI-assisted concept · not launched/);
+        assert.match(await detail.innerText(),/no real marketplace, backend, user testing or measured business outcomes/);
+        const images=detail.locator("img[src^=\"/portfolio-media/dibs/\"]");
+        assert.equal(await images.count(),7);
+        for (const img of await images.all()) {
+          await img.scrollIntoViewIfNeeded();
+          await img.evaluate(el=>el.decode());
+          assert.ok(await img.evaluate(el=>el.naturalWidth>0&&el.getBoundingClientRect().right<=window.innerWidth+1));
+          assert.ok(await img.getAttribute("alt"));
+        }
+        assert.equal(await detail.getByRole("link",{name:/View full-size image:/}).count(),7);
+        assert.match(await detail.locator('nav[aria-label="More experiments"]').innerText(),/Next:/);
       } else {
         const experiment=labExperiments.find(item=>path==="/lab/"+item.slug);
         const detail=page.locator("article#portfolio-content-start");
@@ -115,6 +130,9 @@ try {
   await page.locator("nav.portfolio-sidebar time[datetime]").waitFor();
   const allCount=await page.locator('main article a[href^="/lab/"]').count();
   assert.ok(allCount>=slugs.length);
+  await page.getByRole("button",{name:"AI design",exact:true}).click();
+  assert.equal(await page.locator('main article a[href="/lab/dibs-marketplace"]').count(),1);
+  assert.equal(await page.getByRole("status").filter({hasText:/experiments?$/}).innerText(),"1 experiment");
   await page.getByRole("button",{name:"Motion",exact:true}).click();
   assert.ok(await page.locator('main article a[href="/lab/type-in-motion"]').isVisible());
   assert.equal(await page.locator('main article a[href="/lab/dot-field"]').count(),0);

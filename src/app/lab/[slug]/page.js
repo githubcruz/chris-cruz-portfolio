@@ -6,6 +6,7 @@ import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LabDemo from "@/components/lab/LabDemo";
+import DibsCaseStudy from "@/components/lab/DibsCaseStudy";
 import styles from "@/components/lab/Lab.module.css";
 import { getLabExperiment, labExperiments } from "@/data/labExperiments";
 
@@ -51,6 +52,7 @@ export default async function LabExperimentPage({params}) {
   const {slug} = await params;
   const experiment = getLabExperiment(slug);
   if (!experiment) notFound();
+  const isDibs = experiment.slug === "dibs-marketplace";
   const index = labExperiments.findIndex(item => item.slug === slug);
   const next = labExperiments.length > 1 ? labExperiments[(index + 1) % labExperiments.length] : null;
   return (
@@ -59,11 +61,12 @@ export default async function LabExperimentPage({params}) {
       <article id="portfolio-content-start" tabIndex={-1} className={styles.page}>
         <header className={styles.header}>
           <Link href="/lab" className={styles.backLink}><LuArrowLeft aria-hidden="true" size={16}/>Back to Lab</Link>
-          <p className={styles.eyebrow}>{experiment.category} / {experiment.media.type === "demo" ? "Interactive study" : experiment.media.type === "video" ? "Video study" : "Visual study"}</p>
+          <p className={styles.eyebrow}>{experiment.category} / {isDibs ? "Independent concept · December 2026" : experiment.media.type === "demo" ? "Interactive study" : experiment.media.type === "video" ? "Video study" : "Visual study"}</p>
           <h1>{experiment.title}</h1>
           <p className={styles.intro}>{experiment.description}</p>
           <ul className={styles.detailMeta} aria-label="Key technologies">{experiment.tools.slice(0,2).map(tool => <li key={tool}>{tool}</li>)}</ul>
         </header>
+        {isDibs ? <DibsCaseStudy/> : <>
         <section className={styles.detailSection} aria-labelledby="lab-demo">
           <h2 id="lab-demo">{experiment.media.type === "demo" ? "Try the experiment" : "The experiment"}</h2>
           <ExperimentMedia experiment={experiment}/>
@@ -83,6 +86,7 @@ export default async function LabExperimentPage({params}) {
         </div>
         <section className={styles.detailSection} aria-labelledby="lab-takeaways"><h2 id="lab-takeaways">What I learned</h2><ul>{experiment.takeaways.map(item => <li key={item}>{item}</li>)}</ul></section>
         {experiment.links?.length > 0 && <section className={styles.detailSection}><h2>Explore further</h2><ul>{experiment.links.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>)}</ul></section>}
+        </>}
         <nav className={styles.related} aria-label="More experiments">
           <Link href="/lab"><LuArrowLeft aria-hidden="true" size={16}/>Back to Lab</Link>
           {next && <Link href={"/lab/" + next.slug}>Next: {next.title}<LuArrowRight aria-hidden="true" size={16}/></Link>}
@@ -92,3 +96,4 @@ export default async function LabExperimentPage({params}) {
     </main>
   );
 }
+
