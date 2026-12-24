@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LuHouse, LuLayers, LuPalette, LuFlaskConical, LuUserRound, LuMail, LuCalendarDays, LuClock3 } from "react-icons/lu";
+import { LuHouse, LuLayers, LuPalette, LuFlaskConical, LuUserRound, LuMail, LuCalendarDays, LuClock3, LuPenLine } from "react-icons/lu";
 import PortfolioSearchTrigger from "./PortfolioSearchTrigger";
 import ReadingProgress from "./ReadingProgress";
 
@@ -152,7 +152,7 @@ export default function Navbar() {
    </div>
    <div className="portfolio-sidebar-meta">
     <SidebarClock/>
-    <div className="portfolio-sidebar-status" title="Always designing" aria-label="Always designing"><span className="portfolio-sidebar-status-icon" aria-hidden="true"><span className="portfolio-sidebar-status-dot"/></span><span className="portfolio-sidebar-status-label">Always designing</span></div>
+    <div className="portfolio-sidebar-status" title="Always designing" aria-label="Always designing"><span className="portfolio-sidebar-status-icon" aria-hidden="true"><LuPenLine className="size-[15px]"/></span><span className="portfolio-sidebar-status-label">Always designing</span></div>
    </div>
    {/^\/(?:projects|creative|lab)\/[^/]+\/?$/.test(pathname) && <ReadingProgress key={pathname}/>}
   </nav>

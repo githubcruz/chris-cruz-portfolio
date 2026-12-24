@@ -4,8 +4,8 @@ import { createContext, useCallback, useContext, useRef, useState } from "react"
 
 const ProjectMotionContext = createContext(null);
 
-export function ProjectMotionProvider({ children }) {
-  const [paused, setPaused] = useState(false);
+export function ProjectMotionProvider({ children, initialPaused = false }) {
+  const [paused, setPaused] = useState(initialPaused);
   const [statuses, setStatuses] = useState({});
   const players = useRef(new Map());
   const register = useCallback((src, player) => {

@@ -834,7 +834,6 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-sidebar-item[aria-current="page"] { font-weight: 650; }
  .portfolio-dock-label { display: none; }
  .portfolio-sidebar-status { display: flex; align-items: center; gap: 9px; padding: 12px; margin-top: auto; color: #65707d; font-size: 11px; white-space: nowrap; }
- .portfolio-sidebar-status-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #25a86b; flex-shrink: 0; box-shadow: 0 0 0 3px #e4f4eb; }
  .portfolio-light nav.portfolio-sidebar[aria-label="Main navigation"][data-collapsed="true"], nav.portfolio-sidebar[data-collapsed="true"] { width:72px; padding-inline:8px; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-brand { flex-direction:column; justify-content:center; padding:0; }
  .portfolio-sidebar[data-collapsed="true"] .portfolio-sidebar-links { margin-top:62px; }

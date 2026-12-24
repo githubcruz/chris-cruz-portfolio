@@ -9,21 +9,22 @@
 .fallback {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   height: 100%;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 12px;
+  scroll-snap-type: x proximity;
+  padding: 8px 0;
 }
 .fallback img {
-  flex: 0 0 58%;
-  width: 58%;
-  max-height: 88%;
+  flex: 0 0 calc((100% - 10px) / 2);
+  width: calc((100% - 10px) / 2);
+  height: auto;
+  max-height: 100%;
   aspect-ratio: .78;
-  object-fit: cover;
-  background: #f4f7fa;
-  border-radius: 12px;
-  scroll-snap-align: center;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  scroll-snap-align: start;
 }
 @media (min-width: 640px) {
   .gallery { height: clamp(340px, 48vw, 440px); }
@@ -72,3 +73,6 @@
 @media(min-width:1024px) {
  :global(.portfolio-hero-showcase) .gallery { height:clamp(245px,25vw,395px); }
 }
+
+.fallback:focus-visible { outline: 2px solid var(--portfolio-action-blue); outline-offset: 3px; border-radius: 8px; }
+.galleryHint { display:block; margin-top:.22rem; color:#526174; }
