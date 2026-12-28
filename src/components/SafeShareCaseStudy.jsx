@@ -36,10 +36,11 @@ function Asset({src,alt,title,caption,height=1280}) {
     <figcaption>{caption && <p className={styles.assetCaption}>{caption}</p>}<OriginalLink src={src} title={title}/></figcaption>
   </figure>;
 }
-function MiniCard({title,body}) {
+function MiniCard({title,body,href,linkLabel}) {
  return <div className={styles.miniCard}>
    <h3 className="text-[#151515] font-bold text-xl">{title}</h3>
    <p className="mt-3 text-[#536273] text-sm leading-relaxed">{body}</p>
+   {href && <a href={href} className={styles.original}>{linkLabel}</a>}
  </div>;
 }
 const finalSteps=[
@@ -79,14 +80,16 @@ export default function SafeShareCaseStudy(){
   </header>
 
   <CaseStudyFacts facts={[
-    ["My role","UI design · Concept video"],
+    ["My role","Interaction and UI design · Concept video"],
     ["Focus","Child safety · Privacy interaction design"],
     ["Visibility","Executive-level discussion · Project-reported"],
     ["Status","Unshipped concept"]
   ]}/>
 
+  <a href="#safeshare-contribution" className={styles.evidenceJump}>See my contribution and project evidence <span aria-hidden="true">↓</span></a>
+
   <ProjectMotionProvider>
-   <figure className={styles.showcase}>
+   <figure id="safeshare-concept-video" className={styles.showcase}>
     <div className={styles.media} data-project-preview>
      <Image src={poster} alt="SafeShare concept: screenshot protection toggle and explanation sheet on mobile screens" fill sizes="(max-width: 768px) 94vw, (max-width: 1200px) 84vw, 1160px" unoptimized className={styles.poster}/>
      <ProjectCardVideo src={preview} poster={poster} className={styles.video}/>
@@ -164,21 +167,25 @@ export default function SafeShareCaseStudy(){
   </section>
 
   <section id="safeshare-validation" className="mt-20 md:mt-24">
-   <SectionHeading index="06" label="Validation" title="What we would need to validate." description="Before a protection feature could move beyond exploration, these questions would need to be investigated with research, engineering and safety partners."/>
+   <SectionHeading index="06" label="Validation" title="What would make this concept ready?" description="I would evaluate the selected direction with research, engineering and safety partners before moving beyond the hackathon. These are proposed validation activities, not completed tests."/>
    <div className="grid md:grid-cols-3 gap-5 mt-9">
-    <MiniCard title="User comprehension" body="Can people find the setting, understand its scope, and explain what it cannot protect against?"/>
-    <MiniCard title="Platform feasibility" body="Which capture and notification behaviors are technically possible across devices and operating systems?"/>
-    <MiniCard title="Safety and trust" body="Could the wording create false reassurance? How should the experience communicate limitations and respond to misuse?"/>
+    <MiniCard title="User comprehension" body="Compare the inline and settings-based concepts in a posting task. Observe whether participants find the control unaided and can explain its limits in their own words."/>
+    <MiniCard title="Platform feasibility" body="Work with engineering to map which capture and notification behaviors are supported across devices and operating systems, and identify states that cannot be reliably detected."/>
+    <MiniCard title="Safety and trust" body="Test whether the explanation creates false reassurance. Review privacy, consent and abuse scenarios with safety partners; revise any wording that implies a guarantee."/>
    </div>
   </section>
 
   <section id="safeshare-contribution" className="mt-20 md:mt-24 pt-12 border-t border-[#E2E2E2]">
-   <SectionHeading index="07" label="My contribution" title="Bringing a concept to life." description="I designed the mobile UI concepts and created the concept video to communicate the proposed interaction. The wider problem framing and technical considerations were collaborative."/>
+   <SectionHeading index="07" label="My contribution" title="What I delivered." description="My individual contribution was the interaction and mobile UI design, along with the concept video. The broader problem framing and technical considerations were collaborative."/>
    <div className="grid md:grid-cols-3 gap-5 mt-9">
-    <MiniCard title="Interaction design" body="Explored the control placement, selected an inline direction and designed the proposed author and viewer states."/>
-    <MiniCard title="Motion storytelling" body="Created a concept video to explain the interaction and make the privacy idea tangible."/>
-    <MiniCard title="Project visibility" body="The concept reached executive-level discussion, as reported by the project team."/>
+    <MiniCard title="Interaction design" body="I explored two control placements and selected an inline direction to keep the privacy choice in the posting flow." href="#safeshare-exploration" linkLabel="View the design comparison"/>
+    <MiniCard title="Mobile UI concepts" body="I designed the proposed author and viewer states, from choosing a photo to explaining the capture restriction." href="#safeshare-final-ui" linkLabel="Explore the concept screens"/>
+    <MiniCard title="Motion storytelling" body="I created a concept video to make the proposed interaction tangible and communicate the idea beyond static screens." href="#safeshare-concept-video" linkLabel="See the concept video"/>
    </div>
+   <aside className={styles.projectOutcome} aria-label="Project outcome">
+    <h3>Project outcome</h3>
+    <p>The concept reached executive-level discussion, as reported by the project team. It remained an unshipped hackathon concept; this does not establish approval, implementation or measured user impact.</p>
+   </aside>
   </section>
 
   <section id="safeshare-reflection" className="mt-20 md:mt-24">
