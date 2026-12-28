@@ -36,7 +36,7 @@ export default function Hero() {
             <HeroMotionHeadline text="I design how technology" accent="explains itself."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">
-            I design visual systems, brands and motion for technology. At Meta Blueprint, I turned advertising concepts into reusable Figma patterns and published responsive learning experiences.
+            I turn complex technology into clear digital experiences through visual design, scalable systems, motion and hands-on development. At Meta Blueprint, I bring these disciplines together to create learning experiences for global audiences.
           </p>
           <div className="portfolio-hero-actions mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#work-section" className={`portfolio-hero-primary hero-entrance-cta portfolio-action portfolio-action--primary ${styles.primary}`}>

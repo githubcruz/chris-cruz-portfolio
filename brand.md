@@ -5,7 +5,7 @@
 ## Positioning and voice
 - Past: Air Force Staff Sergeant; precision, teamwork and technical problem-solving.
 - Present: Meta Blueprint; visual systems, published global learning, motion, localization and responsive web production.
-- Future: senior visual and brand design for technology and AI.
+- Future: opportunities across product, visual, brand, design systems and creative technology; open to remote and Bay Area hybrid roles.
 - Homepage promise: **I design how technology explains itself.**
 
 Five brand words: precise, curious, expressive, systematic, approachable. Favor precision over decoration (about 80/20 precision/play as a design heuristic, not a measured score). Polished but human, hands-on and plain-spoken.
@@ -19,6 +19,7 @@ Five brand words: precise, curious, expressive, systematic, approachable. Favor 
 
 ## Evidence and story
 - Lead with Meta Blueprint and Raíces for visual/brand roles; keep separate product and visual landing routes and their matching ATS downloads.
+- Career chronology: Meta Blueprint contractor since March 2022; Production Assistant (March 2022), Content Developer (March 2022–March 2024), Creative Designer (March 2024–Present). U.S. Air Force Staff Sergeant (2012–2022); MA, Web Design & New Media (2021). Use the start year instead of a conflicting tenure count. Do not infer a Production Assistant end date.
 - Distinguish 60+ courses across Chris's Blueprint work from the 16-course team refresh and 20+ supported languages. Personal ownership: visual design, components and assets for the published Instagram ad-testing lesson. The separate Instagram content-planning CMS lesson demonstrates responsive Figma-to-HTML/CSS production.
 - Label fictional brands and illustrative sequences; separate shipped work, academic/team research, unshipped concepts and client projects in development.
 - Never invent metrics, testimonials, technical ownership or product outcomes. Do not add or expose internal company materials without confirmed clearance.

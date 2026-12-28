@@ -5,6 +5,7 @@ import Link from "next/link";
 import ContactForm from "./ContactForm";
 
 import { LuFileText, LuCopy, LuCheck } from "react-icons/lu";
+import { SiGithub } from "react-icons/si";
 
 const EMAIL = "chrissscruz@gmail.com";
 
@@ -36,7 +37,7 @@ export default function Contact({ standalone = false }) {
      <p className="portfolio-enter-item mt-6 max-w-[560px] text-base leading-[1.75] text-[#5E6875] md:text-[17px]" style={{"--enter-delay":"170ms"}}>
       Let’s talk about your next product, design challenge or creative collaboration.
      </p>
-     {standalone && <p className="portfolio-enter-item mt-3 max-w-[560px] text-sm leading-relaxed text-[#536273]" style={{"--enter-delay":"220ms"}}>Based in the Bay Area. Open to senior product design, visual design, and design engineering opportunities.</p>}
+     {standalone && <p className="portfolio-enter-item mt-3 max-w-[560px] text-sm leading-relaxed text-[#536273]" style={{"--enter-delay":"220ms"}}>Based in the Bay Area. Open to remote and Bay Area hybrid opportunities across design and creative technology.</p>}
      <div className="portfolio-enter-item mt-8 flex flex-wrap items-center gap-x-4 gap-y-3" style={{"--enter-delay":"330ms"}}>
       <span className="w-full text-xs font-semibold uppercase tracking-[.1em] text-[#596575]">Email me directly</span>
       <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 min-w-0 max-w-full items-center select-text break-words text-base font-semibold text-[#24384C] underline decoration-[#B9C9D9] underline-offset-4 hover:text-[var(--portfolio-action-blue)] focus-visible:outline-[var(--portfolio-action-blue)] [overflow-wrap:anywhere]">{EMAIL}</a>
@@ -51,6 +52,7 @@ export default function Contact({ standalone = false }) {
        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" className="shrink-0 text-[#0072FF]"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.29 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.75 1.35-1.54 2.78-1.54 2.97 0 3.59 1.96 3.59 4.51v5.28Z"/></svg>
        LinkedIn <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transform-none motion-reduce:transition-none">↗</span>
       </a>
+      <a href="https://github.com/githubcruz" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 rounded-lg px-2 -mx-2 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:bg-[#F0F6FD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF]"><SiGithub size={19} aria-hidden="true"/> GitHub <span aria-hidden="true">↗</span></a>
       <Link href="/resume" className="group inline-flex min-h-11 items-center gap-2 rounded-lg px-2 -mx-2 text-sm font-semibold text-[var(--portfolio-action-blue)] transition-[background-color,transform] duration-200 hover:-translate-y-[2px] hover:bg-[#F0F6FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0072FF] motion-reduce:transform-none motion-reduce:transition-none"><LuFileText size={19} aria-hidden="true" className="shrink-0 text-[#0072FF]"/> View résumé <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transform-none motion-reduce:transition-none">↗</span></Link>
      </div>
     </div>
