@@ -76,6 +76,7 @@ try {
         for (const experiment of labExperiments) {
           const link=grid.locator(`a[href="/lab/${experiment.slug}"]`);
           assert.equal(await link.count(),1);
+          assert.ok((await link.innerText()).includes(experiment.formatLabel??(experiment.media.type==="demo"?"Interactive demo":"Visual study")));
           assert.deepEqual(await link.getByRole("list",{name:"Key technologies"}).locator("li").allTextContents(),experiment.tools.slice(0,2));
         }
         const firstLink=grid.locator("article a").first();
@@ -100,6 +101,14 @@ try {
         assert.deepEqual(await detail.locator("h2").allTextContents(),["Make local discovery feel simpler.","A little more personality, less noise.","Let the photography do the talking.","From a good find to a conversation.","AI should assist, not decide.","A concept is a starting point, not a result."]);
         assert.match(await detail.innerText(),/AI-assisted concept · not launched/);
         assert.match(await detail.innerText(),/no real marketplace, backend, user testing or measured business outcomes/);
+        const evidence=detail.getByRole("navigation",{name:"Dibs design evidence"});
+        const evidenceLinks=evidence.getByRole("link");
+        const hrefs=await evidenceLinks.evaluateAll(items=>items.map(a=>a.getAttribute("href")));
+        assert.deepEqual(hrefs,["#dibs-iteration","#dibs-buyer","#dibs-seller","#dibs-reflection"]);
+        for(const href of hrefs) assert.equal(await detail.locator(href).count(),1);
+        for(const link of await evidenceLinks.all()) assert.ok((await link.boundingBox()).height>=43.5);
+        assert.match(await detail.innerText(),/fixes still need a manual walkthrough/);
+        assert.match(await detail.innerText(),/keyboard behavior is not yet verified/);
         const images=detail.locator("img[src^=\"/portfolio-media/dibs/\"]");
         assert.equal(await images.count(),7);
         for (const img of await images.all()) {
@@ -118,6 +127,7 @@ try {
         assert.deepEqual(await detail.getByRole("list",{name:"Tools used",exact:true}).locator("li").allTextContents(),experiment.tools);
         assert.match(await detail.locator('section[aria-labelledby="lab-tools"]').innerText(),/constraints/i);
         assert.equal(await detail.locator('section[aria-labelledby="lab-takeaways"] li').count(),experiment.takeaways.length);
+        assert.ok((await detail.locator("[data-practical-application]").innerText()).includes(experiment.application));
         assert.match(await detail.locator('nav[aria-label="More experiments"]').innerText(),/Next:/);
       }
       console.log("PASS",width,path);

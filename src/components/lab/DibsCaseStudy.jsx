@@ -33,10 +33,13 @@ export default function DibsCaseStudy() {
   return (
     <div className={styles.caseStudy}>
       <div className={styles.summary}>
-        <div><span>Role</span><strong>Independent design exploration</strong></div>
+        <div><span>Role</span><strong>Independent product design · AI-assisted direction</strong></div>
         <div><span>Tools</span><strong>ChatGPT &amp; Google Stitch</strong></div>
         <div><span>Status</span><strong>AI-assisted concept · not launched</strong></div>
       </div>
+      <nav className={styles.evidenceLinks} aria-label="Dibs design evidence">
+        {[["Before & after","dibs-iteration"],["Buyer journey","dibs-buyer"],["Seller journey","dibs-seller"],["Review & validation","dibs-reflection"]].map(([label,id])=><a key={id} href={"#"+id}>{label}<span aria-hidden="true"> ↓</span></a>)}
+      </nav>
       <div className={styles.hero}>
         <div className={styles.heroTitle}><span aria-hidden="true" className={styles.mark}>dibs.</span><div><p>Good finds go fast.</p><span>Local marketplace concept</span></div></div>
         <div className={styles.heroScreens}>
@@ -92,11 +95,19 @@ export default function DibsCaseStudy() {
       </Section>
 
       <Section id="dibs-reflection" number="06 / Reflection & next steps" title="A concept is a starting point, not a result.">
-        <p>Stitch accelerated the screen exploration. My design work was in setting the brief, selecting the identity, directing iterations and identifying UX gaps. I froze the feature scope so the next step is verification, not generating more screens.</p>
+        <p>I set the product scope, selected the original visual direction, and directed the screen iterations. Stitch generated responsive explorations; my review focused on information hierarchy, consistent item context and honest interface states. I froze the feature scope so the next step is verification, not generating more screens.</p>
+        <div className={styles.reviewLog}>
+          <h3>What the prototype review surfaced</h3>
+          <dl>
+            <div><dt>Cross-screen state</dt><dd>Stitch reported refinements to keep saved items, location and listing drafts consistent across screens. These fixes still need a manual walkthrough.</dd></div>
+            <div><dt>Interaction quality</dt><dd>The reported review flagged keyboard focus and dialog dismissal. I directed a targeted refinement pass rather than expanding the feature set; keyboard behavior is not yet verified.</dd></div>
+            <div><dt>Simulation boundaries</dt><dd>Authentication, location and AI-generated details are simulated in the prototype. No real credentials, backend or deployed AI service are required for the design study.</dd></div>
+          </dl>
+        </div>
         <div className={styles.principles}>
-          <div><strong>Buyer walkthrough</strong><p>Use sample data to find a nearby item, save it and initiate an offer.</p></div>
-          <div><strong>Seller walkthrough</strong><p>Compare manual and AI-assisted listing paths, drafts and error recovery.</p></div>
-          <div><strong>Accessibility checks</strong><p>Check mobile layouts, keyboard focus, dialogs and contrast before export.</p></div>
+          <div><strong>Buyer walkthrough</strong><p>Find the sample chair, save it, return to Explore, and initiate an offer. Check whether item identity, price and saved state stay consistent.</p></div>
+          <div><strong>Seller walkthrough</strong><p>Compare manual and AI-assisted entry using sample photos. Check the empty preview, editable details, draft recovery and review before publishing.</p></div>
+          <div><strong>Accessibility checks</strong><p>Review 390, 768 and 1440px layouts. Check keyboard focus, modal dismissal and restoration, contrast and overflow. Record pass, fail or blocked with evidence.</p></div>
         </div>
         <p className={styles.status}>Independent exploration, December 2026. The prototype uses simulated interactions; no real marketplace, backend, user testing or measured business outcomes are claimed.</p>
       </Section>

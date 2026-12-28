@@ -8,6 +8,7 @@ const experiments = [
     slug: "dibs-marketplace",
     title: "Dibs — The local marketplace, simplified",
     category: "AI design",
+    formatLabel: "Unlaunched concept",
     tools: ["Google Stitch", "ChatGPT"],
     published: true,
     description: "An independent, AI-assisted marketplace concept exploring responsive UI, visual systems and simpler buying and selling journeys.",
@@ -25,6 +26,7 @@ const experiments = [
     published: true,
     description: "Exploring expressive typographic pacing for brand headlines and digital experiences.",
     media: { type: "demo", key: "motion" },
+    application: "Use this approach for brand and product headlines: reserve longer reveals for hero moments, use faster transitions for section headings, and keep the same readable static text.",
     exploration: "How can text feel expressive without slowing down reading? This interactive study isolates the word-by-word reveal used throughout the portfolio.",
     approach: [
       "Compare a measured reveal (650ms duration, 65ms stagger per word) with a quicker section-heading reveal (500ms duration, 22ms stagger).",
@@ -46,6 +48,7 @@ const experiments = [
     published: true,
     description: "Explore how density, contrast and a soft fade can make a background feel intentional.",
     media: { type: "demo", key: "dots" },
+    application: "Use a lightweight decorative pattern behind portfolio or product content when it adds character without reducing contrast or intercepting interaction.",
     exploration: "Can a background add a little character without competing with the work? This study turns the homepage's decorative dot field into a small adjustable canvas.",
     approach: [
       "Build a repeating dot pattern with a radial CSS gradient, rather than an image.",
@@ -68,6 +71,7 @@ const experiments = [
     published: true,
     description: "Explore how visual hierarchy and composition adapt as a component changes width.",
     media: { type: "demo", key: "responsive" },
+    application: "Use container-aware cards in a reusable design system so the same component can fit a dashboard, sidebar or phone without separate markup.",
     exploration: "A component can appear in a wide dashboard, a small sidebar or a phone. This prototype explores how the same content can rearrange itself according to the space it receives.",
     approach: [
       "Use a CSS container query instead of a viewport breakpoint: the component stacks below 360px.",
@@ -89,6 +93,7 @@ const experiments = [
     published: true,
     description: "A study in visual atmosphere, rhythm and expressive digital texture.",
     media: { type: "demo", key: "binary" },
+    application: "Treat expressive coding and motion as opt-in creative details in an experimental interface rather than as essential content or a distraction in a case study.",
     exploration: "An earlier version of the portfolio revealed this binary texture at the edges of the page during overscroll. Here it has its own space to explore the relationship between atmosphere and readability.",
     approach: [
       "Retain deterministic binary rows and use alternating CSS keyframe animations to create drift and shimmer.",

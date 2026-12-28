@@ -6,7 +6,7 @@ import styles from "./Lab.module.css";
 
 // Shared by the full gallery and the compact homepage selection.
 export default function LabExperimentCard({ experiment, interactive = false, showTools = false }) {
-  const format = experiment.media.type === "demo" ? "Interactive" : experiment.media.type === "video" ? "Video" : "Visual study";
+  const format = experiment.formatLabel || (experiment.media.type === "demo" ? "Interactive demo" : experiment.media.type === "video" ? "Video" : "Visual study");
   const interactiveMedia = interactive && !experiment.media.cover && ["motion","dots"].includes(experiment.media.key);
   const body = <div className={styles.cardBody}>
     <div className={styles.cardMeta}>{experiment.category} <span aria-hidden="true">·</span> {format}</div>
