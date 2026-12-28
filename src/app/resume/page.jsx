@@ -11,11 +11,11 @@ const experience = [
  {
   name: "Meta Blueprint",
   role: "Contractor",
-  dates: "March 2022 – Present",
+  dates: "March 2020 – Present",
   progression: [
    { role: "Creative Designer", dates: "March 2024 – Present" },
    { role: "Content Developer", dates: "March 2022 – March 2024" },
-   { role: "Production Assistant", dates: "March 2022" },
+   { role: "Production Assistant", dates: "March 2020" },
   ],
   location: "Menlo Park, California",
   bullets: [
@@ -64,7 +64,7 @@ const downloads = [
 
 export const metadata = {
  title: "Resume",
- description: "Chris Cruz — senior product and visual designer working with Meta Blueprint since 2022, 60+ courses created, experience in design systems, brand design, motion and front-end implementation.",
+ description: "Chris Cruz — senior product and visual designer working with Meta Blueprint since March 2020, 60+ courses created, experience in design systems, brand design, motion and front-end implementation.",
  alternates: { canonical: "/resume" },
  openGraph: { title: "Chris Cruz | Résumé", url: "/resume", images: [{url:"/photo/chris-headshot-large.png",width:1254,height:1254,alt:"Portrait of Chris Cruz"}] },
  twitter: { card: "summary", title: "Chris Cruz | Résumé", images: ["/photo/chris-headshot-large.png"] },
@@ -99,7 +99,7 @@ export default function ResumePage() {
     <section className="mt-10">
      <h2 className="text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Professional summary</h2>
      <p className="mt-3 max-w-3xl text-[15px] leading-[1.85] text-[#354554]">
-      Product and visual designer working with Meta Blueprint since 2022, creating responsive digital experiences, scalable brand systems and visual storytelling for global audiences and small businesses. Combines UI/UX design, interaction design, reusable Figma components, prototyping, typography, motion and front-end implementation to simplify complex products, improve usability and strengthen brand consistency.
+      Product and visual designer working with Meta Blueprint since March 2020, creating responsive digital experiences, scalable brand systems and visual storytelling for global audiences and small businesses. Combines UI/UX design, interaction design, reusable Figma components, prototyping, typography, motion and front-end implementation to simplify complex products, improve usability and strengthen brand consistency.
      </p>
     </section>
 
@@ -148,12 +148,16 @@ export default function ResumePage() {
     <section className="mt-11">
      <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Education</h2>
      <div className="mt-4 space-y-2 text-sm leading-relaxed text-[#435668]">
-      <p><strong className="text-[#24364A]">MA, Web Design &amp; New Media</strong> — Academy of Art University, San Francisco · 2021</p>
+      <p><strong className="text-[#24364A]">MA, Web Design &amp; New Media</strong> — Academy of Art University, San Francisco · 2019</p>
      </div>
     </section>
     <section className="mt-11">
      <h2 className="border-b border-[#C9DFF9] pb-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)]">Additional experience</h2>
-     <p className="mt-4 text-sm leading-relaxed text-[#435668]"><strong className="text-[#24364A]">United States Air Force | Staff Sergeant</strong> — 2012–2022 · Technical operations, safety and team leadership.</p>
+     <p className="mt-4 text-sm leading-relaxed text-[#435668]"><strong className="text-[#24364A]">United States Air Force &amp; California Air National Guard | Staff Sergeant</strong> — June 2012–June 2021 · Technical operations, safety and team leadership.</p>
+     <ul className="mt-2 space-y-1 text-sm leading-relaxed text-[#435668]">
+      <li>United States Air Force · Aircrew Flight Equipment · June 2012–June 2018</li>
+      <li>California Air National Guard · Aircrew Flight Equipment · June 2018–June 2021</li>
+     </ul>
     </section>
     <div className="mt-16 border-t border-[#E2E7EE] pt-6 flex flex-wrap items-center justify-between gap-4">
      <Link href="/contact" className="text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">Let's connect <span aria-hidden="true">→</span></Link>
