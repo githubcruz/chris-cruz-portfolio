@@ -33,6 +33,7 @@ function ProjectCard({project,index=0,eager=false}) {
         <LuArrowRight aria-hidden="true" size={22} className="mt-1 shrink-0 text-[var(--portfolio-action-blue)] transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5 motion-reduce:transition-none"/>
       </div>
       <p className="mt-2 max-w-[540px] text-sm leading-relaxed text-[#536273]">{project.intro}</p>
+      {project.evidence && <p data-delivery-status className="mt-3 text-xs font-semibold leading-relaxed text-[#536273]">{project.evidence.cardNote}</p>}
     </Link>
   </ProjectReveal>;
 }

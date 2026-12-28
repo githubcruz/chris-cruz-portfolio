@@ -183,16 +183,17 @@ function RaicesOpeningWebsite() {
       <Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={2048} height={1138} unoptimized priority className={`block h-auto w-full object-contain ${styles.imageZoom}`}/>
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#E3E7EB] bg-white/95 px-3 py-1.5 text-xs text-[var(--portfolio-action-blue)] shadow-sm ${styles.affordance}`}>View full size ↗</span>
     </a>
-    <figcaption className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#536273]"><span className="font-semibold text-[#253442]">Live website homepage</span><span>Original website capture</span></figcaption>
+    <figcaption className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#536273]"><span className="font-semibold text-[#253442]">Delivered website homepage</span><span>Original website capture</span></figcaption>
   </figure>;
 }
 
 function RaicesWebsite({project}) {
   return <section className="border-t border-[#E1E6EA] pt-12 md:pt-16" aria-labelledby="raices-digital">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div><h3 id="raices-digital" className="portfolio-section-heading font-bold tracking-tight"><MotionHeadline text="From identity to website." variant="section" onScroll/></h3><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#536273]">I designed and developed the live website, translating the navy-and-gold brand into a responsive web experience. The homepage prioritizes property search, agent storytelling, and direct contact, with English and Spanish language options.</p></div>
-      {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Visit live website ↗</a>}
+      <div><h3 id="raices-digital" className="portfolio-section-heading scroll-mt-32 font-bold tracking-tight"><MotionHeadline text="From identity to website." variant="section" onScroll/></h3><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#536273]">I designed and developed the client website, translating the navy-and-gold brand into a responsive experience. The version documented here prioritizes property search, agent storytelling and direct contact, with English and Spanish language options.</p></div>
+      {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Visit current client website ↗</a>}
     </div>
+    <p className="mb-7 max-w-2xl text-xs leading-relaxed text-[#536273]">The captures show the version I delivered. The public client website may have changed since then.</p>
     <div className="grid items-start gap-7 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
       <dl className="min-w-0 divide-y divide-[#E1E6EA] text-sm leading-[1.7] text-[#536273]">
         {[
@@ -227,7 +228,9 @@ export default function CreativeEditorialProject({project,next}) {
             <p className="max-w-2xl text-[clamp(1rem,2vw,1.2rem)] leading-[1.7] text-[#536273]">{project.intro}</p>
             <p className="mt-3 max-w-2xl text-sm leading-[1.8] text-[#536273]">{project.concept?.brief??project.details[0]}</p>
           </div>
-          <div className="border-l border-[#E0E5EA] pl-5 text-sm leading-relaxed text-[#536273] md:mt-8"><p className="font-semibold text-[#253442]">My role</p><p className="mt-1">{project.role}</p><p className="mt-3 text-sm font-semibold text-[#536273]">{project.status}</p>{project.external && !layout.website && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-flex min-h-11 items-center font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>{project.external.title} ↗</a>}</div>
+          <div className="border-l border-[#E0E5EA] pl-5 text-sm leading-relaxed text-[#536273] md:mt-8"><p className="font-semibold text-[#253442]">My role</p><p className="mt-1">{project.role}</p><p className="mt-3 text-sm font-semibold text-[#536273]">{project.status}</p>{project.evidence && <nav aria-label="Project evidence" className="mt-3 flex flex-col items-start">
+              {project.evidence.links.map(({label,href})=><a key={href} href={href} className={`inline-flex min-h-11 items-center gap-1.5 font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4 ${styles.textLink}`}>{label}<span aria-hidden="true">↓</span></a>)}
+            </nav>}{project.external && !layout.website && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-flex min-h-11 items-center font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>{project.external.title} ↗</a>}</div>
         </section>
       </header>
       <div data-creative-opening className={`mt-9 ${splitOpening?"md:mt-10 grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] min-[1100px]:gap-8":"md:mt-12"}`}>
@@ -254,7 +257,7 @@ export default function CreativeEditorialProject({project,next}) {
         <div className="space-y-14 md:space-y-20">
           {layout.groups.map((group,i)=><Fragment key={group.title}>
             <section aria-labelledby={"editorial-group-"+i} className={i===0?"":"border-t border-[#E1E6EA] pt-12 md:pt-16"}>
-              <h3 id={"editorial-group-"+i} className="portfolio-section-heading mb-7 font-bold tracking-tight"><MotionHeadline text={group.title} variant="section" onScroll/></h3>
+              <h3 id={"editorial-group-"+i} className="portfolio-section-heading scroll-mt-32 mb-7 font-bold tracking-tight"><MotionHeadline text={group.title} variant="section" onScroll/></h3>
               {group.intro && <p className="mb-7 max-w-3xl text-sm leading-relaxed text-[#536273] md:text-base">{group.intro}</p>}
               {group.kind==="raices-brand-system"
                 ? <RaicesBrandSystem slug={slug} group={group}/>
@@ -267,7 +270,7 @@ export default function CreativeEditorialProject({project,next}) {
           </Fragment>)}
           {layout.launchPlan && <section aria-labelledby="elite-digital-direction" className="border-t border-[#E1E6EA] pt-12 md:pt-16">
             <p className="portfolio-eyebrow mb-3 text-[var(--portfolio-action-blue)]">Next phase · proposed, not launched</p>
-            <h3 id="elite-digital-direction" className="portfolio-section-heading mb-3 font-bold tracking-tight"><MotionHeadline text="From storefront to booking." variant="section" onScroll/></h3>
+            <h3 id="elite-digital-direction" className="portfolio-section-heading scroll-mt-32 mb-3 font-bold tracking-tight"><MotionHeadline text="From storefront to booking." variant="section" onScroll/></h3>
             <p className="max-w-3xl text-sm leading-[1.8] text-[#536273] md:text-base">The digital direction is a mobile-first website that carries the identity into a straightforward customer journey. These are the proposed priorities, not a live booking flow.</p>
             <ol aria-label="Proposed customer journey" className="mt-6 grid gap-6 rounded-xl border border-[#E1E6EA] bg-[#F5F8FA] p-5 md:grid-cols-3 md:gap-8 md:p-7">
               {layout.launchPlan.map((step,i)=><li key={step.title} className="min-w-0 border-t border-[#E1E6EA] pt-4 first:border-0 first:pt-0 md:border-t-0 md:border-l md:pl-5 md:pt-0 md:first:pl-0">

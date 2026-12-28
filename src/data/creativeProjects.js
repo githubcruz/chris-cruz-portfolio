@@ -14,6 +14,14 @@ export const creativeProjects = [
     visualNotes: ["Original artwork", "Original artwork", "Original logo explorations"],
     details: ["Created a script-driven wordmark alongside circular positive and reversed badges.", "Explored a more legible uppercase signage direction for larger storefront applications.", "The client identity and original logo explorations are shown above; the shop is under development, and signage, apparel and collateral are concept applications. The website and booking experience are next-phase directions, not a launched service."],
     status: "Client identity · Shop under development",
+    evidence: {
+      cardNote: "Original client identity · Proposed shop applications",
+      links: [
+        {label: "View original logo explorations", href: "#editorial-group-0"},
+        {label: "View proposed storefront", href: "#editorial-group-1"},
+        {label: "Explore proposed booking direction", href: "#elite-digital-direction"},
+      ],
+    },
   },
   {
     slug: "raices-real-estate",
@@ -28,9 +36,16 @@ export const creativeProjects = [
     tags: ["Brand identity", "Website", "Real estate", "Marketing design"],
     visualLabels: ["Shield mark and listing flyer", "Property marketing post", "Quarterly recap campaign"],
     visualNotes: ["Original client designs", "Original client design", "Original client design"],
-    details: ["Created the full brand identity, from the R, shield, and roots logo system to the overall visual direction and website.", "Designed and built the brand website, then carried the identity across listing flyers, just-sold announcements, coming-soon promotions, recap posts, and agent-facing graphics.", "Delivered a complete client identity, live website and a collection of property marketing artwork. The original campaign imagery and sales figures are client content, not measured design outcomes."],
+    details: ["Created the full brand identity, from the R, shield, and roots logo system to the overall visual direction and website.", "Designed and built the brand website, then carried the identity across listing flyers, just-sold announcements, coming-soon promotions, recap posts, and agent-facing graphics.", "Delivered a complete client identity, a website that went live and a collection of property marketing artwork. The original website captures document the work I delivered; the current client site may have evolved. The original campaign imagery and sales figures are client content, not measured design outcomes."],
     external: {title: "Visit brand website",url: "https://www.jordanruiz.com/"},
-    status: "Client brand · Live website",
+    status: "Client brand · Website delivered",
+    evidence: {
+      cardNote: "Delivered website · Original client campaigns",
+      links: [
+        {label: "View the website I delivered", href: "#raices-digital"},
+        {label: "Explore client campaign artwork", href: "#editorial-group-1"},
+      ],
+    },
   },
   {
     slug: "pekaboo",
@@ -80,6 +95,13 @@ export const creativeProjects = [
     visualNotes: ["Original design exploration", "Original concept work", "Concept applications"],
     details: ["Designed a simple eye-inspired mark and thin lowercase wordmark to connect the brand immediately to eye care, visual clarity, and technology.", "Expanded the blue, black, and white visual language across responsive screen concepts, promotional campaigns, and eyewear packaging applications.", "Original student UI studies and later brand application concepts; no live product or retail service."],
     status: "Student concept",
+    evidence: {
+      cardNote: "Original student UI · No live product",
+      links: [
+        {label: "Explore the identity and icon system", href: "#editorial-group-0"},
+        {label: "View the original wireframes and UI", href: "#editorial-group-1"},
+      ],
+    },
   },
   {
     slug: "steamboat",

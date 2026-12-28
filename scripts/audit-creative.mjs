@@ -30,7 +30,8 @@ async function auditGallery(page,width) {
  assert.equal(await selected.locator("article").count(),4);
  assert.equal(await more.locator("article").count(),6);
  assert.equal(await page.getByText("Cover: concept mockup",{exact:true}).count(),0);
- assert.match(await page.locator("#portfolio-content-start").innerText(),/Client assignments are distinguished from academic and independent explorations/);
+ assert.deepEqual(await selected.locator("[data-delivery-status]").allTextContents(),ordered.filter(p=>p.evidence).map(p=>p.evidence.cardNote));
+ assert.match(await page.locator("#portfolio-content-start").innerText(),/Client work, student projects and independent concepts are labeled throughout the gallery/);
  const intro=page.locator("#portfolio-content-start header p").last();
  const crossLink=page.locator('#portfolio-content-start header a[href="/projects"]');
  assert.equal(await crossLink.count(),1);
@@ -64,6 +65,14 @@ async function auditDetail(page,project,checkLightbox=false){
  assert.ok((await brief.innerText()).includes(project.concept?.brief??project.details[0]));
  assert.ok((await brief.innerText()).includes(project.role));
  assert.ok((await brief.innerText()).includes(project.status));
+ const evidence=brief.getByRole("navigation",{name:"Project evidence"});
+ assert.equal(await evidence.count(),project.evidence?1:0);
+ if(project.evidence){
+  const links=evidence.getByRole("link");
+  assert.deepEqual(await links.evaluateAll(items=>items.map(a=>a.getAttribute("href"))),project.evidence.links.map(item=>item.href));
+  for(const item of project.evidence.links) assert.equal(await content.locator(item.href).count(),1);
+  for(const link of await links.all()) assert.ok((await link.boundingBox()).height>=43.5);
+ }
  assert.ok((await direction.innerText()).includes(project.concept?.solution??project.details[1]));
  assert.ok((await status.innerText()).includes(project.details[2]));
  assert.equal(await content.locator("#creative-brief-role").evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
@@ -112,7 +121,7 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.equal(await capture.getAttribute("width"),"1538");
   assert.equal(await capture.getAttribute("height"),"8024");
   assert.equal(await website.getByLabel("Scroll through the original Raíces website capture").count(),1);
-  const liveLink=website.getByRole("link",{name:/Visit live website/});
+  const liveLink=website.getByRole("link",{name:/Visit current client website/});
   assert.equal(await liveLink.getAttribute("href"),project.external.url);
   assert.ok((await liveLink.boundingBox()).height>=43.5);
   assert.equal(await liveLink.evaluate(el=>getComputedStyle(el).color),"rgb(0, 88, 201)");
@@ -122,7 +131,7 @@ async function auditDetail(page,project,checkLightbox=false){
   const campaign=visual.getByRole("region",{name:"One system, three campaign needs"});
   assert.deepEqual(await campaign.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Coming-soon listing photo grid","Property photo carousel graphic","First-quarter year-in-review social graphic"]);
   assert.deepEqual(await campaign.locator("figcaption > span:first-child").allTextContents(),["01 · Property announcement","02 · Agent & property story","03 · Editorial recap"]);
-  assert.match(await status.innerText(),/Delivered a complete client identity, live website[\s\S]*not measured design outcomes/);
+  assert.match(await status.innerText(),/Delivered a complete client identity, a website that went live[\s\S]*not measured design outcomes/);
   for(const img of await campaign.locator("img").all()){
    await img.scrollIntoViewIfNeeded();
    await img.evaluate(el=>el.decode());
