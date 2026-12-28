@@ -11,10 +11,10 @@ const preview = "/portfolio-media/bart-card.mp4";
 const poster = "/portfolio-media/bart-mobile-poster.webp";
 
 const decisionResults = [
-  {name:"Gate configuration",value:"63.6%",decision:"Single gate",n:"22 participants",note:"Preferred the single-gate concept"},
-  {name:"Clipper sensor",value:"96.2%",decision:"Top-mounted",n:"26 participants",note:"Preferred the sensor on top"},
-  {name:"Barrier material",value:"92.3%",decision:"Tempered glass",n:"A/B concept test",note:"Favored the glass option"},
-  {name:"Opening behavior",value:"53.8%",decision:"Sliding doors",n:"A/B concept test",note:"A narrow preference, not a decisive win"}
+  {name:"Gate configuration",value:"63.6%",decision:"Single gate",n:"22 participants",note:"Preferred the single-gate concept",application:"The team carried the single-gate layout into the final proposal."},
+  {name:"Clipper sensor",value:"96.2%",decision:"Top-mounted",n:"26 participants",note:"Preferred the sensor on top",application:"The final proposal placed the Clipper tap point on top of the gate."},
+  {name:"Barrier material",value:"92.3%",decision:"Tempered glass",n:"Sample size not documented",note:"Favored the glass option",application:"The proposal used transparent tempered glass as the barrier material."},
+  {name:"Opening behavior",value:"53.8%",decision:"Sliding doors",n:"Sample size not documented",note:"A narrow preference, not a decisive win",application:"The proposal included sliding doors, but this direction needed further validation."}
 ];
 
 const researchThemes=[
@@ -52,11 +52,11 @@ export default function BartCaseStudy(){
 
   <CaseStudyFacts facts={[
     ["Project type","School research for BART · Fall 2019"],
-    ["My role","End-to-end UX research & concept design"],
+    ["My role","UX research & concept design · Team collaborator"],
     ["Methods","Interviews · UX testing · A/B comparisons"],
     ["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]
   ]}/>
-  <p className="mt-6 max-w-4xl text-sm leading-relaxed text-[#536273]"><strong className="text-[#243443]">My contribution:</strong> As one of three team members, I collaborated throughout the project: developing ideas and concepts, drafting research and usability-test questions, conducting rider interviews and UX tests, and analyzing research data together.</p>
+  <p className="mt-6 max-w-4xl text-sm leading-relaxed text-[#536273]"><strong className="text-[#243443]">My contribution:</strong> As one of three team members, I helped develop concepts and research questions, conducted rider interviews and UX tests, and analyzed participant feedback with my teammates. The prototypes, research findings and final proposal were collaborative team deliverables.</p>
   <ProjectMotionProvider>
    <figure className="mt-12">
     <div className="relative aspect-video overflow-hidden rounded-[24px] border border-[#DFE6EE] bg-white" data-project-preview>
@@ -75,8 +75,14 @@ export default function BartCaseStudy(){
     <div>
      <Eyebrow>Project at a glance</Eyebrow>
      <h2 id="bart-at-a-glance" className="mt-3 text-[clamp(1.5rem,3vw,2.25rem)] font-bold leading-tight tracking-[-.04em] text-[#152A3D]">Bargate: a proof of concept informed by riders.</h2>
-     <p className="mt-3 text-sm leading-relaxed text-[#536273]">Our research informed our proposed reader placement and barrier material. BART also used the team's research data to inform fare-evasion prevention decisions, according to my firsthand project account.</p>
-     <a href="#bart-results" className="mt-4 inline-block text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">Explore the concept tests ↓</a>
+     <p className="mt-3 text-sm leading-relaxed text-[#536273]">Rider feedback informed the proposed reader placement, gate configuration and barrier material. Our team submitted its research and design proposal to BART.</p>
+     <div aria-label="Research evidence" role="group" className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+      {[
+       ["Review research archive","bart-research"],
+       ["View original prototypes","bart-prototyping"],
+       ["Explore the concept tests","bart-results"]
+      ].map(([label,id])=><a key={id} href={"#"+id} className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072FF]">{label} <span aria-hidden="true" className="ml-1">↓</span></a>)}
+     </div>
     </div>
     <div role="group" aria-label="2019 concept test preferences" className="grid grid-cols-2 gap-3 sm:gap-4">
      <h3 className="col-span-2 text-sm font-semibold text-[#253C50]">2019 concept testing — participant preferences</h3>
@@ -209,7 +215,8 @@ export default function BartCaseStudy(){
            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#DFEAF6]" aria-hidden="true"><div className="h-full rounded-full bg-[#0072FF]" style={{width:result.value}}/></div>
            <p className="mt-4 text-sm font-semibold text-[#344D61]">Preferred direction: {result.decision}</p>
            <p className="mt-2 text-sm leading-[1.75] text-[#536273]">{result.note}. {result.n}.</p>
-           <p className="mt-3 text-sm leading-[1.65] text-[#536273]">Concept preference study · Recreated artwork based on archived comparison slides</p>
+           <p className="mt-3 border-t border-[#E3EAF0] pt-3 text-sm leading-[1.65] text-[#536273]"><strong className="text-[#344D61]">Design response:</strong> {result.application}</p>
+           <p className="mt-3 text-xs leading-[1.65] text-[#536273]">Concept preference study · Recreated artwork based on archived comparison slides</p>
          </figcaption>
        </figure>;
      })}
@@ -273,8 +280,20 @@ export default function BartCaseStudy(){
   </section>
 
   <section id="bart-real-world-parallel" className="scroll-mt-32 mt-24 md:mt-28">
-   <SectionHeading number="09 / What happened afterward" title="Research that informed fare-evasion prevention.">Our team submitted its rider research, testing results and 2019 gate proposal to BART. Based on my firsthand experience with the project, BART used our research data to inform decisions about fare gates intended to deter fare evasion. Bargate was a student design proposal, not the installed gate design. The available project archive does not independently document BART’s decision process or establish the impact of our research on the final implementation.</SectionHeading>
-   <a href="https://www.bart.gov/about/projects/fare-gate" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex text-sm font-semibold text-[var(--portfolio-action-blue)] underline-offset-4 hover:underline">Explore BART’s separate Next Generation Fare Gates project ↗</a>
+   <SectionHeading number="09 / What happened afterward" title="From a research proposal to real-world context.">Our team submitted its rider research, testing results and 2019 gate proposal to BART. Based on my firsthand experience with the project, BART used our research data to inform fare-evasion prevention decisions.</SectionHeading>
+   <div className="mt-8 grid gap-5 md:grid-cols-2">
+    <div className="rounded-[20px] border border-[#DCE7F3] bg-[#F6FAFF] p-6 md:p-7">
+     <h3 className="text-xl font-bold tracking-tight text-[#1F3548]">Our 2019 student proposal</h3>
+     <p className="mt-3 text-sm leading-[1.75] text-[#536273]">The team delivered rider research, concept comparisons, physical prototypes and the Bargate proof of concept. The existing archive documents our design process, not BART's internal decision process.</p>
+     <a href="#bart-final-concept" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072FF]">View the final concept and original rendering</a>
+    </div>
+    <div className="rounded-[20px] border border-[#DCE7F3] bg-white p-6 md:p-7">
+     <h3 className="text-xl font-bold tracking-tight text-[#1F3548]">BART's separate implementation</h3>
+     <p className="mt-3 text-sm leading-[1.75] text-[#536273]">BART reports completing installation of its new fare gates in August 2025. Its installed swing-barrier design differs from our proposed sliding-door concept.</p>
+     <a href="https://www.bart.gov/about/projects/fare-gate" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072FF]">Read BART's official project page <span aria-hidden="true" className="ml-1">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+    </div>
+   </div>
+   <p className="mt-5 max-w-4xl text-sm leading-relaxed text-[#536273]">The official page is provided for industry context, not as independent verification that BART adopted our design or that our research caused the results of the installed fare gates.</p>
   </section>
 
   <section id="bart-reflection" className="scroll-mt-32 mt-24 md:mt-28">
