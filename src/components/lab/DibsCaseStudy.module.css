@@ -43,3 +43,16 @@
 .section > .status { border-left:3px solid var(--portfolio-action-blue); padding:.7rem 1rem; background:#f7f9fc; }
 @media (max-width:700px) { .summary,.principles,.twoUp,.seller { grid-template-columns:minmax(0,1fr); } .summary { gap:.55rem; } .heroScreens { grid-template-columns:minmax(0,1fr); } .phone { max-width:201px; margin:0 auto; } .swatches { grid-template-columns:repeat(2,minmax(0,1fr)); } .section > p:not(.kicker):not(.sourceNote) { line-height:1.65; } }
 @media (forced-colors:active) { .swatch > span,.mark { forced-color-adjust:none; } }
+
+/* Evidence shortcuts and review notes follow the portfolio's existing editorial system. */
+.evidenceLinks{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;margin:-.55rem 0 1.5rem}
+.evidenceLinks a{display:inline-flex;align-items:center;min-height:44px;gap:.25rem;font-size:.85rem;font-weight:650;color:var(--portfolio-action-blue);text-decoration:underline;text-underline-offset:3px}
+.evidenceLinks a:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:3px}
+.section h2[id]{scroll-margin-top:6rem}
+.reviewLog{margin-top:1.5rem;padding:1.1rem 0;border-top:1px solid var(--portfolio-border)}
+.reviewLog h3{font-size:1.15rem;line-height:1.4;font-weight:650;color:#111827}
+.reviewLog dl{margin-top:.75rem;display:grid;gap:.8rem}
+.reviewLog dl>div{display:grid;gap:.3rem 1rem;border-bottom:1px solid var(--portfolio-border);padding-bottom:.8rem}
+.reviewLog dt{font-size:.92rem;font-weight:650;color:#26394d}
+.reviewLog dd{font-size:.92rem;line-height:1.65;color:#465568;margin:0}
+@media(min-width:701px){.reviewLog dl>div{grid-template-columns:minmax(0,10rem) minmax(0,1fr)}}

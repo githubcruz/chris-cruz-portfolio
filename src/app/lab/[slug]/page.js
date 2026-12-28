@@ -84,7 +84,7 @@ export default async function LabExperimentPage({params}) {
             {experiment.constraints?.length > 0 && <ul>{experiment.constraints.map(item => <li key={item}>{item}</li>)}</ul>}
           </section>
         </div>
-        <section className={styles.detailSection} aria-labelledby="lab-takeaways"><h2 id="lab-takeaways">What I learned</h2><ul>{experiment.takeaways.map(item => <li key={item}>{item}</li>)}</ul></section>
+        <section className={styles.detailSection} aria-labelledby="lab-takeaways"><h2 id="lab-takeaways">What I learned</h2><ul>{experiment.takeaways.map(item => <li key={item}>{item}</li>)}</ul>{experiment.application && <p data-practical-application><strong>In practice:</strong> {experiment.application}</p>}</section>
         {experiment.links?.length > 0 && <section className={styles.detailSection}><h2>Explore further</h2><ul>{experiment.links.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>)}</ul></section>}
         </>}
         <nav className={styles.related} aria-label="More experiments">

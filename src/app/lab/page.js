@@ -6,7 +6,7 @@ import LabGallery from "@/components/lab/LabGallery";
 import styles from "@/components/lab/Lab.module.css";
 import { labCategories, labExperiments } from "@/data/labExperiments";
 
-const labDescription = "Explore interactive motion studies, creative coding and experimental interfaces in Chris Cruz’s portfolio lab.";
+const labDescription = "Explore AI-assisted product concepts, interactive motion studies, creative coding and experimental interfaces in Chris Cruz’s portfolio lab.";
 const socialImage = { url: "/photo/chris-headshot-large.png", width: 1254, height: 1254, alt: "Portrait of Chris Cruz" };
 
 export const metadata = {
@@ -25,7 +25,7 @@ export default function LabPage() {
         <header className={styles.header}>
           <p className={styles.eyebrow}>Lab / Design &amp; technology</p>
           <h1><MotionHeadline text="Curiosity meets" accent="creation."/></h1>
-          <p className={styles.intro}>A space to explore the intersection of design and technology through creative coding, motion, and interactive experiments. Small ideas, working prototypes, and things I’m curious about.</p>
+          <p className={styles.intro}>A space to explore design and technology through AI-assisted product concepts, creative coding, motion and experimental UI. Try working interactive studies or explore visual concepts; each explains the approach, constraints and lessons learned.</p>
         </header>
         <LabGallery experiments={labExperiments} categories={labCategories}/>
       </div>
