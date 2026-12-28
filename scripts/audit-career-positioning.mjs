@@ -11,16 +11,16 @@ try {
    assert.ok((await page.goto(base + route, {waitUntil: "domcontentloaded"}))?.ok(), route);
    const main = page.locator("main");
    const text = await main.innerText();
-   assert.doesNotMatch(text, /6\+ years (of experience at Meta|of professional growth|at Meta)|March 2020/);
+   assert.doesNotMatch(text, /Since March 2022|2012[–-]2022|Production Assistant\s*[·|]?\s*March 2022/);
    assert.equal(await main.locator("h1").count(), 1);
    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + " overflow");
    if (route === "/") {
     assert.match(text, /I design how technology\s+explains itself\./);
-    assert.match(text, /Started working with Meta Blueprint/);
-    assert.match(text, /2022/);
+    assert.match(text, /Years working with Meta Blueprint/);
+    assert.match(text, /6\+/);
    }
    if (route === "/about" || route === "/resume") {
-    for (const term of ["March 2024", "March 2022", "2012", "2021", "Contractor"]) assert.ok(text.includes(term), route + " missing " + term);
+    for (const term of ["March 2024", "March 2022", "March 2020", "June 2012", "June 2021", "2019", "California Air National Guard", "Contractor"]) assert.ok(text.includes(term), route + " missing " + term);
    }
    if (["/", "/resume", "/contact"].includes(route)) assert.equal(await main.locator('a[href="https://github.com/githubcruz"]').count(), 1);
   }

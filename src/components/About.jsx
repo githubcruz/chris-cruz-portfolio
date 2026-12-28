@@ -50,17 +50,21 @@ export default function About({ standalone = false }) {
       <h2 id="about-experience" className="text-[var(--portfolio-action-blue)] uppercase tracking-[.22em] text-xs font-bold">Experience</h2>
      </div>
      <h3 className="text-lg font-semibold text-[#222]">Meta Blueprint</h3>
-     <p className="mt-1 text-sm text-[#536273]">Contractor · Since March 2022</p>
+     <p className="mt-1 text-sm text-[#536273]">Contractor · Since March 2020</p>
      <ol className="mt-5 space-y-4 border-l border-[#DCE7F3] pl-5">
       {EXPERIENCE.map(x=><li key={x.role} className="relative"><span aria-hidden="true" className="absolute -left-[25px] top-[7px] h-[9px] w-[9px] rounded-full border-2 border-white bg-[#0072FF]"/><p className="text-sm font-semibold text-[#222]">{x.title}</p><p className="mt-1 text-xs font-medium text-[#536273]">{x.period}</p>{x.scope && <p className="mt-1 max-w-sm text-sm leading-relaxed text-[#536273]">{x.scope}</p>}</li>)}
      </ol>
      <div className="mt-6 border-t border-[#E4E4E4] pt-5">
-      <h3 className="text-base font-semibold text-[#222]">U.S. Air Force</h3>
-      <p className="mt-1 text-sm leading-relaxed text-[#536273]">Staff Sergeant · 2012–2022 · Technical operations, safety, and team leadership.</p>
+      <h3 className="text-base font-semibold text-[#222]">U.S. Air Force &amp; California Air National Guard</h3>
+      <p className="mt-1 text-sm leading-relaxed text-[#536273]">Staff Sergeant · June 2012–June 2021 · Technical operations, safety, and team leadership.</p>
+      <ul className="mt-2 space-y-1 text-sm leading-relaxed text-[#536273]">
+       <li>U.S. Air Force · Aircrew Flight Equipment · June 2012–June 2018</li>
+       <li>California Air National Guard · Aircrew Flight Equipment · June 2018–June 2021</li>
+      </ul>
      </div>
      <div className="mt-6 border-t border-[#E4E4E4] pt-5">
       <h3 className="text-base font-semibold text-[#222]">Academy of Art University</h3>
-      <p className="mt-1 text-sm leading-relaxed text-[#536273]">MA, Web Design &amp; New Media · 2021</p>
+      <p className="mt-1 text-sm leading-relaxed text-[#536273]">MA, Web Design &amp; New Media · 2019</p>
      </div>
     </section>
    </div>}

@@ -2,7 +2,7 @@ import MetricCountUp from "./MetricCountUp";
 import styles from "./ExperienceMetrics.module.css";
 
 const metrics = [
-  { value: "2022", label: "Started working with Meta Blueprint" },
+  { value: "6+", label: "Years working with Meta Blueprint" },
   { value: "60+", label: "Meta Blueprint courses created" },
   { value: "20+", label: "Languages supported through localization" },
 ];
