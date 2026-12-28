@@ -57,6 +57,11 @@ function Figure({file,alt,caption,lead=false,portrait=false,wide=false,unoptimiz
  </figure>;
 }
 
+const publishedCourses = [
+ {title:"How to create and plan for engaging Instagram posts",href:"https://www.facebook.com/business/learn/lessons/make-ig-posts",contribution:"I designed the instructional visuals and translated Figma assets into a responsive CMS course using HTML and CSS."},
+ {title:"Advertising solutions and AI",href:"https://www.facebookblueprint.com/student/path/253144-ai-course",contribution:"I designed instructional visuals and interactive Evolve layouts across three lessons, explaining AI-powered advertising through diagrams and product examples."}
+];
+
 const implementationScreens = [
  {file:"blueprint-cms-figma-original.png",title:"Figma source assets",description:"Reusable Instagram interface assets, visual variants and organized source layers for the course.",alt:"Original Figma workspace with the asset layer list and a continuous canvas of Instagram instructional visuals"},
  {file:"blueprint-cms-editor-original.png",title:"CMS implementation",description:"The original CMS editor showing course markup alongside its rendered course preview.",alt:"Original CMS editor with markup on the left and the published Instagram course preview on the right"}
@@ -112,7 +117,7 @@ export default function BlueprintCaseStudy() {
    </figure>
   </div>
   <dl className={styles.heroMetrics} aria-label="Project scale and reach">
-   <div><dt>Courses created across my Meta Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
+   <div><dt>Courses contributed to across my Meta Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
    <div><dt>Courses redesigned in the team refresh</dt><dd><MetricCountUp value="16"/></dd></div>
    <div><dt>Languages supported by localized learning content</dt><dd><MetricCountUp value="20+"/></dd></div>
   </dl>
@@ -134,6 +139,17 @@ export default function BlueprintCaseStudy() {
     </ol>
     <figcaption>Illustrative sequence explaining the design decision, not an original course screenshot.</figcaption>
    </figure>
+  </section>
+  <section className={styles.publishedWork} aria-labelledby="blueprint-published-work">
+   <h2 id="blueprint-published-work" className="portfolio-section-heading font-semibold">Published work</h2>
+   <p className={styles.body}>Explore two courses I helped bring into production on Meta’s learning platforms.</p>
+   <ul className={styles.publishedCourses}>
+    {publishedCourses.map(({title,href,contribution})=><li key={href}>
+     <h3>{title}</h3>
+     <p>{contribution}</p>
+     <a className={styles.link} href={href} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} on Meta (opens in a new tab)`}>View published course <span aria-hidden="true"> ↗</span></a>
+    </li>)}
+   </ul>
   </section>
   <ProjectMotionProvider initialPaused>
    <figure id="blueprint-motion-showcase" className={styles.heroShowcase}>
@@ -416,12 +432,13 @@ export default function BlueprintCaseStudy() {
      <div><dt>Global adaptability</dt><dd>Flexible layouts and editable source assets supported localization and ongoing product updates.</dd></div>
     </dl>
    </div>
-   <p className={styles.kicker}>Scale of my contribution</p>
+   <p className={styles.kicker}>Production scope</p>
    <dl className={styles.metrics}>
-    <div><dt>Courses designed and developed across my Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
-    <div><dt>Courses in the focused redesign initiative</dt><dd><MetricCountUp value="16"/></dd></div>
+    <div><dt>Courses contributed to across my Blueprint work</dt><dd><MetricCountUp value="60+"/></dd></div>
+    <div><dt>Courses redesigned in the team refresh</dt><dd><MetricCountUp value="16"/></dd></div>
     <div><dt>Languages supported by localized instructional content</dt><dd><MetricCountUp value="20+"/></dd></div>
    </dl>
+   <p className={styles.scopeNote}>These figures describe the scale of my contributions, the team’s redesign and localization support. They are not measured changes in learner engagement, course completion or publishing speed.</p>
   </section>
   <section className={styles.chapter} aria-labelledby="blueprint-reflection">
    <div className={styles.chapterIntro}>
