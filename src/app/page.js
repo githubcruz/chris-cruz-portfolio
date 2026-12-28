@@ -1,6 +1,8 @@
+import {portfolioDescription,homeStructuredData,serializeJsonLd} from "@/data/portfolioSeo";
+
 export const metadata = {
  alternates: { canonical: "/" },
- description: "Chris Cruz is a Senior Product & Visual Designer working with Meta Blueprint since March 2020. Explore visual systems, client brand identities, motion, responsive digital experiences and product design case studies.",
+ description: portfolioDescription,
 };
 
 import Navbar from "../components/Navbar";
@@ -17,6 +19,7 @@ import Footer from "../components/Footer";
 export default function Home() {
   return (
     <main className="portfolio-cursor portfolio-light portfolio-home min-h-screen bg-white text-[#111111] overflow-x-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(homeStructuredData)}}/>
       <a href="#home-intro" className="portfolio-skip-link">Skip to content</a>
       <Cursor light />
       <Navbar />

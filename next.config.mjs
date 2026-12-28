@@ -61,9 +61,13 @@ const nextConfig = {
       {
         source: "/((?!api|_next|admin).*)",
         headers: [
-          { key: "X-Robots-Tag", value: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+          { key: "X-Robots-Tag", value: "max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
         ],
       },
+      ...["/portfolio-access", "/coming-soon", "/admin/:path*"].map(source => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
     ];
   },
 };

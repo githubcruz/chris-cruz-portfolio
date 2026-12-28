@@ -14,6 +14,12 @@ const cases = {
  "bart-fare-gates": [BartCaseStudy, "/portfolio-media/bart-final-recreated.webp"],
 };
 
+const caseDescriptions = {
+ "meta-blueprint":"Published Meta Blueprint work: reusable Figma components, responsive CMS courses, motion and localized learning experiences by Chris Cruz.",
+ "meta-image-privacy":"SafeShare: Chris Cruz’s unshipped internal hackathon concept exploring mobile privacy controls, child safety and screenshot-protection interactions.",
+ "bart-fare-gates":"Collaborative 2019 academic UX research and fare-gate concept for BART, with rider interviews, physical prototypes and preference testing."
+};
+
 export function generateStaticParams() {
  return FALLBACK_PROJECTS.map(({id}) => ({slug:id}));
 }
@@ -24,10 +30,11 @@ export async function generateMetadata({params}) {
  const path = `/projects/${slug}`;
  const title = `${project.title} — Chris Cruz`;
  const image = cases[slug][1];
+ const description = caseDescriptions[slug] ?? project.description;
  return {
-  title:project.title, description:project.description, alternates:{canonical:path},
-  openGraph:{title,url:path,description:project.description,images:[{url:image,alt:`${project.title} case study cover`}]},
-  twitter:{card:"summary_large_image",title,description:project.description,images:[image]},
+  title:project.title, description, alternates:{canonical:path},
+  openGraph:{title,url:path,description,images:[{url:image,alt:`${project.title} case study cover`}]},
+  twitter:{card:"summary_large_image",title,description,images:[image]},
  };
 }
 export default async function ProjectPage({params}) {

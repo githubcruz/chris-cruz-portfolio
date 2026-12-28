@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Cursor from "@/components/Cursor";
 import About from "@/components/About";
 import Footer from "@/components/Footer";
+import {aboutStructuredData,serializeJsonLd} from "@/data/portfolioSeo";
 
 export const metadata = {
  title: "About",
@@ -13,6 +14,7 @@ export const metadata = {
 
 export default function AboutPage() {
  return <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(aboutStructuredData)}}/>
   <Cursor light/><Navbar/><About standalone/><Footer/>
  </main>;
 }
