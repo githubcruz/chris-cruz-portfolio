@@ -7,18 +7,18 @@ import SectionIndicator from "@/components/SectionIndicator";
 import PortfolioCommandPalette from "@/components/PortfolioCommandPalette";
 import OverscrollReveal from "@/components/OverscrollReveal";
 import PortfolioImageLightbox from "@/components/PortfolioImageLightbox";
+import {siteUrl,portfolioTitle as title,portfolioDescription as description,portfolioImage} from "@/data/portfolioSeo";
 
 const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-geist-sans", display: "swap" });
 // Google Sans Flex Latin weight-variable subset, Fontsource v5.3.5 (OFL-1.1).
 const displayFont = localFont({ src: "../components/hero-fonts/GoogleSansFlex-Latin-Variable.woff2", weight: "1 1000", variable: "--font-display", display: "swap" });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
 const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora-wordmark", display: "swap" });
-const title = "Chris Cruz — Senior Product & Visual Designer";
-const description = "Selected work by Chris Cruz, a Bay Area senior product and visual designer focused on web experiences, design systems, UI, and motion.";
+
 
 export const viewport = { themeColor: "#FFFFFF" };
 export const metadata = {
- metadataBase: new URL("https://www.chriscruz.tech"),
+ metadataBase: new URL(siteUrl),
  title: { default: title, template: "%s | Chris Cruz" },
  description,
  authors: [{ name: "Chris Cruz" }],
@@ -35,7 +35,7 @@ export const metadata = {
  openGraph: {
   type: "website", locale: "en_US", siteName: "Chris Cruz — Design Portfolio",
   url: "/", title, description,
-  images: [{ url: "/portfolio-media/meta-blueprint-featured.webp", width: 2048, height: 1152, alt: "Selected Meta Blueprint web and visual design work from Chris Cruz's portfolio" }],
+  images: [portfolioImage],
  },
  twitter: {
   card: "summary_large_image", title, description,
