@@ -122,7 +122,7 @@ export default function RecruiterLanding({mode}) {
         </section>
         <section className="mt-16 border-t border-[#DFE5EB] pt-10 md:mt-20" aria-labelledby="recruiter-contact">
           <h2 id="recruiter-contact" className="text-[clamp(1.8rem,3vw,2.6rem)] font-semibold tracking-[-.045em]">Let’s connect<span className="text-[#0072FF]">.</span></h2>
-          <p className="mt-3 max-w-[62ch] leading-relaxed text-[#465568]">Based in the San Francisco Bay Area. I’m open to exploring senior design opportunities and collaborating on meaningful work.</p>
+          <p className="mt-3 max-w-[62ch] leading-relaxed text-[#465568]">Based in the San Francisco Bay Area. I’m open to remote and Bay Area hybrid opportunities across design and creative technology.</p>
           <div className="mt-6 flex flex-wrap gap-3"><Link href="/contact" className="portfolio-action portfolio-action--primary">Get in touch <LuArrowRight aria-hidden="true" size={17}/></Link><Link href="/about" className="portfolio-action portfolio-action--secondary">About me <LuArrowRight aria-hidden="true" size={17}/></Link></div>
         </section>
       </div>

@@ -1,6 +1,6 @@
 export const metadata = {
  alternates: { canonical: "/" },
- description: "Chris Cruz is a Senior Product & Visual Designer with 6+ years of experience at Meta. Explore visual systems, client brand identities, motion, responsive digital experiences and product design case studies.",
+ description: "Chris Cruz is a Senior Product & Visual Designer working with Meta Blueprint since 2022. Explore visual systems, client brand identities, motion, responsive digital experiences and product design case studies.",
 };
 
 import Navbar from "../components/Navbar";

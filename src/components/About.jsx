@@ -28,7 +28,7 @@ export default function About({ standalone = false }) {
      <div className="portfolio-enter-item mb-6 flex items-center gap-3"><Image src="/icons/icon-about.svg" width={52} height={52} alt="" aria-hidden="true" className="h-[52px] w-[52px] shrink-0"/><p className="portfolio-eyebrow text-[var(--portfolio-action-blue)]">{SECTION.label}</p></div>
      <Heading className="portfolio-page-title mb-7 font-bold text-[#111111]"><MotionHeadline text="Designing what" accent="matters." variant={standalone?"primary":"section"} onScroll={!standalone}/></Heading>
      <div className="portfolio-enter-item max-w-2xl space-y-5 text-[#595959] text-base md:text-[17px] leading-[1.75]" style={{"--enter-delay":"170ms"}}>
-      <p className="text-[#303030] text-lg md:text-xl leading-[1.5]">I’m a senior product and visual designer focused on creating thoughtful digital experiences that feel simple, clear, and human.</p>
+      <p className="text-[#303030] text-lg md:text-xl leading-[1.5]">I’m Chris, a Bay Area designer who enjoys making complicated things easier to understand, use and connect with.</p>
       {(standalone ? BIO : BIO.slice(0,1)).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
      </div>
      <div className="portfolio-enter-item mt-8 flex flex-wrap gap-3" style={{"--enter-delay":"260ms"}}>
@@ -50,13 +50,17 @@ export default function About({ standalone = false }) {
       <h2 id="about-experience" className="text-[var(--portfolio-action-blue)] uppercase tracking-[.22em] text-xs font-bold">Experience</h2>
      </div>
      <h3 className="text-lg font-semibold text-[#222]">Meta Blueprint</h3>
-     <p className="mt-1 text-sm text-[#536273]">6+ years of professional growth</p>
+     <p className="mt-1 text-sm text-[#536273]">Contractor · Since March 2022</p>
      <ol className="mt-5 space-y-4 border-l border-[#DCE7F3] pl-5">
-      {EXPERIENCE.map(x=><li key={x.role} className="relative"><span aria-hidden="true" className="absolute -left-[25px] top-[7px] h-[9px] w-[9px] rounded-full border-2 border-white bg-[#0072FF]"/><p className="text-sm font-semibold text-[#222]">{x.title}</p>{x.scope && <p className="mt-1 max-w-sm text-sm leading-relaxed text-[#536273]">{x.scope}</p>}</li>)}
+      {EXPERIENCE.map(x=><li key={x.role} className="relative"><span aria-hidden="true" className="absolute -left-[25px] top-[7px] h-[9px] w-[9px] rounded-full border-2 border-white bg-[#0072FF]"/><p className="text-sm font-semibold text-[#222]">{x.title}</p><p className="mt-1 text-xs font-medium text-[#536273]">{x.period}</p>{x.scope && <p className="mt-1 max-w-sm text-sm leading-relaxed text-[#536273]">{x.scope}</p>}</li>)}
      </ol>
      <div className="mt-6 border-t border-[#E4E4E4] pt-5">
       <h3 className="text-base font-semibold text-[#222]">U.S. Air Force</h3>
-      <p className="mt-1 text-sm leading-relaxed text-[#536273]">Staff Sergeant · Technical operations, safety, and team leadership.</p>
+      <p className="mt-1 text-sm leading-relaxed text-[#536273]">Staff Sergeant · 2012–2022 · Technical operations, safety, and team leadership.</p>
+     </div>
+     <div className="mt-6 border-t border-[#E4E4E4] pt-5">
+      <h3 className="text-base font-semibold text-[#222]">Academy of Art University</h3>
+      <p className="mt-1 text-sm leading-relaxed text-[#536273]">MA, Web Design &amp; New Media · 2021</p>
      </div>
     </section>
    </div>}

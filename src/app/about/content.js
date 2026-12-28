@@ -5,9 +5,10 @@ import { TbBrandAdobeAfterEffect, TbBrandAdobePremier, TbBrandAdobePhotoshop, Tb
 export const SECTION = { label: "About Me" };
 export const HEADING = { line1: "Designing", line2: "what", line3: "matters." };
 export const BIO = [
-  "I’m a Bay Area designer with 6+ years of experience at Meta, where I made complex advertising tools easier to learn. On Blueprint, I brought reusable Figma components into published web lessons using responsive HTML/CSS, worked with teams on multilingual content, and used motion where it could explain an idea better than a static screen.",
-  "Before becoming a designer, I served in the U.S. Air Force, where I developed an appreciation for precision, teamwork, and solving complex problems. I bring that same approach to brand and product work: clarify what people need to understand, then build a visual system that still works when the context changes.",
-  "Outside work, I’m usually running or exploring somewhere new with my family."
+  "My path into design wasn’t exactly traditional. I served in the U.S. Air Force from 2012 to 2022, where precision, teamwork and technical problem-solving became part of everyday life. I earned my master's in Web Design & New Media in 2021.",
+  "Since joining Meta Blueprint as a contractor in 2022, I’ve grown from production support to content development and creative design. I bring reusable Figma components into responsive web lessons, create visual systems and motion, and collaborate on learning content for global audiences.",
+  "Today I’m exploring how product design, visual storytelling and emerging technology can work together to create more meaningful experiences.",
+  "When I’m not designing, I’m usually running, spending time with my family or experimenting with something new."
 ];
 export const RESUME_URL = "/resume";
 export const TECH = [
@@ -26,7 +27,7 @@ export const CREATIVE = [
   { name: "Procreate", icon: LuPaintbrush },
 ];
 export const EXPERIENCE = [
-  { role: "Creative Designer — Meta Blueprint", title: "Creative Designer", period: "Current", scope: "Visual direction, reusable design systems, and published digital learning experiences." },
-  { role: "Content Developer — Meta Blueprint", title: "Content Developer", period: "Previous", scope: "Responsive course development and content production." },
-  { role: "Production Assistant — Meta Blueprint", title: "Production Assistant", period: "Previous", scope: "Supported the production and delivery of digital content." },
+  { role: "Creative Designer — Meta Blueprint", title: "Creative Designer", period: "March 2024 – Present", scope: "Visual direction, reusable design systems, and published digital learning experiences." },
+  { role: "Content Developer — Meta Blueprint", title: "Content Developer", period: "March 2022 – March 2024", scope: "Responsive course development and content production." },
+  { role: "Production Assistant — Meta Blueprint", title: "Production Assistant", period: "March 2022", scope: "Supported the production and delivery of digital content." },
 ];
