@@ -30,6 +30,36 @@ const screenshots = {
   my_profile_mobile: ["high-fidelity/my_profile_mobile.webp",390,999,"Mobile account and privacy preferences with fixed navigation"],
   my_profile_tablet: ["high-fidelity/my_profile_tablet.webp",768,1024,"Tablet account and notification preferences"],
   public_seller_profile_desktop: ["high-fidelity/public_seller_profile_desktop.webp",1280,1024,"Desktop public seller profile with sample reviews and verification states"],
+  public_seller_profile_mobile: ["high-fidelity/public_seller_profile_mobile.webp",390,1341,"Mobile seller profile with separate phone, email and ID verification statuses, available listings and sample reviews"],
+  public_seller_profile_tablet: ["high-fidelity/public_seller_profile_tablet.webp",768,1024,"Tablet seller profile with verification summary, three listings and two sample reviews"],
+  saved_desktop: ["high-fidelity/saved_desktop.webp",1280,1024,"Desktop saved items with price-drop indicators and a dimmed sold listing"],
+  saved_mobile: ["high-fidelity/saved_mobile.webp",390,884,"Mobile saved items with two-column grid, price-drop and sold labels"],
+  saved_tablet: ["high-fidelity/saved_tablet.webp",768,1024,"Tablet saved items in a three-column grid with a sold item on the next row"],
+  sign_in_create_account_desktop: ["high-fidelity/sign_in_create_account_desktop.webp",1280,1024,"Desktop sign-in concept with email, password, social sign-in and guest browsing option"],
+  sign_in_create_account_mobile: ["high-fidelity/sign_in_create_account_mobile.webp",390,884,"Mobile sign-in concept with authentication options and guest browsing link"],
+  sign_in_create_account_tablet: ["high-fidelity/sign_in_create_account_tablet.webp",768,1024,"Tablet sign-in concept with centered form, privacy note and guest option"],
+  welcome_onboarding_desktop: ["high-fidelity/welcome_onboarding_desktop.webp",1280,1024,"Desktop welcome concept with guest-first marketplace entry and a four-image product gallery"],
+  welcome_onboarding_mobile: ["high-fidelity/welcome_onboarding_mobile.webp",390,884,"Mobile welcome concept with product photos, Explore Nearby and optional sign-in"],
+  welcome_onboarding_tablet: ["high-fidelity/welcome_onboarding_tablet.webp",768,1024,"Tablet welcome concept with product gallery above browse and sign-in actions"],
+  pickup_coordination_mobile_v1: ["high-fidelity/pickup_coordination_mobile_v1.webp",390,1047,"Earlier mobile pickup plan showing an unqualified verified safe label and a $75 agreed price"],
+  ai_assisted_create_listing_mobile_v1: ["high-fidelity/ai_assisted_create_listing_mobile_v1.webp",390,971,"Earlier mobile AI listing draft with a direct publish action"],
+  edge_cases_states_mobile_v1: ["high-fidelity/edge_cases_states_mobile_v1.webp",390,884,"Earlier mobile empty-search preview with developer state tabs"],
+  location_filters_mobile: ["high-fidelity/location_filters_mobile.webp",390,1224,"Mobile location and radius controls, approximate map and category, price and condition filters"],
+  make_an_offer_mobile_v1: ["high-fidelity/make_an_offer_mobile_v1.webp",390,884,"Earlier mobile offer entry with suggested amounts and note"],
+  ai_assisted_create_listing_tablet_v1: ["high-fidelity/ai_assisted_create_listing_tablet_v1.webp",768,1168,"Earlier tablet Smart Sell draft with unconfirmed condition and prominent publish action"],
+  ai_assisted_create_listing_desktop_v1: ["high-fidelity/ai_assisted_create_listing_desktop_v1.webp",1280,1274,"Earlier desktop Smart Sell draft with unconfirmed condition and prominent publish button"],
+  pickup_coordination_mobile: ["high-fidelity/pickup_coordination_mobile.webp",390,1129,"Revised mobile pickup plan with agreed price, suggested public meetup spots and payment preference"],
+  make_an_offer_tablet: ["high-fidelity/make_an_offer_tablet.webp",768,1024,"Tablet offer entry with illustrative quick picks and item context"],
+  edge_cases_states_desktop: ["high-fidelity/edge_cases_states_desktop.webp",1280,1024,"Desktop design reference showing six empty, sold, offline, loading and error states"],
+  edge_cases_states_tablet: ["high-fidelity/edge_cases_states_tablet.webp",768,1079,"Tablet reference grid showing six marketplace states and recovery actions"],
+  make_an_offer_desktop: ["high-fidelity/make_an_offer_desktop.webp",1280,1024,"Desktop offer entry with illustrative amounts, item preview and optional note"],
+  ai_assisted_create_listing_desktop: ["high-fidelity/ai_assisted_create_listing_desktop.webp",1280,1215,"Revised desktop AI draft with editable fields, illustrative price and disabled continue to review until condition confirmed"],
+  ai_assisted_create_listing_mobile: ["high-fidelity/ai_assisted_create_listing_mobile.webp",390,1569,"Revised mobile Smart Sell draft with six-photo limit, condition confirmation and disabled review action"],
+  pickup_coordination_tablet: ["high-fidelity/pickup_coordination_tablet.webp",768,1024,"Tablet pickup plan with public meetup suggestions, agreed price and time selection"],
+  ai_assisted_create_listing_tablet: ["high-fidelity/ai_assisted_create_listing_tablet.webp",768,1145,"Revised tablet AI draft with condition confirmation and disabled continue to review"],
+  edge_cases_states_mobile: ["high-fidelity/edge_cases_states_mobile.webp",326,1600,"Mobile reference sheet showing six marketplace states stacked vertically"],
+  make_an_offer_mobile: ["high-fidelity/make_an_offer_mobile.webp",390,844,"Revised mobile offer form showing $75 against an $85 asking price and illustrative quick picks"],
+  pickup_coordination_desktop: ["high-fidelity/pickup_coordination_desktop.webp",1280,1024,"Desktop pickup plan with $80 agreed price, public meetup suggestions and payment preference"],
 };
 const tokens = [
   ["Electric lime", "#D4F542"], ["Forest ink", "#17251C"], ["Canvas", "#F7F8F2"], ["Surface", "#FFFFFF"], ["Border", "#E5E8DF"],
@@ -73,6 +103,15 @@ export default function DibsCaseStudy() {
           <div><strong>Keep it local</strong><p>Show approximate distance and location without exposing a home address.</p></div>
           <div><strong>Make selling obvious</strong><p>Give Sell its own place alongside Explore, Saved, Inbox and Profile.</p></div>
         </div>
+        <h3 className={styles.subheading}>Let people look around first</h3>
+        <p>The welcome concept prioritizes browsing nearby finds, with account creation as a secondary path. The sign-in screen preserves a guest option rather than forcing registration before discovery. Sign-in, social authentication and privacy protections are proposed behaviors, not implemented services.</p>
+        <div className={styles.evidenceStack}>
+          <Screen name="welcome_onboarding_desktop" label="Welcome · desktop" caption="A product-led introduction with a clear Explore Nearby action."/>
+        </div>
+        <div className={styles.mobilePair}>
+          <Screen name="welcome_onboarding_mobile" label="Welcome · mobile" caption="The product gallery stacks above the primary and secondary actions." className={styles.mobileEvidence}/>
+          <Screen name="sign_in_create_account_mobile" label="Sign in · mobile" caption="Optional account entry; the guest link needs more prominence." className={styles.mobileEvidence}/>
+        </div>
       </Section>
 
       <Section id="dibs-system" number="02 / Visual system" title="A little more personality, less noise.">
@@ -111,9 +150,26 @@ export default function DibsCaseStudy() {
           <Screen name="inbox_mobile" label="Inbox · mobile" caption="Text labels distinguish pending, accepted, countered, sold and expired states." className={styles.mobileEvidence}/>
           <Screen name="conversation_mobile" label="Conversation · mobile" caption="Accept, counter and decline remain visible in the offer card." className={styles.mobileEvidence}/>
         </div>
+        <h3 className={styles.subheading}>From discovery to an offer</h3>
+        <p>The filter screen makes radius and approximate pickup zones visible before committing to a search. The offer form keeps the original asking price in view and provides illustrative quick picks, rather than claiming a predicted acceptance rate.</p>
+        <div className={styles.mobilePair}>
+          <Screen name="location_filters_mobile" label="Location and filters · mobile" caption="Approximate map, distance, price and condition. The fixed result button overlaps the form in this capture and needs a scroll check." className={styles.mobileEvidence}/>
+          <Screen name="make_an_offer_mobile" label="Make an offer · mobile" caption="The $75 example is distinct from the $85 asking price; the suggested amounts are illustrative." className={styles.mobileEvidence}/>
+        </div>
+        <h3 className={styles.subheading}>Come back to a good find</h3>
+        <p>Saved items are an optional branch of the buyer journey. The concept keeps watched listings visible when their price changes or they sell, using text labels and a dimmed sold card instead of silently removing the item.</p>
         <h3 className={styles.subheading}>Trust before the meetup</h3>
         <p>The public seller concept separates verification types, ratings and available items, while offering report and block actions. These are interface proposals with sample profiles and reviews, not implemented identity or safety systems.</p>
-        <div className={styles.evidenceStack}><Screen name="public_seller_profile_desktop" label="Public seller profile" caption="Proposed trust cues and seller context."/></div>
+        <div className={styles.evidenceStack}><Screen name="public_seller_profile_desktop" label="Public seller profile · desktop" caption="Proposed trust cues and seller context."/></div>
+        <div className={styles.mobilePair}>
+          <Screen name="saved_mobile" label="Saved items · mobile" caption="Price drops and sold status stay visible; the save control still needs a clearer selected state." className={styles.mobileEvidence}/>
+          <Screen name="public_seller_profile_mobile" label="Public seller profile · mobile" caption="Verification is separated by type. The desktop message action is missing here and needs to carry across." className={styles.mobileEvidence}/>
+        </div>
+        <h3 className={styles.subheading}>Coordinate after an agreement</h3>
+        <p>The revised pickup concept shows an $80 agreed price following the sample counteroffer, then lets participants propose a time window and public meetup location. I replaced the earlier “Verified safe” label with suggestions and a clear reminder to use judgment. The proposal is not yet a confirmed appointment or payment.</p>
+        <div className={styles.evidenceStack}>
+          <Screen name="pickup_coordination_desktop" label="Revised pickup coordination · desktop" caption="A proposed time, public place and payment preference; no real booking or payment is performed."/>
+        </div>
       </Section>
 
       <Section id="dibs-seller" number="05 / Seller journey" title="AI should assist, not decide.">
@@ -127,22 +183,35 @@ export default function DibsCaseStudy() {
           <Screen name="create_listing_mobile" label="Create listing · mobile" caption="Capture or choose photos, save a draft, or enter information manually." className={styles.mobileEvidence}/>
           <Screen name="my_listings_mobile" label="Manage listings · mobile" caption="Lifecycle tabs and prioritized actions; secondary controls move into an overflow menu." className={styles.mobileEvidence}/>
         </div>
+        <h3 className={styles.subheading}>Refining human control over the AI draft</h3>
+        <p>The first populated draft showed an active Publish button even while condition was unconfirmed. I directed a second pass: six consistent photo slots, a required condition choice, an illustrative rather than verified price estimate, preserved manual edits and a separate review step. The screenshots show the specified disabled state; actual validation, regeneration, final review and publication still need to be exercised.</p>
+        <div className={styles.twoUp}>
+          <Screen name="ai_assisted_create_listing_desktop_v1" label="Before · AI draft" caption="Publish appears available while condition is unconfirmed; the photo limit differs from the original flow."/>
+          <Screen name="ai_assisted_create_listing_desktop" label="After · revised AI draft" caption="Continue to review is visibly disabled until condition is confirmed; pricing is presented as simulated guidance."/>
+        </div>
       </Section>
 
       <Section id="dibs-reflection" number="06 / Reflection & next steps" title="A concept is a starting point, not a result.">
         <p>I set the product scope, selected the original visual direction, and directed the screen iterations. Stitch generated responsive explorations; my review focused on information hierarchy, consistent item context and honest interface states. I froze the feature scope so the next step is verification, not generating more screens.</p>
+        <h3 className={styles.subheading}>Designing beyond the happy path</h3>
+        <p>The revised reference sheet covers six states: no search matches, no saved items, a sold listing, offline, loading and a recoverable listing error. Each state provides guidance or a recovery action where appropriate. This is a design reference, not a single customer-facing screen; local persistence and recovery behavior still need verification.</p>
+        <div className={styles.evidenceStack}><Screen name="edge_cases_states_desktop" label="Marketplace state reference · desktop" caption="Six distinct proposed states, including actionable recovery paths."/></div>
         <div className={styles.reviewLog}>
           <h3>What the high-fidelity exports surfaced</h3>
           <dl>
             <div><dt>Responsive layout</dt><dd>The long mobile Explore capture places the dock midway through content, and the listing action bar obscures part of seller context. Verify scroll behavior and safe bottom spacing in the prototype.</dd></div>
-            <div><dt>Shared sample data</dt><dd>Reconcile sample listing prices and active-listing counts across Explore, seller and account views. Distinguish asking price from accepted offer.</dd></div>
-            <div><dt>Seller actions</dt><dd>Bring the mobile action hierarchy to wider listing-management layouts; show editable AI suggestions, review and recovery before claiming an end-to-end selling flow.</dd></div>
+            <div><dt>Shared sample data</dt><dd>Reconcile sample listing prices, distances and active-listing counts across Explore, Saved, seller and account views. For example, the espresso machine is $290 in Explore and $340 in Saved. Distinguish asking price from accepted offer.</dd></div>
+            <div><dt>Guest-first entry</dt><dd>Make the guest link easier to reach on mobile and tablet sign-in. Verify contextual sign-in, return to the original task, and registration, error and loading states.</dd></div>
+            <div><dt>Saved states</dt><dd>Make the selected heart unmistakable, define removal and empty states, and verify what happens when a saved listing sells.</dd></div>
+            <div><dt>Seller trust</dt><dd>Carry the desktop Message action to mobile and tablet; keep verification types explicit at every breakpoint. Verify that report and block flows are understandable.</dd></div>
+            <div><dt>Seller actions</dt><dd>Bring the mobile action hierarchy to wider listing-management layouts. The revised AI draft depicts condition gating, but processing, error, final review and published transitions still need implementation and walkthrough.</dd></div>
+            <div><dt>Transaction lifecycle</dt><dd>Check the $85 asking price, $75 initial offer and $80 counteroffer through explicit acceptance, pending pickup, confirmed pickup and completion. The revised screen illustrates the intended agreement; no transaction has occurred.</dd></div>
           </dl>
         </div>
         <details className={styles.archive}>
-          <summary>Additional high-fidelity screen exports (9)</summary>
-          <p>Full-size original exports for comparing device-specific layouts and reviewing remaining issues.</p>
-          <ul>{["create_listing_tablet","listing_detail_mobile","listing_detail_tablet","messaging_offers_tablet","my_listings_desktop","my_listings_tablet","my_profile_desktop","my_profile_mobile","my_profile_tablet"].map(name=><li key={name}><a href={media+screenshots[name][0]}>{name.replaceAll("_"," ")} (full size)</a></li>)}</ul>
+          <summary>Additional high-fidelity screen exports (28)</summary>
+          <p>Full-size original exports for comparing device-specific layouts and reviewing remaining issues. Files marked v1 are superseded design explorations.</p>
+          <ul>{["create_listing_tablet","listing_detail_mobile","listing_detail_tablet","messaging_offers_tablet","my_listings_desktop","my_listings_tablet","my_profile_desktop","my_profile_mobile","my_profile_tablet","public_seller_profile_tablet","saved_desktop","saved_tablet","sign_in_create_account_desktop","sign_in_create_account_tablet","welcome_onboarding_tablet","pickup_coordination_mobile_v1","ai_assisted_create_listing_mobile_v1","edge_cases_states_mobile_v1","make_an_offer_mobile_v1","ai_assisted_create_listing_tablet_v1","pickup_coordination_mobile","make_an_offer_tablet","edge_cases_states_tablet","make_an_offer_desktop","ai_assisted_create_listing_mobile","pickup_coordination_tablet","ai_assisted_create_listing_tablet","edge_cases_states_mobile"].map(name=><li key={name}><a href={media+screenshots[name][0]}>{name.replaceAll("_"," ")} (full size)</a></li>)}</ul>
         </details>
         <div className={styles.reviewLog}>
           <h3>What the prototype review surfaced</h3>
