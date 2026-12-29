@@ -1,3 +1,4 @@
+import {portraitImage} from "@/data/portfolioSeo";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -66,8 +67,8 @@ export const metadata = {
  title: "Resume",
  description: "Chris Cruz — senior product and visual designer working with Meta Blueprint since March 2020, 60+ courses created, experience in design systems, brand design, motion and front-end implementation.",
  alternates: { canonical: "/resume" },
- openGraph: { title: "Chris Cruz | Résumé", url: "/resume", images: [{url:"/photo/chris-headshot-large.png",width:1254,height:1254,alt:"Portrait of Chris Cruz"}] },
- twitter: { card: "summary", title: "Chris Cruz | Résumé", images: ["/photo/chris-headshot-large.png"] },
+ openGraph: { title: "Chris Cruz | Résumé", url: "/resume", images: [portraitImage] },
+ twitter: { card: "summary", title: "Chris Cruz | Résumé", images: [portraitImage.url] },
 };
 
 export default function ResumePage() {

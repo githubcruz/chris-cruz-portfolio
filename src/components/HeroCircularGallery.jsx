@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import CircularGallery from "./CircularGallery";
+import dynamic from "next/dynamic";
 import { LuPause, LuPlay } from "react-icons/lu";
 import styles from "./HeroCircularGallery.module.css";
+
+const CircularGallery = dynamic(() => import("./CircularGallery"), {
+  ssr: false,
+  loading: () => <p className={styles.galleryLoading} role="status">Loading animated gallery…</p>,
+});
 
 // Temporary portfolio artwork. Replace with eight portrait exports.
 const temporaryItems = [
@@ -55,24 +60,15 @@ export default function HeroCircularGallery({ uploadedItems = [], caption }) {
     } catch {}
     const available = Boolean(gl);
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    let disposed = false;
     const sync = () => {
-      if (!available || media.matches) { setSupported(false); setPlaying(false); return; }
-      // Keep the initial static art visible until the first gallery images are cached.
-      const first = items.slice(0, 3).map(item => {
-        const image = new Image();
-        image.crossOrigin = "anonymous";
-        image.src = item.image;
-        return image.decode();
-      });
-      Promise.allSettled(first).then(() => {
-        if (!disposed && !media.matches) setSupported(true);
-      });
+      const enabled = available && !media.matches;
+      setSupported(enabled);
+      if (!enabled) setPlaying(false);
     };
     sync();
     media.addEventListener?.("change", sync);
-    return () => { disposed = true; media.removeEventListener?.("change", sync); };
-  }, [items]);
+    return () => media.removeEventListener?.("change", sync);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -106,7 +102,7 @@ export default function HeroCircularGallery({ uploadedItems = [], caption }) {
       ) : (
         <div className={styles.fallback} tabIndex={0} role="region" aria-label="Selected portfolio artwork; scroll horizontally to explore more">
           {items.map((item, index) => (
-            <img key={item.image} src={item.image} alt={item.text} crossOrigin="anonymous" loading={index < 3 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
+            <img key={item.image} src={item.image} alt={item.text} crossOrigin="anonymous" loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
           ))}
         </div>
       )}

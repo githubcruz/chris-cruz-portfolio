@@ -92,6 +92,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
   });
   const videoSrc = project => project.videoVersion ? project.video + "?v=" + project.videoVersion : project.video;
   const Heading=indexPage ? "h1" : "h2";
+  const CardHeading=indexPage ? "h2" : "h3";
   return (
     <ProjectMotionProvider>
     <section id="work-section" tabIndex={indexPage ? -1 : undefined} className={`${styles.section}${indexPage ? "" : " "+styles.homeSection}`} aria-labelledby="selected-work-heading">
@@ -122,7 +123,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
               <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
                 <div className={styles.copy}>
                   <div className={styles.titleRow}>
-                    <h3 className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></h3>
+                    <CardHeading className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></CardHeading>
                     {project.status && <span className={styles.status}>{project.status}</span>}
                   </div>
                   <p className={styles.description}>{project.description}</p>
