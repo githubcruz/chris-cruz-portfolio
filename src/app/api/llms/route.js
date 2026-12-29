@@ -13,7 +13,7 @@ export async function GET() {
   experience: [
    { organization: "Meta Blueprint", relationship: "Contractor", role: "Creative Designer", period: "March 2024–Present" },
    { organization: "Meta Blueprint", relationship: "Contractor", role: "Content Developer", period: "March 2022–March 2024" },
-   { organization: "Meta Blueprint", relationship: "Contractor", role: "Production Assistant", period: "March 2020" },
+   { organization: "Meta Blueprint", relationship: "Contractor", role: "Production Assistant", period: "March 2020–March 2022" },
    { organization: "United States Air Force", role: "Aircrew Flight Equipment", period: "June 2012–June 2018" },
    { organization: "California Air National Guard", role: "Aircrew Flight Equipment", period: "June 2018–June 2021" },
   ],

@@ -25,6 +25,10 @@ try {
         assert.ok((await link.boundingBox()).height>=43.5,"Link target undersized");
         assert.match(await link.getAttribute("aria-label"),/opens in a new tab/);
       }
+      const rebrand = page.locator('section[aria-labelledby="blueprint-rebrand"]');
+      assert.match(await rebrand.innerText(),/background colors and gradients, icon colors, cutout imagery, UI callouts and hero images/);
+      assert.match(await rebrand.innerText(),/Other team members adopted Figma design resources I introduced/);
+      assert.match(await rebrand.innerText(),/target faster loading without sacrificing visual quality/);
       const outcome = page.locator('section[aria-labelledby="outcome"]');
       assert.match(await outcome.innerText(),/Production scope/);
       assert.match(await outcome.innerText(),/not measured changes in learner engagement/);

@@ -29,5 +29,5 @@ export const CREATIVE = [
 export const EXPERIENCE = [
   { role: "Creative Designer — Meta Blueprint", title: "Creative Designer", period: "March 2024 – Present", scope: "Visual direction, reusable design systems, and published digital learning experiences." },
   { role: "Content Developer — Meta Blueprint", title: "Content Developer", period: "March 2022 – March 2024", scope: "Responsive course development and content production." },
-  { role: "Production Assistant — Meta Blueprint", title: "Production Assistant", period: "March 2020", scope: "Supported the production and delivery of digital content." },
+  { role: "Production Assistant — Meta Blueprint", title: "Production Assistant", period: "March 2020 – March 2022", scope: "Supported the production and delivery of digital content." },
 ];

@@ -101,7 +101,7 @@ export default function BlueprintCaseStudy() {
      <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
     </h1>
     <p className={styles.deck}>Visual systems for global advertiser education</p>
-    <p className={styles.body}>I translated Meta’s visual standards into reusable layouts, typography, product illustrations and motion for published responsive learning experiences.</p>
+    <p className={styles.body}>Across a 16-course team refresh, I helped translate Meta’s visual standards into reusable layouts, typography, product illustrations and motion for published responsive learning experiences.</p>
     <p className={styles.openingRole}>Creative Designer <span aria-hidden="true">·</span> Figma <span aria-hidden="true">·</span> HTML/CSS <span aria-hidden="true">·</span> Evolve</p>
    </header>
    <figure className={styles.openingArtwork} data-blueprint-opening-artwork="">
@@ -124,7 +124,7 @@ export default function BlueprintCaseStudy() {
   <CaseStudyFacts facts={[
     ["My role","Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson, and contributed to the broader visual system."],
     ["Team","I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh."],
-    ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content."]
+    ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content. Other team members adopted Figma design resources I introduced."]
   ]}/>
   <a href="#outcome" className={styles.resultsJump}>Results &amp; impact <LuArrowDown aria-hidden="true" size={17}/></a>
   <section className={styles.ownedDecision} aria-labelledby="blueprint-owned-decision">
@@ -206,7 +206,7 @@ export default function BlueprintCaseStudy() {
   <section className={styles.chapter} aria-labelledby="blueprint-rebrand">
    <div className={styles.chapterIntro}>
     <div><p className={styles.kicker}>02 / Brand evolution</p><h2 id="blueprint-rebrand" className="portfolio-section-heading font-semibold"><MotionHeadline text="From Facebook to Meta Blueprint." variant="section" onScroll/></h2></div>
-    <p className={styles.body}>The rebrand was more than a visual refresh for our learning content. It was an opportunity to establish a consistent design language across an evolving family of products. My contribution was translating Meta’s brand guidelines into practical, reusable course layouts, instructional visuals and production assets.</p>
+    <p className={styles.body}>The rebrand was more than a visual refresh. The team needed a consistent learning experience across a growing course library. I helped translate Meta’s existing brand guidelines into practical, reusable course layouts, instructional visuals and production assets.</p>
    </div>
    <ol className={styles.brandProcess} aria-label="My approach to the rebrand">
     {[
@@ -231,7 +231,7 @@ export default function BlueprintCaseStudy() {
    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp?v=5cee8c7`}>View the visual collection at full size ↗</a>
    <div className={styles.designResponse}>
     <p className={styles.kicker}>The design decision</p>
-    <p>Keep the visual structure familiar while letting the product story change. Reusable patterns gave the team a common foundation for new courses and future updates.</p>
+    <p>Keep the visual structure familiar while letting the product story change. I helped resolve choices around background colors and gradients, icon colors, cutout imagery, UI callouts and hero images. I also worked on component and asset sizing to target faster loading without sacrificing visual quality. Other team members adopted Figma design resources I introduced, giving us a common foundation for future course work.</p>
    </div>
   </section>
   {chapters.map(c=><section className={styles.chapter} key={c.id} aria-labelledby={c.id}>

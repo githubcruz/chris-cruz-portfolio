@@ -15,13 +15,13 @@ const experience = [
   progression: [
    { role: "Creative Designer", dates: "March 2024 – Present" },
    { role: "Content Developer", dates: "March 2022 – March 2024" },
-   { role: "Production Assistant", dates: "March 2020" },
+   { role: "Production Assistant", dates: "March 2020 – March 2022" },
   ],
   location: "Menlo Park, California",
   bullets: [
    "Designed and developed 60+ digital learning courses for global audiences and small businesses across Meta’s product ecosystem.",
-   "Contributed to a 16-course team refresh, creating reusable Figma components, templates and responsive design patterns.",
-   "Supported the Facebook Blueprint to Meta Blueprint rebrand through consistent visual standards and scalable design systems.",
+   "Contributed to a 16-course team refresh, creating reusable Figma components, templates and responsive design patterns; introduced Figma design resources adopted by other team members.",
+   "Supported the Facebook Blueprint to Meta Blueprint rebrand, helping resolve visual choices and component sizing trade-offs between load speed and design quality.",
    "Designed and published landing pages, web and mobile learning interfaces, prototypes, interaction flows, illustrations, icons and instructional assets across hundreds of content updates.",
    "Evaluated usability, visual hierarchy, responsive layouts and brand consistency; implemented responsive experiences using HTML/CSS, CMS and LMS platforms.",
    "Produced motion graphics and instructional video assets supporting global localization across 20+ languages.",

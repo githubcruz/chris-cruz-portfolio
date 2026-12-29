@@ -20,6 +20,7 @@ try {
     assert.match(text, /6\+/);
    }
    if (route === "/about" || route === "/resume") {
+    assert.match(text, /Production Assistant[\s\S]{0,120}March 2020\s*[–-]\s*March 2022/);
     for (const term of ["March 2024", "March 2022", "March 2020", "June 2012", "June 2021", "2019", "California Air National Guard", "Contractor"]) assert.ok(text.includes(term), route + " missing " + term);
    }
    if (["/", "/resume", "/contact"].includes(route)) assert.equal(await main.locator('a[href="https://github.com/githubcruz"]').count(), 1);
