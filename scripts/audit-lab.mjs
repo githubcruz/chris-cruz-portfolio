@@ -110,14 +110,14 @@ try {
         assert.match(await detail.innerText(),/fixes still need a manual walkthrough/);
         assert.match(await detail.innerText(),/keyboard behavior is not yet verified/);
         const images=detail.locator("img[src^=\"/portfolio-media/dibs/\"]");
-        assert.equal(await images.count(),19);
-        assert.equal(await detail.locator('img[src*="/high-fidelity/"]').count(),16);
+        assert.equal(await images.count(),25);
+        assert.equal(await detail.locator('img[src*="/high-fidelity/"]').count(),22);
         const archive=detail.locator('details').filter({hasText:'Additional high-fidelity screen exports'});
         assert.equal(await archive.count(),1);
-        assert.equal(await archive.locator('a').count(),15);
+        assert.equal(await archive.locator('a').count(),28);
         const fullSizeLinks=await detail.locator('a[href*="/high-fidelity/"]').evaluateAll(items=>items.map(a=>a.getAttribute("href")));
-        assert.equal(fullSizeLinks.length,31);
-        assert.equal(new Set(fullSizeLinks).size,31);
+        assert.equal(fullSizeLinks.length,50);
+        assert.equal(new Set(fullSizeLinks).size,50);
         if(width===1440) {
           for(const href of fullSizeLinks) {
             const asset=await context.request.get(new URL(href,base).href);
@@ -131,7 +131,7 @@ try {
           assert.ok(await img.evaluate(el=>el.naturalWidth>0&&el.getBoundingClientRect().right<=window.innerWidth+1));
           assert.ok(await img.getAttribute("alt"));
         }
-        assert.equal(await detail.getByRole("link",{name:/View full-size image:/}).count(),19);
+        assert.equal(await detail.getByRole("link",{name:/View full-size image:/}).count(),25);
         assert.match(await detail.locator('nav[aria-label="More experiments"]').innerText(),/Next:/);
       } else {
         const experiment=labExperiments.find(item=>path==="/lab/"+item.slug);
