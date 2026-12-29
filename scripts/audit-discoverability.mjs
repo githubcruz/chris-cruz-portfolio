@@ -2,7 +2,7 @@
 // CHROMIUM_EXECUTABLE=/path/to/chromium node scripts/audit-discoverability.mjs http://localhost:3000
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import {siteUrl, portfolioDescription,homeStructuredData,aboutStructuredData,serializeJsonLd} from "../src/data/portfolioSeo.js";
+import {siteUrl, portfolioDescription,portraitImage,homeStructuredData,aboutStructuredData,serializeJsonLd} from "../src/data/portfolioSeo.js";
 
 const base=process.argv[2]||"http://localhost:3000";
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
@@ -18,6 +18,10 @@ try {
  const robots=await page.request.get(base+"/robots.txt");
  assert.ok(robots.ok());
  assert.match(await robots.text(),/Sitemap: https:\/\/www\.chriscruz\.tech\/sitemap\.xml/);
+ const portrait=await page.request.get(base+portraitImage.url);
+ assert.ok(portrait.ok());
+ assert.match(portrait.headers()["content-type"]??"",/^image\/jpeg/i);
+ assert.ok((await portrait.body()).length<150000,"Social portrait must remain below 150 kB");
  const titles=new Set();
  for(const url of urls){
    const path=new URL(url).pathname;
@@ -43,6 +47,16 @@ try {
      assert.equal(head.description,portfolioDescription);
      assert.equal(head.ogDescription,portfolioDescription);
      assert.deepEqual(head.schema.find(s=>s["@graph"]),homeStructuredData);
+   }
+   if(["/about","/contact","/resume"].includes(path)){
+     assert.equal(head.ogImage,siteUrl+portraitImage.url,path+" social portrait");
+     assert.equal(head.twitterImage,siteUrl+portraitImage.url,path+" Twitter portrait");
+   }
+   if(path==="/" || path==="/projects"){
+     const level=path==="/" ? 3 : 2;
+     for(const name of ["Meta Blueprint","SafeShare","BART Fare Gates"]){
+       assert.equal(await page.locator("#work-section").getByRole("heading",{level,name:new RegExp(name)}).count(),1,path+" project heading "+name);
+     }
    }
    if(path==="/about") assert.deepEqual(head.schema.find(s=>s["@type"]==="ProfilePage"),aboutStructuredData);
  }
