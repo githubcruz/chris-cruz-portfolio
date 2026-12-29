@@ -61,12 +61,12 @@ export default async function LabExperimentPage({params}) {
       <article id="portfolio-content-start" tabIndex={-1} className={styles.page}>
         <header className={styles.header}>
           <Link href="/lab" className={styles.backLink}><LuArrowLeft aria-hidden="true" size={16}/>Back to Lab</Link>
-          <p className={styles.eyebrow}>{experiment.category} / {isDibs ? "Independent concept · December 2026" : experiment.media.type === "demo" ? "Interactive study" : experiment.media.type === "video" ? "Video study" : "Visual study"}</p>
+          <p className={styles.eyebrow}>{experiment.category} / {isDibs ? "Independent prototype · December 2026" : experiment.media.type === "demo" ? "Interactive study" : experiment.media.type === "video" ? "Video study" : "Visual study"}</p>
           <h1>{experiment.title}</h1>
           <p className={styles.intro}>{experiment.description}</p>
           <ul className={styles.detailMeta} aria-label="Key technologies">{experiment.tools.slice(0,2).map(tool => <li key={tool}>{tool}</li>)}</ul>
         </header>
-        {isDibs ? <DibsCaseStudy/> : <>
+        {isDibs ? <DibsCaseStudy demoUrl={experiment.demoUrl}/> : <>
         <section className={styles.detailSection} aria-labelledby="lab-demo">
           <h2 id="lab-demo">{experiment.media.type === "demo" ? "Try the experiment" : "The experiment"}</h2>
           <ExperimentMedia experiment={experiment}/>
