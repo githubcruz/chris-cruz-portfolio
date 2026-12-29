@@ -12,8 +12,9 @@ import {siteUrl,portfolioTitle as title,portfolioDescription as description,port
 const geist = localFont({ src: "../components/hero-fonts/Geist-Variable.woff2", weight: "100 900", variable: "--font-geist-sans", display: "swap" });
 // Google Sans Flex Latin weight-variable subset, Fontsource v5.3.5 (OFL-1.1).
 const displayFont = localFont({ src: "../components/hero-fonts/GoogleSansFlex-Latin-Variable.woff2", weight: "1 1000", variable: "--font-display", display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
-const sora = Sora({ subsets: ["latin"], weight: "700", variable: "--font-sora-wordmark", display: "swap" });
+// Accent typefaces remain available on demand; only the two primary fonts are preloaded.
+const playfair = Playfair_Display({ preload: false, subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
+const sora = Sora({ preload: false, subsets: ["latin"], weight: "700", variable: "--font-sora-wordmark", display: "swap" });
 
 
 export const viewport = { themeColor: "#FFFFFF" };
