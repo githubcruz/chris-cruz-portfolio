@@ -154,6 +154,14 @@ try{
  await dialog.waitFor({state:"visible"});
  assert.equal(await dialog.locator("a").count(),portfolioSearchEntries.length);
  assert.equal(await dialog.getByRole("region",{name:"Creative projects"}).locator("a").count(),creativeProjects.length);
+ // A typed search must close on the first Escape and restore its trigger.
+ await input.fill("Blueprint");
+ assert.equal(await dialog.getByRole("link",{name:"Meta Blueprint",exact:true}).count(),1);
+ await input.press("Escape");
+ await dialog.waitFor({state:"hidden"});
+ assert.ok(await sidebarSearch.evaluate(el=>el===document.activeElement));
+ await sidebarSearch.click();
+ await dialog.waitFor({state:"visible"});
  await input.fill("Optik");
  assert.equal(await dialog.getByRole("link",{name:"Optik",exact:true}).getAttribute("href"),"/creative/optik");
  await input.fill("raices real estate");
@@ -182,6 +190,21 @@ try{
  await input.fill("binary");
  await dialog.getByRole("link",{name:"Binary signal"}).click();
  await page.waitForURL("**/lab/binary-signal");
+ // The recruiter-specific landing pages share the same search controls.
+ for(const path of ["/visual-design","/product-design"]){
+  await load(page,path);
+  await sidebarSearch.click();
+  await dialog.waitFor({state:"visible"});
+  await input.fill("Blueprint");
+  assert.equal(await dialog.getByRole("link",{name:"Meta Blueprint",exact:true}).getAttribute("href"),"/projects/meta-blueprint");
+  await input.press("Escape");
+  await dialog.waitFor({state:"hidden"});
+  assert.ok(await sidebarSearch.evaluate(el=>el===document.activeElement));
+  await page.keyboard.press("Control+k");
+  await dialog.waitFor({state:"visible"});
+  await dialog.getByRole("button",{name:"Close search"}).click();
+  await dialog.waitFor({state:"hidden"});
+ }
  await context.close();
  const motionContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
  const motionPage=await motionContext.newPage();
