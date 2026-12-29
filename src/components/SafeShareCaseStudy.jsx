@@ -82,7 +82,7 @@ export default function SafeShareCaseStudy(){
   <CaseStudyFacts facts={[
     ["My role","Interaction and UI design · Concept video"],
     ["Focus","Child safety · Privacy interaction design"],
-    ["Visibility","Executive-level discussion · Project-reported"],
+    ["Visibility","Executive-level discussion"],
     ["Status","Unshipped concept"]
   ]}/>
 
@@ -184,7 +184,7 @@ export default function SafeShareCaseStudy(){
    </div>
    <aside className={styles.projectOutcome} aria-label="Project outcome">
     <h3>Project outcome</h3>
-    <p>The concept reached executive-level discussion, as reported by the project team. It remained an unshipped hackathon concept; this does not establish approval, implementation or measured user impact.</p>
+    <p>The concept reached executive-level discussion and remained an unshipped hackathon exploration.</p>
    </aside>
   </section>
 
