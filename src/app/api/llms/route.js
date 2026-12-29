@@ -18,7 +18,7 @@ export async function GET() {
    { organization: "California Air National Guard", role: "Aircrew Flight Equipment", period: "June 2018–June 2021" },
   ],
   education: [{ institution: "Academy of Art University", degree: "MA, Web Design & New Media", year: 2019 }],
-  stats: { blueprint_courses_created: "60+", team_refresh_courses: 16, languages_supported: "20+" },
+  stats: { blueprint_courses_contributed_to: "60+", team_refresh_courses: 16, languages_supported: "20+" },
   pages: { home: website + "/", about: website + "/about", work: website + "/projects", resume: website + "/resume", visual_design: website + "/visual-design", product_design: website + "/product-design", creative: website + "/creative", lab: website + "/lab", contact: website + "/contact" },
   links: { linkedin: "https://www.linkedin.com/in/cruzchris/", github: "https://github.com/githubcruz" },
   llms_txt: website + "/llms.txt",

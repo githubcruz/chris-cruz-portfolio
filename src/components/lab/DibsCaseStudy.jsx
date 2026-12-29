@@ -204,15 +204,15 @@ export default function DibsCaseStudy({demoUrl}) {
         <p>The revised reference sheet covers six states: no search matches, no saved items, a sold listing, offline, loading and a recoverable listing error. Each state provides guidance or a recovery action where appropriate. This is a design reference, not a single customer-facing screen; local persistence and recovery behavior still need verification.</p>
         <div className={styles.evidenceStack}><Screen name="edge_cases_states_desktop" label="Marketplace state reference · desktop" caption="Six distinct proposed states, including actionable recovery paths."/></div>
         <div className={styles.reviewLog}>
-          <h3>What the high-fidelity exports surfaced</h3>
+          <h3>Design issues found in the original screen explorations</h3>
           <dl>
-            <div><dt>Responsive layout</dt><dd>The long mobile Explore capture places the dock midway through content, and the listing action bar obscures part of seller context. Verify scroll behavior and safe bottom spacing in the prototype.</dd></div>
-            <div><dt>Shared sample data</dt><dd>Reconcile sample listing prices, distances and active-listing counts across Explore, Saved, seller and account views. For example, the espresso machine is $290 in Explore and $340 in Saved. Distinguish asking price from accepted offer.</dd></div>
-            <div><dt>Guest-first entry</dt><dd>Make the guest link easier to reach on mobile and tablet sign-in. Verify contextual sign-in, return to the original task, and registration, error and loading states.</dd></div>
-            <div><dt>Saved states</dt><dd>Make the selected heart unmistakable, define removal and empty states, and verify what happens when a saved listing sells.</dd></div>
-            <div><dt>Seller trust</dt><dd>Carry the desktop Message action to mobile and tablet; keep verification types explicit at every breakpoint. Verify that report and block flows are understandable.</dd></div>
-            <div><dt>Seller actions</dt><dd>Bring the mobile action hierarchy to wider listing-management layouts. The revised AI draft depicts condition gating. The working demo includes review and local publication; test the complete flow and recovery states independently.</dd></div>
-            <div><dt>Transaction lifecycle</dt><dd>Check the $85 asking price, $75 initial offer and $80 counteroffer through explicit acceptance, pending pickup, confirmed pickup and completion. The revised screen illustrates the intended agreement; no transaction has occurred.</dd></div>
+            <div><dt>Responsive layout</dt><dd>The initial mobile exports showed dock and action-bar overlap. This informed the responsive implementation and remains a usability check.</dd></div>
+            <div><dt>Shared sample data</dt><dd>The early exports used inconsistent prices, including the espresso machine example. I moved the demo to shared listing data and distinguished asking price from accepted offers.</dd></div>
+            <div><dt>Guest-first entry</dt><dd>The initial sign-in designs made guest entry less prominent. The demo prioritizes browsing as a guest without an account.</dd></div>
+            <div><dt>Saved states</dt><dd>The first saved-item designs needed clearer selection and sold states. The demo retains saved items locally and includes sold and empty states.</dd></div>
+            <div><dt>Seller trust</dt><dd>The original mobile export lacked the desktop Message action. This exposed a cross-device consistency issue; messaging and trust controls remain part of the usability review.</dd></div>
+            <div><dt>Seller actions</dt><dd>I refined the listing-management hierarchy and condition gating. The working demo supports editing, review and local publication.</dd></div>
+            <div><dt>Transaction lifecycle</dt><dd>The demo uses a sample $85 asking price, $75 offer and $80 counteroffer to explore explicit acceptance, pickup coordination and completion.</dd></div>
           </dl>
         </div>
         <details className={styles.archive}>
@@ -221,19 +221,19 @@ export default function DibsCaseStudy({demoUrl}) {
           <ul>{["create_listing_tablet","listing_detail_mobile","listing_detail_tablet","messaging_offers_tablet","my_listings_desktop","my_listings_tablet","my_profile_desktop","my_profile_mobile","my_profile_tablet","public_seller_profile_tablet","saved_desktop","saved_tablet","sign_in_create_account_desktop","sign_in_create_account_tablet","welcome_onboarding_tablet","pickup_coordination_mobile_v1","ai_assisted_create_listing_mobile_v1","edge_cases_states_mobile_v1","make_an_offer_mobile_v1","ai_assisted_create_listing_tablet_v1","pickup_coordination_mobile","make_an_offer_tablet","edge_cases_states_tablet","make_an_offer_desktop","ai_assisted_create_listing_mobile","pickup_coordination_tablet","ai_assisted_create_listing_tablet","edge_cases_states_mobile"].map(name=><li key={name}><a href={media+screenshots[name][0]}>{name.replaceAll("_"," ")} (full size)</a></li>)}</ul>
         </details>
         <div className={styles.reviewLog}>
-          <h3>What the prototype review surfaced</h3>
+          <h3>From screen design to interactive prototype</h3>
           <dl>
-            <div><dt>Cross-screen state</dt><dd>The design review flagged state consistency. The interactive demo uses shared sample items and browser-local state for saved items and drafts; these fixes still need a manual walkthrough.</dd></div>
-            <div><dt>Interaction quality</dt><dd>The reported review flagged keyboard focus and dialog dismissal. I directed a targeted refinement pass rather than expanding the feature set; keyboard behavior is not yet verified.</dd></div>
+            <div><dt>Cross-screen state</dt><dd>The interactive demo uses shared sample items and browser-local state for saved items and drafts. Prior engineering walkthroughs covered core buyer and seller flows; participant usability testing is still pending.</dd></div>
+            <div><dt>Interaction quality</dt><dd>I refined keyboard focus and dialog dismissal instead of expanding the feature set. A fresh accessibility review will check the current build.</dd></div>
             <div><dt>Simulation boundaries</dt><dd>The demo is guest-first, uses fictional locations, sample photos and simulated AI assistance, and stores changes locally in the browser. No real credentials, backend or AI service are used.</dd></div>
           </dl>
         </div>
         <div className={styles.principles}>
-          <div><strong>Buyer walkthrough</strong><p>Find the sample chair, save it, return to Explore, and initiate an offer. Check whether item identity, price and saved state stay consistent.</p></div>
-          <div><strong>Seller walkthrough</strong><p>Compare manual and AI-assisted entry using sample photos. Check the empty preview, editable details, draft recovery and review before publishing.</p></div>
-          <div><strong>Accessibility checks</strong><p>Review 390, 768 and 1440px layouts. Check keyboard focus, modal dismissal and restoration, contrast and overflow. Record pass, fail or blocked with evidence.</p></div>
+          <div><strong>Buyer walkthrough</strong><p>Observe how people discover a listing, save it and start an offer without help.</p></div>
+          <div><strong>Seller walkthrough</strong><p>Observe how people create and review a listing using the sample photos and optional simulated assistance.</p></div>
+          <div><strong>Accessibility checks</strong><p>Evaluate task completion, errors, confidence and accessible interaction across device sizes.</p></div>
         </div>
-        <p className={styles.status}>Independent exploration, December 2026. The prototype uses simulated interactions; no real marketplace, backend, user testing or measured business outcomes are claimed.</p>
+        <p className={styles.status}>Independent interactive prototype · December 2026. Fictional data and simulated interactions. Participant usability research is planned.</p>
       </Section>
     </div>
   );

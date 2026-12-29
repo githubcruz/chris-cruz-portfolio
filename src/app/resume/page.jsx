@@ -20,8 +20,8 @@ const experience = [
   ],
   location: "Menlo Park, California",
   bullets: [
-   "Designed and developed 60+ digital learning courses for global audiences and small businesses across Meta’s product ecosystem.",
-   "Contributed to a 16-course team refresh, creating reusable Figma components, templates and responsive design patterns; introduced Figma design resources adopted by other team members.",
+   "Contributed visual design and development to 60+ digital learning courses for global audiences and small businesses.",
+   "Contributed to a 16-course team refresh, creating reusable Figma components, templates and responsive design patterns; introduced reusable hero templates, UI callouts and an asset-export workflow adopted by other team members.",
    "Supported the Facebook Blueprint to Meta Blueprint rebrand, helping resolve visual choices and component sizing trade-offs between load speed and design quality.",
    "Designed and published landing pages, web and mobile learning interfaces, prototypes, interaction flows, illustrations, icons and instructional assets across hundreds of content updates.",
    "Evaluated usability, visual hierarchy, responsive layouts and brand consistency; implemented responsive experiences using HTML/CSS, CMS and LMS platforms.",
@@ -42,7 +42,7 @@ const projects = [
   name: "BART Fare Gates",
   type: "Collaborative academic UX research · 2019",
   href: "/projects/bart-fare-gates",
-  detail: "Conducted team research, surveys, affinity mapping and physical prototype testing to explore fare-gate security and passenger experience. BART used our team’s research data to inform fare-gate decisions, according to my firsthand account; I do not claim that the team’s prototype was deployed.",
+  detail: "Researched rider needs and prototyped a fare-gate concept in a three-person academic team. BART used our team’s research data; the gate concept was not deployed.",
  },
  {
   name: "Raíces Real Estate",
@@ -51,10 +51,10 @@ const projects = [
   detail: "Developed the brand identity and website, including typography, color, marketing materials and digital touchpoints.",
  },
  {
-  name: "Personal Portfolio",
-  type: "AI-assisted design & development",
-  href: "/",
-  detail: "Built a responsive portfolio integrating interactive UI components, motion design and AI-assisted front-end workflows.",
+  name: "Dibs Marketplace",
+  type: "Independent end-to-end product prototype",
+  href: "/lab/dibs-marketplace",
+  detail: "Designed and built a responsive guest-first marketplace prototype for browsing, listing, offers and pickup. Fictional data and simulated interactions; participant testing is planned.",
  },
 ];
 
@@ -65,7 +65,7 @@ const downloads = [
 
 export const metadata = {
  title: "Resume",
- description: "Chris Cruz — senior product and visual designer working with Meta Blueprint since March 2020, 60+ courses created, experience in design systems, brand design, motion and front-end implementation.",
+ description: "Chris Cruz — senior product and visual designer working with Meta Blueprint since March 2020, contributions to 60+ courses, experience in design systems, brand design, motion and front-end implementation.",
  alternates: { canonical: "/resume" },
  openGraph: { title: "Chris Cruz | Résumé", url: "/resume", images: [portraitImage] },
  twitter: { card: "summary", title: "Chris Cruz | Résumé", images: [portraitImage.url] },
