@@ -80,7 +80,7 @@ try{
     assert.equal(await overview.getByRole("heading",{name:"2019 concept testing — participant preferences"}).count(),1);
     const reader=overview.getByText("Preferred top-mounted reader",{exact:true}).locator("..");
     const gate=overview.getByText("Preferred single gate",{exact:true}).locator("..");
-    assert.match(await reader.innerText(),/96\.2%[\s\S]*26 participants/);
+    assert.match(await reader.innerText(),/25 of 26[\s\S]*26 participants/);
     assert.match(await gate.innerText(),/63\.6%[\s\S]*22 participants/);
     assert.match(await overview.innerText(),/not measurements of station performance/);
     assert.doesNotMatch(await overview.innerText(),/92\.3%/);
@@ -92,7 +92,7 @@ try{
     const cards=await results.locator("figure figcaption").allTextContents();
     assert.equal(cards.length,4);
     assert.match(cards[0],/63\.6%/);
-    assert.match(cards[1],/96\.2%/);
+    assert.match(cards[1],/25 of 26/);
     assert.match(cards[2],/92\.3%/);
     assert.match(cards[3],/53\.8%/);
     assert.match(await results.innerText(),/archived summary does not establish sample sizes/);
