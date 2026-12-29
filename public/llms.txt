@@ -16,7 +16,7 @@ Chris contributed to 60+ Meta Blueprint courses, a 16-course team redesign, and 
 - [All case studies](https://www.chriscruz.tech/projects): Product and visual design work.
 - [Creative work](https://www.chriscruz.tech/creative): Brand identity and visual design projects.
 - [Lab](https://www.chriscruz.tech/lab): Independent AI-assisted design concepts, interactive motion and creative coding studies; not client case studies.
-- [Dibs](https://www.chriscruz.tech/lab/dibs-marketplace): AI-assisted marketplace design concept; not launched or independently validated.
+- [Dibs](https://www.chriscruz.tech/lab/dibs-marketplace): AI-assisted marketplace design and interactive prototype with fictional listings, simulated offers and Smart Sell; not a launched marketplace or independently validated.
 - [Product design portfolio](https://www.chriscruz.tech/product-design): Recruiter-facing product design selection.
 - [Visual design portfolio](https://www.chriscruz.tech/visual-design): Recruiter-facing visual and brand design selection.
 - [About Chris](https://www.chriscruz.tech/about): Background and design approach.

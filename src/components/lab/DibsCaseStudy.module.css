@@ -72,3 +72,14 @@
 .archive a{display:inline-flex;align-items:center;min-height:44px;color:var(--portfolio-action-blue);text-decoration:underline;text-underline-offset:3px;font-size:.85rem;overflow-wrap:anywhere}
 .archive summary:focus-visible,.archive a:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:3px}
 @media(max-width:700px){.responsiveComparison,.mobilePair,.archive ul{grid-template-columns:minmax(0,1fr)}}
+
+/* External prototype CTA follows the portfolio's blue action token and editorial grid. */
+.demoPanel{display:flex;align-items:center;justify-content:space-between;gap:1.15rem;padding:clamp(1rem,2.4vw,1.45rem);margin:0 0 1.5rem;border:1px solid var(--portfolio-border);border-radius:14px;background:white;min-width:0}
+.demoPanel>div{min-width:0}
+.demoTitle{display:block;font-size:1.15rem;font-weight:650;line-height:1.35;color:#17212b}
+.demoPanel p{max-width:65ch;margin-top:.4rem;color:#465568;font-size:.92rem;line-height:1.6}
+.demoButton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.65rem 1.15rem;background:var(--portfolio-action-blue);color:#fff;border:1px solid var(--portfolio-action-blue);border-radius:999px;font-size:.9rem;font-weight:650;text-decoration:none;flex-shrink:0}
+.demoButton:hover{background:#00489f;border-color:#00489f;color:#fff}
+.demoButton:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:4px}
+@media(max-width:700px){.demoPanel{align-items:stretch;flex-direction:column}.demoButton{align-self:flex-start;max-width:100%}}
+@media(forced-colors:active){.demoButton{border-color:ButtonText;outline-offset:4px}}
