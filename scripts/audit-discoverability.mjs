@@ -54,8 +54,15 @@ try {
    }
    if(path==="/" || path==="/projects"){
      const level=path==="/" ? 3 : 2;
-     for(const name of ["Meta Blueprint","SafeShare","BART Fare Gates"]){
+     for(const name of (path==="/" ? ["Meta Blueprint"] : ["Meta Blueprint","SafeShare","BART Fare Gates"])){
        assert.equal(await page.locator("#work-section").getByRole("heading",{level,name:new RegExp(name)}).count(),1,path+" project heading "+name);
+     }
+     if(path==="/"){
+       assert.equal(await page.locator("#work-section h3").count(),1,"Curated homepage");
+       assert.ok(await page.locator("#work-section").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#creative-highlights-section"))&Node.DOCUMENT_POSITION_FOLLOWING)),"Meta precedes client work");
+       assert.equal(await page.locator('#home-intro a[href="#work-section"]').count(),1);
+       assert.equal(await page.locator('#work-section a[href="/projects"]').count(),1,"Full case-study index link retained");
+       assert.equal(await page.locator('#creative-highlights-section a[href="/creative/raices-real-estate"]').count(),1,"Raíces remains featured");
      }
    }
    if(path==="/about") assert.deepEqual(head.schema.find(s=>s["@type"]==="ProfilePage"),aboutStructuredData);
