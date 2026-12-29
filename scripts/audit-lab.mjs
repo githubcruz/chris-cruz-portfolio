@@ -99,7 +99,16 @@ try {
       } else if (path==="/lab/dibs-marketplace") {
         const detail=page.locator("article#portfolio-content-start");
         assert.deepEqual(await detail.locator("h2").allTextContents(),["Make local discovery feel simpler.","A little more personality, less noise.","Let the photography do the talking.","From a good find to a conversation.","AI should assist, not decide.","A concept is a starting point, not a result."]);
-        assert.match(await detail.innerText(),/AI-assisted concept · not launched/);
+        assert.match(await detail.innerText(),/Interactive prototype · not launched/);
+        const demo=detail.getByRole("link",{name:"Open Dibs demo (opens in a new tab)",exact:true});
+        assert.equal(await demo.count(),1);
+        assert.equal(await demo.getAttribute("href"),labExperiments.find(item=>item.slug==="dibs-marketplace").demoUrl);
+        assert.equal(await demo.getAttribute("target"),"_blank");
+        assert.match(await demo.getAttribute("rel"),/noopener/);
+        assert.match(await detail.getByRole("complementary",{name:"Interactive Dibs prototype"}).innerText(),/No real accounts, payments, or AI service/);
+        const demoRect=await demo.boundingBox();
+        assert.ok(demoRect&&demoRect.height>=43.5&&demoRect.x>=0&&demoRect.x+demoRect.width<=width+1,"Demo CTA must fit and have a large touch target");
+        assert.ok(await demo.isVisible());
         assert.match(await detail.innerText(),/no real marketplace, backend, user testing or measured business outcomes/);
         const evidence=detail.getByRole("navigation",{name:"Dibs design evidence"});
         const evidenceLinks=evidence.getByRole("link");
