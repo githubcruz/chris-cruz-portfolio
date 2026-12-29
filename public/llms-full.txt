@@ -25,7 +25,7 @@ Selected contributions across these roles:
 - [Raíces Real Estate](https://www.chriscruz.tech/creative/raices-real-estate): Client identity, website delivered and original marketing artwork.
 - [Elite Barbershop](https://www.chriscruz.tech/creative/elite-barbershop): Original client identity; shop under development and proposed applications.
 - [Optik](https://www.chriscruz.tech/creative/optik): Student identity and original mobile UI explorations; no live product.
-- [Dibs](https://www.chriscruz.tech/lab/dibs-marketplace): Independent AI-assisted marketplace concept, with simulated interactions and manual testing still outstanding.
+- [Dibs](https://www.chriscruz.tech/lab/dibs-marketplace): Independent AI-assisted marketplace design and interactive prototype with fictional listings, simulated offers and pickup coordination, and editable simulated Smart Sell drafts. No real transactions, backend or AI service; full manual testing remains outstanding.
 - [Personal portfolio](https://www.chriscruz.tech/): Responsive interactive UI, motion and AI-assisted front-end workflows.
 
 ## Skills
