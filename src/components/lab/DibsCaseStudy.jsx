@@ -79,14 +79,21 @@ function Section({id, number, title, children}) {
   return <section className={styles.section} aria-labelledby={id}><p className={styles.kicker}>{number}</p><h2 id={id}>{title}</h2>{children}</section>;
 }
 
-export default function DibsCaseStudy() {
+export default function DibsCaseStudy({demoUrl}) {
   return (
     <div className={styles.caseStudy}>
       <div className={styles.summary}>
         <div><span>Role</span><strong>Independent product design · AI-assisted direction</strong></div>
-        <div><span>Tools</span><strong>ChatGPT &amp; Google Stitch</strong></div>
-        <div><span>Status</span><strong>AI-assisted concept · not launched</strong></div>
+        <div><span>Tools</span><strong>ChatGPT, Google Stitch, Figma &amp; Next.js</strong></div>
+        <div><span>Status</span><strong>Interactive prototype · not launched</strong></div>
       </div>
+      <aside className={styles.demoPanel} aria-label="Interactive Dibs prototype">
+        <div>
+          <strong className={styles.demoTitle}>Try the interactive prototype</strong>
+          <p>Browse and save fictional listings, explore a simulated offer and pickup, or create a sample listing with Smart Sell. No real accounts, payments, or AI service.</p>
+        </div>
+        <a className={styles.demoButton} href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Dibs demo (opens in a new tab)">Open Dibs demo <span aria-hidden="true">↗</span></a>
+      </aside>
       <nav className={styles.evidenceLinks} aria-label="Dibs design evidence">
         {[["Before & after","dibs-iteration"],["Buyer journey","dibs-buyer"],["Seller journey","dibs-seller"],["Review & validation","dibs-reflection"]].map(([label,id])=><a key={id} href={"#"+id}>{label}<span aria-hidden="true"> ↓</span></a>)}
       </nav>
@@ -94,10 +101,10 @@ export default function DibsCaseStudy() {
         <div className={styles.heroTitle}><span aria-hidden="true" className={styles.mark}>dibs.</span><div><p>Good finds go fast.</p><span>Local marketplace concept</span></div></div>
         <Screen name="explore_marketplace_desktop" label="Desktop Explore" caption="High-fidelity concept · 1440px layout"/>
       </div>
-      <p className={styles.sourceNote}>High-fidelity screen exports and earlier Google Stitch iteration captures. All listings, names, photos, prices, ratings, verification labels and conversations are illustrative sample content, not real marketplace activity.</p>
+      <p className={styles.sourceNote}>The original high-fidelity screen exports and earlier Google Stitch iteration captures document design decisions; the interactive prototype is a separate implementation and may differ from these images. All listings, names, photos, prices, ratings, verification labels and conversations are illustrative sample content, not real marketplace activity.</p>
 
       <Section id="dibs-brief" number="01 / The brief" title="Make local discovery feel simpler.">
-        <p>I started Dibs to explore how familiar marketplace patterns could feel less cluttered. Instead of adding a social feed or complex checkout, I scoped the experience around finding, saving, selling and arranging a pickup. The hypothesis: fewer competing choices and clearer item details could make each task more approachable.</p>
+        <p>I enjoy browsing Facebook Marketplace and Craigslist, but I wish common tasks felt simpler. Think of an older adult who finds posting a listing difficult, or a buyer trying to arrange a pickup when all they have is a phone number. I scoped Dibs around discovery, saving, selling and pickup coordination instead of a social feed or complex checkout. My hypothesis is that fewer competing choices and clearer item details could make those tasks more approachable.</p>
         <div className={styles.principles}>
           <div><strong>Browse first</strong><p>Keep search, filters and nearby items available before sign-in.</p></div>
           <div><strong>Keep it local</strong><p>Show approximate distance and location without exposing a home address.</p></div>
@@ -178,13 +185,13 @@ export default function DibsCaseStudy() {
           <Screen name="sell" label="Before · early Smart Sell" caption="Empty upload and prefilled preview contradict each other."/>
           <Screen name="create_listing_desktop" label="After · high-fidelity empty state" caption="Empty image, price and description placeholders; AI entry is visibly disabled."/>
         </div>
-        <div className={styles.callout}><span>Design decision</span><h3>Don’t make up a listing.</h3><p>I specified an honest empty preview, AI suggestions only after a photo is selected, and a manual path. The new desktop and mobile exports visibly reflect this direction. Whether the button actually unlocks after upload, and whether generated details can be reviewed or corrected, still needs a manual walkthrough.</p></div>
+        <div className={styles.callout}><span>Design decision</span><h3>Don’t make up a listing.</h3><p>I specified an honest empty preview, AI suggestions only after a photo is selected, and a manual path. The desktop and mobile exports reflect this direction. The interactive demo uses local sample photos and simulated editable suggestions; the full seller journey still needs independent walkthrough and accessibility testing.</p></div>
         <div className={styles.mobilePair}>
           <Screen name="create_listing_mobile" label="Create listing · mobile" caption="Capture or choose photos, save a draft, or enter information manually." className={styles.mobileEvidence}/>
           <Screen name="my_listings_mobile" label="Manage listings · mobile" caption="Lifecycle tabs and prioritized actions; secondary controls move into an overflow menu." className={styles.mobileEvidence}/>
         </div>
         <h3 className={styles.subheading}>Refining human control over the AI draft</h3>
-        <p>The first populated draft showed an active Publish button even while condition was unconfirmed. I directed a second pass: six consistent photo slots, a required condition choice, an illustrative rather than verified price estimate, preserved manual edits and a separate review step. The screenshots show the specified disabled state; actual validation, regeneration, final review and publication still need to be exercised.</p>
+        <p>The first populated draft showed an active Publish button even while condition was unconfirmed. I directed a second pass: six consistent photo slots, a required condition choice, an illustrative rather than verified price estimate, preserved manual edits and a separate review step. The screenshots show the specified disabled state; the interactive prototype now includes a simulated draft, condition choice, review and local publication. Validation and edit preservation still need independent testing.</p>
         <div className={styles.twoUp}>
           <Screen name="ai_assisted_create_listing_desktop_v1" label="Before · AI draft" caption="Publish appears available while condition is unconfirmed; the photo limit differs from the original flow."/>
           <Screen name="ai_assisted_create_listing_desktop" label="After · revised AI draft" caption="Continue to review is visibly disabled until condition is confirmed; pricing is presented as simulated guidance."/>
@@ -192,7 +199,7 @@ export default function DibsCaseStudy() {
       </Section>
 
       <Section id="dibs-reflection" number="06 / Reflection & next steps" title="A concept is a starting point, not a result.">
-        <p>I set the product scope, selected the original visual direction, and directed the screen iterations. Stitch generated responsive explorations; my review focused on information hierarchy, consistent item context and honest interface states. I froze the feature scope so the next step is verification, not generating more screens.</p>
+        <p>I set the product scope, selected the original visual direction, and directed the screen iterations. Stitch generated responsive explorations; my review focused on information hierarchy, consistent item context and honest interface states. After freezing the design scope, I used Next.js and React to bring the key journeys into a separate interactive prototype. The next step is verification and usability feedback, not generating more screens.</p>
         <h3 className={styles.subheading}>Designing beyond the happy path</h3>
         <p>The revised reference sheet covers six states: no search matches, no saved items, a sold listing, offline, loading and a recoverable listing error. Each state provides guidance or a recovery action where appropriate. This is a design reference, not a single customer-facing screen; local persistence and recovery behavior still need verification.</p>
         <div className={styles.evidenceStack}><Screen name="edge_cases_states_desktop" label="Marketplace state reference · desktop" caption="Six distinct proposed states, including actionable recovery paths."/></div>
@@ -204,7 +211,7 @@ export default function DibsCaseStudy() {
             <div><dt>Guest-first entry</dt><dd>Make the guest link easier to reach on mobile and tablet sign-in. Verify contextual sign-in, return to the original task, and registration, error and loading states.</dd></div>
             <div><dt>Saved states</dt><dd>Make the selected heart unmistakable, define removal and empty states, and verify what happens when a saved listing sells.</dd></div>
             <div><dt>Seller trust</dt><dd>Carry the desktop Message action to mobile and tablet; keep verification types explicit at every breakpoint. Verify that report and block flows are understandable.</dd></div>
-            <div><dt>Seller actions</dt><dd>Bring the mobile action hierarchy to wider listing-management layouts. The revised AI draft depicts condition gating, but processing, error, final review and published transitions still need implementation and walkthrough.</dd></div>
+            <div><dt>Seller actions</dt><dd>Bring the mobile action hierarchy to wider listing-management layouts. The revised AI draft depicts condition gating. The working demo includes review and local publication; test the complete flow and recovery states independently.</dd></div>
             <div><dt>Transaction lifecycle</dt><dd>Check the $85 asking price, $75 initial offer and $80 counteroffer through explicit acceptance, pending pickup, confirmed pickup and completion. The revised screen illustrates the intended agreement; no transaction has occurred.</dd></div>
           </dl>
         </div>
@@ -216,9 +223,9 @@ export default function DibsCaseStudy() {
         <div className={styles.reviewLog}>
           <h3>What the prototype review surfaced</h3>
           <dl>
-            <div><dt>Cross-screen state</dt><dd>Stitch reported refinements to keep saved items, location and listing drafts consistent across screens. These fixes still need a manual walkthrough.</dd></div>
+            <div><dt>Cross-screen state</dt><dd>The design review flagged state consistency. The interactive demo uses shared sample items and browser-local state for saved items and drafts; these fixes still need a manual walkthrough.</dd></div>
             <div><dt>Interaction quality</dt><dd>The reported review flagged keyboard focus and dialog dismissal. I directed a targeted refinement pass rather than expanding the feature set; keyboard behavior is not yet verified.</dd></div>
-            <div><dt>Simulation boundaries</dt><dd>Authentication, location and AI-generated details are simulated in the prototype. No real credentials, backend or deployed AI service are required for the design study.</dd></div>
+            <div><dt>Simulation boundaries</dt><dd>The demo is guest-first, uses fictional locations, sample photos and simulated AI assistance, and stores changes locally in the browser. No real credentials, backend or AI service are used.</dd></div>
           </dl>
         </div>
         <div className={styles.principles}>
