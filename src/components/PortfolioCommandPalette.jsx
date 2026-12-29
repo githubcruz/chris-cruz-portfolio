@@ -6,7 +6,7 @@ import {LuSearch,LuX,LuArrowRight} from "react-icons/lu";
 import {searchPortfolio, portfolioSearchGroups} from "@/data/portfolioSearch";
 import styles from "./PortfolioNavigation.module.css";
 
-const isPublic=path=>path==="/"||/^\/(?:projects|creative|lab)(?:\/[^/]+)?\/?$/.test(path||"")||/^\/(?:about|contact|resume)\/?$/.test(path||"");
+const isPublic=path=>path==="/"||/^\/(?:projects|creative|lab)(?:\/[^/]+)?\/?$/.test(path||"")||/^\/(?:about|contact|resume|visual-design|product-design)\/?$/.test(path||"");
 
 export default function PortfolioCommandPalette(){
  const path=usePathname();
@@ -44,6 +44,8 @@ export default function PortfolioCommandPalette(){
   dialogRef.current.close();
  }
  function keys(event){
+  // Chromium's native search input clears its value on Escape; close the palette instead.
+  if(event.key==="Escape"){event.preventDefault();dialogRef.current.close();return}
   const links=[...resultsRef.current.querySelectorAll("a")];
   const index=links.indexOf(document.activeElement);
   if(event.key==="ArrowDown"&&links.length){event.preventDefault();links[(index+1)%links.length].focus()}
