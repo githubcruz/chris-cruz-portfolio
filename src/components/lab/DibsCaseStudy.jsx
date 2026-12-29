@@ -30,6 +30,17 @@ const screenshots = {
   my_profile_mobile: ["high-fidelity/my_profile_mobile.webp",390,999,"Mobile account and privacy preferences with fixed navigation"],
   my_profile_tablet: ["high-fidelity/my_profile_tablet.webp",768,1024,"Tablet account and notification preferences"],
   public_seller_profile_desktop: ["high-fidelity/public_seller_profile_desktop.webp",1280,1024,"Desktop public seller profile with sample reviews and verification states"],
+  public_seller_profile_mobile: ["high-fidelity/public_seller_profile_mobile.webp",390,1341,"Mobile seller profile with separate phone, email and ID verification statuses, available listings and sample reviews"],
+  public_seller_profile_tablet: ["high-fidelity/public_seller_profile_tablet.webp",768,1024,"Tablet seller profile with verification summary, three listings and two sample reviews"],
+  saved_desktop: ["high-fidelity/saved_desktop.webp",1280,1024,"Desktop saved items with price-drop indicators and a dimmed sold listing"],
+  saved_mobile: ["high-fidelity/saved_mobile.webp",390,884,"Mobile saved items with two-column grid, price-drop and sold labels"],
+  saved_tablet: ["high-fidelity/saved_tablet.webp",768,1024,"Tablet saved items in a three-column grid with a sold item on the next row"],
+  sign_in_create_account_desktop: ["high-fidelity/sign_in_create_account_desktop.webp",1280,1024,"Desktop sign-in concept with email, password, social sign-in and guest browsing option"],
+  sign_in_create_account_mobile: ["high-fidelity/sign_in_create_account_mobile.webp",390,884,"Mobile sign-in concept with authentication options and guest browsing link"],
+  sign_in_create_account_tablet: ["high-fidelity/sign_in_create_account_tablet.webp",768,1024,"Tablet sign-in concept with centered form, privacy note and guest option"],
+  welcome_onboarding_desktop: ["high-fidelity/welcome_onboarding_desktop.webp",1280,1024,"Desktop welcome concept with guest-first marketplace entry and a four-image product gallery"],
+  welcome_onboarding_mobile: ["high-fidelity/welcome_onboarding_mobile.webp",390,884,"Mobile welcome concept with product photos, Explore Nearby and optional sign-in"],
+  welcome_onboarding_tablet: ["high-fidelity/welcome_onboarding_tablet.webp",768,1024,"Tablet welcome concept with product gallery above browse and sign-in actions"],
 };
 const tokens = [
   ["Electric lime", "#D4F542"], ["Forest ink", "#17251C"], ["Canvas", "#F7F8F2"], ["Surface", "#FFFFFF"], ["Border", "#E5E8DF"],
@@ -73,6 +84,15 @@ export default function DibsCaseStudy() {
           <div><strong>Keep it local</strong><p>Show approximate distance and location without exposing a home address.</p></div>
           <div><strong>Make selling obvious</strong><p>Give Sell its own place alongside Explore, Saved, Inbox and Profile.</p></div>
         </div>
+        <h3 className={styles.subheading}>Let people look around first</h3>
+        <p>The welcome concept prioritizes browsing nearby finds, with account creation as a secondary path. The sign-in screen preserves a guest option rather than forcing registration before discovery. Sign-in, social authentication and privacy protections are proposed behaviors, not implemented services.</p>
+        <div className={styles.evidenceStack}>
+          <Screen name="welcome_onboarding_desktop" label="Welcome · desktop" caption="A product-led introduction with a clear Explore Nearby action."/>
+        </div>
+        <div className={styles.mobilePair}>
+          <Screen name="welcome_onboarding_mobile" label="Welcome · mobile" caption="The product gallery stacks above the primary and secondary actions." className={styles.mobileEvidence}/>
+          <Screen name="sign_in_create_account_mobile" label="Sign in · mobile" caption="Optional account entry; the guest link needs more prominence." className={styles.mobileEvidence}/>
+        </div>
       </Section>
 
       <Section id="dibs-system" number="02 / Visual system" title="A little more personality, less noise.">
@@ -111,9 +131,15 @@ export default function DibsCaseStudy() {
           <Screen name="inbox_mobile" label="Inbox · mobile" caption="Text labels distinguish pending, accepted, countered, sold and expired states." className={styles.mobileEvidence}/>
           <Screen name="conversation_mobile" label="Conversation · mobile" caption="Accept, counter and decline remain visible in the offer card." className={styles.mobileEvidence}/>
         </div>
+        <h3 className={styles.subheading}>Come back to a good find</h3>
+        <p>Saved items are an optional branch of the buyer journey. The concept keeps watched listings visible when their price changes or they sell, using text labels and a dimmed sold card instead of silently removing the item.</p>
         <h3 className={styles.subheading}>Trust before the meetup</h3>
         <p>The public seller concept separates verification types, ratings and available items, while offering report and block actions. These are interface proposals with sample profiles and reviews, not implemented identity or safety systems.</p>
-        <div className={styles.evidenceStack}><Screen name="public_seller_profile_desktop" label="Public seller profile" caption="Proposed trust cues and seller context."/></div>
+        <div className={styles.evidenceStack}><Screen name="public_seller_profile_desktop" label="Public seller profile · desktop" caption="Proposed trust cues and seller context."/></div>
+        <div className={styles.mobilePair}>
+          <Screen name="saved_mobile" label="Saved items · mobile" caption="Price drops and sold status stay visible; the save control still needs a clearer selected state." className={styles.mobileEvidence}/>
+          <Screen name="public_seller_profile_mobile" label="Public seller profile · mobile" caption="Verification is separated by type. The desktop message action is missing here and needs to carry across." className={styles.mobileEvidence}/>
+        </div>
       </Section>
 
       <Section id="dibs-seller" number="05 / Seller journey" title="AI should assist, not decide.">
@@ -135,14 +161,17 @@ export default function DibsCaseStudy() {
           <h3>What the high-fidelity exports surfaced</h3>
           <dl>
             <div><dt>Responsive layout</dt><dd>The long mobile Explore capture places the dock midway through content, and the listing action bar obscures part of seller context. Verify scroll behavior and safe bottom spacing in the prototype.</dd></div>
-            <div><dt>Shared sample data</dt><dd>Reconcile sample listing prices and active-listing counts across Explore, seller and account views. Distinguish asking price from accepted offer.</dd></div>
+            <div><dt>Shared sample data</dt><dd>Reconcile sample listing prices, distances and active-listing counts across Explore, Saved, seller and account views. For example, the espresso machine is $290 in Explore and $340 in Saved. Distinguish asking price from accepted offer.</dd></div>
+            <div><dt>Guest-first entry</dt><dd>Make the guest link easier to reach on mobile and tablet sign-in. Verify contextual sign-in, return to the original task, and registration, error and loading states.</dd></div>
+            <div><dt>Saved states</dt><dd>Make the selected heart unmistakable, define removal and empty states, and verify what happens when a saved listing sells.</dd></div>
+            <div><dt>Seller trust</dt><dd>Carry the desktop Message action to mobile and tablet; keep verification types explicit at every breakpoint. Verify that report and block flows are understandable.</dd></div>
             <div><dt>Seller actions</dt><dd>Bring the mobile action hierarchy to wider listing-management layouts; show editable AI suggestions, review and recovery before claiming an end-to-end selling flow.</dd></div>
           </dl>
         </div>
         <details className={styles.archive}>
-          <summary>Additional high-fidelity screen exports (9)</summary>
+          <summary>Additional high-fidelity screen exports (15)</summary>
           <p>Full-size original exports for comparing device-specific layouts and reviewing remaining issues.</p>
-          <ul>{["create_listing_tablet","listing_detail_mobile","listing_detail_tablet","messaging_offers_tablet","my_listings_desktop","my_listings_tablet","my_profile_desktop","my_profile_mobile","my_profile_tablet"].map(name=><li key={name}><a href={media+screenshots[name][0]}>{name.replaceAll("_"," ")} (full size)</a></li>)}</ul>
+          <ul>{["create_listing_tablet","listing_detail_mobile","listing_detail_tablet","messaging_offers_tablet","my_listings_desktop","my_listings_tablet","my_profile_desktop","my_profile_mobile","my_profile_tablet","public_seller_profile_tablet","saved_desktop","saved_tablet","sign_in_create_account_desktop","sign_in_create_account_tablet","welcome_onboarding_tablet"].map(name=><li key={name}><a href={media+screenshots[name][0]}>{name.replaceAll("_"," ")} (full size)</a></li>)}</ul>
         </details>
         <div className={styles.reviewLog}>
           <h3>What the prototype review surfaced</h3>

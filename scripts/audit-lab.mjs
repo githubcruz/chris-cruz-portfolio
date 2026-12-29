@@ -110,18 +110,28 @@ try {
         assert.match(await detail.innerText(),/fixes still need a manual walkthrough/);
         assert.match(await detail.innerText(),/keyboard behavior is not yet verified/);
         const images=detail.locator("img[src^=\"/portfolio-media/dibs/\"]");
-        assert.equal(await images.count(),14);
-        assert.equal(await detail.locator('img[src*="/high-fidelity/"]').count(),11);
+        assert.equal(await images.count(),19);
+        assert.equal(await detail.locator('img[src*="/high-fidelity/"]').count(),16);
         const archive=detail.locator('details').filter({hasText:'Additional high-fidelity screen exports'});
         assert.equal(await archive.count(),1);
-        assert.equal(await archive.locator('a').count(),9);
+        assert.equal(await archive.locator('a').count(),15);
+        const fullSizeLinks=await detail.locator('a[href*="/high-fidelity/"]').evaluateAll(items=>items.map(a=>a.getAttribute("href")));
+        assert.equal(fullSizeLinks.length,31);
+        assert.equal(new Set(fullSizeLinks).size,31);
+        if(width===1440) {
+          for(const href of fullSizeLinks) {
+            const asset=await context.request.get(new URL(href,base).href);
+            assert.ok(asset.ok(),href+" failed to load");
+            assert.match(asset.headers()["content-type"]||"",/^image\/webp\b/);
+          }
+        }
         for (const img of await images.all()) {
           await img.scrollIntoViewIfNeeded();
           await img.evaluate(el=>el.decode());
           assert.ok(await img.evaluate(el=>el.naturalWidth>0&&el.getBoundingClientRect().right<=window.innerWidth+1));
           assert.ok(await img.getAttribute("alt"));
         }
-        assert.equal(await detail.getByRole("link",{name:/View full-size image:/}).count(),14);
+        assert.equal(await detail.getByRole("link",{name:/View full-size image:/}).count(),19);
         assert.match(await detail.locator('nav[aria-label="More experiments"]').innerText(),/Next:/);
       } else {
         const experiment=labExperiments.find(item=>path==="/lab/"+item.slug);
