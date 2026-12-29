@@ -12,7 +12,7 @@ const experiments = [
     tools: ["Google Stitch", "ChatGPT"],
     published: true,
     description: "An independent, AI-assisted marketplace concept exploring responsive UI, visual systems and simpler buying and selling journeys.",
-    media: { type: "image", src: "/portfolio-media/dibs/explore-desktop.webp", width: 753, height: 608, alt: "Refined Dibs local marketplace desktop concept", cover: { src: "/portfolio-media/dibs/explore-desktop.webp", alt: "Refined Dibs local marketplace desktop concept", width: 753, height: 608 } },
+    media: { type: "image", src: "/portfolio-media/dibs/high-fidelity/explore_marketplace_desktop.webp", width: 1440, height: 1164, alt: "High-fidelity Dibs local marketplace desktop Explore concept", cover: { src: "/portfolio-media/dibs/high-fidelity/explore_marketplace_desktop.webp", alt: "High-fidelity Dibs local marketplace desktop Explore concept", width: 1440, height: 1164 } },
     exploration: "Explore a less cluttered local marketplace, using a photo-first layout and original visual identity.",
     approach: ["Set the product brief and select the identity.", "Direct responsive concept iterations and review buyer and seller paths."],
     constraints: ["Independent concept, AI-assisted. Prototype interactions and accessibility remain unverified; no real marketplace or backend."],
