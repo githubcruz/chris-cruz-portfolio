@@ -27,7 +27,7 @@ export const creativeProjects = [
     slug: "raices-real-estate",
     title: "Raíces Real Estate",
     concept: {
-      brief: "The challenge was to communicate long-term equity and family legacy in one recognizable brand, built around the letter R for both the family name and Raíces.",
+      brief: "The client wanted an identity that communicated long-term equity and family legacy, built around the letter R for both the family name and Raíces. I used those preferences as the brief and translated them into a cohesive brand and website.",
       solution: "I combined roots for long-term growth and equity, a shield for protection and family legacy, and the R into one distinctive monogram. The system carries those ideas from the logo through the website and property marketing.",
     },
     category: "Client work / Brand identity & web design",
@@ -36,7 +36,7 @@ export const creativeProjects = [
     tags: ["Brand identity", "Website", "Real estate", "Marketing design"],
     visualLabels: ["Shield mark and listing flyer", "Property marketing post", "Quarterly recap campaign"],
     visualNotes: ["Original client designs", "Original client design", "Original client design"],
-    details: ["Created the full brand identity, from the R, shield, and roots logo system to the overall visual direction and website.", "Designed and built the brand website, then carried the identity across listing flyers, just-sold announcements, coming-soon promotions, recap posts, and agent-facing graphics.", "Delivered a complete client identity, a website that went live and a collection of property marketing artwork. The original website captures document the work I delivered; the current client site may have evolved. The original campaign imagery and sales figures are client content, not measured design outcomes."],
+    details: ["Worked from the client’s preferred direction to create the R, shield and roots logo system, overall visual identity and website. I carried the same approach into the client’s property marketing rather than imposing a separate aesthetic.", "Designed and built the brand website, then carried the identity across listing flyers, just-sold announcements, coming-soon promotions, recap posts, and agent-facing graphics.", "Delivered a complete client identity, a website that went live and a collection of property marketing artwork. The original website captures document the work I delivered; the current client site may have evolved. The original campaign imagery and sales figures are client content, not measured design outcomes."],
     external: {title: "Visit brand website",url: "https://www.jordanruiz.com/"},
     status: "Client brand · Website delivered",
     evidence: {

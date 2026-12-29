@@ -7,12 +7,12 @@ Chris Cruz is a San Francisco Bay Area designer working with Meta Blueprint as a
 Meta Blueprint (contractor) — March 2020 to Present, Menlo Park, California.
 - Creative Designer: March 2024 to Present.
 - Content Developer: March 2022 to March 2024.
-- Production Assistant: March 2020.
+- Production Assistant: March 2020 to March 2022.
 
 Selected contributions across these roles:
 - Contributed to 60+ digital learning courses (production scope, not measured business or learning outcomes).
-- Contributed to a 16-course team refresh with reusable Figma components, templates and responsive patterns.
-- Supported the Facebook Blueprint to Meta Blueprint rebrand.
+- Contributed to a 16-course team refresh with reusable Figma components, templates and responsive patterns; introduced Figma design resources adopted by other team members.
+- Supported the Facebook Blueprint to Meta Blueprint rebrand; helped resolve visual direction choices and component sizing trade-offs intended to balance load speed and visual quality.
 - Created digital interfaces, prototypes, visual assets and instructional videos supporting localization across 20+ languages.
 - Implemented responsive experiences with HTML/CSS and CMS/LMS platforms.
 - Collaborated with product, technical, creative, instructional design, brand and legal teams.
