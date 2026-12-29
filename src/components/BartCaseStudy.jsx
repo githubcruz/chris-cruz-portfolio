@@ -12,7 +12,7 @@ const poster = "/portfolio-media/bart-mobile-poster.webp";
 
 const decisionResults = [
   {name:"Gate configuration",value:"63.6%",decision:"Single gate",n:"22 participants",note:"Preferred the single-gate concept",application:"The team carried the single-gate layout into the final proposal."},
-  {name:"Clipper sensor",value:"96.2%",decision:"Top-mounted",n:"26 participants",note:"Preferred the sensor on top",application:"The final proposal placed the Clipper tap point on top of the gate."},
+  {name:"Clipper sensor",value:"25 of 26",barWidth:"96.2%",decision:"Top-mounted",n:"26 participants",note:"Preferred the sensor on top",application:"The final proposal placed the Clipper tap point on top of the gate."},
   {name:"Barrier material",value:"92.3%",decision:"Tempered glass",n:"Sample size not documented",note:"Favored the glass option",application:"The proposal used transparent tempered glass as the barrier material."},
   {name:"Opening behavior",value:"53.8%",decision:"Sliding doors",n:"Sample size not documented",note:"A narrow preference, not a decisive win",application:"The proposal included sliding doors, but this direction needed further validation."}
 ];
@@ -24,7 +24,7 @@ const researchThemes=[
 ];
 
 const conceptFeatures = [
- {index:"01",heading:"Visible card reading",text:"A Clipper reader on top of the gate places the tap point within easy reach. Its placement was explicitly compared in concept testing.",evidence:"Tested preference · 96.2%"},
+ {index:"01",heading:"Visible card reading",text:"A Clipper reader on top of the gate places the tap point within easy reach. Its placement was explicitly compared in concept testing.",evidence:"Tested preference · 25 of 26"},
  {index:"02",heading:"Tall, transparent barrier",text:"A tempered-glass sliding barrier aimed to discourage bypassing while maintaining visibility of the entry path.",evidence:"Material preference · 92.3%"},
  {index:"03",heading:"Information with privacy",text:"The proof of concept shows a fare balance appearing on the glass after a tap, then disappearing while the doors slide open.",evidence:"Proposed interaction · Not field-tested"},
  {index:"04",heading:"Adaptive access & detection",text:"The concept included reversible entry/exit direction and a proposed sensor alarm if more than one passenger attempted to pass.",evidence:"Proposed behavior · Not field-tested"}
@@ -32,8 +32,8 @@ const conceptFeatures = [
 
 const conceptTestGallery = [
  {title:"Single versus double gate",src:"/portfolio-media/bart-ab-configuration.webp",result:"63.6% preferred single gate",detail:"22 participants"},
- {title:"Clipper reader placement",src:"/portfolio-media/bart-ab-sensor.webp",result:"96.2% preferred top placement",detail:"26 participants"},
- {title:"Barrier material",src:"/portfolio-media/bart-ab-material.webp",result:"92.3% preferred tempered glass",detail:"A/B concept comparison"},
+ {title:"Clipper reader placement",src:"/portfolio-media/bart-ab-sensor.webp",result:"25 of 26 preferred top placement",detail:"26 participants"},
+ {title:"Barrier material",src:"/portfolio-media/bart-ab-material.webp",result:"92.3% preferred tempered glass",detail:"Preference comparison"},
  {title:"Opening behavior",src:"/portfolio-media/bart-ab-motion.webp",result:"53.8% preferred sliding doors",detail:"Narrow preference"}
 ];
 
@@ -53,7 +53,7 @@ export default function BartCaseStudy(){
   <CaseStudyFacts facts={[
     ["Project type","School research for BART · Fall 2019"],
     ["My role","UX research & concept design · Team collaborator"],
-    ["Methods","Interviews · UX testing · A/B comparisons"],
+    ["Methods","Interviews · UX testing · Preference comparisons"],
     ["Team","Chris Cruz · Yuki Zhang · Swathi Ayyagari"]
   ]}/>
   <p className="mt-6 max-w-4xl text-sm leading-relaxed text-[#536273]"><strong className="text-[#243443]">My contribution:</strong> As one of three team members, I helped develop concepts and research questions, conducted rider interviews and UX tests, and analyzed participant feedback with my teammates. The prototypes, research findings and final proposal were collaborative team deliverables.</p>
@@ -87,7 +87,7 @@ export default function BartCaseStudy(){
     <div role="group" aria-label="2019 concept test preferences" className="grid grid-cols-2 gap-3 sm:gap-4">
      <h3 className="col-span-2 text-sm font-semibold text-[#253C50]">2019 concept testing — participant preferences</h3>
      {[{...decisionResults[1],label:"Preferred top-mounted reader"},{...decisionResults[0],label:"Preferred single gate"}].map(item=><div key={item.name} className="min-w-0 rounded-[18px] border border-[#DCE7F3] bg-[#F6FAFF] p-3 sm:p-4 lg:p-6">
-      <p className="text-[clamp(1.65rem,4vw,2.5rem)] font-bold tabular-nums tracking-[-.05em] text-[#153954]"><MetricCountUp value={item.value}/></p>
+      <p className="text-[clamp(1.3rem,4vw,2.5rem)] font-bold tabular-nums tracking-[-.05em] text-[#153954]"><MetricCountUp value={item.value}/></p>
       <p className="mt-2 text-sm font-semibold text-[#253C50]">{item.label}</p><p className="mt-1 text-sm leading-relaxed text-[#536273]">{item.n}</p>
      </div>)}
      <p className="col-span-2 text-sm leading-relaxed text-[#536273]">Preferences among proposed designs, not measurements of station performance.</p>
@@ -151,7 +151,7 @@ export default function BartCaseStudy(){
      </figcaption>
     </figure>)}
    </div>
-   <p className="mt-5 text-sm leading-relaxed text-[#536273]">The visuals above reproduce only findings and themes supported by the archived 2019 project materials. Exact survey chart values were too blurry to verify, so no new counts or percentages have been introduced. These findings do not demonstrate actual fare-evasion reduction.</p>
+   <p className="mt-5 text-sm leading-relaxed text-[#536273]">Survey findings are presented as themes because the original chart values cannot be read reliably. The study explored rider preferences, not real-world fare-evasion reduction.</p>
   </section>
 
   <section id="bart-ideation" className="scroll-mt-32 mt-24 md:mt-28">
@@ -173,7 +173,7 @@ export default function BartCaseStudy(){
   </section>
 
   <section id="bart-prototyping" className="scroll-mt-32 mt-24 md:mt-28">
-   <SectionHeading number="04 / Prototype & learn" title="Test the experience before building the gate.">Storyboards, cardboard models, and later A/B concept comparisons each reduced a different kind of uncertainty.</SectionHeading>
+   <SectionHeading number="04 / Prototype & learn" title="Test the experience before building the gate.">Storyboards, cardboard models, and later Preference comparisons each reduced a different kind of uncertainty.</SectionHeading>
    <div className="mt-10 grid gap-6 md:grid-cols-2">
     {[
       {number:"01",src:"/portfolio-media/bart-archival-storyboard.webp",title:"Storyboard: test the interaction",question:"Could riders understand the proposed entrance?",detail:"All 21 participants reported that the illustrated gate appeared easy to use. Most anticipated feeling safer. These were reactions to the storyboard, not observed station behavior.",wide:true},
@@ -212,7 +212,7 @@ export default function BartCaseStudy(){
              </div>
              <p className="text-3xl font-bold tabular-nums tracking-[-.045em] text-[#153954]"><MetricCountUp value={result.value}/></p>
            </div>
-           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#DFEAF6]" aria-hidden="true"><div className="h-full rounded-full bg-[#0072FF]" style={{width:result.value}}/></div>
+           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#DFEAF6]" aria-hidden="true"><div className="h-full rounded-full bg-[#0072FF]" style={{width:result.barWidth || result.value}}/></div>
            <p className="mt-4 text-sm font-semibold text-[#344D61]">Preferred direction: {result.decision}</p>
            <p className="mt-2 text-sm leading-[1.75] text-[#536273]">{result.note}. {result.n}.</p>
            <p className="mt-3 border-t border-[#E3EAF0] pt-3 text-sm leading-[1.65] text-[#536273]"><strong className="text-[#344D61]">Design response:</strong> {result.application}</p>
@@ -280,7 +280,7 @@ export default function BartCaseStudy(){
   </section>
 
   <section id="bart-real-world-parallel" className="scroll-mt-32 mt-24 md:mt-28">
-   <SectionHeading number="09 / What happened afterward" title="From a research proposal to real-world context.">Our team submitted its rider research, testing results and 2019 gate proposal to BART. Based on my firsthand experience with the project, BART used our research data to inform fare-evasion prevention decisions.</SectionHeading>
+   <SectionHeading number="09 / What happened afterward" title="From a research proposal to real-world context.">Our team submitted its rider research, testing results and 2019 gate proposal to BART. BART used our team’s research data. Our proposed gate was not deployed.</SectionHeading>
    <div className="mt-8 grid gap-5 md:grid-cols-2">
     <div className="rounded-[20px] border border-[#DCE7F3] bg-[#F6FAFF] p-6 md:p-7">
      <h3 className="text-xl font-bold tracking-tight text-[#1F3548]">Our 2019 student proposal</h3>
