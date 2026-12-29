@@ -18,8 +18,8 @@ const projects = [
     type: "Product & visual systems design",
     status: "Published work",
     description: "Visual systems and digital experiences that made complex advertising workflows clear, consistent and recognizable.",
-    contribution: "Created reusable Figma patterns, instructional visuals and motion assets, then translated designs into responsive HTML/CSS and Evolve lessons.",
-    outcome: "60+ courses created across my Meta Blueprint work; reusable patterns supported production at scale.",
+    contribution: "Created reusable Figma patterns and instructional assets, then built responsive HTML/CSS and Evolve lessons.",
+    outcome: "Contributed to a 16-course team refresh; other team members adopted Figma design resources I introduced.",
     href: "/projects/meta-blueprint",
     image: "/portfolio-media/meta-blueprint-gallery.webp?v=5cee8c7",
     unoptimizedImage: true,
@@ -81,7 +81,8 @@ const bart = {
 
 export default function FeaturedPortfolio({indexPage=false}) {
   const assetExists = path => Boolean(path && existsSync(join(process.cwd(), "public", path.replace(/^\//, ""))));
-  const entries = [...projects,bart].map(project => {
+  // Home is a curated introduction; the index retains the entire product portfolio.
+  const entries = (indexPage ? [...projects,bart] : [projects[0]]).map(project => {
     const hasCover = assetExists(project.coverPoster);
     return {...project,
       image: hasCover ? project.coverPoster + "?v=" + project.posterVersion : project.image,
@@ -94,15 +95,15 @@ export default function FeaturedPortfolio({indexPage=false}) {
   const Heading=indexPage ? "h1" : "h2";
   const CardHeading=indexPage ? "h2" : "h3";
   return (
-    <ProjectMotionProvider>
+    <ProjectMotionProvider initialPaused={!indexPage}>
     <section id="work-section" tabIndex={indexPage ? -1 : undefined} className={`${styles.section}${indexPage ? "" : " "+styles.homeSection}`} aria-labelledby="selected-work-heading">
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
-            <Heading id="selected-work-heading" className={indexPage ? `${styles.heading} portfolio-page-title` : styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Selected" accent="case studies." variant="section" onScroll/>}</Heading>
+            <Heading id="selected-work-heading" className={indexPage ? `${styles.heading} portfolio-page-title` : styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Featured" accent="case study." variant="section" onScroll/>}</Heading>
           </div>
           <div className={styles.headerActions}>
-            {entries.some(project => project.hasVideo) && <ProjectMotionToggle className={styles.motionToggle}/>}
+            {indexPage && entries.some(project => project.hasVideo) && <ProjectMotionToggle className={styles.motionToggle}/>}
             {!indexPage && <Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link>}
           </div>
         </header>
