@@ -124,7 +124,7 @@ export default function BlueprintCaseStudy() {
   <CaseStudyFacts facts={[
     ["My role","Creative Designer. I owned the visual design, Figma components and assets for the Instagram ad-testing lesson, and contributed to the broader visual system."],
     ["Team","I partnered with instructional design, brand and legal on the lesson and contributed to the broader course refresh."],
-    ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content. Other team members adopted Figma design resources I introduced."]
+    ["What shipped","Responsive CMS lessons, interactive Evolve courses and reusable layouts for localized learning content. Other team members adopted my course hero templates, UI callout components and asset-export workflow."]
   ]}/>
   <a href="#outcome" className={styles.resultsJump}>Results &amp; impact <LuArrowDown aria-hidden="true" size={17}/></a>
   <section className={styles.ownedDecision} aria-labelledby="blueprint-owned-decision">
@@ -137,7 +137,7 @@ export default function BlueprintCaseStudy() {
     <ol aria-label="Illustrative ad-testing sequence">
      {["Choose a goal","Change one variable","Read the result"].map((label,index)=><li key={label}><span aria-hidden="true">{index+1}</span>{label}</li>)}
     </ol>
-    <figcaption>Illustrative sequence explaining the design decision, not an original course screenshot.</figcaption>
+    <figcaption>Illustrative summary of the ad-testing lesson’s learning sequence.</figcaption>
    </figure>
   </section>
   <section className={styles.publishedWork} aria-labelledby="blueprint-published-work">
@@ -206,7 +206,7 @@ export default function BlueprintCaseStudy() {
   <section className={styles.chapter} aria-labelledby="blueprint-rebrand">
    <div className={styles.chapterIntro}>
     <div><p className={styles.kicker}>02 / Brand evolution</p><h2 id="blueprint-rebrand" className="portfolio-section-heading font-semibold"><MotionHeadline text="From Facebook to Meta Blueprint." variant="section" onScroll/></h2></div>
-    <p className={styles.body}>The rebrand was more than a visual refresh. The team needed a consistent learning experience across a growing course library. I helped translate Meta’s existing brand guidelines into practical, reusable course layouts, instructional visuals and production assets.</p>
+    <p className={styles.body}>The team needed a consistent learning experience across a growing course library. I translated existing brand guidelines into reusable course layouts, instructional visuals and production assets, contributing to a 16-course team refresh.</p>
    </div>
    <ol className={styles.brandProcess} aria-label="My approach to the rebrand">
     {[
@@ -230,8 +230,8 @@ export default function BlueprintCaseStudy() {
    <Figure wide unoptimized file="meta-blueprint-gallery.webp?v=5cee8c7" alt="Gallery of Meta Blueprint instructional illustrations and product visuals with consistent color, composition and imagery across multiple topics" caption="Selected Blueprint visuals demonstrate a consistent visual language across different advertising and business-product topics."/>
    <a className={styles.link} href={`${media}/meta-blueprint-gallery.webp?v=5cee8c7`}>View the visual collection at full size ↗</a>
    <div className={styles.designResponse}>
-    <p className={styles.kicker}>The design decision</p>
-    <p>Keep the visual structure familiar while letting the product story change. I helped resolve choices around background colors and gradients, icon colors, cutout imagery, UI callouts and hero images. I also worked on component and asset sizing to target faster loading without sacrificing visual quality. Other team members adopted Figma design resources I introduced, giving us a common foundation for future course work.</p>
+    <p className={styles.kicker}>Decisions I helped establish</p>
+    <p>Keep the visual structure familiar while letting the product story change. I helped resolve choices around background colors and gradients, icon colors, cutout imagery, UI callouts and hero images. For hero imagery, I helped implement background removal and visual treatments. I helped establish conventions for icon size, color and usage across courses, explored infographic sizing and colors, and refined UI callouts. I worked on component and asset sizing to target faster loading without sacrificing visual quality. Other team members adopted Figma design resources I introduced: course hero templates, UI callout components and the asset-export workflow.</p>
    </div>
   </section>
   {chapters.map(c=><section className={styles.chapter} key={c.id} aria-labelledby={c.id}>
@@ -276,8 +276,8 @@ export default function BlueprintCaseStudy() {
     </details>
    </> : c.id === "implementation" ? <ImplementationEvidence/> : null}
    {c.id === "system" && <div className={styles.designResponse}>
-    <p className={styles.kicker}>What this enabled</p>
-    <p>A shared starting point for designers and production partners, less repetitive layout work, and a more consistent learning experience across the course library.</p>
+    <p className={styles.kicker}>Team adoption</p>
+    <p>The reusable resources gave designers and production partners a common starting point. The goal was to reduce repeated layout work while keeping lessons consistent.</p>
    </div>}
    {c.id === "implementation" && <>
     <div className={styles.productionDecisions}>
@@ -291,7 +291,7 @@ export default function BlueprintCaseStudy() {
     </div>
     <Figure lead wide file="blueprint-cms-course-spotlight.webp" alt="Published course screens showing the Instagram lesson introduction, instructional visuals, modules, and course recap" caption="Published Instagram course: entry and navigation, modular interactions, instructional visuals, and recap with FAQs."/>
     <div className={styles.designResponse}>
-     <p className={styles.kicker}>What this enabled</p>
+     <p className={styles.kicker}>Published implementation</p>
      <p>Design patterns became published experiences rather than remaining static mockups. Reusable assets and implementation patterns gave the team a more consistent foundation for future lessons and updates.</p>
     </div>
    </>}
@@ -360,7 +360,7 @@ export default function BlueprintCaseStudy() {
     </dl>
    </div>
    <div className={styles.designResponse}>
-    <p className={styles.kicker}>What this enabled</p>
+    <p className={styles.kicker}>Motion for learning</p>
     <p>Instructional teams could communicate product behavior through a combination of still visuals and video, with assets designed to support adaptation across languages.</p>
    </div>
    <a className={styles.link} href="#blueprint-motion-showcase">Revisit the portfolio motion showcase ↑</a>
@@ -387,7 +387,7 @@ export default function BlueprintCaseStudy() {
     </dl>
    </div>
    <div className={styles.designResponse}>
-    <p className={styles.kicker}>What this enabled</p>
+    <p className={styles.kicker}>Localization at scale</p>
     <p>Localization partners could adapt instructional assets for international audiences using a shared visual foundation. The 20+ languages reflect the reach of the localized content I supported, rather than a claim that I personally translated it.</p>
    </div>
   </section>
@@ -410,7 +410,7 @@ export default function BlueprintCaseStudy() {
     <p className={styles.body}>When WhatsApp Business introduced or updated features for small businesses, I worked with product and technical partners to clarify how the features operated and which interface states needed to be represented. I translated that information into clear product visuals and learning flows, coordinating with instructional designers so the published material reflected the intended workflow.</p>
    </div>
    <div className={styles.designResponse}>
-    <p className={styles.kicker}>What this enabled</p>
+    <p className={styles.kicker}>Review and publication</p>
     <p>We checked product behavior, visual standards and approval requirements before publication.</p>
    </div>
   </section>
