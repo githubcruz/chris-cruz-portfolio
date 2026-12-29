@@ -110,14 +110,18 @@ try {
         assert.match(await detail.innerText(),/fixes still need a manual walkthrough/);
         assert.match(await detail.innerText(),/keyboard behavior is not yet verified/);
         const images=detail.locator("img[src^=\"/portfolio-media/dibs/\"]");
-        assert.equal(await images.count(),7);
+        assert.equal(await images.count(),14);
+        assert.equal(await detail.locator('img[src*="/high-fidelity/"]').count(),11);
+        const archive=detail.locator('details').filter({hasText:'Additional high-fidelity screen exports'});
+        assert.equal(await archive.count(),1);
+        assert.equal(await archive.locator('a').count(),9);
         for (const img of await images.all()) {
           await img.scrollIntoViewIfNeeded();
           await img.evaluate(el=>el.decode());
           assert.ok(await img.evaluate(el=>el.naturalWidth>0&&el.getBoundingClientRect().right<=window.innerWidth+1));
           assert.ok(await img.getAttribute("alt"));
         }
-        assert.equal(await detail.getByRole("link",{name:/View full-size image:/}).count(),7);
+        assert.equal(await detail.getByRole("link",{name:/View full-size image:/}).count(),14);
         assert.match(await detail.locator('nav[aria-label="More experiments"]').innerText(),/Next:/);
       } else {
         const experiment=labExperiments.find(item=>path==="/lab/"+item.slug);

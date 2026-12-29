@@ -56,3 +56,19 @@
 .reviewLog dt{font-size:.92rem;font-weight:650;color:#26394d}
 .reviewLog dd{font-size:.92rem;line-height:1.65;color:#465568;margin:0}
 @media(min-width:701px){.reviewLog dl>div{grid-template-columns:minmax(0,10rem) minmax(0,1fr)}}
+
+/* High-fidelity evidence preserves the site's editorial shell. */
+.subheading{margin:1.75rem 0 .55rem;font-size:1.23rem;font-weight:650;line-height:1.4;color:#17212b}
+.responsiveComparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.48fr);align-items:start;gap:clamp(1rem,2.5vw,1.8rem);margin-top:1.4rem}
+.mobilePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.8rem);align-items:start;margin:1.4rem auto 0;max-width:720px}
+.mobileEvidence{max-width:280px;width:100%;margin:0 auto}
+.evidenceStack{display:grid;gap:1.8rem;margin-top:1.4rem}
+.evidenceStack .screen,.responsiveComparison .screen,.mobilePair .screen{min-width:0}
+.twoUp + .callout{margin-top:1.25rem}
+.archive{border:1px solid var(--portfolio-border);border-radius:14px;background:white;padding:1rem;margin-top:1.5rem}
+.archive summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding:.55rem 0}
+.archive p{font-size:.9rem;color:#465568;line-height:1.6}
+.archive ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem 1rem;list-style:none;padding:0;margin:.7rem 0 0}
+.archive a{display:inline-flex;align-items:center;min-height:44px;color:var(--portfolio-action-blue);text-decoration:underline;text-underline-offset:3px;font-size:.85rem;overflow-wrap:anywhere}
+.archive summary:focus-visible,.archive a:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:3px}
+@media(max-width:700px){.responsiveComparison,.mobilePair,.archive ul{grid-template-columns:minmax(0,1fr)}}
