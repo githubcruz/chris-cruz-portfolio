@@ -18,7 +18,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: .55rem;
+  gap: .5rem;
   padding-inline: clamp(.4rem,2vw,1.75rem);
   min-width: 0;
 }
@@ -33,10 +33,7 @@
   line-height: 1.05;
   letter-spacing: -.055em;
   color: #17212B;
-  background: linear-gradient(180deg,#111827 0%,#1F2937 50%,#475569 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+
 }
 .label {
   font-size: clamp(.8125rem,1.15vw,.9375rem);
@@ -56,7 +53,7 @@
 }
 
 /* A visible proof band, with one label per verified metric. */
-.inner { border:1px solid #e2e8f0; border-radius:16px; background:#f8fafc; }
+.inner { border:1px solid #e2e8f0; border-radius:16px; background:var(--portfolio-surface,#F7F8FA); }
 .metrics { padding:clamp(1rem,2.2vw,1.75rem) 0; }
 .metric { align-items:flex-start; text-align:left; padding-inline:clamp(.65rem,2.2vw,1.75rem); }
 .value { font-size:clamp(2.05rem,4.35vw,3.5rem); }
