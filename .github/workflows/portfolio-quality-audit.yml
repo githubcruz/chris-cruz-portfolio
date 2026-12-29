@@ -1,0 +1,35 @@
+name: Portfolio quality audit (live production)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/audit-accessibility-performance.mjs'
+      - '.github/workflows/portfolio-quality-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    # This audits the public production URL, not the PR preview. Run manually after deployment for post-merge verification.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated audit dependencies
+        run: |
+          npm install --prefix .audit-tools --no-save --package-lock=false playwright@1.51.1 axe-core@4.10.3
+          ln -s .audit-tools/node_modules node_modules
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Audit the currently deployed portfolio
+        run: node scripts/audit-accessibility-performance.mjs https://www.chriscruz.tech
+      - name: Preserve audit results even when checks fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-quality-report
+          path: portfolio-quality-report.json
+          if-no-files-found: warn
