@@ -48,6 +48,7 @@ const modes = {
 };
 
 const productProjects = [
+  {title:"Dibs", href:"/lab/dibs-marketplace", status:"Independent interactive prototype · Unshipped", image:"/portfolio-media/dibs/high-fidelity/explore_marketplace_desktop.webp", alt:"Original Dibs marketplace desktop design", description:"An end-to-end design exploration and guest-first interactive prototype for browsing, listing and arranging pickup. Usability research is the next step."},
   {title:"SafeShare", href:"/projects/meta-image-privacy", status:"Internal hackathon · Unshipped concept", image:"/portfolio-media/safeshare-mobile-poster.webp", alt:"SafeShare mobile privacy interaction concepts", description:"Privacy controls, interaction flows and a concept video exploring safer family-photo sharing."},
   {title:"BART Fare Gates", href:"/projects/bart-fare-gates", status:"Academic research · Transit concept", image:"/portfolio-media/bart-final-recreated.webp", alt:"Recreated visual of the 2019 student fare-gate proposal", description:"Collaborative rider research and physical prototype testing to explore fare-gate security and the passenger experience."},
 ];
@@ -78,7 +79,7 @@ function WorkCard({project, featured=false}) {
 export default function RecruiterLanding({mode}) {
   const config = modes[mode];
   const selected = mode === "visual" ? selectedCreativeSlugs.map(creativeCardData).filter(Boolean) : productProjects;
-  const experiments = (mode === "visual" ? ["dibs-marketplace","type-in-motion","dot-field","binary-signal"] : ["dibs-marketplace","responsive-patterns","type-in-motion"]).map(slug=>labExperiments.find(item=>item.slug===slug)).filter(Boolean);
+  const experiments = (mode === "visual" ? ["dibs-marketplace","type-in-motion","dot-field","binary-signal"] : ["responsive-patterns","type-in-motion"]).map(slug=>labExperiments.find(item=>item.slug===slug)).filter(Boolean);
   return (
     <main className="portfolio-cursor portfolio-light min-h-screen bg-white text-[#111]">
       <Cursor light/><Navbar/>
@@ -97,7 +98,7 @@ export default function RecruiterLanding({mode}) {
           <h2 id="featured-recruiter" className="mb-5 text-[clamp(1.8rem,3vw,2.6rem)] font-semibold tracking-[-.045em]">Featured professional work<span className="text-[#0072FF]">.</span></h2>
           <WorkCard project={config.feature} featured/>
           <div className="mt-10 grid grid-cols-3 divide-x divide-[#DFE5EB] rounded-xl border border-[#DFE5EB] bg-white py-4 md:py-6" aria-label="Meta Blueprint project scale">
-            {[["60+","Courses created"],["16","Courses in the team redesign"],["20+","Languages supported"]].map(([value,label])=>(
+            {[["60+","Courses contributed to"],["16","Courses in the team redesign"],["20+","Languages supported"]].map(([value,label])=>(
               <div key={label} className="min-w-0 px-2 text-center sm:px-4">
                 <p className="text-[clamp(1.5rem,4vw,2.7rem)] font-bold tracking-tight text-[#17212B]">{value}</p>
                 <p className="mt-1 text-xs leading-snug text-[#465568] sm:text-sm">{label}</p>
