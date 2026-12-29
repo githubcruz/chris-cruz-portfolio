@@ -25,8 +25,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <ExperienceMetrics />
-      <CreativeHighlights />
       <FeaturedPortfolio />
+      <CreativeHighlights />
       <Capabilities />
       <HomeLabPreview />
       <Contact />
