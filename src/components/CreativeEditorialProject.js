@@ -162,11 +162,11 @@ function RaicesBrandSystem({slug,group}) {
     <div className="space-y-5 text-sm leading-[1.7] text-[#536273]">
       <div>
         <h4 className="font-semibold text-[#253442]">Full wordmark &amp; standalone shield</h4>
-        <p className="mt-1">The full lockup introduces the brand name; the standalone R and roots shield carries the same identity into compact spaces such as listing graphics and social posts.</p>
+        <p className="mt-1">The full lockup introduces the brand name where there is room to read it. The standalone R and roots shield gives smaller listing graphics and social posts a recognizable brand signature without needing the complete wordmark.</p>
       </div>
       <div className="border-t border-[#E1E6EA] pt-4">
         <h4 className="font-semibold text-[#253442]">A consistent color language</h4>
-        <p className="mt-1">Navy anchors the identity, white creates clear space for the logo and listing details, and gold adds emphasis without competing with property imagery.</p>
+        <p className="mt-1">Navy anchors the identity across light and dark applications. White separates listing details from photography, while gold draws attention to selected headlines and brand details.</p>
       </div>
       <div className="border-t border-[#E1E6EA] pt-4">
         <h4 className="font-semibold text-[#253442]">Typography in the original artwork</h4>
@@ -190,7 +190,7 @@ function RaicesOpeningWebsite() {
 function RaicesWebsite({project}) {
   return <section className="border-t border-[#E1E6EA] pt-12 md:pt-16" aria-labelledby="raices-digital">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div><h3 id="raices-digital" className="portfolio-section-heading scroll-mt-32 font-bold tracking-tight"><MotionHeadline text="From identity to website." variant="section" onScroll/></h3><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#536273]">I designed and developed the client website, translating the navy-and-gold brand into a responsive experience. The version documented here prioritizes property search, agent storytelling and direct contact, with English and Spanish language options.</p></div>
+      <div><h3 id="raices-digital" className="portfolio-section-heading scroll-mt-32 font-bold tracking-tight"><MotionHeadline text="From identity to website." variant="section" onScroll/></h3><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#536273]">I designed and developed the client website, translating the navy-and-gold brand into a responsive experience. I prioritized property search, agent storytelling and direct contact rather than making the homepage solely a brand showcase. The delivered version also includes English and Spanish language options.</p></div>
       {project.external && <a href={project.external.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Visit current client website ↗</a>}
     </div>
     <p className="mb-7 max-w-2xl text-xs leading-relaxed text-[#536273]">The captures show the version I delivered. The public client website may have changed since then.</p>

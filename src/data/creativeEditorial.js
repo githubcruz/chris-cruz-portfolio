@@ -139,7 +139,7 @@ export const editorialProjects = {
       },
       {
         "title": "One system, three campaign needs",
-        "intro": "I used the same navy foundation, shield and photo-led layouts across different messages: a property announcement, an agent-focused story and an editorial recap.",
+        "intro": "I kept the navy foundation, shield and typography consistent while adapting the layout to each message. Property announcements give photography the most space; agent stories put the person alongside the property; editorial recaps use a more text-led hierarchy.",
         "rows": [
           [
             22,

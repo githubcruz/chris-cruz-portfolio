@@ -131,6 +131,9 @@ async function auditDetail(page,project,checkLightbox=false){
   const campaign=visual.getByRole("region",{name:"One system, three campaign needs"});
   assert.deepEqual(await campaign.locator("img").evaluateAll(imgs=>imgs.map(img=>img.alt)),["Coming-soon listing photo grid","Property photo carousel graphic","First-quarter year-in-review social graphic"]);
   assert.deepEqual(await campaign.locator("figcaption > span:first-child").allTextContents(),["01 · Property announcement","02 · Agent & property story","03 · Editorial recap"]);
+  assert.match(await brief.innerText(),/family legacy and long-term equity[\s\S]*responsive website, property listings and recurring campaigns/);
+  assert.match(await direction.innerText(),/full wordmark with a compact monogram/);
+  assert.match(await campaign.innerText(),/Property announcements give photography the most space/);
   assert.match(await status.innerText(),/Delivered a complete client identity, a website that went live[\s\S]*not measured design outcomes/);
   for(const img of await campaign.locator("img").all()){
    await img.scrollIntoViewIfNeeded();
