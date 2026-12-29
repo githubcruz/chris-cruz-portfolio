@@ -18,6 +18,21 @@ try{
  for(const width of [320,390,768,1024,1440]){
   const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",hasTouch:width<1024,isMobile:width<768});
   const page=await ctx.newPage();
+  await load(page,"/");
+  const home=page.locator("main.portfolio-home");
+  assert.equal(await home.locator("#work-section h3").count(),1);
+  assert.equal(await home.getByRole("link",{name:"View featured work",exact:true}).getAttribute("href"),"#work-section");
+  assert.ok(await home.locator("#work-section").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#creative-highlights-section"))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  assert.ok(await home.locator("nav.portfolio-sidebar .portfolio-sidebar-item").evaluateAll(items=>items.every(item=>{
+   const r=item.getBoundingClientRect(),icon=item.querySelector("svg"),style=getComputedStyle(icon);
+   return r.width>=43.5&&r.height>=43.5&&style.width==="24px"&&style.height==="24px"&&parseFloat(style.strokeWidth)===1.5;
+  })),width+" navigation sizing and icon stroke");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+" home overflow");
+  if(width>=1024){
+   const rail=page.getByRole("navigation",{name:"On this page"});
+   await rail.waitFor();
+   assert.deepEqual(await rail.getByRole("button").evaluateAll(buttons=>buttons.map(b=>b.getAttribute("aria-label"))),["Jump to Overview","Jump to Experience","Jump to Selected work","Jump to Creative work","Jump to Capabilities","Jump to Lab","Jump to Contact"]);
+  }
   for(const [slug,next,count] of cases){
    await load(page,"/projects/"+slug);
    const original=page.locator("[data-case-study-chapters]");
@@ -210,6 +225,13 @@ try{
  const motionPage=await motionContext.newPage();
  await load(motionPage,"/");
  await motionPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor();
+ const featured=motionPage.locator("#work-section");
+ const preview=featured.locator("video");
+ if(await preview.count()){
+  await featured.getByRole("button",{name:"Play Meta Blueprint video preview"}).scrollIntoViewIfNeeded();
+  assert.ok(await preview.evaluate(v=>v.paused&&!v.getAttribute("src")),"Featured video should not load before activation");
+ }
+
  await motionPage.locator('nav.portfolio-sidebar a[href="/about"]').click();
  await motionPage.waitForURL("**/about");
  await motionPage.getByRole("navigation",{name:"On this page",exact:true}).waitFor({state:"detached"});
