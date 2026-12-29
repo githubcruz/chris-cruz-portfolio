@@ -15,6 +15,8 @@ Five brand words: precise, curious, expressive, systematic, approachable. Favor 
 - Google Sans Flex for headings; Geist for body and navigation. Maintain sans-serif clarity, strong hierarchy and readable responsive type.
 - Keep the existing C monogram, quiet dotted white field, desktop sidebar and mobile dock. "Always designing" is a static signature, not an availability signal.
 - Editorial grids, spacious original artwork, concise role/evidence labels; frame the work rather than repeating dashboard-style cards. Put real work in the opening.
+- Interface rhythm: 8px spacing steps (4px for compact icon/text gaps), responsive fluid gutters, semantic surfaces, primary/secondary text, border and action tokens. Preserve Google Sans Flex + Geist and original brand marks. Use a Lucide outline family for navigation and action icons; 24px viewbox, 1.5 stroke for shared navigation, 44px or larger touch controls. Keep an opaque desktop sidebar and a restrained, high-opacity blurred mobile dock with a solid fallback, no decorative drop shadow. Use solid action buttons; do not apply glass to project artwork or text panels.
+- Home hierarchy: one prominent featured-work action, Meta Blueprint before Raíces and other client work, with the full product and visual portfolios available through dedicated routes. The home case-study video is opt-in.
 - Use motion when it supports the story. Provide static defaults, clear user-activated playback, keyboard/focus handling and reduced-motion alternatives where relevant. Keep richer experiments in the Lab.
 
 ## Evidence and story
