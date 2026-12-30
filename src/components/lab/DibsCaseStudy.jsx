@@ -69,7 +69,7 @@ function Screen({name, label, caption, className = ""}) {
   return (
     <figure className={`${styles.screen} ${className}`}>
       <a className={styles.imageLink} href={media + file} aria-label={"View full-size image: " + alt}>
-        <Image src={media + file} alt={alt} width={width} height={height} unoptimized/>
+        <Image src={media + file} alt={alt} width={width} height={height} unoptimized={width <= 400} sizes={width <= 400 ? undefined : "(max-width: 700px) 84vw, (max-width: 1023px) 76vw, (max-width: 1440px) 70vw, 1080px"} style={{width, maxWidth:"100%", height:"auto"}}/>
       </a>
       <figcaption><strong>{label}</strong>{caption && <span>{caption}</span>}</figcaption>
     </figure>

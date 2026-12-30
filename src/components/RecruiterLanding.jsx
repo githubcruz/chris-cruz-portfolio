@@ -64,7 +64,7 @@ function WorkCard({project, featured=false}) {
   return (
     <Link href={project.href} className={`group grid min-w-0 overflow-hidden rounded-2xl border border-[#DFE5EB] bg-white transition-colors hover:border-[#95BDE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--portfolio-action-blue)] ${featured?"lg:grid-cols-[1.25fr_1fr]":""}`}>
       <div className={`relative overflow-hidden ${featured?"aspect-[16/10] lg:aspect-auto lg:min-h-[300px]":"aspect-[4/3]"} ${project.navy?"bg-[#021839]":"bg-[#F7F8FA]"}`}>
-        <Image src={project.image} alt={project.alt} fill unoptimized priority={featured} sizes={featured?"(max-width: 1023px) 92vw, 55vw":"(max-width: 767px) 92vw, 46vw"} className="object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"/>
+        <Image src={project.image} alt={project.alt} fill priority={featured} sizes={featured?"(max-width: 1023px) 92vw, 55vw":"(max-width: 767px) 92vw, 46vw"} className="object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"/>
       </div>
       <div className={`flex min-w-0 flex-col items-start justify-center gap-3 p-5 sm:p-7 ${featured?"lg:p-8":""}`}>
         <p className="text-xs font-semibold uppercase tracking-[.075em] text-[var(--portfolio-action-blue)]">{project.status}</p>

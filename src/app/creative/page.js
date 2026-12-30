@@ -23,7 +23,7 @@ function ProjectCard({project,index=0,eager=false}) {
   return <ProjectReveal className="min-w-0" delay={(index % 2) * 65}>
     <Link href={`/creative/${project.slug}`} className={`group block rounded-xl ${styles.projectLink}`}>
       {cover && <div className={`relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E1E6EA] ${project.slug==="raices-real-estate"?"bg-[#021839]":"bg-white"}`}>
-        <Image src={cover.src} alt={cover.alt} fill unoptimized loading={eager?"eager":"lazy"} sizes="(max-width: 767px) 95vw, (max-width: 1200px) 48vw, 560px" className={`object-contain ${styles.imageZoom}`}/>
+        <Image src={cover.src} alt={cover.alt} fill loading={eager?"eager":"lazy"} sizes="(max-width: 767px) 95vw, (max-width: 1200px) 48vw, 560px" className={`object-contain ${styles.imageZoom}`}/>
       </div>}
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>

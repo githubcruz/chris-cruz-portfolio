@@ -47,6 +47,8 @@ function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=
   const natural = !hero && !pair && media.width && media.height;
   const singleNativePanel = panels?.length===1 && !pair;
   const portrait = media.width && media.height && media.height >= media.width;
+  // Crop panels still load the complete original for accurate editorial details.
+  const imageSizes = hero ? (navy ? "(max-width: 1099px) 90vw, (max-width: 1440px) 40vw, 560px" : "(max-width: 1023px) 90vw, (max-width: 1440px) 76vw, 1140px") : navy ? "220px" : pair ? "(max-width: 767px) 90vw, (max-width: 1099px) 44vw, 420px" : compact ? "(max-width: 639px) 90vw, 560px" : portrait ? "(max-width: 767px) 90vw, 700px" : "(max-width: 1023px) 90vw, (max-width: 1440px) 76vw, 1140px";
   const nativeLink = media.src.includes("/cleaned/") ? media.src.replace("/cleaned/","/work/") : media.src;
   return <figure className={`min-w-0 ${compact ? "mx-auto w-full max-w-[560px]" : panels?.length===3 ? "mx-auto w-full max-w-[900px]" : !hero && !pair && portrait ? "mx-auto w-full max-w-[700px]" : !hero && !pair && !media.width ? "mx-auto w-full max-w-[900px]" : ""}`}>
     <a href={nativeLink} target="_blank" rel="noopener noreferrer"
@@ -56,8 +58,8 @@ function EditorialArtwork({ media, hero=false, pair=false, tall=false, priority=
       {panels?.length
         ? <ArtworkPanels media={media} panels={panels}/>
         : natural
-        ? <Image src={media.src} alt={media.alt} width={media.width} height={media.height} unoptimized priority={priority} loading={priority?undefined:"lazy"} className={`block h-auto w-full ${styles.imageZoom}`}/>
-        : <Image src={media.src} alt={media.alt} fill unoptimized priority={priority} loading={priority?undefined:"lazy"} sizes={hero ? "(max-width: 767px) 95vw, 1140px" : "(max-width: 767px) 95vw, 560px"} className={`object-contain ${inset ? "p-6 sm:p-8 lg:p-10" : ""} ${styles.imageZoom}`}/>}
+        ? <Image src={media.src} alt={media.alt} width={media.width} height={media.height} sizes={imageSizes} priority={priority} loading={priority?undefined:"lazy"} className={`block h-auto w-full ${styles.imageZoom}`}/>
+        : <Image src={media.src} alt={media.alt} fill priority={priority} loading={priority?undefined:"lazy"} sizes={imageSizes} className={`object-contain ${inset ? "p-6 sm:p-8 lg:p-10" : ""} ${styles.imageZoom}`}/>}
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#E3E7EB] bg-white/95 px-3 py-1.5 text-xs text-[var(--portfolio-action-blue)] shadow-sm ${styles.affordance}`}>View full size ↗</span>
     </a>
     <figcaption className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#526271]">
@@ -180,7 +182,7 @@ function RaicesBrandSystem({slug,group}) {
 function RaicesOpeningWebsite() {
   return <figure className="min-w-0" data-raices-homepage>
     <a href="/creative-media/portfolio/raices-website-homepage-preview.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full-size image: Actual Raíces website homepage" className={`group relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-3 sm:p-4 ${styles.artworkLink}`}>
-      <Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={2048} height={1138} unoptimized priority className={`block h-auto w-full object-contain ${styles.imageZoom}`}/>
+      <Image src="/creative-media/portfolio/raices-website-homepage-preview.jpg" alt="Actual Raíces website homepage" width={2048} height={1138} sizes="(max-width: 1099px) 90vw, (max-width: 1440px) 46vw, 640px" priority className={`block h-auto w-full object-contain ${styles.imageZoom}`}/>
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-3 right-3 rounded-full border border-[#E3E7EB] bg-white/95 px-3 py-1.5 text-xs text-[var(--portfolio-action-blue)] shadow-sm ${styles.affordance}`}>View full size ↗</span>
     </a>
     <figcaption className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs leading-relaxed text-[#536273]"><span className="font-semibold text-[#253442]">Delivered website homepage</span><span>Original website capture</span></figcaption>
@@ -202,7 +204,7 @@ function RaicesWebsite({project}) {
           ["English & Spanish","The language options support both English- and Spanish-speaking visitors within the same brand experience."]
         ].map(([title,body])=><div key={title} className="py-4 first:pt-0"><dt className="font-semibold text-[#253442]">{title}</dt><dd className="mt-1">{body}</dd></div>)}
       </dl>
-      <figure className="min-w-0"><div tabIndex={0} aria-label="Scroll through the original Raíces website capture" className={`h-[360px] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-3 sm:h-[420px] md:h-[360px] md:p-4 xl:h-[420px] ${styles.scrollFrame}`}><Image src="/creative-media/portfolio/raices-website-full.jpg" alt="Full-page Raíces website capture" width={1538} height={8024} unoptimized loading="lazy" className="block h-auto w-full"/></div><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#536273]"><span>Full website · Scroll to explore</span><a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className={`font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Open original ↗</a></figcaption></figure>
+      <figure className="min-w-0"><div tabIndex={0} aria-label="Scroll through the original Raíces website capture" className={`h-[360px] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E7EB] bg-[#F7F5EF] p-3 sm:h-[420px] md:h-[360px] md:p-4 xl:h-[420px] ${styles.scrollFrame}`}><Image src="/creative-media/portfolio/raices-website-full.jpg" alt="Full-page Raíces website capture" width={1538} height={8024} sizes="(max-width: 767px) 82vw, (max-width: 1099px) 32vw, 460px" loading="lazy" className="block h-auto w-full"/></div><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-[#536273]"><span>Full website · Scroll to explore</span><a href="/creative-media/portfolio/raices-website-full.jpg" target="_blank" rel="noopener noreferrer" className={`font-semibold text-[var(--portfolio-action-blue)] hover:underline ${styles.textLink}`}>Open original ↗</a></figcaption></figure>
     </div>
   </section>;
 }

@@ -10,6 +10,8 @@ const ordered=getCreativeProjectsInEditorialOrder(creativeProjects);
 assert.deepEqual(selectedCreativeSlugs,["raices-real-estate","elite-barbershop","optik","pekaboo"]);
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
 const artworkCredit=media=>media.type==="Conceptual application"?"Concept mockup":media.type==="Independent redesign"?"Independent redesign":"Original artwork";
+// Next Image may serve a responsive rendition; decode its source URL for asset identity checks.
+const previewSource=src=>{const url=new URL(src,"https://portfolio.test");return url.pathname==="/_next/image" ? url.searchParams.get("url") : url.pathname+url.search;};
 const originalPath=media=>media.src.includes("/cleaned/")?media.src.replace("/cleaned/","/work/"):media.src;
 
 async function navigate(page,path){
@@ -45,7 +47,7 @@ async function auditGallery(page,width) {
  assert.equal(await first.locator("img").getAttribute("loading"),"eager");
  assert.equal(await selected.locator("article img").nth(2).getAttribute("loading"),"lazy");
  assert.ok(await more.locator("article img").evaluateAll(imgs=>imgs.every(img=>img.loading==="lazy")));
- assert.equal(await first.locator("img").getAttribute("src"),getCreativeCover(selectedCreativeSlugs[0]).src);
+ assert.equal(previewSource(await first.locator("img").getAttribute("src")),getCreativeCover(selectedCreativeSlugs[0]).src);
  const firstRect=await first.boundingBox(),secondRect=await second.boundingBox();
  if(width>=768) assert.ok(Math.abs(firstRect.y-secondRect.y)<=1&&secondRect.x>firstRect.x);
  else assert.ok(secondRect.y>=firstRect.y+firstRect.height-1);
@@ -83,7 +85,7 @@ async function auditDetail(page,project,checkLightbox=false){
  const mainMedia=[openingArt,cover,...layout.groups.flatMap(group=>group.rows.flat().map(index=>getEditorialArtwork(project.slug,index)))].filter(Boolean);
  const archivalMedia=creativeMedia[project.slug].filter(media=>!shown.has(media.index)).map(media=>getEditorialArtwork(project.slug,media.index));
  const expected=mainMedia.concat(archivalMedia);
- const links=content.locator('a[aria-label^="View full-size image: "]').filter({hasNot:page.locator('img[src="/creative-media/portfolio/raices-website-homepage-preview.jpg"]')});
+ const links=content.locator('a[aria-label^="View full-size image: "]').filter({hasNot:page.getByRole("img",{name:"Actual Raíces website homepage",exact:true})});
  const actual=await links.evaluateAll(elements=>elements.map(el=>({
    src:el.querySelector("img")?.getAttribute("src"),
    href:el.getAttribute("href"),
@@ -91,7 +93,7 @@ async function auditDetail(page,project,checkLightbox=false){
  })));
  assert.equal(actual.length,expected.length,project.slug);
  for(let i=0;i<expected.length;i++){
-  assert.equal(actual[i].src,expected[i].src);
+  assert.equal(previewSource(actual[i].src),expected[i].src);
   assert.equal(actual[i].href,originalPath(expected[i]));
   assert.ok(actual[i].credit.includes(artworkCredit(expected[i])),project.slug+" artwork credit missing");
  }
@@ -214,7 +216,7 @@ async function auditDetail(page,project,checkLightbox=false){
   assert.deepEqual(await retail.locator("[data-artwork-panel]").evaluateAll(panels=>panels.map(p=>p.dataset.artworkPanel)),layout.panels[64].map(panel=>panel.label));
   assert.equal(await retail.getAttribute("href"),"/creative-media/portfolio/064_pekaboo-brand-applications.webp");
   assert.equal(await beauty.getByRole("img",{name:"Branded shopping bag concept",exact:true}).count(),1);
-  assert.equal(await beauty.locator('img[src="/creative-media/portfolio/062_pekaboo-shopping-bag.webp"]').count(),0);
+  assert.ok(!(await beauty.locator("img").evaluateAll(imgs=>imgs.map(img=>img.getAttribute("src")))).map(previewSource).includes("/creative-media/portfolio/062_pekaboo-shopping-bag.webp"));
   for(const panel of await beauty.locator("[data-artwork-panel]").all()){
    assert.equal(await panel.evaluate(el=>getComputedStyle(el).overflow),"hidden");
    assert.ok(await panel.evaluate(el=>el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0));
