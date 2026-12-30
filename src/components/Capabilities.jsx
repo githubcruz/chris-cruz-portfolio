@@ -17,7 +17,7 @@ export default function Capabilities() {
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
-            <h2 id="capabilities-heading" className={styles.heading}>
+            <h2 id="capabilities-heading" className={`portfolio-section-heading ${styles.heading}`}>
               <MotionHeadline text="Where design meets" accent="technology." variant="section" onScroll/>
             </h2>
             <p className={styles.intro}>Combining design thinking, scalable systems and hands-on execution to turn ideas into digital experiences.</p>

@@ -96,9 +96,9 @@ export default function BlueprintCaseStudy() {
   <div className={styles.opening}>
    <header className={styles.header}>
     <p className={`${styles.kicker} ${styles.heroKicker}`}>Meta / Published work</p>
-    <h1 className={`portfolio-page-title font-semibold ${styles.brandHeading}`}>
+    <h1 className={`portfolio-page-title ${styles.brandHeading}`}>
      <BlueprintMetaMark className={styles.brandLogo}/>
-     <MotionHeadline text="Meta" accent="Blueprint." variant="caseStudy"/>
+     <MotionHeadline text="Meta" accent="Blueprint."/>
     </h1>
     <p className={styles.deck}>Visual systems for global advertiser education</p>
     <p className={styles.body}>Across a 16-course team refresh, I helped translate Meta’s visual standards into reusable layouts, typography, product illustrations and motion for published responsive learning experiences.</p>

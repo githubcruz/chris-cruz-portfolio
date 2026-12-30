@@ -45,7 +45,7 @@ export default function BartCaseStudy(){
   <Link href="/projects" className="inline-flex text-xs font-semibold uppercase tracking-[.2em] text-[var(--portfolio-action-blue)] hover:underline underline-offset-4">← All projects</Link>
   <header className="mt-6 lg:mt-12 max-w-5xl">
    <Eyebrow>HUMAN-CENTERED PRODUCT DESIGN · 2019 TEAM PROJECT</Eyebrow>
-   <h1 className="portfolio-page-title mt-5 font-bold text-[#111]"><MotionHeadline text="BART" accent="fare gates." variant="caseStudy"/></h1>
+   <h1 className="portfolio-page-title mt-5"><MotionHeadline text="BART" accent="fare gates."/></h1>
    <p className="portfolio-page-lead mt-7 max-w-4xl font-semibold text-[#263443]">Designing for a more secure, intuitive station entrance.</p>
    <p className="mt-6 max-w-3xl text-base md:text-lg leading-[1.75] text-[#61707C]">For a Fall 2019 human-centered design course, our three-person team investigated the BART rider experience and explored a fare-gate concept that could discourage fare evasion while keeping entry intuitive. We carried the idea from research and physical prototypes to concept testing, then submitted the findings and proposal to BART.</p>
   </header>

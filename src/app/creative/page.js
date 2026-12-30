@@ -48,27 +48,27 @@ export default function CreativePage() {
       <div id="portfolio-content-start" tabIndex={-1} className="mx-auto max-w-[1300px] px-7 pb-24 pt-10 md:px-12 lg:px-20 lg:pt-44">
         <header className="border-b border-[#DFE5EB] pb-12 md:pb-16">
           <p className="portfolio-eyebrow mb-5 text-[var(--portfolio-action-blue)]">IDENTITY / CAMPAIGNS / DIGITAL / ILLUSTRATION</p>
-          <h1 className="portfolio-page-title max-w-[980px] font-bold leading-[1.05] tracking-[-.055em]"><MotionHeadline text="Designing brands that" accent="tell a story."/></h1>
+          <h1 className="portfolio-page-title max-w-[980px]"><MotionHeadline text="Designing brands that" accent="tell a story."/></h1>
           <div className="mt-7 max-w-[720px]">
             <p className="max-w-[720px] text-base leading-[1.85] text-[#576775] md:text-lg">A broader look at my creative work—brand identities, lettering, campaigns, graphics and product explorations. Each project opens to original designs, explorations, and clearly labeled concept applications.</p>
             <Link href="/projects" className={`mt-3 inline-flex min-h-11 w-fit items-center gap-1.5 text-xs font-semibold uppercase tracking-[.12em] text-[var(--portfolio-action-blue)] hover:underline underline-offset-4 ${styles.textLink}`}>Product case studies <LuArrowRight aria-hidden="true" size={16}/></Link>
           </div>
         </header>
         <section aria-label="Selected creative work" className="pt-12 md:pt-16">
-          <h2 className="mb-8 text-[clamp(1.9rem,3.1vw,2.8rem)] font-bold tracking-[-.045em]"><MotionHeadline text="Selected creative work" variant="section" onScroll/></h2>
+          <h2 className="portfolio-section-heading mb-8"><MotionHeadline text="Selected creative work" variant="section" onScroll/></h2>
           <div className="grid grid-cols-1 gap-x-9 gap-y-14 md:grid-cols-2 md:gap-y-16">
             {featured.map((project,index)=><ProjectCard key={project.slug} project={project} index={index} eager={index<2}/>)}
           </div>
         </section>
         <section aria-label="More creative work" className="mt-16 border-t border-[#DFE5EA] pt-10 md:mt-24">
-          <h2 className="mb-8 text-[clamp(1.7rem,3vw,2.5rem)] font-bold tracking-[-.045em]"><MotionHeadline text="More creative work" variant="section" onScroll/></h2>
+          <h2 className="portfolio-section-heading mb-8"><MotionHeadline text="More creative work" variant="section" onScroll/></h2>
           <div className="grid grid-cols-1 gap-x-9 gap-y-12 md:grid-cols-2">
             {archive.map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}
           </div>
         </section>
         <div className="mt-24 border-t border-[#DFE5EA] pt-10">
           <p className="max-w-[840px] text-sm leading-[1.9] text-[#65717D]">Client work, student projects and independent concepts are labeled throughout the gallery.</p>
-          <Link href="/contact" className="group relative mt-8 inline-flex overflow-hidden rounded-full bg-[var(--portfolio-action-blue)] px-7 py-3 text-sm font-semibold !text-white hover:!text-white focus-visible:!text-white"><span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-[#111111] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"/><span className="relative z-10 inline-flex items-center gap-1.5 !text-white">Get in touch <LuArrowRight aria-hidden="true" size={16}/></span></Link>
+          <Link href="/contact" className="portfolio-action portfolio-action--primary mt-8">Get in touch <LuArrowRight aria-hidden="true" size={16} strokeWidth={1.5}/></Link>
         </div>
       </div>
       <Footer/>

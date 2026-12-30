@@ -504,17 +504,31 @@ html::-webkit-scrollbar-track { background: transparent; }
 
 /* Recruiter final pass: shared responsive type hierarchy for portfolio pages.
    A consistent scale keeps hero headings from overwhelming laptop or phone views. */
-.portfolio-page-title {
-  font-size: clamp(2.65rem, 5.7vw, 5.55rem);
-  line-height: 1.03;
-  letter-spacing: -.066em;
+/* The homepage defines the public portfolio display hierarchy. These shared
+   roles deliberately exclude embedded artwork, data cards and demo controls. */
+.portfolio-light .portfolio-page-title,
+.portfolio-light .portfolio-section-heading {
+  font-family: var(--font-display), var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  color: #111827;
   text-wrap: balance;
 }
-.portfolio-section-heading {
-  font-size: clamp(1.85rem, 3.4vw, 3.1rem);
-  line-height: 1.11;
-  letter-spacing: -.053em;
-  text-wrap: balance;
+.portfolio-light .portfolio-page-title {
+  font-size: clamp(2.125rem, 9vw, 2.5rem);
+  line-height: 1.08;
+}
+.portfolio-light .portfolio-section-heading {
+  font-size: clamp(1.75rem, 7.4vw, 2.125rem);
+  line-height: 1.12;
+}
+@media (min-width: 640px) {
+  .portfolio-light .portfolio-page-title { font-size: clamp(2.75rem, 5vw, 3.5rem); line-height: 1.08; }
+  .portfolio-light .portfolio-section-heading { font-size: clamp(2.25rem, 4.8vw, 2.75rem); }
+}
+@media (min-width: 1024px) {
+  .portfolio-light .portfolio-page-title { font-size: clamp(3rem, 4.5vw, 4rem); line-height: 1.065; }
+  .portfolio-light .portfolio-section-heading { font-size: clamp(2.75rem, 3.4vw, 3rem); }
 }
 .portfolio-page-lead {
   font-size: clamp(1.25rem, 2.2vw, 1.85rem);
@@ -531,8 +545,6 @@ html::-webkit-scrollbar-track { background: transparent; }
 }
 .portfolio-light [id] { scroll-margin-top: 7rem; }
 @media (max-width: 639px) {
-  .portfolio-page-title { font-size: clamp(2.5rem, 10.5vw, 3.15rem); line-height: 1.07; }
-  .portfolio-section-heading { font-size: clamp(1.8rem, 7.6vw, 2.35rem); }
   .portfolio-page-lead { font-size: 1.2rem; line-height: 1.35; }
   .portfolio-eyebrow { font-size: .68rem; letter-spacing: .12em; }
 }
@@ -574,32 +586,10 @@ html::-webkit-scrollbar-track { background: transparent; }
   }
 }
 
-/* Primary page titles use the homepage's responsive scale on every portfolio route.
-   Preserve secondary section headings and existing per-page weight/letter spacing. */
-.portfolio-light :is(h1.portfolio-page-title, .portfolio-page-title.hero-geist-title) {
-  font-size: clamp(2rem, 9.75vw, 2.375rem);
-  line-height: 1.08;
-}
-.portfolio-light .portfolio-page-title.hero-geist-title {
-  font-weight: 600;
-  letter-spacing: -.055em;
-}
-@media (min-width: 640px) {
-  .portfolio-light :is(h1.portfolio-page-title, .portfolio-page-title.hero-geist-title) {
-    font-size: clamp(2.375rem, 5.4vw, 4.25rem);
-    line-height: 1.04;
-  }
-}
-
-
-
 /* Google Sans Flex for headings; Geist Sans remains the reading and navigation face. */
 .portfolio-light :where(h1, h2, h3) {
   font-family: var(--font-display), var(--font-geist-sans), system-ui, sans-serif;
 }
-.portfolio-light .portfolio-page-title.hero-geist-title { letter-spacing: -.045em; }
-.portfolio-light .portfolio-page-title { letter-spacing: -.057em; }
-.portfolio-light .portfolio-section-heading { letter-spacing: -.05em; }
 .portfolio-light .portfolio-display-accent {
   color: #0072FF;
   font-family: inherit;
@@ -961,30 +951,17 @@ html::-webkit-scrollbar-track { background: transparent; }
  nav.portfolio-sidebar { transition:none!important; }
 }
 
-/* Homepage-only editorial type scale. Leave standalone routes unchanged. */
-.portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title {
- font-size:clamp(2.125rem,9.5vw,2.375rem); line-height:1.08; letter-spacing:-.045em;
-}
+/* Homepage-specific supporting copy and layout. */
 .portfolio-light.portfolio-home .portfolio-home-hero .portfolio-eyebrow {
  font-size:.75rem; letter-spacing:.09em; line-height:1.6;
 }
 .portfolio-light.portfolio-home .portfolio-home-intro { font-size:1rem; line-height:1.65; max-width:58ch; }
-.portfolio-light.portfolio-home #selected-work-heading,
-.portfolio-light .portfolio-contact-section #contact-heading {
- font-size:clamp(1.875rem,8.2vw,2.125rem); line-height:1.1; font-weight:650; letter-spacing:-.05em;
-}
 @media (min-width:640px) {
- .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(2.75rem,5.2vw,3.5rem); line-height:1.06; }
- .portfolio-light.portfolio-home #selected-work-heading,
-.portfolio-light .portfolio-contact-section #contact-heading { font-size:clamp(2.25rem,4.2vw,3.5rem); }
  .portfolio-light.portfolio-home .portfolio-home-intro { font-size:1.0625rem; }
 }
 @media (min-width:1024px) {
  .portfolio-light.portfolio-home .portfolio-home-hero { padding-top:clamp(5.5rem,8vw,8.5rem); padding-bottom:clamp(3.5rem,4.8vw,4.5rem); }
  .portfolio-light.portfolio-home .portfolio-home-intro { font-size:1.125rem; }
-}
-@media (min-width:1280px) {
- .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(3.5rem,4.7vw,4.5rem); line-height:1.04; }
 }
 
 
@@ -1032,7 +1009,6 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-light.portfolio-home :is(#work-section,#creative-highlights-section,#capabilities-section,#lab-preview-section,#contact-section) { padding-block:var(--home-phone-section-space); }
  .portfolio-light.portfolio-home .portfolio-home-hero { padding-top:2.5rem; padding-bottom:2rem; }
  .portfolio-light.portfolio-home .portfolio-home-hero-grid { gap:1.75rem; }
- .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(2rem,9.5vw,2.375rem); line-height:1.1; }
  .portfolio-light.portfolio-home .portfolio-home-hero .portfolio-eyebrow { line-height:1.55; letter-spacing:.065em; }
  .portfolio-light.portfolio-home .portfolio-home-intro { line-height:1.65; }
  .portfolio-home .portfolio-hero-actions { gap:.5rem 1rem; margin-top:1.5rem; }
@@ -1068,21 +1044,7 @@ html::-webkit-scrollbar-track { background: transparent; }
  .portfolio-contact-section a { overflow-wrap:anywhere; }
 }
 
-/* Homepage 2026 editorial hierarchy. Scoped so dedicated case-study pages retain their own scale. */
-.portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title{
- font-size:clamp(2.125rem,9vw,2.5rem);
- line-height:1.08;
- letter-spacing:-.045em;
- font-weight:600;
-}
-.portfolio-light.portfolio-home :is(#selected-work-heading,#creative-highlights-heading,#capabilities-heading,#lab-preview-heading,#contact-heading){
- font-family:var(--font-display),var(--font-geist-sans),system-ui,sans-serif;
- font-size:clamp(1.75rem,7.4vw,2.125rem);
- line-height:1.12;
- letter-spacing:-.045em;
- font-weight:600;
- color:#111827;
-}
+/* Homepage supporting text and eyebrow styling. */
 .portfolio-light.portfolio-home .portfolio-home-intro{
  color:#465568;
  font-size:1rem;
@@ -1099,13 +1061,9 @@ html::-webkit-scrollbar-track { background: transparent; }
 }
 .portfolio-light.portfolio-home .portfolio-home-hero .portfolio-eyebrow{color:#475569}
 @media(min-width:640px){
- .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title{font-size:clamp(2.75rem,5vw,3.5rem)}
- .portfolio-light.portfolio-home :is(#selected-work-heading,#creative-highlights-heading,#capabilities-heading,#lab-preview-heading,#contact-heading){font-size:clamp(2.25rem,4.8vw,2.75rem)}
  .portfolio-light.portfolio-home .portfolio-home-intro{font-size:1.0625rem}
 }
 @media(min-width:1024px){
- .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title{font-size:clamp(3.75rem,5vw,4.5rem);line-height:1.04}
- .portfolio-light.portfolio-home :is(#selected-work-heading,#creative-highlights-heading,#capabilities-heading,#lab-preview-heading,#contact-heading){font-size:clamp(2.75rem,3.4vw,3rem)}
  .portfolio-light.portfolio-home .portfolio-home-intro{font-size:1.125rem}
 }
 
@@ -1206,7 +1164,6 @@ main.portfolio-light:has(> nav.portfolio-sidebar) > :is(#experience-section,#wor
 }
 @media (min-width:1024px) {
  .portfolio-light.portfolio-home .portfolio-home-hero-grid { grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); }
- .portfolio-light.portfolio-home .portfolio-home-hero h1.portfolio-page-title { font-size:clamp(3rem,4.5vw,4rem); line-height:1.065; }
 }
 @media (max-width:639px) {
  .portfolio-light.portfolio-home .portfolio-home-hero { padding-block:2.5rem 1.5rem; }

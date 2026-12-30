@@ -221,7 +221,7 @@ export default function CreativeEditorialProject({project,next}) {
       <Link href="/creative" className={`inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[.14em] text-[var(--portfolio-action-blue)] hover:underline underline-offset-4 ${styles.textLink}`}>← Creative work</Link>
       <header className="mt-6 lg:mt-10">
         <p className="portfolio-eyebrow mb-4 text-[var(--portfolio-action-blue)]">{project.category}</p>
-        <h1 className="portfolio-page-title font-bold tracking-[-.055em]"><MotionHeadline text={project.title} variant="caseStudy"/></h1>
+        <h1 className="portfolio-page-title"><MotionHeadline text={project.title}/></h1>
         <section aria-labelledby="creative-brief-role" className="mt-5 grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)] md:items-start">
           <div>
             <h2 id="creative-brief-role" className="portfolio-eyebrow mb-3 text-[var(--portfolio-action-blue)]">Brief &amp; role</h2>

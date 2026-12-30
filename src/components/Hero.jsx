@@ -32,7 +32,7 @@ export default function Hero() {
           <p className="mb-4 text-sm font-semibold leading-relaxed text-[#475569] sm:mb-6 md:text-base hero-entrance-label">
             Chris Cruz <span aria-hidden="true">·</span> <span className="text-[#17212B]">Senior Product &amp; Visual Designer</span>
           </p>
-          <h1 id="home-heading" className={`portfolio-page-title text-[#111827] mb-4 sm:mb-6 hero-entrance-title hero-geist-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
+          <h1 id="home-heading" className={`portfolio-page-title mb-4 sm:mb-6 hero-entrance-title ${motionStyles.heading}`} style={{ textAlign: "left", textWrap: "pretty" }}>
             <HeroMotionHeadline text="I design how technology" accent="explains itself."/>
           </h1>
           <p className="portfolio-home-intro text-[#465568] text-base md:text-lg max-w-[650px] leading-[1.6] hero-entrance-desc">

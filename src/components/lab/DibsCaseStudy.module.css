@@ -18,7 +18,6 @@
 .sourceNote { color:#526174; font-size:.83rem; line-height:1.6; margin-top:.85rem; }
 .section { margin-top:clamp(2.6rem,6vw,5.2rem); border-top:1px solid var(--portfolio-border); padding-top:clamp(1.7rem,4vw,3.2rem); }
 .kicker { font-size:.78rem; font-weight:650; letter-spacing:.07em; text-transform:uppercase; color:var(--portfolio-action-blue); margin-bottom:.7rem; }
-.section h2 { font-size:clamp(1.7rem,3.9vw,2.8rem); font-weight:650; color:#111827; line-height:1.13; letter-spacing:-.04em; text-wrap:balance; }
 .section > p:not(.kicker):not(.sourceNote) { margin-top:1rem; max-width:75ch; color:#465568; font-size:1rem; line-height:1.75; }
 .principles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; margin-top:1.4rem; }
 .principles > div,.callout { padding:clamp(1rem,2.4vw,1.45rem); border:1px solid var(--portfolio-border); border-radius:14px; background:white; }
@@ -78,8 +77,6 @@
 .demoPanel>div{min-width:0}
 .demoTitle{display:block;font-size:1.15rem;font-weight:650;line-height:1.35;color:#17212b}
 .demoPanel p{max-width:65ch;margin-top:.4rem;color:#465568;font-size:.92rem;line-height:1.6}
-.demoButton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.65rem 1.15rem;background:var(--portfolio-action-blue);color:#fff;border:1px solid var(--portfolio-action-blue);border-radius:999px;font-size:.9rem;font-weight:650;text-decoration:none;flex-shrink:0}
-.demoButton:hover{background:#00489f;border-color:#00489f;color:#fff}
-.demoButton:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:4px}
+.demoButton{flex-shrink:0}
 @media(max-width:700px){.demoPanel{align-items:stretch;flex-direction:column}.demoButton{align-self:flex-start;max-width:100%}}
 @media(forced-colors:active){.demoButton{border-color:ButtonText;outline-offset:4px}}

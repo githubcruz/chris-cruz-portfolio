@@ -100,7 +100,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
-            <Heading id="selected-work-heading" className={indexPage ? `${styles.heading} portfolio-page-title` : styles.heading}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Featured" accent="case study." variant="section" onScroll/>}</Heading>
+            <Heading id="selected-work-heading" className={indexPage ? "portfolio-page-title" : "portfolio-section-heading"}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Featured" accent="case study." variant="section" onScroll/>}</Heading>
           </div>
           <div className={styles.headerActions}>
             {indexPage && entries.some(project => project.hasVideo) && <ProjectMotionToggle className={styles.motionToggle}/>}

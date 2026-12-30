@@ -30,7 +30,7 @@ export default function CreativeHighlights() {
         <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="portfolio-eyebrow mb-3 text-[var(--portfolio-action-blue)]">VISUAL DESIGN / CLIENT WORK</p>
-            <h2 id="creative-highlights-heading" className="text-[clamp(2rem,4.4vw,3.3rem)] font-semibold leading-[1.1] tracking-[-.055em] text-[#111827]">Visual craft beyond the interface<span className="text-[#0072FF]">.</span></h2>
+            <h2 id="creative-highlights-heading" className="portfolio-section-heading">Visual craft beyond the interface<span className="text-[#0072FF]">.</span></h2>
           </div>
           <p className="max-w-[390px] text-base leading-[1.65] text-[#465568]">Brand identities, web experiences, and thoughtful details that make products and businesses recognizable.</p>
         </div>
