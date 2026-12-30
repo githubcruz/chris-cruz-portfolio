@@ -47,7 +47,7 @@ try {
           typography:{display,reading,displayLoaded,heading:fontOf("main h1"),nav:fontOf("nav.portfolio-sidebar"),body:fontOf("body"),
             heroBody:fontOf(".portfolio-home-intro"),metric:fontOf("#experience-section dd"),heroButton:fontOf(".portfolio-hero-primary")},
           nav:{left:navRect.left,right:navRect.right,top:navRect.top,bottom:navRect.bottom,radius:getComputedStyle(nav).borderRadius},
-          current:nav.querySelectorAll('[aria-current="page"]').length,
+          current:nav.querySelectorAll('[aria-current="page"],[aria-current="location"]').length,
           actions, dot:{image:decoration.backgroundImage,clip:decoration.backgroundClip,origin:decoration.backgroundOrigin},
         };
       });
