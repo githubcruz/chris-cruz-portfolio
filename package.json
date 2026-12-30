@@ -1,12 +1,13 @@
 {
-  "name": "sarang",
+  "name": "chris-cruz-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "node scripts/extract-creative-work.mjs && node scripts/clean-elite-backgrounds.mjs && node scripts/clean-pekaboo-backgrounds.mjs && node scripts/clean-optik-yellow-markers.mjs && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test scripts/test-portfolio-route-policy.mjs scripts/test-contact-form.mjs scripts/test-portfolio-dock.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

@@ -26,6 +26,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Record audit scope
+        run: |
+          echo "Target: https://www.chriscruz.tech (live production, not PR preview)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Suite: ${{ matrix.suite }}" >> "$GITHUB_STEP_SUMMARY"
       - name: Install isolated audit dependencies
         run: |
           npm install --prefix .audit-tools --no-save --package-lock=false playwright@1.51.1 axe-core@4.10.3

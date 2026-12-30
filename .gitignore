@@ -39,5 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-node_modules
-node_modules
+/node_modules/
+
+# Local portfolio quality audit
+/.audit-tools/
+/portfolio-quality-report.json
+/portfolio-audit-log.txt
+/portfolio-audit-screenshots/
