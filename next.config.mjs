@@ -10,7 +10,8 @@ const nextConfig = {
   // ── Image optimisation ────────────────────────────────────────────
   images: {
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 31536000,
+    // Mutable portfolio sources may be revised without a filename change.
+    minimumCacheTTL: 86400,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
@@ -35,6 +36,11 @@ const nextConfig = {
         ],
       },
 
+      // These files are not all content-addressed: cache them, but do not mark immutable.
+      ...["/portfolio-media/:path*", "/creative-media/:path*", "/safeshare/:path*", "/icons/:path*"].map(source => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600" }],
+      })),
       {
         source: "/llms.txt",
         headers: [

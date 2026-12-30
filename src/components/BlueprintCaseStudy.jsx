@@ -75,7 +75,7 @@ function ImplementationEvidence() {
     <a href={`${media}/${file}`} className={styles.systemArtworkLink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} screenshot at full size`}>Full size <span aria-hidden="true">↗</span></a>
    </figcaption>
    <a className={styles.implementationImage} href={`${media}/${file}`} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${title} screenshot`}>
-    <Image src={`${media}/${file}`} alt={alt} width={2048} height={1138} sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px" unoptimized/>
+    <Image src={`${media}/${file}`} alt={alt} width={2048} height={1138} sizes="(max-width: 1023px) 90vw, (max-width: 1440px) 76vw, 1140px"/>
    </a>
   </figure>)}
  </div>;
@@ -84,7 +84,7 @@ function ImplementationEvidence() {
 function SystemArtworkFigure({file,label,alt,caption}) {
  return <figure className={styles.systemArtworkFigure}>
   <a href={`${media}/${file}`} className={styles.rebrandImage} aria-label={`View ${label.toLowerCase()} at full size`}>
-   <Image src={`${media}/${file}`} alt={alt} fill unoptimized sizes="(max-width: 767px) 90vw, (max-width: 1300px) 86vw, 1140px"/>
+   <Image src={`${media}/${file}`} alt={alt} fill sizes="(max-width: 1023px) 90vw, (max-width: 1440px) 76vw, 1140px"/>
   </a>
   <figcaption><strong>{label}</strong><span>{caption}</span><a href={`${media}/${file}`} className={styles.systemArtworkLink} aria-label={`Open ${label.toLowerCase()} at full size`}>Full size <span aria-hidden="true">↗</span></a></figcaption>
  </figure>;
@@ -110,7 +110,7 @@ export default function BlueprintCaseStudy() {
       ["carousel1.webp", "Markt — advertising creative", "Fictional Markt business with photography, storefront and Instagram advertising visuals", 936],
       ["carousel2.webp", "Lucky Shrub — Instagram shopping", "Fictional Lucky Shrub business with product imagery and Instagram shopping visuals", 943]
      ].map(([file,label,alt,width],index)=><a key={file} href={`${media}/${file}`} aria-label={`Expand ${label}`} aria-haspopup="dialog" className={styles.openingArtLink}>
-      <Image src={`${media}/${file}`} alt={alt} width={width} height={1200} priority={index===0} unoptimized sizes="(max-width: 639px) 40vw, (max-width: 1199px) 35vw, 250px"/>
+      <Image src={`${media}/${file}`} alt={alt} width={width} height={1200} priority={index===0} sizes="(max-width: 639px) 40vw, (max-width: 1199px) 35vw, 250px"/>
      </a>)}
     </div>
     <figcaption><strong>Selected Blueprint course visuals.</strong> Fictional businesses used to teach advertising and shopping concepts. Select an image to view it at full size.</figcaption>

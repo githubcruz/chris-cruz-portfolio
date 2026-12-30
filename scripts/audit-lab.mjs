@@ -118,9 +118,9 @@ try {
         for(const link of await evidenceLinks.all()) assert.ok((await link.boundingBox()).height>=43.5);
         assert.match(await detail.innerText(),/fixes still need a manual walkthrough/);
         assert.match(await detail.innerText(),/keyboard behavior is not yet verified/);
-        const images=detail.locator("img[src^=\"/portfolio-media/dibs/\"]");
+        const images=detail.locator('a[aria-label^="View full-size image: "][href^="/portfolio-media/dibs/"] img');
         assert.equal(await images.count(),25);
-        assert.equal(await detail.locator('img[src*="/high-fidelity/"]').count(),22);
+        assert.equal(await detail.locator('a[aria-label^="View full-size image: "][href*="/high-fidelity/"] img').count(),22);
         const archive=detail.locator('details').filter({hasText:'Additional high-fidelity screen exports'});
         assert.equal(await archive.count(),1);
         assert.equal(await archive.locator('a').count(),28);
