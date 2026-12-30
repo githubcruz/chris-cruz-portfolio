@@ -24,3 +24,13 @@ node scripts/audit-portfolio.mjs https://www.chriscruz.tech
 This checks 320, 390, 768, 1024 and 1440 px across 10 main routes, including overflow, canonical URLs, heading counts, skip links, alt attributes and runtime errors. Resource-transfer data is diagnostic only (cache/cross-origin limits apply). A Chromium emulation run is not equivalent to physical iOS/Android or Safari testing.
 
 Manual follow-up: keyboard Tab/Shift+Tab/Enter/Escape in gallery and menu; scroll rail; verify posters and video playback; verify résumé downloads and test the contact form without sending an unsolicited message. Use Lighthouse/axe on production for performance and accessibility scores; the desktop observation/source review did not measure those scores or certify WCAG compliance. Check all physical-device layouts, zoom at 200%, and compare mobile Lighthouse runs before/after. Creative artwork content and original resolution are unchanged.
+
+## Phase 18 — production verification (December 29, 2026)
+
+The earlier Actions run [52603115921](https://github.com/githubcruz/chris-cruz-portfolio/actions/runs/52603115921) failed before testing: Playwright 1.51.1 could not install Chromium on the runner's Ubuntu 26.04 image. The audit workflow pins Ubuntu 24.04 and runs three independent suites against **live production**, not the PR preview:
+
+- Accessibility/performance: indexed sitemap routes at 390 and 1440 px, axe WCAG 2/2.1 A/AA rules, metadata, image loading, actual keyboard skip-link focus, metric rendering, runtime errors, and diagnostic transfer/LCP/CLS snapshots. It saves the JSON report and first-viewport screenshots of selected pages (reduced motion).
+- Design system: computed title/section/action styles against the homepage across five widths and indexed routes.
+- Responsive layout: representative route gutters, hero columns, navigation targets, mobile dock behavior and overflow across six widths.
+
+Run **Actions → Portfolio quality audit (live production) → Run workflow** after a deployment is Ready. Each suite uploads its own log and available report/screenshots even on failure. An audit triggered by a PR to the workflow still observes the currently deployed main site. These are Chromium lab checks, not field Core Web Vitals, a screen-reader test, or a WCAG conformance certification. Performance flags are diagnostic; prioritize repeatable failures and actual user impact. Do not infer scores from the runner installation alone.
