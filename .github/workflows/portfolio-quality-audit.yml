@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'scripts/audit-accessibility-performance.mjs'
+      - 'scripts/audit-design-system.mjs'
+      - 'scripts/audit-responsive-layout.mjs'
       - '.github/workflows/portfolio-quality-audit.yml'
 
 permissions:
@@ -12,8 +14,13 @@ permissions:
 jobs:
   audit:
     # This audits the public production URL, not the PR preview. Run manually after deployment for post-merge verification.
-    runs-on: ubuntu-latest
+    # Playwright 1.51.1 cannot install on the current ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [accessibility-performance, design-system, responsive-layout]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,11 +32,19 @@ jobs:
           ln -s .audit-tools/node_modules node_modules
           ./node_modules/.bin/playwright install --with-deps chromium
       - name: Audit the currently deployed portfolio
-        run: node scripts/audit-accessibility-performance.mjs https://www.chriscruz.tech
+        env:
+          AUDIT_SCREENSHOT_DIR: portfolio-audit-screenshots
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/audit-${{ matrix.suite }}.mjs https://www.chriscruz.tech 2>&1 | tee portfolio-audit-log.txt
       - name: Preserve audit results even when checks fail
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-quality-report
-          path: portfolio-quality-report.json
+          name: portfolio-quality-${{ matrix.suite }}
+          path: |
+            portfolio-audit-log.txt
+            portfolio-quality-report.json
+            portfolio-audit-screenshots/
           if-no-files-found: warn

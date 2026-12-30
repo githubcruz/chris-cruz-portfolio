@@ -267,7 +267,7 @@
 /* Direction A — precision with personality: original work in the opening, quiet editorial frame. */
 .case .opening{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(1.25rem,2.8vw,2.5rem);margin:clamp(1.25rem,2.8vw,2.5rem) 0 1.5rem}
 .case .opening .header{margin:0;max-width:none;min-width:0;gap:.75rem}
-.case .opening .brandHeading{font-size:clamp(2rem,4vw,3.6rem);line-height:1.06;align-items:center}
+.case .opening .brandHeading{align-items:center}
 .case .opening .brandLogo{width:clamp(2rem,3.5vw,2.7rem)}
 .openingRole{font-size:.86rem;line-height:1.55;color:#354e67;font-weight:650}
 .openingArtwork{min-width:0;max-width:620px;width:100%;justify-self:center;margin:0;padding:clamp(.75rem,1.7vw,1.3rem);background:#EFF5FC;border:1px solid #D9E5F3;border-radius:12px}
@@ -293,7 +293,6 @@
  .openingArtwork{max-width:none;justify-self:stretch}
 }
 @media(max-width:479px){
- .case .opening .brandHeading{font-size:clamp(1.95rem,8.1vw,2.35rem)}
  .case .opening .brandLogo{width:1.85rem}
  .openingArtwork figcaption{font-size:.8rem}
  .case .heroMetrics{padding-block:.9rem}

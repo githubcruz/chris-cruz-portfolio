@@ -12,6 +12,15 @@ const action = el => {
  const s=getComputedStyle(el);
  return Object.fromEntries(["backgroundColor","color","borderRadius","fontSize","fontWeight","minHeight","borderTopColor"].map(k=>[k,s[k]]));
 };
+const mismatches=[];
+function record(error,label){
+ const result={label,message:error.message,actual:error.actual,expected:error.expected};
+ mismatches.push(result);
+ console.error("FAIL",JSON.stringify(result));
+}
+function compare(actual,expected,label){
+ try{assert.deepEqual(actual,expected,label);}catch(error){record(error,label);}
+}
 try {
  const discovery=await browser.newPage();
  const xml=await (await discovery.request.get(new URL("/sitemap.xml",base).href)).text();
@@ -30,25 +39,30 @@ try {
   assert.equal(reference.fontWeight,"600");
   assert.equal(primary.color,"rgb(255, 255, 255)");
   for(const path of [...paths,"/__design-system-404-check"]){
+   const before=mismatches.length;
+   try{
    const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded"});
    assert.equal(response.status(),path.includes("__design-system")?404:200,path);
    await page.evaluate(()=>document.fonts.ready);
    const h=page.locator("main h1");
+   await h.first().waitFor({state:"visible",timeout:8000});
    assert.equal(await h.count(),1,path);
    assert.ok((await h.getAttribute("class")).includes("portfolio-page-title"),path);
-   assert.deepEqual(await h.evaluate(title),reference,width+" "+path+" title");
+   compare(await h.evaluate(title),reference,width+" "+path+" title");
    for(const el of await page.locator("main .portfolio-section-heading").all()){
-    assert.deepEqual(await el.evaluate(title),section,width+" "+path+" section");
+    compare(await el.evaluate(title),section,width+" "+path+" section "+(await el.innerText()).slice(0,60));
    }
    for(const [selector,expected] of [[".portfolio-action--primary",primary],[".portfolio-action--secondary",secondary]]){
     for(const el of await page.locator("main "+selector+":not(.portfolio-action--compact)").all()){
      // Contact submit has a functional motion/state implementation; compare the shared visual roles, not its extra width.
-     assert.deepEqual(await el.evaluate(action),expected,width+" "+path+" "+selector);
+     compare(await el.evaluate(action),expected,width+" "+path+" "+selector+" "+(await el.innerText()).slice(0,60));
     }
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),width+" "+path+" overflow");
-   console.log("PASS",width,path);
+   if(mismatches.length===before)console.log("PASS",width,path);
+   }catch(error){record(error,width+" "+path);}
   }
   await context.close();
  }
 } finally { await browser.close(); }
+assert.equal(mismatches.length,0,"Design system mismatches; see individual FAIL records above.");
