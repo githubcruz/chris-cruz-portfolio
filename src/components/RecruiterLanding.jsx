@@ -98,7 +98,7 @@ export default function RecruiterLanding({mode}) {
         <section id="recruiter-work" className="scroll-mt-8 border-t border-[#DFE5EB] pt-9 md:pt-12" aria-labelledby="featured-recruiter">
           <h2 id="featured-recruiter" className="mb-5 portfolio-section-heading">Featured professional work<span className="text-[#0072FF]">.</span></h2>
           <WorkCard project={config.feature} featured/>
-          <div className="mt-10 grid grid-cols-3 divide-x divide-[#DFE5EB] rounded-xl border border-[#DFE5EB] bg-white py-4 md:py-6" aria-label="Meta Blueprint project scale">
+          <div className="mt-10 grid grid-cols-3 divide-x divide-[#DFE5EB] rounded-xl border border-[#DFE5EB] bg-white py-4 md:py-6" role="group" aria-label="Meta Blueprint project scale">
             {[["60+","Courses contributed to"],["16","Courses in the team redesign"],["20+","Languages supported"]].map(([value,label])=>(
               <div key={label} className="min-w-0 px-2 text-center sm:px-4">
                 <p className="text-[clamp(1.5rem,4vw,2.7rem)] font-bold tracking-tight text-[#17212B]">{value}</p>

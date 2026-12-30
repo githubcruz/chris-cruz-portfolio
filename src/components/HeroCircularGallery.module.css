@@ -70,6 +70,9 @@
 @media(min-width:640px) {
  :global(.portfolio-hero-showcase) .gallery { height:clamp(250px,38vw,360px); }
 }
+@media(min-width:768px) and (max-width:1023px) {
+ :global(.portfolio-hero-showcase) .gallery { height:clamp(220px,29vw,280px); }
+}
 @media(min-width:1024px) {
  :global(.portfolio-hero-showcase) .gallery { height:clamp(245px,25vw,395px); }
 }

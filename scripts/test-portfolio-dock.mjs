@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { dockFocusScrollDelta } from "../src/lib/portfolioDock.js";
+const dock = {top:760,bottom:828,left:16,right:374};
+const control = {top:742,bottom:786,left:24,right:350};
+assert.equal(dockFocusScrollDelta(control,dock,844),38);
+assert.equal(dockFocusScrollDelta({...control,top:600,bottom:644},dock,844),0);
+assert.equal(dockFocusScrollDelta({...control,left:380,right:400},dock,844),0);
+assert.equal(dockFocusScrollDelta(control,{...dock,top:860,bottom:928},844),0);
+assert.equal(dockFocusScrollDelta({...control,top:880,bottom:924},dock,844),0);
+assert.equal(dockFocusScrollDelta({...control,top:20,bottom:830},dock,844),8);
+assert.equal(dockFocusScrollDelta({...control,top:0,bottom:830},dock,844),0);
+console.log("PASS: focused target clearance, safe gap, horizontally separate target, hidden dock, offscreen target and tall region.");

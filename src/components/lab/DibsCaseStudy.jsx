@@ -124,7 +124,7 @@ export default function DibsCaseStudy({demoUrl}) {
       <Section id="dibs-system" number="02 / Visual system" title="A little more personality, less noise.">
         <p>I chose the short, conversational name Dibs and an electric-lime direction over the initial blue idea. I refined the palette and type pairing into a v1.0 specification: a friendly headline face, practical UI type and subtle neutral surfaces. Lime is reserved for actions and selection rather than every card.</p>
         <div className={styles.system}>
-          <div className={styles.swatches} aria-label="Dibs v1.0 color palette">
+          <div className={styles.swatches} role="group" aria-label="Dibs v1.0 color palette">
             {tokens.map(([name,hex]) => <div key={hex} className={styles.swatch}><span style={{backgroundColor:hex}} aria-hidden="true"/><strong>{name}</strong><code>{hex}</code></div>)}
           </div>
           <div className={styles.typography}><div><span>Headlines</span><strong>Plus Jakarta Sans</strong></div><div><span>Interface &amp; body</span><strong>Geist</strong></div></div>
@@ -148,7 +148,7 @@ export default function DibsCaseStudy({demoUrl}) {
 
       <Section id="dibs-buyer" number="04 / Buyer journey" title="From a good find to a conversation.">
         <p>To keep one coherent example across screens, I carried the sample oak chair from the marketplace into listing detail and messaging. The detail concept focuses on item photos, the asking price and seller context; structured offers make the next decision more explicit without treating acceptance as a completed sale.</p>
-        <div className={styles.journey} aria-label="Proposed buyer journey"><span>Explore</span><span aria-hidden="true">→</span><span>Listing detail</span><span aria-hidden="true">→</span><span>Message or offer</span></div>
+        <div className={styles.journey} role="group" aria-label="Proposed buyer journey"><span>Explore</span><span aria-hidden="true">→</span><span>Listing detail</span><span aria-hidden="true">→</span><span>Message or offer</span></div>
         <div className={styles.evidenceStack}>
           <Screen name="listing_detail_desktop" label="Listing detail · desktop" caption="A photo gallery, clear price, optional offer and seller context. The state switcher is a prototype preview control, not intended for customers."/>
           <Screen name="messaging_offers_desktop" label="Messaging &amp; offers · desktop" caption="A structured $80 counteroffer stays connected to the original $85 item."/>

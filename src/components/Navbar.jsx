@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { dockFocusScrollDelta } from "@/lib/portfolioDock";
 import { usePathname } from "next/navigation";
 import { LuHouse, LuLayers, LuPalette, LuFlaskConical, LuUserRound, LuMail, LuCalendarDays, LuClock3, LuPenLine } from "react-icons/lu";
 import PortfolioSearchTrigger from "./PortfolioSearchTrigger";
@@ -61,6 +62,7 @@ export default function Navbar() {
  const [hovered, setHovered] = useState(false);
  const [keyboardFocus, setKeyboardFocus] = useState(false);
  const [dockHidden, setDockHidden] = useState(false);
+ const navRef = useRef(null);
  const collapsed = scrollCollapsed && !hovered && !keyboardFocus;
  useEffect(() => {
   const desktop = window.matchMedia("(min-width: 1024px)");
@@ -82,7 +84,8 @@ export default function Navbar() {
    const y = Math.max(0, Math.min(max, window.scrollY));
    const delta = y - last;
    last = y;
-   if (reduce.matches) return;
+   // Reduced motion removes the transition, not the mobile reading space.
+   if (reduce.matches && desktop.matches) return;
    const editing = document.activeElement?.matches("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
    if (y <= 48 || (!desktop.matches && (y >= max - 24 || editing))) {
     travel = 0; direction = 0;
@@ -112,6 +115,30 @@ export default function Navbar() {
    reduce.removeEventListener("change",reset);
   };
  },[pathname]);
+ useEffect(() => {
+  const mobile = window.matchMedia("(max-width:1023px)");
+  let frame = 0;
+  const clearFocus = event => {
+   const target = event.target;
+   if (!mobile.matches || !(target instanceof HTMLElement) || navRef.current?.contains(target) || target.closest("dialog")) return;
+   if (!target.matches(":focus-visible") && !target.matches("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+   if (frame) cancelAnimationFrame(frame);
+   frame = requestAnimationFrame(() => {
+    frame = 0;
+    const nav = navRef.current;
+    if (!nav || document.activeElement !== target) return;
+    const style = getComputedStyle(nav);
+    if (style.pointerEvents === "none" || Number(style.opacity) < .5) return;
+    const delta = dockFocusScrollDelta(target.getBoundingClientRect(),nav.getBoundingClientRect(),window.innerHeight);
+    if (delta > 0) window.scrollBy({top:delta,behavior:"instant"});
+   });
+  };
+  document.addEventListener("focusin",clearFocus);
+  return () => {
+   if(frame) cancelAnimationFrame(frame);
+   document.removeEventListener("focusin",clearFocus);
+  };
+ },[pathname]);
  function handlePointerEnter(event) {
   if (event.pointerType === "mouse" && window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)").matches) setHovered(true);
  }
@@ -128,7 +155,7 @@ export default function Navbar() {
      target.scrollIntoView({block:"start",behavior:"instant"});
     }
    }}>Skip to content</a>}
-  <nav aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed} data-dock-hidden={dockHidden}
+  <nav ref={navRef} aria-label="Main navigation" className="portfolio-sidebar group/side" data-collapsed={collapsed} data-dock-hidden={dockHidden}
    onPointerEnter={handlePointerEnter} onPointerLeave={()=>setHovered(false)}
    onFocusCapture={event=>{ if (event.target.matches(":focus-visible")) setKeyboardFocus(true); }}
    onBlurCapture={event=>{ if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
@@ -143,7 +170,7 @@ export default function Navbar() {
    </div>
    <div id="portfolio-destinations" className="portfolio-sidebar-links">
     {LINKS.map(({ label, short, href, icon: Icon }) => (
-     <Link key={href} href={href} title={label} aria-label={label} aria-current={isActive(href) ? "page" : undefined} className="portfolio-sidebar-item">
+     <Link key={href} href={href} title={label} aria-label={label} aria-current={pathname === href ? "page" : isActive(href) ? "location" : undefined} className="portfolio-sidebar-item">
       <span className="portfolio-sidebar-icon"><Icon aria-hidden="true"/></span>
       <span className="portfolio-sidebar-label">{label}</span>
       <span className="portfolio-dock-label" aria-hidden="true">{short}</span>
@@ -152,7 +179,7 @@ export default function Navbar() {
    </div>
    <div className="portfolio-sidebar-meta">
     <SidebarClock/>
-    <div className="portfolio-sidebar-status" title="Always designing" aria-label="Always designing"><span className="portfolio-sidebar-status-icon" aria-hidden="true"><LuPenLine className="size-[15px]"/></span><span className="portfolio-sidebar-status-label">Always designing</span></div>
+    <div className="portfolio-sidebar-status" title="Always designing"><span className="portfolio-sidebar-status-icon" aria-hidden="true"><LuPenLine className="size-[15px]"/></span><span className="portfolio-sidebar-status-label">Always designing</span></div>
    </div>
    {/^\/(?:projects|creative|lab)\/[^/]+\/?$/.test(pathname) && <ReadingProgress key={pathname}/>}
   </nav>

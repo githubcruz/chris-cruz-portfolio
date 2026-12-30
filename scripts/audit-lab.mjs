@@ -37,7 +37,7 @@ try {
         return {
           overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
           navCount:targets.length, targets, navRect:{left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom},
-          current:nav.querySelector('[aria-current="page"]')?.getAttribute("href"),
+          current:nav.querySelector('[aria-current="page"],[aria-current="location"]')?.getAttribute("href"),
           h1s:headings.length,font:headings.length?getComputedStyle(headings[0]).fontFamily:"",
           display,canonical:document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
           ogImage:document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
