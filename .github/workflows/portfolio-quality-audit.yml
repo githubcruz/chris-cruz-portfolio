@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          node scripts/audit-${{ matrix.suite }}.mjs https://www.chriscruz.tech | tee portfolio-audit-log.txt
+          node scripts/audit-${{ matrix.suite }}.mjs https://www.chriscruz.tech 2>&1 | tee portfolio-audit-log.txt
       - name: Preserve audit results even when checks fail
         if: always()
         uses: actions/upload-artifact@v4

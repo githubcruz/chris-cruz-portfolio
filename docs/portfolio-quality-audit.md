@@ -34,3 +34,11 @@ The earlier Actions run [52603115921](https://github.com/githubcruz/chris-cruz-p
 - Responsive layout: representative route gutters, hero columns, navigation targets, mobile dock behavior and overflow across six widths.
 
 Run **Actions → Portfolio quality audit (live production) → Run workflow** after a deployment is Ready. Each suite uploads its own log and available report/screenshots even on failure. An audit triggered by a PR to the workflow still observes the currently deployed main site. These are Chromium lab checks, not field Core Web Vitals, a screen-reader test, or a WCAG conformance certification. Performance flags are diagnostic; prioritize repeatable failures and actual user impact. Do not infer scores from the runner installation alone.
+
+### First successful browser run on production
+
+[Run 52655397162](https://github.com/githubcruz/chris-cruz-portfolio/actions/runs/52655397162), production commit `eda2c96`:
+- Responsive layout: 84/84 page-width cases passed (14 representative routes × six widths), including dock hide/reveal checks.
+- Accessibility/performance: 54/54 indexed page-viewport checks passed (27 routes × two widths); zero automated axe violations, 54 successful skip-link focus checks, and no lab timing flags. Homepage LCP snapshots: 692 ms mobile, 356 ms desktop; CLS snapshots: 0 for both. Largest LCP snapshots across routes: 692 ms mobile and 1036 ms desktop. Unthrottled reduced-motion chromium lab snapshots, not real-user scores.
+- Design system: failed at the first mismatch, 320 px Meta Blueprint title, 31.2 px versus homepage 34 px. Source confirmed legacy module-level overrides. Remove those overrides and collect all remaining comparisons rather than aborting at the first mismatch. The fix needs actual deployment and a follow-up design-system audit before declaring it verified.
+- [Quality report and screenshots](https://github.com/githubcruz/chris-cruz-portfolio/actions/runs/52655397162/artifacts/18199564610) (GitHub artifact, sign-in may be required).
