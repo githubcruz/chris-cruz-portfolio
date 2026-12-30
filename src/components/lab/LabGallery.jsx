@@ -11,7 +11,7 @@ export default function LabGallery({ experiments, categories }) {
   return (
     <section className={styles.gallery} aria-labelledby="lab-experiments">
       <div className={styles.galleryHeader}>
-        <h2 id="lab-experiments">Experiments</h2>
+        <h2 className="portfolio-section-heading" id="lab-experiments">Experiments</h2>
         <p className={styles.count} role="status" aria-live="polite" aria-atomic="true">{visible.length} {visible.length === 1 ? "experiment" : "experiments"}</p>
       </div>
       <div className={styles.filters} role="group" aria-label="Filter experiments">

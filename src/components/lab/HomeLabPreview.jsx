@@ -19,7 +19,7 @@ export default function HomeLabPreview() {
       <div className={styles.homePreviewInner}>
         <header className={styles.homePreviewHeader}>
           <div>
-            <h2 id="lab-preview-heading"><MotionHeadline text="Design beyond the" accent="expected." variant="section" onScroll/></h2>
+            <h2 id="lab-preview-heading" className="portfolio-section-heading"><MotionHeadline text="Design beyond the" accent="expected." variant="section" onScroll/></h2>
             <p>Exploring motion, creative coding and new ways to interact with digital experiences.</p>
           </div>
           <Link href="/lab" className={styles.homePreviewLink}>Explore the Lab <LuArrowRight aria-hidden="true" size={17}/></Link>

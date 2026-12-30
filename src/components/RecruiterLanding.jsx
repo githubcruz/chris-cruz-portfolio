@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MotionHeadline from "@/components/MotionHeadline";
 import { LuArrowRight, LuArrowDown, LuDownload } from "react-icons/lu";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
@@ -86,7 +87,7 @@ export default function RecruiterLanding({mode}) {
       <div id="portfolio-content-start" tabIndex={-1} className="mx-auto max-w-[1300px] px-6 pb-24 pt-10 sm:px-7 md:px-12 lg:px-20 lg:pt-32">
         <header className="max-w-[850px] pb-12 md:pb-16">
           <p className="mb-5 text-sm font-semibold text-[#465568]">Chris Cruz <span aria-hidden="true">·</span> <span className="text-[#17212B]">{config.role}</span></p>
-          <h1 className="portfolio-page-title font-bold leading-[1.06] tracking-[-.055em]">{config.headline} <span className="text-[#0072FF]">{config.accent}</span></h1>
+          <h1 className="portfolio-page-title"><MotionHeadline text={config.headline} accent={config.accent}/></h1>
           <p className="mt-6 max-w-[64ch] text-base leading-[1.75] text-[#465568] md:text-lg">{config.description}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a href="#recruiter-work" className="portfolio-action portfolio-action--primary">View selected work <LuArrowDown aria-hidden="true" size={17}/></a>
@@ -95,7 +96,7 @@ export default function RecruiterLanding({mode}) {
           <Link href={config.otherHref} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">{config.otherLabel} <LuArrowRight aria-hidden="true" size={16}/></Link>
         </header>
         <section id="recruiter-work" className="scroll-mt-8 border-t border-[#DFE5EB] pt-9 md:pt-12" aria-labelledby="featured-recruiter">
-          <h2 id="featured-recruiter" className="mb-5 text-[clamp(1.8rem,3vw,2.6rem)] font-semibold tracking-[-.045em]">Featured professional work<span className="text-[#0072FF]">.</span></h2>
+          <h2 id="featured-recruiter" className="mb-5 portfolio-section-heading">Featured professional work<span className="text-[#0072FF]">.</span></h2>
           <WorkCard project={config.feature} featured/>
           <div className="mt-10 grid grid-cols-3 divide-x divide-[#DFE5EB] rounded-xl border border-[#DFE5EB] bg-white py-4 md:py-6" aria-label="Meta Blueprint project scale">
             {[["60+","Courses contributed to"],["16","Courses in the team redesign"],["20+","Languages supported"]].map(([value,label])=>(
@@ -108,13 +109,13 @@ export default function RecruiterLanding({mode}) {
         </section>
         <section className="mt-16 border-t border-[#DFE5EB] pt-10 md:mt-20" aria-labelledby="selected-recruiter">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="selected-recruiter" className="text-[clamp(1.8rem,3vw,2.6rem)] font-semibold leading-tight tracking-[-.045em]">{config.workHeading}<span className="text-[#0072FF]">.</span></h2>
+            <h2 id="selected-recruiter" className="portfolio-section-heading">{config.workHeading}<span className="text-[#0072FF]">.</span></h2>
             <Link href={config.moreHref} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">{config.moreLabel} <LuArrowRight aria-hidden="true" size={17}/></Link>
           </div>
           <div className="grid gap-6 md:grid-cols-2">{selected.map(project=><WorkCard key={project.href} project={project}/>)}</div>
         </section>
         <section className="mt-16 border-t border-[#DFE5EB] pt-10 md:mt-20" aria-labelledby="recruiter-lab">
-          <h2 id="recruiter-lab" className="text-[clamp(1.8rem,3vw,2.6rem)] font-semibold tracking-[-.045em]">Experiments in the Lab<span className="text-[#0072FF]">.</span></h2>
+          <h2 id="recruiter-lab" className="portfolio-section-heading">Experiments in the Lab<span className="text-[#0072FF]">.</span></h2>
           <p className="mt-3 max-w-[64ch] leading-relaxed text-[#465568]">{config.labIntro}</p>
           <div className="mt-6 grid gap-3 md:grid-cols-2">
             {experiments.map(experiment=><Link key={experiment.slug} href={"/lab/"+experiment.slug} className="flex items-center justify-between gap-4 rounded-xl border border-[#DFE5EB] bg-white p-5 hover:border-[#95BDE9]"><span><span className="block text-xs font-semibold text-[#536273]">{experiment.category}</span><span className="mt-1 block font-semibold text-[#17212B]">{experiment.title}</span></span><LuArrowRight aria-hidden="true" className="shrink-0 text-[var(--portfolio-action-blue)]" size={19}/></Link>)}
@@ -122,7 +123,7 @@ export default function RecruiterLanding({mode}) {
           <Link href="/lab" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline">Explore all experiments <LuArrowRight aria-hidden="true" size={16}/></Link>
         </section>
         <section className="mt-16 border-t border-[#DFE5EB] pt-10 md:mt-20" aria-labelledby="recruiter-contact">
-          <h2 id="recruiter-contact" className="text-[clamp(1.8rem,3vw,2.6rem)] font-semibold tracking-[-.045em]">Let’s connect<span className="text-[#0072FF]">.</span></h2>
+          <h2 id="recruiter-contact" className="portfolio-section-heading">Let’s connect<span className="text-[#0072FF]">.</span></h2>
           <p className="mt-3 max-w-[62ch] leading-relaxed text-[#465568]">Based in the San Francisco Bay Area. I’m open to remote and Bay Area hybrid opportunities across design and creative technology.</p>
           <div className="mt-6 flex flex-wrap gap-3"><Link href="/contact" className="portfolio-action portfolio-action--primary">Get in touch <LuArrowRight aria-hidden="true" size={17}/></Link><Link href="/about" className="portfolio-action portfolio-action--secondary">About me <LuArrowRight aria-hidden="true" size={17}/></Link></div>
         </section>

@@ -26,7 +26,7 @@ export default function About({ standalone = false }) {
    <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.12fr)_minmax(320px,.88fr)] gap-12 xl:gap-16 2xl:gap-24 items-center">
     <div className="relative z-10">
      <div className="portfolio-enter-item mb-6 flex items-center gap-3"><Image src="/icons/icon-about.svg" width={52} height={52} alt="" aria-hidden="true" className="h-[52px] w-[52px] shrink-0"/><p className="portfolio-eyebrow text-[var(--portfolio-action-blue)]">{SECTION.label}</p></div>
-     <Heading className="portfolio-page-title mb-7 font-bold text-[#111111]"><MotionHeadline text="Designing what" accent="matters." variant={standalone?"primary":"section"} onScroll={!standalone}/></Heading>
+     <Heading className={`${standalone ? "portfolio-page-title" : "portfolio-section-heading"} mb-7`}><MotionHeadline text="Designing what" accent="matters." variant={standalone?"primary":"section"} onScroll={!standalone}/></Heading>
      <div className="portfolio-enter-item max-w-2xl space-y-5 text-[#595959] text-base md:text-[17px] leading-[1.75]" style={{"--enter-delay":"170ms"}}>
       <p className="text-[#303030] text-lg md:text-xl leading-[1.5]">I’m Chris, a Bay Area designer who enjoys making complicated things easier to understand, use and connect with.</p>
       {(standalone ? BIO : BIO.slice(0,1)).map((paragraph,i)=><p key={i}>{paragraph}</p>)}

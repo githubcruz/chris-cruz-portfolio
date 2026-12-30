@@ -17,15 +17,7 @@
   font-weight: 600;
   color: #465568;
 }
-.header h1 {
-  max-width: 18ch;
-  font-size: clamp(2.6rem,5.4vw,4.75rem);
-  font-weight: 600;
-  letter-spacing: -.045em;
-  line-height: 1.04;
-  color: #111827;
-  text-wrap: balance;
-}
+.header h1 { max-width: 18ch; }
 .accent { color: var(--portfolio-brand); }
 .intro {
   margin-top: 1.35rem;
@@ -36,14 +28,7 @@
 }
 .gallery { padding-top: clamp(2rem,4.5vw,3.75rem); }
 .galleryHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.galleryHeader h2, .detailSection h2 {
-  margin: 0;
-  font-size: clamp(1.65rem,3vw,2.5rem);
-  line-height: 1.14;
-  letter-spacing: -.035em;
-  font-weight: 600;
-  color: #111827;
-}
+.galleryHeader h2, .detailSection h2 { margin: 0; }
 .count { font-size: .875rem; color: #526174; font-variant-numeric: tabular-nums; }
 .filters, .controlChoices {
   display: flex;

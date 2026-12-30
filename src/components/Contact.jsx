@@ -31,8 +31,8 @@ export default function Contact({ standalone = false }) {
   >
    <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-16">
     <div className="relative z-10">
-     <Heading id="contact-heading" className="portfolio-page-title max-w-[790px] font-bold text-[#111] hero-geist-title">
-      <MotionHeadline text="Let’s" accent="connect." variant="section" onScroll={!standalone}/>
+     <Heading id="contact-heading" className={`${standalone ? "portfolio-page-title" : "portfolio-section-heading"} max-w-[790px]`}>
+      <MotionHeadline text="Let’s" accent="connect." variant={standalone ? "primary" : "section"} onScroll={!standalone}/>
      </Heading>
      <p className="portfolio-enter-item mt-6 max-w-[560px] text-base leading-[1.75] text-[#5E6875] md:text-[17px]" style={{"--enter-delay":"170ms"}}>
       Let’s talk about your next product, design challenge or creative collaboration.

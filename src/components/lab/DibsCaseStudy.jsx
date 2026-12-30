@@ -76,7 +76,7 @@ function Screen({name, label, caption, className = ""}) {
   );
 }
 function Section({id, number, title, children}) {
-  return <section className={styles.section} aria-labelledby={id}><p className={styles.kicker}>{number}</p><h2 id={id}>{title}</h2>{children}</section>;
+  return <section className={styles.section} aria-labelledby={id}><p className={styles.kicker}>{number}</p><h2 id={id} className="portfolio-section-heading">{title}</h2>{children}</section>;
 }
 
 export default function DibsCaseStudy({demoUrl}) {
@@ -92,7 +92,7 @@ export default function DibsCaseStudy({demoUrl}) {
           <strong className={styles.demoTitle}>Try the interactive prototype</strong>
           <p>Browse and save fictional listings, explore a simulated offer and pickup, or create a sample listing with Smart Sell. No real accounts, payments, or AI service.</p>
         </div>
-        <a className={styles.demoButton} href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Dibs demo (opens in a new tab)">Open Dibs demo <span aria-hidden="true">↗</span></a>
+        <a className={`portfolio-action portfolio-action--primary ${styles.demoButton}`} href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Dibs demo (opens in a new tab)">Open Dibs demo <span aria-hidden="true">↗</span></a>
       </aside>
       <nav className={styles.evidenceLinks} aria-label="Dibs design evidence">
         {[["Before & after","dibs-iteration"],["Buyer journey","dibs-buyer"],["Seller journey","dibs-seller"],["Review & validation","dibs-reflection"]].map(([label,id])=><a key={id} href={"#"+id}>{label}<span aria-hidden="true"> ↓</span></a>)}

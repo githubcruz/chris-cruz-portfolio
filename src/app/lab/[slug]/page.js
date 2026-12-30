@@ -5,6 +5,7 @@ import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MotionHeadline from "@/components/MotionHeadline";
 import LabDemo from "@/components/lab/LabDemo";
 import DibsCaseStudy from "@/components/lab/DibsCaseStudy";
 import styles from "@/components/lab/Lab.module.css";
@@ -62,30 +63,30 @@ export default async function LabExperimentPage({params}) {
         <header className={styles.header}>
           <Link href="/lab" className={styles.backLink}><LuArrowLeft aria-hidden="true" size={16}/>Back to Lab</Link>
           <p className={styles.eyebrow}>{experiment.category} / {isDibs ? "Independent prototype · December 2026" : experiment.media.type === "demo" ? "Interactive study" : experiment.media.type === "video" ? "Video study" : "Visual study"}</p>
-          <h1>{experiment.title}</h1>
+          <h1 className="portfolio-page-title"><MotionHeadline text={experiment.title}/></h1>
           <p className={styles.intro}>{experiment.description}</p>
           <ul className={styles.detailMeta} aria-label="Key technologies">{experiment.tools.slice(0,2).map(tool => <li key={tool}>{tool}</li>)}</ul>
         </header>
         {isDibs ? <DibsCaseStudy demoUrl={experiment.demoUrl}/> : <>
         <section className={styles.detailSection} aria-labelledby="lab-demo">
-          <h2 id="lab-demo">{experiment.media.type === "demo" ? "Try the experiment" : "The experiment"}</h2>
+          <h2 className="portfolio-section-heading" id="lab-demo">{experiment.media.type === "demo" ? "Try the experiment" : "The experiment"}</h2>
           <ExperimentMedia experiment={experiment}/>
           {experiment.media.transcript && <p>{experiment.media.transcript}</p>}
         </section>
         <section className={styles.detailSection} aria-labelledby="lab-exploration">
-          <h2 id="lab-exploration">What I explored &amp; why</h2>
+          <h2 className="portfolio-section-heading" id="lab-exploration">What I explored &amp; why</h2>
           <p>{experiment.exploration}</p>
         </section>
         <div className={styles.notesGrid}>
-          <section className={styles.detailSection} aria-labelledby="lab-approach"><h2 id="lab-approach">How it works</h2><ol>{experiment.approach.map(item => <li key={item}>{item}</li>)}</ol></section>
+          <section className={styles.detailSection} aria-labelledby="lab-approach"><h2 className="portfolio-section-heading" id="lab-approach">How it works</h2><ol>{experiment.approach.map(item => <li key={item}>{item}</li>)}</ol></section>
           <section className={styles.detailSection} aria-labelledby="lab-tools">
-            <h2 id="lab-tools">Tools &amp; constraints</h2>
+            <h2 className="portfolio-section-heading" id="lab-tools">Tools &amp; constraints</h2>
             <ul aria-label="Tools used" className={styles.detailTools}>{experiment.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
             {experiment.constraints?.length > 0 && <ul>{experiment.constraints.map(item => <li key={item}>{item}</li>)}</ul>}
           </section>
         </div>
-        <section className={styles.detailSection} aria-labelledby="lab-takeaways"><h2 id="lab-takeaways">What I learned</h2><ul>{experiment.takeaways.map(item => <li key={item}>{item}</li>)}</ul>{experiment.application && <p data-practical-application><strong>In practice:</strong> {experiment.application}</p>}</section>
-        {experiment.links?.length > 0 && <section className={styles.detailSection}><h2>Explore further</h2><ul>{experiment.links.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>)}</ul></section>}
+        <section className={styles.detailSection} aria-labelledby="lab-takeaways"><h2 className="portfolio-section-heading" id="lab-takeaways">What I learned</h2><ul>{experiment.takeaways.map(item => <li key={item}>{item}</li>)}</ul>{experiment.application && <p data-practical-application><strong>In practice:</strong> {experiment.application}</p>}</section>
+        {experiment.links?.length > 0 && <section className={styles.detailSection}><h2 className="portfolio-section-heading">Explore further</h2><ul>{experiment.links.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>)}</ul></section>}
         </>}
         <nav className={styles.related} aria-label="More experiments">
           <Link href="/lab"><LuArrowLeft aria-hidden="true" size={16}/>Back to Lab</Link>

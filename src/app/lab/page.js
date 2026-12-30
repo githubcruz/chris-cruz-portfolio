@@ -24,7 +24,7 @@ export default function LabPage() {
       <div id="portfolio-content-start" tabIndex={-1} className={styles.page}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>Lab / Design &amp; technology</p>
-          <h1><MotionHeadline text="Curiosity meets" accent="creation."/></h1>
+          <h1 className="portfolio-page-title"><MotionHeadline text="Curiosity meets" accent="creation."/></h1>
           <p className={styles.intro}>A space to explore design and technology through AI-assisted product concepts, creative coding, motion and experimental UI. Try working interactive studies or explore visual concepts; each explains the approach, constraints and lessons learned.</p>
         </header>
         <LabGallery experiments={labExperiments} categories={labCategories}/>

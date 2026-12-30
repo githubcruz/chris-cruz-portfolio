@@ -74,7 +74,7 @@ export default function SafeShareCaseStudy(){
   <Link href="/projects" className={styles.back}>← All projects</Link>
   <header className="mt-6 lg:mt-14 max-w-6xl">
    <Eyebrow>SafeShare / Internal hackathon</Eyebrow>
-   <h1 className="portfolio-page-title mt-5 font-bold"><MotionHeadline text="SafeShare:" accent="screenshot protection." variant="caseStudy"/></h1>
+   <h1 className="portfolio-page-title mt-5"><MotionHeadline text="SafeShare:" accent="screenshot protection."/></h1>
    <p className="portfolio-page-lead mt-7 max-w-4xl font-medium">Putting privacy controls where parents decide what to share.</p>
    <p className="mt-6 max-w-3xl text-[#636363] text-lg leading-relaxed">I designed mobile UI concepts and created a concept video to communicate how screenshot protection could fit into everyday social sharing. The exploration focused on making privacy controls discoverable without interrupting the posting flow.</p>
   </header>
