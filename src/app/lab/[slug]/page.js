@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({params}) {
   const {slug} = await params;
   const experiment = getLabExperiment(slug);
-  if (!experiment) return { title: "Experiment not found", robots: { index: false, follow: false } };
+  if (!experiment) return { title: "Page Not Found", description: "This portfolio page does not exist.", robots: { index: false, follow: false }, openGraph: null, twitter: null };
   const title = experiment.title + " | Lab";
   const url = "/lab/" + slug;
   const cover = experiment.media.cover;

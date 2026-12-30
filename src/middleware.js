@@ -1,24 +1,17 @@
 import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 
-const PUBLIC_PATHS = new Set(["/portfolio-access", "/favicon.ico", "/icon.svg", "/manifest.webmanifest"]);
+import { portfolioRouteKind, requiresPortfolioPassword, isApiRoute, isAdminRoute, NOT_FOUND_REWRITE } from "./lib/portfolioRoutePolicy.mjs";
 export async function middleware(request) {
  const { pathname } = request.nextUrl;
  // No publicly exposed portfolio passwords in source code.
  const passwordConfigured = Boolean(process.env.PORTFOLIO_PASSWORD && process.env.PORTFOLIO_SESSION_SECRET);
- const isStatic = pathname.startsWith("/_next/") || pathname.startsWith("/photo/") ||
-  pathname.startsWith("/assets/") || pathname.startsWith("/videos/") ||
-  /\.(?:ico|png|jpg|jpeg|webp|svg|woff2?|css|js|txt|xml|mp4)$/i.test(pathname);
- if (PUBLIC_PATHS.has(pathname) || isStatic || pathname.startsWith("/api/portfolio-access")) return NextResponse.next();
+ const kind = portfolioRouteKind(pathname);
+ if (kind === "access" || kind === "asset") return NextResponse.next();
 
- // Temporarily open only the intended public-facing portfolio routes.
- // Set PORTFOLIO_PASSWORD_REQUIRED=true to restore the visitor password gate.
- // Admin, legacy routes and private APIs continue to require the existing gate.
- const publicPortfolio = pathname === "/" ||
-  pathname === "/Chris_Cruz_Product_Designer_ATS.pdf" || pathname === "/Chris_Cruz_Visual_Designer_ATS.pdf" ||
-  /^\/(?:about|contact|resume|visual-design|product-design|projects|creative|lab)\/?$/.test(pathname) ||
-  /^\/(?:projects|creative|lab)\/[^/]+\/?$/.test(pathname);
- const requirePassword = process.env.PORTFOLIO_PASSWORD_REQUIRED === "true" || !publicPortfolio;
+ // The optional visitor gate still covers public pages, downloadable résumés
+ // and unmatched URLs when explicitly enabled. Private routes always need it.
+ const requirePassword = requiresPortfolioPassword(kind, process.env.PORTFOLIO_PASSWORD_REQUIRED === "true");
  if (requirePassword) {
   const token = passwordConfigured ? request.cookies.get("portfolio_access")?.value : undefined;
   let allowed = false;
@@ -29,7 +22,7 @@ export async function middleware(request) {
    } catch {}
   }
   if (!allowed) {
-   if (pathname.startsWith("/api/")) return NextResponse.json({error:"Unauthorized"},{status:401});
+   if (isApiRoute(pathname)) return NextResponse.json({error:"Unauthorized"},{status:401});
    const url = new URL("/portfolio-access", request.url);
    if (pathname !== "/") url.searchParams.set("next", pathname);
    return NextResponse.redirect(url);
@@ -37,7 +30,7 @@ export async function middleware(request) {
  }
 
  // Retain the separate admin login gate.
- if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
+ if (isAdminRoute(pathname) && pathname !== "/admin/login" && pathname !== "/admin/login/") {
   const token = request.cookies.get("admin_token")?.value;
   if (!token) return NextResponse.redirect(new URL("/admin/login", request.url));
   try {
@@ -48,6 +41,9 @@ export async function middleware(request) {
    return response;
   }
  }
+ // An unmatched URL remains in the address bar; the existing project
+ // notFound() renders the real 404 page. New unknown routes stay fail-closed.
+ if (kind === "not-found") return NextResponse.rewrite(new URL(NOT_FOUND_REWRITE, request.url));
  return NextResponse.next();
 }
 export const config = { matcher: ["/((?!_next/static|_next/image).*)"] };

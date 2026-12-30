@@ -9,7 +9,7 @@ export function generateStaticParams(){
 export async function generateMetadata({params}){
   const {slug}=await params;
   const project=getCreativeProject(slug);
-  if(!project)return {title:"Creative Work"};
+  if(!project)return { title: "Page Not Found", description: "This portfolio page does not exist.", robots: { index: false, follow: false }, openGraph: null, twitter: null };
   const title = `${project.title} | Creative Work`;
   const url = `/creative/${slug}`;
   const cover = getCreativeCover(slug);

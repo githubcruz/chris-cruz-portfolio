@@ -26,7 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({params}) {
  const {slug} = await params;
  const project = FALLBACK_PROJECTS.find(p => p.id === slug);
- if (!project || !cases[slug]) return {title:"Project"};
+ if (!project || !cases[slug]) return { title: "Page Not Found", description: "This portfolio page does not exist.", robots: { index: false, follow: false }, openGraph: null, twitter: null };
  const path = `/projects/${slug}`;
  const title = `${project.title} — Chris Cruz`;
  const image = cases[slug][1];
