@@ -5,9 +5,9 @@ const base=process.argv[2] || "http://127.0.0.1:3000";
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE}: {})});
 const sizes=[[320,800],[390,844],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]];
 const slugs=["meta-blueprint","meta-image-privacy","bart-fare-gates"];
-const names=["Meta Blueprint","SafeShare","BART Fare Gates"];
-const statuses=["Published work","Hackathon · Unshipped concept","School project for BART"];
-const hrefs=slugs.map(slug=>"/projects/"+slug);
+const names=["Meta Blueprint","SafeShare","BART Fare Gates","Dibs"];
+const statuses=["Published work","Hackathon · Unshipped concept","School project for BART","Independent · Unshipped prototype"];
+const hrefs=[...slugs.map(slug=>"/projects/"+slug),"/lab/dibs-marketplace"];
 const path=p=>new URL(p,base).href;
 async function navigate(page,p){
   assert.ok((await page.goto(path(p),{waitUntil:"domcontentloaded"}))?.ok());
@@ -21,24 +21,24 @@ try{
     for(const route of ["/","/projects"]){
       await navigate(page,route);
       const cards=page.locator("#work-section article");
-      assert.equal(await cards.count(),3);
+      assert.equal(await cards.count(),route==="/" ? 1 : 4);
       const layout=await page.evaluate(()=>{
         const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
         const projects=[...document.querySelectorAll("#work-section article")].map(el=>{
-          const link=el.querySelector("a[href^='/projects/']");
-          const meta=link.querySelector('dl[aria-label="Project details"]');
-          const proof=link.querySelector('dl[aria-label="Contribution and outcome"]');
+          const link=el.querySelector("h3 a");
+          const meta=el.querySelector('dl[aria-label="Project details"]');
+          const proof=el.querySelector('dl[aria-label="Contribution and outcome"]');
           const img=el.querySelector("picture img");
           const media=img.closest("[class*='media']");
-          const title=link.querySelector("h3");
+          const title=el.querySelector("h3");
           return {card:rect(el),media:rect(media),copy:rect(title),href:link.getAttribute("href"),
             name:title.innerText.trim(),labels:[...meta.querySelectorAll("dt")].map(el=>el.innerText),
             details:[...meta.querySelectorAll("dd")].map(el=>el.innerText),
             proof:[...proof.querySelectorAll("dt")].map(el=>el.innerText),
             fact:[...proof.querySelectorAll("dd")].map(el=>el.innerText),
-            status:link.querySelector('[class*="status"]').innerText,
+            status:el.querySelector('[class*="status"]').innerText,
             fit:getComputedStyle(img).objectFit,radius:getComputedStyle(el).borderRadius,
-            border:getComputedStyle(el).borderTopWidth, buttonOutside:!link.querySelector("button"),
+            border:getComputedStyle(el).borderTopWidth, buttonOutside:!link.querySelector("button")&&!link.querySelector("dl"),
             control:el.querySelector("button[data-status]")?rect(el.querySelector("button[data-status]")):null};
         });
         const metrics=document.querySelector("#experience-section dl");
@@ -63,19 +63,13 @@ try{
         if(i) assert.ok(Math.abs(p.card.x-layout.projects[0].card.x)<1 && Math.abs(p.card.w-layout.projects[0].card.w)<1, "uneven project card alignment");
       }
       if(route==="/projects"){
-        const ending=page.getByRole("navigation",{name:"Explore portfolio"});
+        const ending=page.getByRole("navigation",{name:"Role-specific portfolios"});
         assert.equal(await ending.count(),1);
-        assert.equal(await ending.getByRole("link",{name:"Back to homepage"}).getAttribute("href"),"/");
-        assert.equal(await ending.getByRole("link",{name:"Explore more brand work"}).getAttribute("href"),"/creative");
-        const navLayout=await ending.evaluate(el=>{
-          const footer=document.querySelector("main > footer").getBoundingClientRect();
-          const nav=el.getBoundingClientRect(),cards=[...document.querySelectorAll("#work-section article")];
-          const last=cards.at(-1).getBoundingClientRect();
-          return {x:nav.x,lastX:last.x,width:nav.width,lastWidth:last.width,gap:footer.top-nav.bottom,cardGap:nav.top-last.bottom,links:[...el.querySelectorAll("a")].map(a=>a.getBoundingClientRect().height)};
-        });
-        assert.ok(Math.abs(navLayout.x-navLayout.lastX)<1&&Math.abs(navLayout.width-navLayout.lastWidth)<1);
-        assert.ok(navLayout.gap>=0&&navLayout.gap<=45&&navLayout.cardGap<=32);
-        assert.ok(navLayout.links.every(height=>height>=43.5));
+        assert.deepEqual(await ending.locator("a").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),["/product-design","/visual-design"]);
+        assert.equal(await page.locator('#creative-highlights-section a[href="/creative/raices-real-estate"]').count(),1);
+        assert.equal(await page.locator('#creative-highlights-section a[href="/creative"]').count(),1);
+        assert.equal(await page.getByRole("navigation",{name:"Work categories"}).locator("a").count(),2);
+        assert.ok(await ending.locator("a").evaluateAll(links=>links.every(a=>a.getBoundingClientRect().height>=43.5)));
       }
       if(route==="/"){
         assert.deepEqual(layout.metrics.values,["6+","60+","20+"]);

@@ -6,7 +6,7 @@ import { labExperiments } from "./labExperiments.js";
 export const portfolioSearchGroups = ["Pages", "Case studies", "Creative projects", "Lab experiments"];
 export const portfolioSearchEntries = [
   {title:"Overview",href:"/",group:"Pages",keywords:"home chris cruz"},
-  {title:"Product design",href:"/projects",group:"Pages",keywords:"work projects case studies"},
+  {title:"Selected work",href:"/projects",group:"Pages",keywords:"work projects case studies product design visual brand design"},
   {title:"Visual design portfolio",href:"/visual-design",group:"Pages",keywords:"visual designer brand design art direction motion resume"},
   {title:"Product design portfolio",href:"/product-design",group:"Pages",keywords:"product designer UX interaction systems resume"},
   {title:"Creative work",href:"/creative",group:"Pages",keywords:"branding visual artwork"},

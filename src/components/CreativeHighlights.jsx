@@ -23,14 +23,14 @@ const projects = [
   }
 ];
 
-export default function CreativeHighlights() {
+export default function CreativeHighlights({indexPage=false}) {
   return (
     <section id="creative-highlights-section" aria-labelledby="creative-highlights-heading" className="bg-white px-[clamp(1.5rem,6.25vw,5rem)] py-[clamp(3rem,6vw,5.5rem)]">
       <div className="mx-auto max-w-[1180px] border-t border-[#E2E8EF] pt-8 md:pt-12">
         <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="portfolio-eyebrow mb-3 text-[var(--portfolio-action-blue)]">VISUAL DESIGN / CLIENT WORK</p>
-            <h2 id="creative-highlights-heading" className="portfolio-section-heading">Visual craft beyond the interface<span className="text-[#0072FF]">.</span></h2>
+            {!indexPage && <p className="portfolio-eyebrow mb-3 text-[var(--portfolio-action-blue)]">VISUAL DESIGN / CLIENT WORK</p>}
+            <h2 id="creative-highlights-heading" className="portfolio-section-heading">{indexPage ? "Visual & brand design" : "Visual craft beyond the interface"}<span className="text-[#0072FF]">.</span></h2>
           </div>
           <p className="max-w-[390px] text-base leading-[1.65] text-[#465568]">Brand identities, web experiences, and thoughtful details that make products and businesses recognizable.</p>
         </div>
@@ -51,8 +51,9 @@ export default function CreativeHighlights() {
             </Link>
           ))}
         </div>
-        <div className="mt-7">
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link href="/creative" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--portfolio-action-blue)] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0072FF]">Explore all creative work <LuArrowRight aria-hidden="true" size={17}/></Link>
+          {!indexPage && <Link href="/visual-design" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--portfolio-action-blue)] hover:underline focus-visible:underline">Explore visual design portfolio <LuArrowRight aria-hidden="true" size={17}/></Link>}
         </div>
       </div>
     </section>

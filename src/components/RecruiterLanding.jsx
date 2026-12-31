@@ -43,7 +43,7 @@ const modes = {
     feature: {...blueprint, description:"Reusable Figma components, responsive HTML/CSS and interactive learning patterns that brought complex advertising workflows into published experiences."},
     workHeading: "Selected product case studies",
     moreHref: "/projects",
-    moreLabel: "All product case studies",
+    moreLabel: "Explore all work",
     labIntro: "Independent AI-assisted product concepts and interactive studies of responsive components, motion and accessibility.",
   },
 };
@@ -63,17 +63,17 @@ function creativeCardData(slug) {
 
 function WorkCard({project, featured=false}) {
   return (
-    <Link href={project.href} className={`group grid min-w-0 overflow-hidden rounded-2xl border border-[#DFE5EB] bg-white transition-colors hover:border-[#95BDE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--portfolio-action-blue)] ${featured?"lg:grid-cols-[1.25fr_1fr]":""}`}>
+    <article className={`group relative grid min-w-0 overflow-hidden rounded-2xl border border-[#DFE5EB] bg-white transition-colors hover:border-[#95BDE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--portfolio-action-blue)] ${featured?"lg:grid-cols-[1.25fr_1fr]":""}`}>
       <div className={`relative overflow-hidden ${featured?"aspect-[16/10] lg:aspect-auto lg:min-h-[300px]":"aspect-[4/3]"} ${project.navy?"bg-[#021839]":"bg-[#F7F8FA]"}`}>
         <Image src={project.image} alt={project.alt} fill priority={featured} sizes={featured?"(max-width: 1023px) 92vw, 55vw":"(max-width: 767px) 92vw, 46vw"} className="object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"/>
       </div>
       <div className={`flex min-w-0 flex-col items-start justify-center gap-3 p-5 sm:p-7 ${featured?"lg:p-8":""}`}>
         <p className="text-xs font-semibold uppercase tracking-[.075em] text-[var(--portfolio-action-blue)]">{project.status}</p>
-        <h3 className="text-[clamp(1.5rem,3vw,2.35rem)] font-semibold leading-tight tracking-[-.045em] text-[#17212B]">{project.title}</h3>
+        <h3 className="text-[clamp(1.5rem,3vw,2.35rem)] font-semibold leading-tight tracking-[-.045em] text-[#17212B]"><Link href={project.href} aria-label={`View ${project.title} ${project.href.startsWith("/creative")?"project":"case study"}`} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-[var(--portfolio-action-blue)]">{project.title}</Link></h3>
         <p className="text-sm leading-[1.75] text-[#465568] sm:text-base">{project.description}</p>
-        <span className="mt-1 inline-flex items-center gap-2 rounded-full border border-[#C3D5EA] px-4 py-2.5 text-sm font-semibold text-[var(--portfolio-action-blue)] group-hover:border-[var(--portfolio-action-blue)]">View {project.href.startsWith("/creative")?"project":"case study"} <LuArrowRight aria-hidden="true" size={17}/></span>
+        <span aria-hidden="true" className="mt-1 inline-flex items-center gap-2 rounded-full border border-[#C3D5EA] px-4 py-2.5 text-sm font-semibold text-[var(--portfolio-action-blue)] group-hover:border-[var(--portfolio-action-blue)]">View {project.href.startsWith("/creative")?"project":"case study"} <LuArrowRight aria-hidden="true" size={17}/></span>
       </div>
-    </Link>
+    </article>
   );
 }
 

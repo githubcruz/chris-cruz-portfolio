@@ -11,7 +11,7 @@ import ReadingProgress from "./ReadingProgress";
 
 const LINKS = [
  { label: "Overview", short: "Home", href: "/", icon: LuHouse },
- { label: "Product design", short: "Work", href: "/projects", icon: LuLayers },
+ { label: "Selected work", short: "Work", href: "/projects", icon: LuLayers },
  { label: "Creative work", short: "Creative", href: "/creative", icon: LuPalette },
  { label: "Lab", short: "Lab", href: "/lab", icon: LuFlaskConical },
  { label: "About me", short: "About", href: "/about", icon: LuUserRound },
@@ -144,7 +144,7 @@ export default function Navbar() {
  }
  const skipTarget = pathname === "/projects" ? "work-section" : pathname === "/about" ? "about-section" : pathname === "/contact" ? "contact-section" : pathname === "/visual-design" || pathname === "/product-design" || pathname === "/resume" || pathname === "/creative" || pathname === "/lab" || /^\/(projects|creative|lab)\/[^/]+\/?$/.test(pathname) ? "portfolio-content-start" : null;
  const Brand = pathname === "/" ? "span" : Link;
- const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href + "/")) || (href === "/projects" && (pathname.startsWith("/project/") || pathname === "/product-design")) || (href === "/creative" && pathname === "/visual-design");
+ const isActive = (href) => pathname === href || (href !== "/" && pathname.startsWith(href + "/")) || (href === "/projects" && (pathname.startsWith("/project/") || pathname === "/product-design" || pathname === "/visual-design"));
  return (
   <>
   {skipTarget && <a href={"#" + skipTarget} className="portfolio-skip-link" onClick={event=>{

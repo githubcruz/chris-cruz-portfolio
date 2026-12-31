@@ -1,6 +1,6 @@
 // Public, verified identity data shared by the homepage and About page.
 export const siteUrl = "https://www.chriscruz.tech";
-export const portfolioTitle = "Chris Cruz — Senior Product & Visual Designer";
+export const portfolioTitle = "Chris Cruz — Senior Product, Visual & Brand Designer";
 export const portfolioDescription = "Chris Cruz is a Bay Area senior product and visual designer working with Meta Blueprint. Explore design systems, UI/UX, brand identity, motion and web design.";
 export const portfolioImage = {url:"/portfolio-media/meta-blueprint-featured.webp",width:2048,height:1152,alt:"Selected Meta Blueprint web and visual design work from Chris Cruz's portfolio"};
 

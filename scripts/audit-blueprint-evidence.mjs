@@ -34,7 +34,15 @@ try {
       const outcome = page.locator('section[aria-labelledby="outcome"]');
       assert.match(await outcome.innerText(),/Production scope/);
       assert.match(await outcome.innerText(),/not measured changes in learner engagement/);
-      assert.deepEqual(await outcome.locator("dl").last().locator("dd").allTextContents(),["60+","16","20+"]);
+      assert.deepEqual(await page.locator('dl[aria-label="Project scale and reach"] dd').allTextContents(),["60+","16","20+"]);
+      assert.equal(await page.locator('[data-case-study-chapters] a[data-chapter-label]').count(),4);
+      const more=page.locator('section[aria-labelledby="blueprint-more-evidence"]');
+      assert.equal(await more.locator(':scope > details:not([open])').count(),5);
+      assert.equal(await page.locator('a[href*="blueprint-cms-figma-original"],a[href*="blueprint-cms-editor-original"],img[src*="blueprint-cms-figma-original"],img[src*="blueprint-cms-editor-original"]').count(),0);
+      const evidence=more.locator(':scope > details').first();
+      await evidence.locator('summary').first().click();
+      assert.ok(await evidence.getByRole('heading',{name:'Making AI advertising easier to understand.'}).isVisible());
+      await evidence.locator('summary').first().click();
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Horizontal overflow at "+width);
       assert.equal(await page.locator("main h1").count(),1);
     } finally { await page.close(); }
