@@ -5,7 +5,7 @@ import ProjectCardVideo from "./ProjectCardVideo";
 import { ProjectMotionProvider, ProjectMotionToggle, ProjectPreviewAction } from "./ProjectMotionControls";
 import Link from "next/link";
 import { SiMeta, SiInstagram } from "react-icons/si";
-import { LuArrowRight, LuArrowLeft } from "react-icons/lu";
+import { LuArrowRight } from "react-icons/lu";
 import styles from "./FeaturedPortfolio.module.css";
 import MotionHeadline from "@/components/MotionHeadline";
 import ProjectReveal from "./ProjectReveal";
@@ -79,10 +79,19 @@ const bart = {
   alt: "Visual reconstruction of the team’s 2019 fare-gate proposal submitted to BART",
 };
 
+const dibs = {
+  name: "Dibs", role: "Independent product designer", type: "Marketplace · Interactive prototype", status: "Independent · Unshipped prototype",
+  description: "A guest-first marketplace concept for finding, listing and arranging pickup of local items.",
+  contribution: "Designed the original product flows, visual system and interactive prototype.",
+  outcome: "Prototype for further usability research; not launched or measured.",
+  href: "/lab/dibs-marketplace", image: "/portfolio-media/dibs/high-fidelity/explore_marketplace_desktop.webp",
+  alt: "Dibs marketplace desktop browsing interface",
+};
+
 export default function FeaturedPortfolio({indexPage=false}) {
   const assetExists = path => Boolean(path && existsSync(join(process.cwd(), "public", path.replace(/^\//, ""))));
-  // Home is a curated introduction; the index retains the entire product portfolio.
-  const entries = (indexPage ? [...projects,bart] : [projects[0]]).map(project => {
+  // Home leads with professional work; the Work index includes independent concepts.
+  const entries = (indexPage ? [...projects,bart,dibs] : [projects[0]]).map(project => {
     const hasCover = assetExists(project.coverPoster);
     return {...project,
       image: hasCover ? project.coverPoster + "?v=" + project.posterVersion : project.image,
@@ -93,20 +102,28 @@ export default function FeaturedPortfolio({indexPage=false}) {
   });
   const videoSrc = project => project.videoVersion ? project.video + "?v=" + project.videoVersion : project.video;
   const Heading=indexPage ? "h1" : "h2";
-  const CardHeading=indexPage ? "h2" : "h3";
+  const CardHeading="h3";
   return (
     <ProjectMotionProvider initialPaused={!indexPage}>
     <section id="work-section" tabIndex={indexPage ? -1 : undefined} className={`${styles.section}${indexPage ? "" : " "+styles.homeSection}`} aria-labelledby="selected-work-heading">
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
-            <Heading id="selected-work-heading" className={indexPage ? "portfolio-page-title" : "portfolio-section-heading"}>{indexPage ? <MotionHeadline text="Turning complex problems into" accent="meaningful experiences."/> : <MotionHeadline text="Featured" accent="case study." variant="section" onScroll/>}</Heading>
+            <Heading id="selected-work-heading" className={indexPage ? "portfolio-page-title" : "portfolio-section-heading"}>{indexPage ? <MotionHeadline text="Selected" accent="work."/> : <MotionHeadline text="Featured" accent="case study." variant="section" onScroll/>}</Heading>
           </div>
           <div className={styles.headerActions}>
             {indexPage && entries.some(project => project.hasVideo) && <ProjectMotionToggle className={styles.motionToggle}/>}
-            {!indexPage && <Link className={styles.textLink} href="/projects">All case studies <Arrow/></Link>}
+            {!indexPage && <Link className={styles.textLink} href="/projects">Explore all work <Arrow/></Link>}
           </div>
         </header>
+        {indexPage && <>
+          <p className="mb-5 max-w-[65ch] text-base leading-relaxed text-[#465568]">Published learning experiences, product concepts, research and original brand work.</p>
+          <nav aria-label="Work categories" className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a className={styles.textLink} href="#product-work">Product design &amp; systems <LuArrowRight aria-hidden="true" size={16}/></a>
+            <a className={styles.textLink} href="#creative-highlights-section">Visual &amp; brand design <LuArrowRight aria-hidden="true" size={16}/></a>
+          </nav>
+          <h2 id="product-work" className="portfolio-section-heading mb-6 scroll-mt-12">Product design &amp; systems<span className="text-[#0072FF]">.</span></h2>
+        </>}
         <div className={styles.grid}>
           {entries.map((project, index) => (
             <ProjectReveal key={project.href} className={styles.card} delay={index === 2 ? 90 : 0} animate={!project.hasVideo}>
@@ -121,10 +138,9 @@ export default function FeaturedPortfolio({indexPage=false}) {
                 </div>
                 {project.hasVideo && <div className={styles.mediaControls}><ProjectPreviewAction src={videoSrc(project)} name={project.name} className={styles.previewAction}/></div>}
               </div>
-              <Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}>
-                <div className={styles.copy}>
+              <div className={styles.copy}>
                   <div className={styles.titleRow}>
-                    <CardHeading className={styles.title}><ProjectBrand brand={project.brand}/><span>{project.name}</span></CardHeading>
+                    <CardHeading className={styles.title}><Link className={styles.projectLink} href={project.href} aria-label={`View ${project.name} case study`}><ProjectBrand brand={project.brand}/><span>{project.name}</span></Link></CardHeading>
                     {project.status && <span className={styles.status}>{project.status}</span>}
                   </div>
                   <p className={styles.description}>{project.description}</p>
@@ -139,15 +155,11 @@ export default function FeaturedPortfolio({indexPage=false}) {
                     </dl>
                   </div>
                   <div className={styles.action} aria-hidden="true"><span className={styles.actionLabel}>View case study <Arrow/></span></div>
-                </div>
-              </Link>
+              </div>
             </ProjectReveal>
           ))}
         </div>
-        {indexPage && <nav className={styles.more} aria-label="Explore portfolio">
-          <Link className={styles.textLink} href="/"><LuArrowLeft aria-hidden="true" size={16}/> Back to homepage</Link>
-          <Link className={styles.textLink} href="/creative">Explore more brand work <Arrow/></Link>
-        </nav>}
+        {!indexPage && <Link className={`${styles.textLink} mt-4`} href="/product-design">Explore product design portfolio <Arrow/></Link>}
       </div>
     </section>
     </ProjectMotionProvider>

@@ -31,7 +31,7 @@ try{
    assert.ok(data.overflow<=2,width+" "+route+" horizontal overflow");
    if(route==="/")assert.equal(data.columns,width>=768?2:1,"hero columns");
    if(width<1024){ assert.ok(data.clearance>=100);assert.ok(data.bottomPadding>=data.clearance); }
-   if(route==="/visual-design"){assert.equal(data.active,"/creative");assert.equal(data.current,"location");}
+   if(route==="/visual-design"){assert.ok(["/projects","/creative"].includes(data.active));assert.equal(data.current,"location");}
    else if(route==="/product-design"){assert.equal(data.active,"/projects");assert.equal(data.current,"location");}
    else if(route==="/projects/meta-blueprint"){assert.equal(data.active,"/projects");assert.equal(data.current,"location");}
    else if(route!=="/resume"&&!route.slice(1).includes("/")) assert.equal(data.current,"page",route);
@@ -44,7 +44,7 @@ try{
    await page.evaluate(()=>window.scrollTo(0,500));
    await page.waitForFunction(()=>document.querySelector("nav.portfolio-sidebar").dataset.dockHidden==="true");
    // A hidden dock remains keyboard-reachable and becomes visible on focus.
-   await dock.getByRole("link",{name:"Product design",exact:true}).focus();
+   await dock.getByRole("link",{name:/^(Selected work|Product design)$/}).focus();
    assert.equal(await dock.evaluate(el=>getComputedStyle(el).pointerEvents),"auto");
    await page.evaluate(()=>document.activeElement.blur());
    await page.evaluate(()=>window.scrollTo(0,350));

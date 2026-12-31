@@ -311,3 +311,8 @@
 .publishedCourses .link:focus-visible{outline:2px solid var(--portfolio-action-blue);outline-offset:3px;border-radius:2px}
 .scopeNote{font-size:.85rem;line-height:1.6;color:#43566b;margin:1rem 0 0;max-width:72ch}
 @media(max-width:639px){.publishedCourses{grid-template-columns:minmax(0,1fr)}}
+
+/* Secondary evidence stays compact while retaining its original section anchors. */
+.evidenceDisclosure { margin-top: 1rem; }
+.evidenceDisclosure > .chapter { margin-top: 0; padding-top: 1rem; border-top: 1px solid #dbe4ed; }
+.evidenceDisclosure[open] { padding-bottom: 1.25rem; }

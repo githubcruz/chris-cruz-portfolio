@@ -8,7 +8,7 @@ assert.equal(new Set(portfolioSearchEntries.map(item=>item.href)).size,portfolio
 for(const project of creativeProjects)assert.ok(searchPortfolio(project.title).some(item=>item.href==="/creative/"+project.slug));
 assert.ok(searchPortfolio("raices real estate").some(item=>item.href==="/creative/raices-real-estate"));
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
-const cases=[["meta-blueprint","meta-image-privacy",10],["meta-image-privacy","bart-fare-gates",8],["bart-fare-gates","meta-blueprint",10]];
+const cases=[["meta-blueprint","meta-image-privacy",4],["meta-image-privacy","bart-fare-gates",8],["bart-fare-gates","meta-blueprint",10]];
 async function load(page,path){
  const r=await page.goto(base+path,{waitUntil:"domcontentloaded"});
  assert.equal(r?.status(),200);

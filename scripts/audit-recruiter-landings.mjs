@@ -41,7 +41,9 @@ try {
    console.log("PASS",width,route,"role, canonical, work order, links, asset and responsive width");
   }
   await page.goto(base,{waitUntil:"domcontentloaded"});
-  assert.equal(await page.getByRole("navigation",{name:"Explore by design discipline"}).getByRole("link").count(),2);
+  assert.equal(await page.locator('#home-intro a[href="/product-design"],#home-intro a[href="/visual-design"]').count(),0);
+  assert.equal(await page.locator('#work-section a[href="/product-design"]').count(),1);
+  assert.equal(await page.locator('#creative-highlights-section a[href="/visual-design"]').count(),1);
   assert.ok(await page.evaluate(()=>document.querySelector("#creative-highlights-section").compareDocumentPosition(document.querySelector("#work-section"))&Node.DOCUMENT_POSITION_FOLLOWING));
   assert.match(await page.locator("#creative-highlights-section h3").first().innerText(),/Raíces Real Estate/);
   await context.close();

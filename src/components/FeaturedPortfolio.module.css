@@ -13,7 +13,7 @@
   border:1px solid #e2e8f0; border-radius:16px; background:#fff;
   transition:border-color 120ms ease;
 }
-.projectLink { display:block; min-width:0; color:inherit; text-decoration:none; }
+.projectLink { display:flex; align-items:center; gap:.7rem; min-width:0; color:inherit; text-decoration:none; }
 .projectLink::after { content:""; position:absolute; inset:0; border-radius:16px; }
 .projectLink:focus-visible,.textLink:focus-visible { outline:2px solid var(--portfolio-action-blue); outline-offset:4px; }
 .projectLink:focus-visible { outline:none; }
@@ -32,8 +32,8 @@
 .copy { display:grid; min-width:0; align-content:center; gap:.75rem; }
 .titleRow { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem .75rem; }
 .title { display:flex; align-items:center; gap:.7rem; font-family:var(--font-display),var(--font-geist-sans),sans-serif; font-size:clamp(1.5rem,2.7vw,2rem); line-height:1.15; font-weight:650; letter-spacing:-.04em; color:#111827; }
-.title > span { min-width:0; overflow-wrap:anywhere; transition:color 120ms ease; }
-.projectLink:is(:hover,:focus-visible) .title > span { color:var(--portfolio-action-blue); }
+.projectLink > span { min-width:0; overflow-wrap:anywhere; transition:color 120ms ease; }
+.projectLink:is(:hover,:focus-visible) > span { color:var(--portfolio-action-blue); }
 .brandIcon { display:block; width:1.65rem; height:1.65rem; flex:none; }
 .metaBrand { color:#0866ff; }
 .instagramBrand { color:#e4405f; }
@@ -60,7 +60,7 @@
 .action { margin-top:-.1rem; padding:.625rem 1rem; border:1px solid transparent; border-radius:999px; background:var(--portfolio-hover,#EFF6FF); transition:background-color 180ms ease,color 180ms ease; }
 .arrow { display:inline-block; flex-shrink:0; margin-left:.22rem; vertical-align:-.1em; }
 .actionLabel { display:inline-flex; align-items:center; gap:.25rem; }
-.projectLink:is(:hover,:focus-visible) .action { background:var(--portfolio-action-blue); color:#fff; }
+.card:has(.projectLink:is(:hover,:focus-visible)) .action { background:var(--portfolio-action-blue); color:#fff; }
 .section:not(.homeSection) { padding-bottom:clamp(1.25rem,2.5vw,2.5rem); }
 .more { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.25rem 1.5rem; margin-top:1.5rem; border-top:1px solid #e2e8f0; padding-top:.75rem; }
 .more .textLink { gap:.45rem; }
@@ -104,10 +104,10 @@
   .meta { grid-template-columns:1fr; gap:.6rem; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .card,.title > span,.action { transition:none; }
+  .card,.projectLink > span,.action { transition:none; }
   .motionToggle { display:none; }
 }
 @media (forced-colors:active) {
   .card,.media,.status,.previewAction,.action { border-color:CanvasText; }
-  .projectLink:is(:hover,:focus-visible) .action { border-color:Highlight; color:Highlight; }
+  .card:has(.projectLink:is(:hover,:focus-visible)) .action { border-color:Highlight; color:Highlight; }
 }

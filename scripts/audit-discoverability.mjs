@@ -53,8 +53,8 @@ try {
      assert.equal(head.twitterImage,siteUrl+portraitImage.url,path+" Twitter portrait");
    }
    if(path==="/" || path==="/projects"){
-     const level=path==="/" ? 3 : 2;
-     for(const name of (path==="/" ? ["Meta Blueprint"] : ["Meta Blueprint","SafeShare","BART Fare Gates"])){
+     const level=3;
+     for(const name of (path==="/" ? ["Meta Blueprint"] : ["Meta Blueprint","SafeShare","BART Fare Gates","Dibs"])){
        assert.equal(await page.locator("#work-section").getByRole("heading",{level,name:new RegExp(name)}).count(),1,path+" project heading "+name);
      }
      if(path==="/"){
