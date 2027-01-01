@@ -83,8 +83,6 @@
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .media img,.cardVideo { transition:transform 240ms ease-out; }
   .card:has(.projectLink:hover) .media img,.card:has(.projectLink:hover) .cardVideo { transform:scale(1.012); }
-  /* Preserve the exact native Blueprint gallery composition. */
-  .card:has(.projectLink:hover) .galleryMedia img { transform:none; }
 }
 @media (max-width:1023px) {
   .cardVideo[data-poster-pending="true"] { visibility:hidden; }
