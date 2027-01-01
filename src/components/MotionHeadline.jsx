@@ -32,6 +32,6 @@ export default function MotionHeadline({ text, accent = "", variant = "primary",
  }, [text,accent,onScroll]);
  if (variant === "primary" && !onScroll) return <HeroMotionHeadline text={text} accent={accent}/>;
  return <span ref={root} className={styles.reveal} data-motion-enter={onScroll?undefined:"true"} style={{"--motion-duration":config.duration+"ms"}}>
-  {words.map(({word,accent},i)=><Fragment key={i}>{i>0?" ":null}<span className={styles.revealClip}><span className={styles.revealWord+(accent?" "+styles.accent:"")} style={{"--word-delay":Math.min(i*config.stagger,240)+"ms"}}>{accent ? <span className={styles.maskedAccent}>{word}</span> : word}</span></span></Fragment>)}
+  {words.map(({word,accent},i)=><Fragment key={i}>{i>0?" ":null}<span className={styles.revealClip + (accent ? " " + styles.accentClip : "")}><span className={styles.revealWord+(accent?" "+styles.accent:"")} style={{"--word-delay":Math.min(i*config.stagger,240)+"ms"}}>{accent ? <span className={styles.maskedAccent}>{word}</span> : word}</span></span></Fragment>)}
  </span>;
 }

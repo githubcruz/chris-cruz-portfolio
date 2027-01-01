@@ -55,7 +55,20 @@
    Real HTML text remains selectable; no image, video, or SVG layout layer. */
 .maskedAccent { color:#0072ff; -webkit-text-fill-color:#0072ff; }
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
+ /* Negative tracking can make the ink extend beyond a word's measured advance.
+    Give both the background and the outer reveal mask room to paint that ink.
+    Equal negative margins preserve the original text advance and line breaks. */
+ .accentClip {
+  --headline-ink-bleed:.12em;
+  padding-inline:var(--headline-ink-bleed);
+  margin-inline:calc(-1 * var(--headline-ink-bleed));
+ }
+ .revealClip.accentClip {
+  max-width:calc(100% + 2 * var(--headline-ink-bleed));
+ }
  .maskedAccent {
+  padding-inline:var(--headline-ink-bleed,.12em);
+  margin-inline:calc(-1 * var(--headline-ink-bleed,.12em));
   background-image:linear-gradient(110deg,#0054c7 0%,#0072ff 28%,#308bff 48%,#0072ff 68%,#0054c7 100%);
   background-size:260% 100%;
   background-position:0% 50%;
@@ -116,4 +129,7 @@
 /* Emergency wrapping for narrow phones and enlarged text. */
 @media (max-width:639px) {
  .splitClip,.splitWord { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+ @supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .splitClip.accentClip { max-width:calc(100% + 2 * var(--headline-ink-bleed)); }
+ }
 }
