@@ -21,12 +21,12 @@ const projects = [
     contribution: "Created reusable Figma patterns and instructional assets, then built responsive HTML/CSS and Evolve lessons.",
     outcome: "Contributed to a 16-course team refresh; other team members adopted Figma design resources I introduced.",
     href: "/projects/meta-blueprint",
-    image: "/portfolio-media/meta-blueprint-gallery.webp?v=5cee8c7",
+    // Same still from the card animation for the image fallback and video poster.
+    image: "/portfolio-media/meta-blueprint-mobile-poster.webp?v=e231252",
     unoptimizedImage: true,
-    galleryCover: true,
     video: "/portfolio-media/meta-blueprint-card.mp4",
     videoVersion: "16bfc8f",
-    alt: "Collection of Meta Blueprint instructional graphics and product visuals",
+    alt: "Meta Blueprint video still showing the Meta logo surrounded by advertising and product learning visuals",
   },
   {
     name: "SafeShare",
@@ -128,7 +128,7 @@ export default function FeaturedPortfolio({indexPage=false}) {
           {entries.map((project, index) => (
             <ProjectReveal key={project.href} className={styles.card} delay={index === 2 ? 90 : 0} animate={!project.hasVideo}>
               <div className={styles.mediaColumn}>
-                <div data-project-preview="" className={`${styles.media}${project.galleryCover ? ` ${styles.galleryMedia}` : ""}`}>
+                <div data-project-preview="" className={styles.media}>
                   <picture>
                   {project.mobilePoster && <source media="(max-width: 1023px)" srcSet={project.mobilePoster}/>}
                   <Image fill src={project.image} alt={project.alt} unoptimized={project.unoptimizedImage}
