@@ -111,24 +111,43 @@ try {
       await page.mouse.wheel(0,delta);
       const overlay=page.locator(".portfolio-edge-"+edge);
       await page.waitForFunction(edge=>document.querySelector(".portfolio-edge-"+edge).dataset.active==="true",edge);
-      const result=await overlay.evaluate(el=>{
-        const dot=el.querySelector(".portfolio-edge-dots");
-        const rect=el.getBoundingClientRect(), field=dot.getBoundingClientRect(),main=document.querySelector("main");
-        return {left:rect.left,right:rect.right,fieldRight:field.right,fieldLeft:field.left,pointer:getComputedStyle(el).pointerEvents,pattern:getComputedStyle(dot).backgroundImage,gutter:parseFloat(getComputedStyle(main).paddingLeft)};
+      const geometry=()=>overlay.evaluate(el=>{
+        const dot=el.querySelector(".portfolio-edge-dots"), main=document.querySelector("main.portfolio-light");
+        const rect=el.getBoundingClientRect(), field=dot.getBoundingClientRect(), pageRect=main.getBoundingClientRect();
+        const style=getComputedStyle(dot), pageStyle=getComputedStyle(main);
+        return {left:rect.left,right:rect.right,fieldRight:field.right,fieldLeft:field.left,fieldTop:field.top,
+          pointer:getComputedStyle(el).pointerEvents,pattern:style.backgroundImage,step:parseFloat(pageStyle.getPropertyValue("--portfolio-dot-step")),
+          blueSize:style.backgroundSize,graySize:pageStyle.backgroundSize.split(",")[2].trim(),
+          blueX:field.left+parseFloat(style.backgroundPositionX),blueY:field.top+parseFloat(style.backgroundPositionY),
+          grayX:pageRect.left+parseFloat(pageStyle.borderLeftWidth)+parseFloat(pageStyle.paddingLeft),
+          grayY:pageRect.top+parseFloat(pageStyle.borderTopWidth)+parseFloat(pageStyle.paddingTop)};
       });
-      assert.equal(result.left,0);
-      assert.ok(result.right>=width-20);
-      assert.equal(result.fieldRight,result.right);
-      assert.equal(result.fieldLeft,result.left);
-      assert.equal(result.pointer,"none");
-      assert.match(result.pattern,/radial-gradient/);
+      const verifyGrid=result=>{
+        const phaseError=(a,b)=>Math.abs(a-b-Math.round((a-b)/result.step)*result.step);
+        assert.equal(result.left,0);
+        assert.ok(result.right>=width-20);
+        assert.equal(result.fieldRight,result.right);
+        assert.equal(result.fieldLeft,result.left);
+        assert.equal(result.pointer,"none");
+        assert.match(result.pattern,/radial-gradient/);
+        assert.equal(result.blueSize,result.graySize);
+        assert.ok(phaseError(result.blueX,result.grayX)<0.1,"blue/gray x grid mismatch");
+        assert.ok(phaseError(result.blueY,result.grayY)<0.1,"blue/gray y grid mismatch");
+      };
+      const first=await geometry();
+      verifyGrid(first);
+      // The dot field must stay in place as a larger overscroll band is revealed.
+      await page.mouse.wheel(0,delta);
+      const second=await geometry();
+      verifyGrid(second);
+      assert.ok(Math.abs(second.fieldTop-first.fieldTop)<0.1,"dot field shifted as the edge expanded");
       await page.waitForFunction(edge=>!document.querySelector(".portfolio-edge-"+edge).hasAttribute("data-active"),edge);
     }
   }
   await page.emulateMedia({forcedColors:"active",reducedMotion:"reduce"});
   assert.equal(await page.locator("main.portfolio-light").evaluate(el=>getComputedStyle(el).backgroundImage),"none");
   assert.equal(await page.locator(".portfolio-edge-top").evaluate(el=>getComputedStyle(el).display),"none");
-  console.log("PASS desktop collapse, hover expansion, CTA hover, full-width edge reveal, forced colors");
+  console.log("PASS desktop collapse, hover expansion, CTA hover, aligned full-width edge reveal, forced colors");
   await context.close();
 } finally {
   await browser.close();
