@@ -18,7 +18,8 @@ export default function OverscrollReveal() {
  const bottomRef = useRef(null);
 
  useEffect(() => {
-  if (!document.querySelector("main.portfolio-light > nav.portfolio-sidebar")) return;
+  const main = document.querySelector("main.portfolio-light > nav.portfolio-sidebar")?.parentElement;
+  if (!main) return;
   const top = topRef.current;
   const bottom = bottomRef.current;
   if (!top || !bottom) return;
@@ -26,8 +27,25 @@ export default function OverscrollReveal() {
   let edge = null;
   let amount = 0;
   let releaseTimer = 0;
+  let fadeUntil = 0;
 
+  // The gray grid is painted from the main content box, while the blue field
+  // is fixed to the viewport. Match its phase, including the sidebar gutter,
+  // scroll offset at the bottom, and any main padding or border.
+  const alignDots = () => {
+   const rect = main.getBoundingClientRect();
+   const style = getComputedStyle(main);
+   const step = parseFloat(style.getPropertyValue("--portfolio-dot-step")) || 24;
+   const phase = value => ((value % step) + step) % step;
+   const x = phase(rect.left + (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.paddingLeft) || 0));
+   const y = phase(rect.top + (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.paddingTop) || 0));
+   for (const layer of [top, bottom]) {
+    layer.style.setProperty("--edge-grid-x", x.toFixed(3) + "px");
+    layer.style.setProperty("--edge-grid-y", y.toFixed(3) + "px");
+   }
+  };
   const release = () => {
+   if (edge) fadeUntil = performance.now() + 280;
    window.clearTimeout(releaseTimer);
    releaseTimer = 0;
    top.style.setProperty("--edge-size", "0px");
@@ -46,8 +64,9 @@ export default function OverscrollReveal() {
    const { y, max } = scrollBounds();
    if (max < 4) return;
    const next = event.deltaY < 0 && y <= 2 ? top : event.deltaY > 0 && y >= max - 2 ? bottom : null;
-   if (!next) { if (edge) release(); return; }
+   if (!next) { if (edge) { alignDots(); release(); } return; }
    if (edge !== next) { release(); edge = next; }
+   alignDots();
    const delta = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
    amount = Math.min(MAX_REVEAL, amount + Math.min(delta,120) * .36);
    edge.style.setProperty("--edge-size", amount.toFixed(1) + "px");
@@ -56,12 +75,18 @@ export default function OverscrollReveal() {
    releaseTimer = window.setTimeout(release, 200);
   };
   const onScroll = () => {
+   if (!edge && performance.now() >= fadeUntil) return;
+   alignDots();
    if (!edge) return;
    const { y, max } = scrollBounds();
    if ((edge === top && y > 3) || (edge === bottom && y < max - 3)) release();
   };
+  const onResize = () => {
+   if (edge || performance.now() < fadeUntil) alignDots();
+  };
   window.addEventListener("wheel", onWheel, {passive:true});
   window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onResize, {passive:true});
   window.addEventListener("blur", release);
   document.addEventListener("visibilitychange",release);
   media.addEventListener("change",release);
@@ -69,6 +94,7 @@ export default function OverscrollReveal() {
    release();
    window.removeEventListener("wheel",onWheel);
    window.removeEventListener("scroll",onScroll);
+   window.removeEventListener("resize",onResize);
    window.removeEventListener("blur",release);
    document.removeEventListener("visibilitychange",release);
    media.removeEventListener("change",release);
